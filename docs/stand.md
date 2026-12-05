@@ -141,6 +141,13 @@ Handy Version, ist das gewollt?“ **Nein.** Der Fehler ist älter als die Stick
   kann Safari ab Version 16; ältere Browser zeigen die Karten wie bisher als einzelne Blöcke. Nach dem Push am
   iPhone ansehen.
 - **Geänderte Dateien:** `components/shop/LaenderWand.tsx`, `docs/stand.md`.
+- **Gepusht am 05.12.2026** (Labi auf die Frage vor dem Push: „Pushen“), Commit `7eec9b4`. Deploy nach rund 60 s live.
+- **Live gemessen (onefam.ch, ausgeloggt, ohne Parameter), derselbe Lauf wie lokal:** 256 Reihen, 0 versetzt,
+  Preis und „Ansehen“ in keiner Reihe gemischt, kein seitlicher Überlauf. Bei 393 px in Euro (Labis Fall):
+  Afghanistan · Albanien 0 px Versatz, Andorra · Argentinien 0 px, Logo Black · OneFam Logo 0 px, Reihenhöhe 395 px.
+  `/de/`, `/fr/`, `/es/shop-by-country` je 200, Englisch mit `NEXT_LOCALE=en` 200, `/de/albania` 200, `/de` 200,
+  `/de/irgendwas` 404.
+- **Offen:** Labi sieht es am iPhone an (Safari ist nicht gemessen).
 
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 
