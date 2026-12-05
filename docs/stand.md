@@ -179,6 +179,19 @@ sie dann“.
 - **Geänderte Dateien:** `public/shop/kacheln/` (47 gelöscht), `components/shop/LaenderWand.tsx`,
   `lib/shop/laender.ts`, `docs/stand.md`; ausserhalb des Repos
   `~/Projekte/onefam-material/designs/gesichter-nach-land/LIESMICH.md`.
+- **Gepusht am 05.12.2026** (Labi auf die Frage vor dem Push, mit der Lücke bei den Shop-Snippets benannt:
+  „Pushen“), Commit `45cd728`. Deploy nach rund 80 s live.
+- **Live gemessen (onefam.ch, ausgeloggt):** alle 47 alten Adressen `/shop/kacheln/<id>.webp` antworten mit 404.
+  `/de/`, `/fr/`, `/es/shop-by-country` 200, Englisch mit `NEXT_LOCALE=en` 200, `/de/albania` 200, `/de` 200,
+  `/de/irgendwas` 404, `/shop/zeichen/klein/russia.webp` und `/shop/zeichen/russia.webp` 200.
+  Übersicht ganz geladen, Wand ausgeklappt (de 1440 und 390, en 1440, fr 390, es 1440): je 257 Bilder,
+  Wand 246/246, 0 runde Kacheln, keine Antwort ab 400. Startseite 10 Bilder, `/de/albania` 7 Bilder.
+- **Zwei Messfallen dabei (nicht Fehler der Seite):**
+  1. Auf der Startseite zählten 5 Bilder als nicht geladen, solange das Sichtfeld auf die ganze Seitenhöhe
+     aufgezogen war (Abschnitte mit Bildschirmhöhe wachsen mit). Wie ein Besucher gerollt: 10 Bilder, 0 kaputt.
+  2. Ab der zweiten Seite eines Laufs zählt ein Bild der weissen Wortmarke als „nicht fertig“: Es ist das im
+     geschlossenen Handymenü (`display:none`, `loading="lazy"`). Kopf und Fusszeile zeigen die Wortmarke
+     geladen (115 × 24 px). Wer Bilder zählt, nimmt versteckte aus.
 
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 
