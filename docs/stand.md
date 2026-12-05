@@ -105,6 +105,43 @@ bisher mit kleinem Stick-Bild); Labi: „ich folge deiner Empfehlung“ = A.
     den Rand, Seitenbreite 390. Wand 16 489 px (de), 16 364 (en), 16 382 (fr), 16 346 (es) hoch.
   - Klick auf eine Kachel öffnet das Wartelisten-Fenster („Amerikanische Jungferninseln“). Abgeschickt wurde nichts.
 
+### Trennlinien der Karten sassen versetzt — behoben (05.12.2026)
+
+Labi mit Bildschirmfoto vom iPhone (393 px, Euro): „die Linien sind nicht auf einer Linie bei den Ländern auf
+Handy Version, ist das gewollt?“ **Nein.** Der Fehler ist älter als die Stick-Kacheln (seit 22.11.2026).
+
+- **Ursache:** Jede Karte unter „Jetzt verfügbar“ und „Signature“ war ein eigener Block. Der Preis brach je Karte
+  für sich um (`flex-wrap`): bei „Afghanistan“ und „Argentinien“ unter den Namen, bei „Albanien“ und „Andorra“
+  nicht. Alle Linien darunter sassen dann 24 px versetzt.
+- **Warum es am 04./05.12. nicht auffiel:** Die Sichtprüfung lief nur bei 375 px in CHF. Dort brechen zufällig
+  alle vier gleich um. **Künftig beide Währungen und mehrere Handybreiten messen.**
+- **Gemessen vorher** (256 Reihen: 10 Breiten von 360 bis 1440 px, 4 Sprachen, CHF und EUR): 37 Reihen mit 24 px
+  Versatz — auf dem Telefon (360–430 px) bei den Ländern und Logos, bei 1024–1100 px bei den Logo-Karten. In
+  denselben 37 Reihen stand der Preis mal neben, mal unter dem Namen; in 12 Reihen „Ansehen“ mal neben, mal
+  unter den Farben.
+- **Korrektur in `components/shop/LaenderWand.tsx`:**
+  1. Die Karten einer Reihe teilen sich ihre vier Zeilen (CSS subgrid, `KARTE_ZEILEN`). Die Linien sitzen
+     damit immer gleich, auch wenn ein Name umbricht. Der Reihenabstand ist deshalb ein Aussenabstand der
+     Karte (`mb-10`, das Raster nimmt ihn mit `-mb-10` zurück) statt `gap-y-10`.
+  2. Schmale Karte = untereinander (`@container`): unter 17rem (272 px) steht der Preis immer unter dem Namen,
+     unter 13rem (208 px) „Ansehen“ immer unter den Farben. Breite Karten wie bisher nebeneinander.
+  3. Die „Bald verfügbar“-Karten belegen dieselben vier Zeilen.
+- **Gemessen nachher, derselbe Lauf:** 0 von 256 Reihen versetzt, Preis in keiner Reihe gemischt, „Ansehen“ in
+  keiner Reihe gemischt, kein seitlicher Überlauf.
+- **Was sich sichtbar ändert:** Am Telefon steht der Preis jetzt bei allen Karten unter dem Namen und
+  „Ansehen →“ unter den Farben. Reihenhöhe bei 393 px 371 → 395 px, bei 375 px (Euro) 360 → 384 px, bei 1024 px
+  424 → 448 px. Bei 768 px (575 px) und 1440 px (545 px) unverändert.
+- **Abstände unverändert:** bei 1440 px beginnt die Wand weiter bei y = 1718; Reihenabstand 40 px; Abstand zum
+  nächsten Abschnitt 56 px (Telefon) und 80 px (Bildschirm).
+- **Platzbedarf, an allen Karten gemessen:** Name + Preis höchstens 258 px („OneFam Logo“ / „desde CHF 40.00“),
+  Farben + „Ansehen“ höchstens 169 px („jusqu’à 10 couleurs“ / „Voir →“). Die Karte ist bei 393 px 170,5 px breit.
+- **Geprüft:** `tsc` sauber, Lint nur die 6 bekannten Warnungen. Bau ohne Schalter: `/de/irgendwas` 404,
+  `/de` 200, `/de/shop-by-country` 404. Bau mit Schalter grün.
+- **Nicht geprüft:** Safari. Gemessen wurde in Chrome mit nachgebildeter Handybreite. subgrid und @container
+  kann Safari ab Version 16; ältere Browser zeigen die Karten wie bisher als einzelne Blöcke. Nach dem Push am
+  iPhone ansehen.
+- **Geänderte Dateien:** `components/shop/LaenderWand.tsx`, `docs/stand.md`.
+
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 
 Labis Frage: „sind jetzt alle gesichter vorhanden in 7 Varianten? gibt es welche doppelt? fehlt irgendetwas?“

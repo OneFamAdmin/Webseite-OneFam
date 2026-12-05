@@ -120,6 +120,30 @@ function trifft(suche: string, ...namen: string[]) {
   return namen.some((n) => ohneAkzente(n).includes(a) || umlauteAus(n).includes(b));
 }
 
+/**
+ * DIE KARTEN EINER REIHE TEILEN SICH IHRE VIER ZEILEN — Bild, Name mit Preis, Teile, Farben (CSS subgrid).
+ * So sitzen die feinen Linien nebeneinander liegender Karten immer auf gleicher Höhe.
+ *
+ * Warum (05.12.2026, Labis Bildschirmfoto vom Telefon: "die Linien sind nicht auf einer Linie"): Jede Karte
+ * war ein eigener Block. Brach in einer Karte der Preis unter den Namen um ("Afghanistan", "Argentinien")
+ * und in der Nachbarkarte nicht ("Albanien", "Andorra"), sassen alle Linien darunter 24 px versetzt.
+ * Gemessen an 256 Reihen (10 Breiten von 360 bis 1440 px, 4 Sprachen, CHF und EUR): 37 Reihen versetzt,
+ * auf dem Telefon bei den Ländern und bei 1024–1100 px bei den Logo-Karten. Am 04.12. fiel es nicht auf,
+ * weil nur bei 375 px in CHF geprüft wurde — dort brechen zufällig alle vier gleich um.
+ *
+ * Dazu gehört unten in der Karte die Regel "schmale Karte = untereinander" (@container): Sie sorgt dafür,
+ * dass der Preis in einer Reihe nicht mal neben, mal unter dem Namen steht. Das Unterraster ist das Netz
+ * darunter, falls ein Name umbricht (kommende Länder wie "Vereinigte Arabische Emirate").
+ *
+ * Der Reihenabstand kommt deshalb als Aussenabstand der Karte (mb-10) und nicht mehr als gap-y-10 des
+ * Rasters: Ein Zeilenabstand des Rasters läge auch ZWISCHEN den vier Zeilen einer Karte. Das Raster
+ * nimmt den letzten Abstand mit -mb-10 wieder weg (KARTEN_RASTER).
+ * Die Karte selbst darf KEIN @container sein: Ein Element mit Grössen-Eingrenzung ist kein Unterraster mehr.
+ * Browser ohne subgrid (vor Safari 16, Chrome 117) zeigen die Karten wie bisher als einzelne Blöcke.
+ */
+const KARTE_ZEILEN = 'row-span-4 grid grid-rows-subgrid';
+const KARTEN_RASTER = 'mt-6 -mb-10 grid grid-cols-2 gap-x-5 lg:grid-cols-4';
+
 function LinienKarte({ linie, locale }: { linie: Linie; locale: Locale }) {
   const t = useTranslations('shop_laender');
   const tSeiten = useTranslations('shop_seiten');
@@ -140,8 +164,8 @@ function LinienKarte({ linie, locale }: { linie: Linie; locale: Locale }) {
   }
 
   return (
-    <li>
-      <Link href={kategoriePfad(locale, linie.slug)} className="group block">
+    <li className={`${KARTE_ZEILEN} mb-10`}>
+      <Link href={kategoriePfad(locale, linie.slug)} className={`group ${KARTE_ZEILEN}`}>
         {linie.zeichen ? (
           // Kein Kasten, keine Fläche: Das Bild ist am Rand durchsichtig und steht direkt auf der Seite.
           <div className="relative aspect-[4/5] w-full">
@@ -166,21 +190,31 @@ function LinienKarte({ linie, locale }: { linie: Linie; locale: Locale }) {
             )}
           </div>
         )}
-        {/* Drei Zeilen, durch feine Linien getrennt. flex-wrap: am Telefon (Karte rund 180 px)
-            passen "Afghanistan" und der Preis nicht nebeneinander — dann steht der Preis darunter. */}
-        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h3 className="font-serif text-xl font-normal text-primary sm:text-2xl">{linie.name}</h3>
-          {/* Feste Mindesthöhe: der Preis erscheint erst mit der Währung und soll nichts verschieben. */}
-          <p className="min-h-[1.25rem] font-body text-sm text-primary" aria-live="polite">
-            {preis ? tSeiten('ab_preis', { preis }) : ' '}
-          </p>
+        {/* Drei Zeilen, durch feine Linien getrennt.
+            SCHMALE KARTE = UNTEREINANDER, BREITE = NEBENEINANDER (seit 05.12.2026, @container): Ist die Karte
+            schmaler als 17rem (272 px: Telefon rund 155–190 px, vier Spalten bei 1024–1230 px), steht der Preis
+            immer unter dem Namen; ab 17rem daneben. "OneFam Logo" und "desde CHF 40.00" brauchen zusammen rund
+            260 px. Vorher entschied flex-wrap je Karte für sich, und in derselben Reihe stand der Preis mal
+            daneben, mal darunter (Begründung und Messung über KARTE_ZEILEN). */}
+        <div className="@container mt-4">
+          <div className="flex flex-col gap-y-1 @[17rem]:flex-row @[17rem]:flex-wrap @[17rem]:items-baseline @[17rem]:justify-between @[17rem]:gap-x-3">
+            <h3 className="font-serif text-xl font-normal text-primary sm:text-2xl">{linie.name}</h3>
+            {/* Feste Mindesthöhe: der Preis erscheint erst mit der Währung und soll nichts verschieben. */}
+            <p className="min-h-[1.25rem] font-body text-sm text-primary" aria-live="polite">
+              {preis ? tSeiten('ab_preis', { preis }) : ' '}
+            </p>
+          </div>
         </div>
         <p className="mt-3 border-t border-white/10 pt-3 font-body text-sm text-secondary">{arten}</p>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-white/10 pt-3 font-body text-sm">
-          <span className="text-secondary">
-            {farben.every((f) => f === meiste) ? tSeiten('farben', { n: meiste }) : t('farben_bis', { n: meiste })}
-          </span>
-          <span className="text-gold underline-offset-4 group-hover:underline">{t('ansehen')} →</span>
+        {/* Dieselbe Regel für Farben und "Ansehen": unter 13rem (208 px) untereinander. Am Telefon passte
+            "9 Farben" neben "Ansehen", "bis 10 Farben" nicht — in 12 der 256 gemessenen Reihen gemischt. */}
+        <div className="@container mt-3 border-t border-white/10 pt-3 font-body text-sm">
+          <div className="flex flex-col gap-y-1 @[13rem]:flex-row @[13rem]:flex-wrap @[13rem]:items-center @[13rem]:justify-between @[13rem]:gap-x-3">
+            <span className="text-secondary">
+              {farben.every((f) => f === meiste) ? tSeiten('farben', { n: meiste }) : t('farben_bis', { n: meiste })}
+            </span>
+            <span className="text-gold underline-offset-4 group-hover:underline">{t('ansehen')} →</span>
+          </div>
         </div>
       </Link>
     </li>
@@ -291,7 +325,7 @@ export default function LaenderWand({
       {trefferVerfuegbar.length > 0 && (
         <section id="jetzt" className="scroll-mt-20 pt-10 md:pt-12">
           <h2 className="font-serif text-[clamp(1.5rem,2.6vw,2.1rem)] font-normal text-primary">{t('jetzt')}</h2>
-          <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+          <ul className={KARTEN_RASTER}>
             {trefferVerfuegbar.map((l) => (
               <LinienKarte key={l.slug} linie={l} locale={locale} />
             ))}
@@ -308,12 +342,14 @@ export default function LaenderWand({
           <p className="mt-3 max-w-[31rem] font-body leading-[1.75] tracking-[0.012em] text-secondary">
             {t('signature_text')}
           </p>
-          <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+          <ul className={KARTEN_RASTER}>
             {linien.map((l) => (
               <LinienKarte key={l.slug} linie={l} locale={locale} />
             ))}
             {bald.map((b) => (
-              <li key={b.en}>
+              // Belegt dieselben vier Zeilen wie eine Karte mit Preis, sonst steckte sie allein in der
+              // Bildzeile und zöge diese für die ganze Reihe auf. Selbst kein Unterraster: Sie hat keine Linien.
+              <li key={b.en} className="row-span-4 mb-10">
                 <button
                   type="button"
                   aria-haspopup="dialog"
