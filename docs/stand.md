@@ -68,8 +68,9 @@ bisher mit kleinem Stick-Bild); Labi: „ich folge deiner Empfehlung“ = A.
   - `tsc` sauber, Lint nur die 6 bekannten Warnungen. Bau ohne Schalter: `/de/irgendwas` 404, `/de` 200,
     `/de/shop-by-country` 404. Bau mit Schalter grün.
   - 1440 px eingeklappt: 24 Einträge, 6 Spalten, Kachel 210 × 262,5 px, Wand 1588 px hoch, 1 080 696 Bytes.
-  - 1440 px ausgeklappt: 246 Einträge, 246 Bilder geladen (jedes 400 × 500), keins kaputt, Wand 13 530 px hoch,
-    9 678 612 Bytes für alle 246.
+  - 1440 px ausgeklappt: 246 Einträge, 246 Bilder geladen (jedes 400 × 500), keins kaputt, Wand 13 530 px hoch.
+    Alle 246 Kacheln der Wand wiegen zusammen 10 907 346 Bytes (aus den Dateien gerechnet). Der Browser nannte
+    9 678 612 und live 9 199 140 — **Fehlmessung:** die Ladeliste des Browsers fasst nur 250 Einträge.
   - 800 px: 4 Spalten, Kachel 173 × 216,3 px.
   - 390 px eingeklappt: 3 Spalten, Kachel 111,3 × 139,2 px, Wand 1858 px hoch, Seitenbreite 390 (kein Überlauf).
   - 390 px ausgeklappt in de, en, fr, es: je 246 Einträge, 246 Bilder, keins kaputt, kein Name über den Rand.
@@ -89,6 +90,20 @@ bisher mit kleinem Stick-Bild); Labi: „ich folge deiner Empfehlung“ = A.
 - **Geänderte Dateien:** `components/shop/LaenderWand.tsx`, `public/shop/zeichen/klein/` (250 neu),
   `tools/zeichen-klein.py` (neu), `lib/shop/zeichenbilder.ts`, `lib/shop/laender.ts` (nur Kommentar),
   `docs/RUNBOOK-laenderlauf.md` (Abschnitt 8a), `docs/stand.md`.
+- **Gepusht am 05.12.2026** (Labi auf die Frage vor dem Push: „Pushen“), Commit `9af5619`, zusammen mit den
+  beiden Stand-Commits `b38a42d` und `9de3089`. Das Deploy war nach rund 60 s live.
+- **Live gemessen (onefam.ch, ausgeloggt, ohne Parameter):**
+  - vorher: `/shop/zeichen/klein/zimbabwe.webp` 404, keine kleine Kachel im HTML.
+  - nachher: `/de/`, `/fr/`, `/es/shop-by-country` je 200 mit 24 kleinen und 4 grossen Kacheln im HTML;
+    `/shop-by-country` mit `NEXT_LOCALE=en` 200 mit 24 kleinen. Kein Verweis mehr auf die runden Kacheln.
+    `/de/albania` 200, `/de` 200, `/de/irgendwas` 404.
+  - alle 250 kleinen Dateien: 200 und die Länge der Datei im Repo, 250 von 250. Ganz geladen und Byte für Byte
+    gleich: afghanistan 44 034, switzerland 45 960, zimbabwe 42 336 Bytes.
+  - im Browser, 1440 px, deutsch: eingeklappt 24 Einträge in 6 Spalten, Kachel 210 × 262,5 px, 1 080 696 Bytes;
+    ausgeklappt 246 Einträge, 246 Bilder, keins kaputt, Wand 13 530 px hoch.
+  - im Browser, 390 px, ausgeklappt: de, en, fr, es je 246 Einträge, 246 Bilder, keins kaputt, kein Name über
+    den Rand, Seitenbreite 390. Wand 16 489 px (de), 16 364 (en), 16 382 (fr), 16 346 (es) hoch.
+  - Klick auf eine Kachel öffnet das Wartelisten-Fenster („Amerikanische Jungferninseln“). Abgeschickt wurde nichts.
 
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 
