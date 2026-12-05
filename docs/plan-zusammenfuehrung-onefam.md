@@ -249,6 +249,9 @@ Lager aktuell bleiben.
 Dieselbe Regel wie im Shop (CLAUDE.md, `docs/shop-und-pool-details.md`): Zeitzone → IP-Land →
 Browsersprache, CHF für CH/LI, sonst EUR, EUR immer als Festpreis aus WooCommerce. Die Kasse
 entscheidet weiter selbst nach denselben Regeln — die beiden dürfen nie auseinanderlaufen.
+**Berichtigt am 05.12.2026:** Gebaut war zunächst nur die Zeitzone; IP-Land und Browsersprache kamen im
+Browser nie zum Zug. Seither genügt wie im Shop eines der drei Signale, und der Warenkorb wählt das
+Lieferland vor (`docs/stand.md`, `docs/shop-und-pool-details.md`).
 **Nachmessen in allen vier Sprachen und beiden Währungen**, EUR mit Hilfe aus Deutschland.
 
 ### 3. Warenkorb und Kasse auf onefam.ch

@@ -460,8 +460,11 @@ headers:{'Content-Type':'application/octet-stream'}})` — der Endpunkt nimmt di
 Bytes** entgegen und rechnet alle 19 Vorschaugrössen neu. Danach Snippet 97 wieder aus
 und per REST prüfen, dass die Route 404 liefert.
 
-> ⚠ **Snippet 97 ist am 28.08. gelöscht worden** (Papierkorb). Wird es wieder gebraucht,
-> steht der Code in `claude/andorra-farbstreifen-behoben-27082026.md` §4.
+> ⚠ **Snippet 97 gibt es nicht mehr.** Am 28.08. in den Papierkorb gelegt, am 05.12.2026 mit dem
+> ganzen Papierkorb endgültig gelöscht. Wird es wieder gebraucht, steht der Code in
+> `docs/privat/shop-snippets/alle-05122026/snippet-097.php` (nur lokal, 1 113 Zeichen) — als neues
+> Snippet anlegen. Die früher hier genannte Datei `claude/andorra-farbstreifen-behoben-27082026.md`
+> liegt nicht in diesem Repo (geprüft 05.12.2026).
 > **Snippet 94 bleibt bestehen und inaktiv** — es wird bei jedem Länderlauf gebraucht.
 > Ebenso **Snippet 96 „TEMP Mediathek 200 pro Seite"**, hilfreich beim Aufräumen.
 

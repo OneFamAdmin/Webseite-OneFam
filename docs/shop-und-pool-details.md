@@ -51,6 +51,30 @@ korrekt EUR.
 passender Zeitzone nehmen — ein privates Fenster genügt **nicht**, das Skript setzt
 `of_geo` sofort neu.
 
+**Genauer, am 05.12.2026 an Snippet 25 nachgelesen:** `of_target_currency` gibt CHF,
+sobald **eines** der drei Signale auf die Schweiz zeigt — `of_geo=ch` **oder** IP-Land
+CH/LI **oder** Browsersprache `-CH`/`-LI`. `of_geo=x` heisst nur „die Zeitzone ist nicht
+schweizerisch“ und beendet die Prüfung **nicht**.
+
+### Dieselbe Regel auf onefam.ch (seit 05.12.2026)
+
+Die Kundenseiten laufen seit 22.11.2026 auf onefam.ch; dort steht die Regel in
+`lib/shop/waehrung.ts`. Zwei Cookies auf onefam.ch:
+
+- **`of_ip`** setzt `middleware.ts` aus der Länderkopfzeile von Vercel: `ch` bei CH/LI,
+  sonst `x`. Nötig, weil die Shop-Seiten zwischengespeichert sind und der Browser sein
+  IP-Land sonst nicht kennt.
+- **`of_geo`** schreibt der Browser bei jedem Seitenaufruf: seine **Entscheidung** aus
+  Zeitzone, `of_ip` und Browsersprache. Warenkorb und Kasse folgen diesem Cookie und geben
+  die Währung dem Shop als `X-OneFam-Waehrung` mit.
+
+**Lieferland:** Der Shop belegt jeden neuen Warenkorb mit seinem Firmensitz vor (CH,
+Basel-Stadt). onefam.ch stellt beim ersten Teil um — Regel in `lib/shop/lieferland.ts`:
+CHF → Schweiz (Liechtenstein bei IP-Land LI), EUR → IP-Land, sonst Region der
+Browsersprache, sonst Deutschland. Eine Wahl des Kunden wird nie überschrieben.
+Prüfen: `node --experimental-strip-types lib/shop/waehrung.test.ts` und
+`tools/waehrung-probe.mjs`.
+
 ---
 
 ## Pool-Kostenmodell — woher jede Zahl kommt

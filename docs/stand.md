@@ -1,5 +1,225 @@
 # Stand — 05.12.2026
 
+## 💱 05.12.2026 (abends): Währungsregel berichtigt und Lieferland vorgewählt — GEBAUT, NICHT LIVE
+
+Auslöser: Labi sah am iPhone EUR — über VPN in die Schweiz und im Swisscom-Netz, Telefon in der Schweiz gekauft.
+
+**Ursache (im Code gefunden, am Telefon nicht messbar):** Beim Umzug des Shops auf onefam.ch ist die
+Währungsregel enger geworden als im Shop. Snippet 25 (`of_target_currency`) gibt CHF, sobald **eines** von
+drei Signalen auf die Schweiz zeigt: Zeitzone (Cookie `of_geo=ch`) **oder** IP-Land CH/LI **oder**
+Browsersprache `-CH`/`-LI`. `lib/shop/waehrung.ts` liess im Browser **allein die Zeitzone** entscheiden;
+`of_geo=x` beendete die Prüfung, bevor IP-Land und Sprache gefragt wurden. Ein Telefon mit automatischer
+Zeitzone meldet im Ausland die Zone des Aufenthaltsorts — dann blieb nichts übrig. Verloren gegangen waren
+ausserdem `Europe/Busingen` und `-LI`. Im Kommentar stand „dieselbe Regel wie im Shop“.
+
+**Mein Fehler am Nachmittag:** Die Prüfung unten („Zeitzone schlägt Browsersprache: Berlin mit de-CH → EUR“)
+hat die Funktion gegen sich selbst gehalten und das als richtig gemeldet. Gegen Snippet 25 gehalten wäre es
+aufgefallen. Die Messwerte unten stimmen, die Bewertung dieser einen Zeile nicht.
+
+**Gebaut (lokal, nichts committet, nichts gepusht):**
+
+1. **Währung wie im Shop** — `lib/shop/waehrung.ts`: CHF bei Zeitzone Zürich/Vaduz/Büsingen **oder** IP-Land
+   CH/LI **oder** Browsersprache `-CH`/`-LI`. Der Browser kennt sein IP-Land nicht (Seiten sind
+   zwischengespeichert), deshalb setzt `middleware.ts` das Cookie **`of_ip`** (`ch`/`x`, nur bei Änderung, nur
+   wenn Vercel die Länderkopfzeile liefert). `components/shop/useWaehrung.ts` schreibt die **Entscheidung** aus
+   allen drei Signalen in `of_geo`; Warenkorb und Kasse folgen dem Cookie und prüfen nicht neu — so zeigt die
+   Kasse nie eine andere Währung als die Seite.
+2. **Lieferland vorgewählt** — `lib/shop/lieferland.ts`, `app/api/shop/warenkorb/route.ts`:
+   CHF → Schweiz (Liechtenstein bei IP-Land LI) · EUR → IP-Land, wenn lieferbar · sonst Region der
+   Browsersprache, wenn lieferbar · sonst Deutschland. Gesetzt beim ersten Teil, und nur solange der Warenkorb
+   die Vorbelegung des Shops trägt (CH, Bundesland `BS`, Ort und PLZ leer). **Eine bewusste Wahl wird nie
+   überschrieben.** Frischer Besucher: Land und Teil in **einer** Anfrage (`storeSammel`, Store API `/batch`).
+
+**Messwerte (lokaler Bau, `next start -p 3001`, IP-Land über die Kopfzeile `x-vercel-ip-country` vorgespielt):**
+
+- `node --experimental-strip-types lib/shop/waehrung.test.ts`: **50 von 50** (Geräte, Server, Sprache,
+  Schreibweise, Lieferland, unberührter Warenkorb).
+- **Middleware:** IP CH → `of_ip=ch`, LI → `ch`, DE/AT/US → `x`; ohne Kopfzeile kein Cookie; gleicher Wert →
+  kein Set-Cookie; Wechsel `ch`↔`x` wird nachgezogen. `<html lang>` bleibt de/fr/es (die Falle der Middleware).
+- **12 Geräte im Browser**, je Übersicht → Länderseite → Produkt → Warenkorb → Kasse, **12 von 12**, Seite =
+  Warenkorb = Server = Kasse, kein Fehlerbild:
+
+  | Gerät (Zeitzone · IP · Sprache) | Währung | Lieferland | Versand · Total |
+  |---|---|---|---|
+  | Berlin · CH · de-DE (**Labis iPhone-Fall**) | CHF | CH | 18.00 · 93.00 |
+  | Berlin · DE · de-CH | CHF | CH | 18.00 · 93.00 |
+  | Berlin · DE · de-DE | EUR | DE | 7,70 · 77,69 |
+  | Wien · AT · de-DE | EUR | AT | 13,20 · 83,19 |
+  | Zürich · CH · de-CH | CHF | CH | 18.00 · 93.00 |
+  | Zürich · DE · en-US (dieser Mac) | CHF | CH | 18.00 · 93.00 |
+  | Vaduz · LI · de-LI | CHF | LI | 12.00 · 87.00 |
+  | New York · US · en-US | EUR | DE | 7,70 · 77,69 |
+  | Paris · FR · fr-FR | EUR | FR | 13,20 · 83,19 |
+  | Madrid · US · es-ES | EUR | ES | 13,20 · 83,19 |
+  | Büsingen · DE · de-DE | CHF | CH | 18.00 · 93.00 |
+  | Paris · FR · fr-CH | CHF | CH | 18.00 · 93.00 |
+
+- **Warenkorb-Route, 14 Abläufe:** Vorgabe greift auf beiden Wegen (ohne Token und mit Token). Bewusste Wahl
+  bleibt: DE vorgewählt → wählt FR → nächstes Teil: FR · wählt CH → nächstes Teil: CH · CHF-Gerät wählt DE →
+  nächstes Teil: DE · wählt CH vor dem ersten Teil → bleibt CH. Variante, die es nicht gibt: Fehlermeldung des
+  Shops kommt durch, Warenkorb leer. Alle Warenkörbe danach geleert (Rest 0). **Nichts bestellt.**
+- **Zeit für das erste Teil eines frischen Besuchers:** mit Vorgabe 1,20–1,50 s, ohne (Schweiz) 1,20–1,36 s —
+  vorher wie nachher zwei Anfragen an den Shop. Folgeteile 0,63–0,77 s. Nur wer zuerst den leeren Warenkorb
+  öffnet, zahlt einmal eine dritte Anfrage (1,41 s).
+- **Store API `/batch`, direkt am Shop:** Ohne `Cart-Token` in **jeder Teilanfrage** antworten beide mit 401
+  `woocommerce_rest_missing_nonce`; mit ihm 200 und 201, zusammen 0,80 s.
+- **Pflichtprüfung ohne Schalter** (`NEXT_PUBLIC_SHOP_AUF_ONEFAM=0`): `/de/irgendwas`, `/de/albania`,
+  `/de/produkt/albania-hoodie`, `/de/warenkorb`, `/de/kasse`, `/api/shop/warenkorb` → 404; `/de`, `/de/widerruf`,
+  `/de/agb`, `/de/join` → 200. `npm run lint` und `npx tsc --noEmit` sauber, alle vier Testdateien grün.
+
+**Nach dem Push nachzumessen (geht nur live):** Vercel muss `x-vercel-ip-country` liefern und das Cookie `of_ip`
+auch auf zwischengespeicherten Seiten setzen. Von dieser Leitung aus erwartet: `of_ip=x`. Die Gegenprobe mit
+Schweizer IP kann nur Labi machen (Swisscom oder VPN) — dann CHF.
+
+**Was die Regel NICHT kann:** Ein Schweizer Telefon im Ausland, dessen Zeitzone umgestellt ist, das über eine
+ausländische Leitung surft **und** dessen Sprache keine Region Schweiz trägt (z. B. `de-DE`), sieht EUR. Kein
+Signal weist es mehr als schweizerisch aus.
+
+**⚠️ Offen, rechtlich — Entscheidung bei Labi, nichts geändert:** Die Datenschutzerklärung auf onefam.ch (Stand
+„Oktober 2026“, `messages/legal/*.json`) passt seit dem Umzug des Shops am 22.11.2026 an zwei Stellen nicht mehr:
+(1) Geltungsbereich: „Unser Online-Shop unter shop.onefam.ch wird über eine separate Plattform betrieben … Für
+Bestellungen … gelten ausschliesslich die dortigen Bestimmungen.“ (2) Cookies: „Meldest du dich nicht an, werden
+keine Cookies gesetzt.“ Live gemessen am 05.12.2026, ausgeloggt: `/api/shop/warenkorb` setzt `of_warenkorb`; die
+Shop-Seiten setzen `of_geo`; der Sprachumschalter `NEXT_LOCALE`. Mit dem Push käme `of_ip` dazu. Alle sind
+technisch nötig (Warenkorb, Währung, Sprache), keines dient der Auswertung — aber der Satz ist falsch.
+Derselbe Text steht in vier Sprachen.
+
+**Geänderte Dateien:** `lib/shop/waehrung.ts`, `components/shop/useWaehrung.ts`, `middleware.ts`,
+`lib/shop/lieferland.ts` (neu), `lib/shop/waehrung.test.ts` (neu), `lib/shop/storeApi.ts`,
+`app/api/shop/warenkorb/route.ts`, `tools/waehrung-probe.mjs` (`--ip-land`, Ausgabe `of_ip`), `CLAUDE.md`,
+`docs/shop-und-pool-details.md`, `docs/plan-zusammenfuehrung-onefam.md`, `docs/stand.md`.
+
+## 💱 05.12.2026 (nachmittags): Währungsanzeige auf onefam.ch gemessen — Bewertung am Abend berichtigt, siehe oben
+
+Labi: „prüfe ob das mit chf und euro zum jeweiligen land endgerät auch die richtige währung anzeigt“.
+Nur gemessen, **am Shop und am Code nichts geändert.** Regel: `lib/shop/waehrung.ts` (Zeitzone → IP-Land →
+Browsersprache; Europe/Zurich und Europe/Vaduz → CHF, sonst EUR).
+
+- **Preisdaten im Katalog, alle:** 18 Produkte, **1 406 Varianten**, 0 mit falschem oder fehlendem Preis.
+  Hoodie 476 × (CHF 75 / 69,99 €), Sweater 476 × (65 / 59,99), Shirt 454 × (40 / 34,95).
+- **Anzeige mit nachgestellten Geräten** (`tools/waehrung-probe.mjs`, neu: unsichtbares Chrome mit vorgegebener
+  Zeitzone und Browsersprache; **bestellt nichts**, legt einen Hoodie in den Warenkorb und nimmt ihn wieder heraus).
+  24 Läufe über Übersicht, Länderseite Albanien und Produktseiten, 23 davon auch durch Warenkorb und Kasse
+  (Büsingen ohne). Sechs der ersten 16 Läufe sollten die englische Seite prüfen und landeten auf `/de/`
+  (siehe unten); die englische Seite ist in den Läufen 21–28 mit fest gewählter Sprache gemessen:
+  - **CHF** (Cookie `of_geo=ch`): Europe/Zurich mit de-CH, fr-CH, en-US, es-ES · Europe/Vaduz mit de-LI.
+    Überall `CHF 40.00` / `65.00` / `75.00`, in allen vier Seitensprachen gleich geschrieben.
+  - **EUR** (Cookie `of_geo=x`): Berlin, Wien, Paris, Madrid, Rom, Amsterdam, Warschau, Kopenhagen, London,
+    New York, Tirana, Büsingen. Deutsch, Französisch, Spanisch `69,99 €` / `59,99 €` / `34,95 €`, Englisch
+    `€69.99` / `€59.99` / `€34.95`.
+  - **Alle 18 Produktseiten** je einmal als Schweizer Gerät (de und en) und als deutsches und italienisches
+    Gerät (de und en): 4 × 18 = 72 Seiten, je 6 Hoodies, 6 Sweater, 6 Shirts mit dem Sollpreis.
+  - **Seite, Warenkorb und Kasse zeigen in jedem Lauf dieselbe Währung**; die Route `/api/shop/warenkorb`
+    meldet dieselbe. Fehlerbild 82,50 / 71,50 / 44,00: in keinem Lauf.
+  - Zeitzone schlägt Browsersprache: Berlin mit de-CH → EUR, Zürich mit es-ES oder en-US → CHF.
+    **Berichtigt am Abend:** „Berlin mit de-CH → EUR“ war gemessen, aber **falsch** — der Shop gibt dort CHF.
+- **Kassen-Schnittstelle des Shops** (Store API, 12 Aufrufe): Mit `X-OneFam-Waehrung` folgt die Währung der
+  Kopfzeile, gleich ob die IP aus DE, CH, US oder FR kommt (8 von 8). Ohne Kopfzeile entscheidet die IP
+  (DE, US, FR → EUR, CH → CHF).
+- **Warenkorb-Route von onefam.ch** (9 Aufrufe): Mit Cookie entscheidet das Cookie (`ch` → CHF, `x` → EUR, je
+  3 von 3, gleich welche Browsersprache). Ohne Cookie: de-CH → CHF, de-DE und en-US → EUR.
+- **Versand für alle 19 Lieferländer in beiden Währungen** (über die Warenkorb-Route, ein Hoodie):
+  DE 7.00 · AT BE CZ DK ES FR IT LI LU NL PL 12.00 · EE HR LT LV 16.00 · CH 18.00 · FI PT 26.00 (CHF).
+  In EUR 7,70 · 13,20 · 17,60 · 19,80 · 28,60 — bei allen 19 genau CHF × 1,100. Deckt sich mit der
+  veröffentlichten Versandrichtlinie (dort 1 × 7, 11 × 12, 4 × 16, 2 × 26 mit Portugal, 1 × 18).
+  Zwischensumme bei allen 19: CHF 75.00 bzw. 69,99 €; Summe = Zwischensumme + Versand.
+
+**Befunde, nichts davon geändert — Entscheidung bei Labi:**
+
+1. **Das vorgegebene Lieferland ist immer die Schweiz.** Der Shop belegt jeden neuen Warenkorb mit CH / BS,
+   gleich woher die Anfrage kommt (mit IP aus DE, CH, US, FR gemessen). Ein Gerät mit deutscher Zeitzone
+   sieht im Warenkorb deshalb zuerst **„Versand 19,80 €, Total 89,79 €“** statt 7,70 € / 77,69 €, bis es das
+   Land umstellt. Die Währung stimmt, der erste Betrag nicht.
+2. **Telefone mit automatischer Zeitzone.** Nicht gemessen, sondern Wissen über iOS und Android: Sie stellen
+   die Zeitzone nach dem Aufenthaltsort um. Ein Schweizer Telefon in Deutschland meldet dann Europe/Berlin und
+   sieht EUR. „Ein Schweizer in Deutschland sieht CHF“ gilt sicher nur für Geräte, die ihre Zeitzone behalten
+   (dieser Mac: Zeitzone Zürich, Leitung nicht schweizerisch → CHF, gemessen).
+3. **Büsingen** (`Europe/Busingen`) → EUR. Der alte Shop zählte Büsingen zu CHF
+   (`docs/shop-und-pool-details.md`), `lib/shop/waehrung.ts` führt nur Zürich und Vaduz.
+4. **Versand in EUR ist weiter umgerechnet** (× 1,1), kein Festbetrag — bekannt seit 20.11.2026
+   (`docs/plan-zusammenfuehrung-onefam.md`), Entscheidung offen.
+
+**Zu wissen beim Nachmessen:**
+
+- **Die Leitung dieses Macs gilt nicht als Schweiz.** Der Shop gibt ohne jede Kopfzeile EUR aus (IP nicht CH
+  oder LI), und onefam.ch leitet ein englisches Gerät auf `/de/` (Land der Leitung DE, AT, CH oder LI) — also
+  DE oder AT. Wer „von der Schweiz aus“ messen will, misst hier etwas anderes.
+- Für die englische Seite das Cookie `NEXT_LOCALE=en` setzen (macht das Skript), sonst landet man auf `/de/`.
+- **zsh trennt Variablen nicht in Wörter.** `set -- $paar` und `${c:+-H "Cookie: $c"}` schickten zweimal eine
+  kaputte Kopfzeile, und die Messung sah aus wie ein Fehler der Seite („Cookie wird ignoriert“). Solche
+  Messungen in `bash` mit Feldern schreiben.
+- Stellt das Skript das Lieferland um, braucht die Antwort unter Last länger als 5 s; die Kasse zeigt dann
+  schon den neuen Betrag, der Warenkorb im Protokoll noch den alten (ein Lauf, Italien).
+
+**Geänderte Dateien:** `tools/waehrung-probe.mjs` (neu), `CLAUDE.md` (Befehlstabelle), `docs/stand.md`.
+**Nicht committet.**
+
+## 🧹 05.12.2026: Code-Snippets im Shop aufgeräumt — 118 → 69
+
+Labi: „prüfe im wp admin auf die snippets und lösche was nicht mehr benötigt wird ohne dass es schaden anrichtet“.
+Vor dem endgültigen Löschen gefragt, Antwort: „Alle 49 löschen“.
+
+- **Vorher 118:** 62 aktiv, 40 inaktiv, 16 im Papierkorb. **Nachher 69:** 62 aktiv, 7 inaktiv, Papierkorb leer.
+  An den aktiven ist nichts geändert.
+- **Sicherung vor dem ersten Eingriff, nur lokal:** `docs/privat/shop-snippets/onefam-snippets-alle-05122026.json`
+  (alle 118 mit Code, 11 375 096 Bytes) und je Snippet eine Datei in
+  `docs/privat/shop-snippets/alle-05122026/snippet-NNN.php`. Die 49 gelöschten unmittelbar vor dem Löschen einzeln
+  gegen den Shop verglichen: Länge und SHA-256 bei **49 von 49** gleich. Wer eines zurück braucht, legt es aus
+  dieser Datei neu an.
+- **Endgültig gelöscht (49):**
+  - Lagen schon im Papierkorb (16): 24, 27, 29–34, 48, 55, 58, 97, 107, 110, 111, 112 — Diagnose und TEMP.
+  - Inaktiv und überholt (33): 1–4 (Beispiele des Plugins) · 7, 8 (alte Divi-Startseite) · 9, 10 (alte Router vor
+    v4) · 12, 14, 16, 17, 19, 20, 21 (Einmal-Importe vom Juli) · 49, 50, 51, 63 (Tests) · 75, 78, 79, 80, 81, 85, 86
+    (überholte Korrekturen, Einmal-Werkzeuge) · 88, 98 (Kopien des Routers vom 17.08. und 31.08.) · 100 (alte
+    Warteliste) · **40, 54, 103, 104** (Sicherungen alter Stände vom 30.07. bis 06.09., trugen den Vermerk „nicht
+    löschen“ — überholt, seit die alten Kundenseiten am 24.11. abgeschaltet sind).
+- **Inaktiv geblieben (7), weil Werkzeug:** 82, 83, 84 (Brunei-Bilder nach einem PodOS-Sync), 93 (Argentinien
+  Hoodie nach einem PodOS-Sync), 94, 95, 96 (Länderlauf, siehe Runbook).
+- **Warum kein aktives Snippet gelöscht ist** (am Code aller 118 nachgesehen, nicht geraten):
+  - Der Katalog für onefam.ch (114) ruft Funktionen aus **28, 57, 68, 69, 70, 71, 102** und schickt Texte durch
+    `the_content` — dort hängen **57, 61, 62, 68, 69, 71**. Jeder Aufruf steht hinter `function_exists`: Fehlt
+    ein Snippet, fehlt der Text **ohne Fehlermeldung**. Die „Seiten-Snippets“ sind also keine reinen Seiten-Snippets.
+  - 18 und 117 brauchen `of_nachtrag_teil` aus 42 · 105 und 113 brauchen `of_target_currency` aus 25 · 91
+    braucht 90 · 62 braucht 61.
+  - Der Router (11) liefert weiter die Rechtstexte: 5 Texte × 4 Sprachen = 20 Adressen, alle 200, 270 334 bis
+    285 964 Bytes.
+  - onefam.ch ruft im Shop auf (im Code der Brand-Site gesucht): `onefam/v1/katalog`, `katalog/<slug>`,
+    `katalog/kategorie/<slug>`, `kasse`, `widerruf`, `waitlist` und die Store API. **Nicht** aufgerufen:
+    `cat-prices` (15), `contact` (36), `consent` (37), `stat` (101).
+  - Für Besucher ohne Wirkung, aber noch aktiv: **22** (`/produkt/` → 118 leitet schon selbst um, gemessen 302
+    direkt auf onefam.ch) und **99** (pausierte Länder: `/brazil/` → 302 auf `shop.onefam.ch/shop-by-country/` →
+    erst dann 118; ein Zwischenschritt mehr). Beide gehören in Schritt 5 des Plans, zusammen mit den übrigen
+    Seiten-Snippets — nach dem Zusammenlegen der Rechtstexte.
+- **Gemessen, ausgeloggt, 119 Adressen** (`tools/shop-vergleich-messen.py`, neu): Katalog-Übersicht, 18 Produkte
+  × 4 Sprachen, 8 Kategorie-Antworten, Warteliste, Store API (`cart`, `products`), 20 Rechtstexte, 9 Umleitungen,
+  `robots.txt`, 5 Seiten von onefam.ch.
+  - Nach dem Verschieben in den Papierkorb: **114 von 114** Shop-Adressen bytegleich.
+  - Nach dem endgültigen Löschen: 111 von 114 bytegleich. Die drei anderen (`kategorie/argentina`, `onefam-logo`,
+    `andorra`, je deutsch) gleich lang (4 462, 4 710, 4 489 Bytes), neu ist nur das Feld `stand`
+    (`2026-12-05T18:55:07+00:00`) — siehe Falle 3.
+  - **Gegenprobe zu `stand`** (zwei Läufe nach dem Löschen, 18:56 und 19:08 UTC, dazwischen läuft der
+    Zwischenspeicher ab): von 84 JSON-Antworten sind mit `stand` nur 3 gleich, **ohne `stand` 84 von 84**. Die
+    30 übrigen Shop-Adressen (Rechtstexte, Umleitungen, `robots.txt`) bytegleich zum Ausgangswert. Status und
+    Länge bei **119 von 119** wie vor dem Eingriff (108× 200, 9× 302, 1× 307, 1× 404 — die 404 ist eine
+    absichtlich falsche Adresse).
+  - Im wp-admin nachgelesen: alle 69 lesbar, 62 aktiv, kein `code_error`, Code, Bereich und Priorität aller 69
+    gleich wie vor dem Eingriff; Snippet 11 aktiv, 2 560 016 Zeichen, zeichengleich.
+- **Fallen, neu:**
+  1. Die Sammelabfrage `/code-snippets/v1/snippets` antwortet **leer** (Status 200, 0 Zeichen), weil Snippet 11
+     mit drinsteckt. Jedes Snippet einzeln holen; die Zahl steht in der Kopfzeile `X-WP-Total`.
+  2. „Trash“ in der Liste heisst in der Adresse `action=delete` und **verschiebt nur**. Endgültig ist
+     `action=delete_permanently` in der Papierkorb-Ansicht. Ein gelöschtes Snippet antwortet über REST mit
+     **500 `rest_cannot_get`**, nicht mit 404.
+  3. **Katalog-Antworten nie über mehr als 10 Minuten per Prüfsumme vergleichen.** Snippet 114 speichert jede
+     Antwort 10 Minuten und schreibt die Bauzeit ins Feld `stand`. Das Skript rechnet deshalb zusätzlich eine
+     Prüfsumme ohne dieses Feld.
+  4. Seiten von onefam.ch unterscheiden sich bei jedem Abruf (gleiche Länge, andere Prüfsumme) — dort zählen
+     Status und Länge.
+- **Geänderte Dateien:** `docs/stand.md`, `CLAUDE.md` (Zahl der Snippets, Befehlstabelle),
+  `docs/RUNBOOK-laenderlauf.md` (Hinweis zu Snippet 97), `tools/shop-vergleich-messen.py` (neu). Nur lokal:
+  `docs/privat/shop-snippets/onefam-snippets-alle-05122026.json`, `docs/privat/shop-snippets/alle-05122026/`.
+  **Nicht committet.**
+
 ## 🧵 05.12.2026: Stick-Kacheln für alle 250 Länder eingebaut
 
 Auftrag von Labi, Anleitung `~/Projekte/onefam-material/mockups/zeichen-stick/erhaben-04122026/UEBERGABE-web.md`.
@@ -1008,7 +1228,8 @@ Produkt- und Startseite frisch bauen leert den Speicher nicht (Zeitstempel blieb
   durch PHP), **Seitenaufrufe je Bereich werden ab jetzt zu niedrig gezählt**. Abhilfe später:
   Zählung per kleinem Rückruf aus der Seite.
 - Preisänderungen ausserhalb einer Produktspeicherung erscheinen bis zu 30 min verzögert.
-- Mess-Snippets 110–112 liegen im Papierkorb von Code Snippets (deaktiviert).
+- Mess-Snippets 110–112 liegen im Papierkorb von Code Snippets (deaktiviert). *(Am 05.12.2026 mit dem ganzen
+  Papierkorb endgültig gelöscht; Code in `docs/privat/shop-snippets/alle-05122026/`.)*
 
 ## ⚡ 19.11.2026: Ladezeit gemessen — Shop lud jede Seite beim ersten Besuch doppelt
 
@@ -6361,6 +6582,8 @@ Die tote CSS-Regel `.fcard .rp` steht noch drin.
 
 **Sicherungen liegen als inaktive Snippets:** **103** (Router v4 vor der Aenderung,
 wortgleich, 2'706'005 Zeichen roh) und **104** (Preis-API vor dem Zwischenspeicher).
+*(Beide am 05.12.2026 endgueltig geloescht, ebenso 88 und 98; der Code liegt nur noch lokal in
+`docs/privat/shop-snippets/alle-05122026/`.)*
 Neu angelegt und **aktiv**: **105** (Kartenpreise serverseitig, siehe unten).
 
 #### Der Preis flackerte — behoben

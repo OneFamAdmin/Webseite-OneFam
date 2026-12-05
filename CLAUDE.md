@@ -67,15 +67,22 @@ Zwei Dinge, die dabei immer mitzudenken sind:
 Vollständig: `docs/REGEL-preise.md`.
 
 **Währung folgt dem Gerät, nicht dem Standort:** Zeitzone → IP-Land → Browsersprache.
+**Eines der drei Signale genügt für CHF** (Schweiz oder Liechtenstein), sonst EUR.
 Ein Schweizer in Deutschland soll CHF sehen — **Absicht, kein Fehler.** Die
 Umschalter sind bewusst abgeschaltet. Mechanik und Testhinweise:
 `docs/shop-und-pool-details.md`.
+
+Die Regel steht zweimal: im Shop (Snippet 25) und auf onefam.ch (`lib/shop/waehrung.ts`).
+**Wer eine davon prüft, hält sie gegen die andere — nicht gegen sich selbst.** Am 05.12.2026
+liess onefam.ch nur die Zeitzone gelten; eine Prüfung der Funktion gegen ihre eigene
+Beschreibung meldete das als richtig, Labis iPhone im Swisscom-Netz zeigte EUR.
 
 ---
 
 ## Arbeitsregeln
 
-1. **Vor dem Bauen nachsehen, ob es das schon gibt.** Der Shop hat 89 Snippets **und
+1. **Vor dem Bauen nachsehen, ob es das schon gibt.** Der Shop hat 69 Snippets
+   (62 aktiv, 7 inaktive Werkzeuge; gezählt am 05.12.2026 nach dem Aufräumen) **und
    13 aktive Plugins** (gezählt am 08.11.2026, Liste in `docs/stand.md`). Für Währung, Preis-Festwerte, Kollektionspreise und HTTPS gibt es
    fertige Mechanismen. Doppelt gebaute Lösungen arbeiten gegeneinander. Am
    02.09.2026 wurde eine HTTPS-Umleitung von Hand in die `.htaccess` geschrieben —
@@ -172,6 +179,9 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Motiv → EPS-Datei finden | `python3 tools/motiv-finden.py --seite <PDF-Seite>` |
 | Motive gegen Druckgrenzen messen | `python3 tools/sieb-messen.py --ziel <csv>` |
 | Auf Lieferantenantwort warten | `bash tools/postfach-waechter.sh` |
+| Shop vor und nach einem Eingriff vergleichen | `python3 tools/shop-vergleich-messen.py <datei.json>` |
+| Währungs- und Lieferland-Tests | `node --experimental-strip-types lib/shop/waehrung.test.ts` |
+| Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
 
 `*.test.ts` ist aus `tsconfig.json` ausgeschlossen, weil es mit expliziter
 `.ts`-Endung importiert — das versteht nur node.
