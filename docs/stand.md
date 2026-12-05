@@ -38,6 +38,15 @@ Die Kacheln unter „Jetzt verfügbar“ sind jetzt bei jedem Land ein Nahfoto d
 - **Geänderte Dateien:** `public/shop/zeichen/` (246 neu, 4 ersetzt), `lib/shop/zeichenbilder.ts`,
   `tools/zeichen-ausschnitt.py` (gelöscht), `components/shop/LaenderWand.tsx` (nur Kommentar),
   `docs/RUNBOOK-laenderlauf.md` (Abschnitt 8a), `docs/stand.md`.
+- **Gepusht am 05.12.2026** (Labi: „Committen und pushen“), Commit `9e3a6a7`. Das Deploy war nach rund 60 s live.
+- **Live gemessen (onefam.ch, ausgeloggt, ohne Parameter):**
+  - vorher: afghanistan 93 652, albania 140 978, andorra 101 370, argentina 101 510 Bytes; `zimbabwe.webp` 404.
+  - nachher: afghanistan 195 962, albania 202 856, andorra 176 004, argentina 197 264 Bytes, je 200 `image/webp`
+    und Byte für Byte gleich mit der Datei im Repo.
+  - alle 250 Dateien: 200 und die Länge der Datei im Repo, 250 von 250.
+  - `/de/`, `/fr/`, `/es/shop-by-country` je 200 mit genau den vier Bildern. `/shop-by-country` ohne Sprach-Cookie
+    307 auf `/de/shop-by-country` (die gewollte Spracherkennung), mit `NEXT_LOCALE=en` 200 mit den vier Bildern.
+  - `/de/albania` 200, `/de/argentina` 200, `/de` 200, `/de/irgendwas` 404.
 
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 
