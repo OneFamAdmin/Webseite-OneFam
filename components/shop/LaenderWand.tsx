@@ -39,6 +39,9 @@ import { useWaehrung } from './useWaehrung';
 //      sitzt, statt des ganzen Hoodies (lib/shop/zeichenbilder.ts). Vorher standen
 //      vier fast gleiche schwarze Hoodies nebeneinander, das Zeichen rund 15 % der
 //      Karte breit. Vorbild Thebe Magugu: jede Kollektion ist ein eigenes Ding.
+//      Seit 04.12.2026 ist dieses Bild bei jedem Land ein Nahfoto des Sticks, kein
+//      Ausschnitt aus dem Hoodie-Bild mehr (Grund und Quelle in zeichenbilder.ts).
+//      Die Wunschwand unten zeigt weiter die runden Flaggen-Kacheln.
 //   2. Darunter drei ruhige Zeilen mit feinen Linien — Land und Preis, die Teile,
 //      die Farben — wie auf der Länderseite und wie bei Unimatic. Vorher zwei
 //      Zeilen, Preis und Teile in einem Satz.

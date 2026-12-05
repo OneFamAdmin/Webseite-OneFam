@@ -566,27 +566,28 @@ gross**.
 - **Danach alle Länderseiten plus Startseite und `/shop-by-country/` auf HTTP 200
   und `fcard` im HTML testen**, und alle `src="/wp-content/uploads/…"` per **HEAD**.
 
-## 8a. Übersicht auf onefam.ch — das Zeichen-Bild (seit 22.11.2026)
+## 8a. Übersicht auf onefam.ch — das Zeichen-Bild (seit 22.11.2026, Stick-Nahfotos seit 04.12.2026)
 
 Auf `onefam.ch/…/shop-by-country` zeigt die Karte eines Landes unter „Jetzt verfügbar“ nicht den
-ganzen Hoodie, sondern **das Zeichen gross auf dem Stoff**. Das Bild ist ein fester Ausschnitt aus
-dem freihängenden schwarzen Hoodie-Bild in 4k und wird nicht neu erzeugt:
+ganzen Hoodie, sondern **das Zeichen gross auf dem Stoff**.
 
-```bash
-python3 tools/zeichen-ausschnitt.py <slug> <Bilddatei oder https-Adresse des 4k-Bildes>
-# z. B. python3 tools/zeichen-ausschnitt.py albania \
-#   https://shop.onefam.ch/wp-content/uploads/2026/08/OneFam_Albanien_Hoodie_schwarz_Freihaengend_4k-1.webp
-```
+**Seit 04.12.2026 ist das für alle 250 Länder ein Nahfoto des Sticks** im erhabenen Satinstich auf
+schwarzem Changer-Stoff (Motiv = Stickfassung 1,5 mm). Die Bilder liegen fertig in
+`public/shop/zeichen/<slug>.webp` (800 × 1000, WebP mit Durchsichtigkeit, ovaler Auslauf, 144–247 KB,
+zusammen 48 MB). Quelle, Weg und Prüfung:
+`~/Projekte/onefam-material/mockups/zeichen-stick/erhaben-04122026/LIESMICH.md`.
 
-Das schreibt `public/shop/zeichen/<slug>.webp` (800 × 1000, rund 80–100 KB). **Danach den Slug in
-`lib/shop/zeichenbilder.ts` eintragen** — ohne Eintrag zeigt die Übersicht das Produktbild im
-hellen Kasten. Der Ausschnitt passt nur auf das 4k-Bild (3712 × 4608); das Werkzeug bricht bei
-anderer Grösse ab. Slug = Kategorie-Slug des Shops (`albania`, nicht `albanien`).
+- **Für ein Land, das neu Produkte bekommt, ist nichts zu tun.** `lib/shop/zeichenbilder.ts` leitet die
+  Liste aus `lib/shop/laender.ts` ab; das Bild liegt schon da.
+- **Ein Foto neu machen:** Abschnitt „Neu machen (ein Land)“ in der LIESMICH.md, dann die neue Kachel
+  von Hand nach `public/shop/zeichen/<slug>.webp` kopieren.
+- **Ein Land neu in `laender.ts`:** zuerst die Kachel hier ablegen. Ohne Datei zeigt die Karte ein
+  kaputtes Bild, nicht mehr das Produktbild.
+- Slug = Kategorie-Slug des Shops (`albania`, nicht `albanien`).
 
-**Ausnahme Albanien:** Die Kachel ist seit 22.11.2026 ein Nahfoto des Sticks (Quelle
-`~/Projekte/onefam-material/mockups/zeichen-stick/albania.webp`), kein Ausschnitt aus dem
-Hoodie-Bild. Das Werkzeug überschreibt sie nicht; eine neue Fassung wird von Hand nach
-`public/shop/zeichen/albania.webp` kopiert. Weitere Stick-Kacheln kommen so dazu.
+**`tools/zeichen-ausschnitt.py` gibt es nicht mehr.** Es schnitt bis 04.12.2026 die Brust aus dem
+freihängenden 4k-Hoodie-Bild (so entstanden Afghanistan, Andorra und Argentinien am 22.11.2026) und
+passte zu keinem Land mehr. Am 05.12.2026 auf Labis Entscheid gelöscht; in Git bis Commit `60dd288`.
 
 ## 9. Aufräumen
 **Löschen macht Labi selbst**, der Assistent bereitet nur die Auswahl vor.

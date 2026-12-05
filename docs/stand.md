@@ -1,4 +1,43 @@
-# Stand — 25.11.2026
+# Stand — 05.12.2026
+
+## 🧵 05.12.2026: Stick-Kacheln für alle 250 Länder eingebaut
+
+Auftrag von Labi, Anleitung `~/Projekte/onefam-material/mockups/zeichen-stick/erhaben-04122026/UEBERGABE-web.md`.
+Die Kacheln unter „Jetzt verfügbar“ sind jetzt bei jedem Land ein Nahfoto des Sticks im erhabenen Satinstich
+(Hintergrund und Prüfung der Bilder: `LIESMICH.md` im selben Ordner).
+
+- **Bilder:** alle 250 `*.webp` unverändert nach `public/shop/zeichen/` kopiert, die bisherigen 4 ersetzt. Die
+  `*_vorschau.png` sind nicht kopiert. **Gemessen, alle 250:** md5 gleich mit der Quelle; Format 800 × 1000, WebP
+  mit Durchsichtigkeit, Ecken durchsichtig, Mitte deckend; 250 Kennungen in `lib/shop/laender.ts` = 250 Dateien,
+  keine fehlt, keine ist übrig. Grösse 144 176 Bytes (pitcairn-islands) bis 247 232 (belarus), zusammen
+  48 342 870 Bytes.
+- **Die vier sichtbaren sind schwerer geworden:** afghanistan 93 652 → 195 962 Bytes, albania 140 978 → 202 856,
+  andorra 101 370 → 176 004, argentina 101 510 → 197 264. Zusammen 437 510 → 772 086 Bytes für „Jetzt verfügbar“.
+- **`lib/shop/zeichenbilder.ts`:** `ZEICHENBILD` wird aus `LAENDER` abgeleitet (`/shop/zeichen/<id>.webp`), der
+  Kommentar „AUSNAHME ALBANIEN“ ist ersetzt. **Folge:** Ein neues Land in `laender.ts` ohne Datei zeigt ein
+  kaputtes Bild, nicht mehr das Produktbild. Steht im Kommentar und im Runbook, Abschnitt 8a.
+- **`tools/zeichen-ausschnitt.py` ist gelöscht** (Labi am 05.12.2026: „Löschen“). Es passte zu keinem Land mehr,
+  und ein Aufruf hätte ein Stick-Nahfoto durch den Hoodie-Ausschnitt ersetzt. In Git bis Commit `60dd288`.
+- **Länderwand in diesem Schritt nicht umgebaut.** Sie zeigt weiter die runden Flaggen. Labi am 05.12.2026 auf
+  die Frage, ob sie künftig auch die Stick-Kacheln zeigen soll: „Auf Stick-Kacheln umbauen“. Das ist ein eigener
+  Umbau; zuerst kommt ein Vorschlag zur Ansicht.
+- **Geprüft:** `tsc` sauber, Lint nur die 6 bekannten Warnungen. Bau ohne Schalter: `/de/irgendwas` 404, `/de` 200,
+  `/de/shop-by-country` 404. Bau mit Schalter grün; `/shop-by-country` in de, en, fr, es je 200, jede Sprache mit
+  genau den vier Bildern afghanistan, albania, andorra, argentina. Alle 250 Bilder über den lokalen Server 200.
+- **Angesehen auf `/de/shop-by-country#jetzt`** (Produktionsbau, lokal auf Port 3411, Chrome):
+  - 1440 px: vier Karten in einer Reihe, jedes Bild 321,3 × 401,6 px, alle bei y = 407,4.
+  - Handybreite (Rahmen 390 px, nutzbar 375 px): zwei Spalten, jedes Bild 161,5 × 201,9 px, Reihen bei
+    y = 343,8 und 767,6, kein seitlicher Überlauf.
+  - Motiv in der Datei (800 × 1000): Breite 449–465 px, Höhe 575–589 px, Mitte x 391–393, Mitte y 492–500.
+    Albanien misst am kleinsten, weil schwarzes Garn nicht mitzählt.
+  - Das Chrome-Fenster liess sich nicht unter 1440 px verkleinern; die Handybreite ist deshalb in einem Rahmen
+    derselben Seite gemessen, nicht an einem echten Telefon.
+- **Nur gemeldet, nichts geändert:** Die Argentinien-Kachel zeigt die neue Fassung des Designers (EPS vom
+  25.11.2026, Sonne klein an der rechten Braue). Die Hoodie-Produktbilder im Shop zeigen noch die alte Fassung mit
+  der Sonne quer übers Gesicht. An der bisherigen Kachel nachgesehen, die ein Ausschnitt aus dem Hoodie-Bild war.
+- **Geänderte Dateien:** `public/shop/zeichen/` (246 neu, 4 ersetzt), `lib/shop/zeichenbilder.ts`,
+  `tools/zeichen-ausschnitt.py` (gelöscht), `components/shop/LaenderWand.tsx` (nur Kommentar),
+  `docs/RUNBOOK-laenderlauf.md` (Abschnitt 8a), `docs/stand.md`.
 
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 
