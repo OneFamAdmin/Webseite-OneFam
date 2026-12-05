@@ -8,7 +8,8 @@
 // Shop — der Designer hat es nicht gezeichnet; das Motiv ist am 24.11.2026 aus den Wellen der
 // Niederlande nachgebaut (~/Projekte/onefam-material/designs/gesichter-nach-land/LIESMICH.md), die
 // runde Kachel lag deshalb auf onefam.ch (public/shop/kacheln/russia.webp; seit 05.12.2026 zeigt die
-// Wand Stick-Kacheln, siehe components/shop/LaenderWand.tsx), Namen und
+// Wand Stick-Kacheln und die runden Kacheln sind gelöscht, in Git bis Commit 9614c2e, siehe
+// components/shop/LaenderWand.tsx), Namen und
 // franzoesischer Artikel fuer die Mail sind im Shop nachgetragen (Snippet 42 "laender", Snippet 18 LA).
 // Vorher 250 Einträge. Am 21.11.2026
 // waren es 253, maschinell aus dem Shop übernommen. Am 24.11.2026 auf Labis Wunsch

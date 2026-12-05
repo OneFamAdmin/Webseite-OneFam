@@ -76,9 +76,15 @@ const WARTELISTE = 'https://shop.onefam.ch/wp-json/onefam/v1/waitlist';
  * eigene aus public/shop/kacheln/ (Liste EIGENE_KACHEL) — Kokosinseln und Russland (24.11.2026) sowie
  * 45 Länder, bei denen die Shop-Kachel eine ältere Fassung des Designers zeigte (25.11.2026, gemessen
  * gegen die EPS, ~/Projekte/onefam-material/designs/gesichter-nach-land/LIESMICH.md). Liste und
- * ausführliche Begründung stehen in Git bis Commit 9de3089. Die 47 Dateien in public/shop/kacheln/
- * liegen weiter da, die Seite benutzt sie nicht mehr; gelöscht sind sie nicht, weil nicht geprüft ist,
- * ob ausserhalb der Seite etwas auf sie zeigt.
+ * ausführliche Begründung stehen in Git bis Commit 9de3089.
+ * Die 47 Dateien in public/shop/kacheln/ sind am 05.12.2026 GELÖSCHT (369 444 Bytes, in Git bis Commit
+ * 9614c2e), auf Labis Auftrag und nach Prüfung, dass nichts mehr auf sie zeigt: kein Verweis im Code,
+ * keiner im gebauten Stand, keiner in den Abzügen der Shop-Snippets vom 20.–24.11.2026; die
+ * Wartelisten-Mail des Shops (Snippet 18) ist reiner Text (text/plain) und kann kein Bild einbinden.
+ * Nicht nachgelesen sind die Snippets im Shop selbst (wp-admin war abgemeldet); laut docs/stand.md ist
+ * seit dem 25.11. keins geändert worden. Die Adressen /shop/kacheln/<id>.webp antworten seither mit 404.
+ * Wer wieder runde Kacheln braucht, holt sie aus Git zurück (Stand 25.11.2026) oder macht sie neu aus
+ * dem transparenten Satz in ~/Projekte/onefam-material/designs/gesichter-nach-land/.
  */
 const ZEICHEN_KLEIN = '/shop/zeichen/klein';
 

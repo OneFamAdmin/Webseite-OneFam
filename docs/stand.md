@@ -62,8 +62,8 @@ bisher mit kleinem Stick-Bild); Labi: „ich folge deiner Empfehlung“ = A.
   35 378–55 614 Bytes, im Mittel 44,3 KB, zusammen 11,08 MB. Neues Werkzeug `tools/zeichen-klein.py`
   (`<slug>`, `--alle`, `--pruefen`); `--pruefen` am 05.12.2026: 250 grosse = 250 kleine, alle passen Byte für Byte.
 - **Runde Kacheln:** `EIGENE_KACHEL` und der Verweis auf `onefam-assets/collections` sind aus dem Bauteil
-  entfernt (Liste in Git bis Commit `9de3089`). **Die 47 Dateien in `public/shop/kacheln/` liegen noch da,**
-  unbenutzt. Nicht gelöscht, weil nicht geprüft ist, ob ausserhalb der Seite etwas auf sie zeigt. Offen für Labi.
+  entfernt (Liste in Git bis Commit `9de3089`). Die 47 Dateien in `public/shop/kacheln/` lagen zunächst noch
+  da; **am 05.12.2026 nach Prüfung gelöscht** (eigener Abschnitt unten: „Runde Kacheln gelöscht“).
 - **Geprüft (Produktionsbau lokal, Chrome ohne Fenster über die Geräte-Nachbildung):**
   - `tsc` sauber, Lint nur die 6 bekannten Warnungen. Bau ohne Schalter: `/de/irgendwas` 404, `/de` 200,
     `/de/shop-by-country` 404. Bau mit Schalter grün.
@@ -148,6 +148,37 @@ Handy Version, ist das gewollt?“ **Nein.** Der Fehler ist älter als die Stick
   `/de/`, `/fr/`, `/es/shop-by-country` je 200, Englisch mit `NEXT_LOCALE=en` 200, `/de/albania` 200, `/de` 200,
   `/de/irgendwas` 404.
 - **Offen:** Labi sieht es am iPhone an (Safari ist nicht gemessen).
+
+### Runde Kacheln gelöscht (05.12.2026)
+
+Labi auf die Frage, ob ich die 47 unbenutzten runden Kacheln prüfen und entfernen soll: „ja prüf das und entfern
+sie dann“.
+
+- **Geprüft, ob noch etwas auf `public/shop/kacheln/` zeigt:**
+  - Repo: nur Kommentare (`components/shop/LaenderWand.tsx`, `lib/shop/laender.ts`) und `docs/stand.md`. Kein Code,
+    auch keine zusammengesetzte Adresse.
+  - Gebauter Stand (`.next`, Bau mit Schalter): 0 Fundstellen.
+  - `~/Projekte/onefam-material`: nur die Beschreibung in `designs/gesichter-nach-land/LIESMICH.md` (nachgetragen).
+  - Abzüge der Shop-Snippets vom 20.–24.11.2026 (`docs/privat/shop-snippets/`, 17 Dateien, darunter 18 und 42 „mit
+    Russland“ und Snippet 11): 0 Fundstellen `shop/kacheln`, 0 Adressen `onefam.ch/shop/…`, 0 `<img` ausserhalb
+    von Snippet 11.
+  - **Wartelisten-Mail (Snippet 18): reiner Text** — `wp_mail(…, 'Content-Type: text/plain; charset=UTF-8')`. Sie
+    kann kein Bild einbinden.
+  - Alter Shop von aussen: `/`, `/agb/`, `/datenschutz/`, `/impressum/` leiten auf `onefam.ch/de/shop-by-country`.
+- **Nicht geprüft:** die Snippets im Shop selbst. wp-admin war abgemeldet (`wp-login.php … reauth=1`), anmelden darf
+  nur Labi. Laut diesem Dokument ist seit dem 25.11.2026 kein Snippet geändert worden; die Kacheln kamen am
+  24./25.11. ins Repo, die Abzüge von 18 und 42 stammen vom 24.11. 22:54.
+- **Gelöscht:** 47 Dateien, 369 444 Bytes. In Git bis Commit `9614c2e`. Die Adressen `/shop/kacheln/<id>.webp`
+  antworten danach mit 404 (vorher live: russia 7136, cocos-islands 8354, spain 8950 Bytes, je 200).
+- **Geprüft am Bau nach dem Löschen:** `tsc` sauber, Lint 0 Fehler und die 6 bekannten Warnungen. Bau ohne
+  Schalter: `/de/irgendwas` 404, `/de` 200, `/de/shop-by-country` 404. Bau mit Schalter grün.
+  `/shop/kacheln/russia.webp` und `spain.webp` 404, `/shop/zeichen/klein/russia.webp` und
+  `/shop/zeichen/russia.webp` 200. Übersicht ganz geladen, Wand ausgeklappt (de 1440 und 390, en 1440, fr 390,
+  es 1440): je 257 Bilder, 0 kaputt, Wand 246/246, 0 runde Kacheln, keine Antwort ab 400. `/de/albania`: 7 Bilder,
+  0 kaputt.
+- **Geänderte Dateien:** `public/shop/kacheln/` (47 gelöscht), `components/shop/LaenderWand.tsx`,
+  `lib/shop/laender.ts`, `docs/stand.md`; ausserhalb des Repos
+  `~/Projekte/onefam-material/designs/gesichter-nach-land/LIESMICH.md`.
 
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 
