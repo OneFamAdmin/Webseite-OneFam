@@ -64,7 +64,7 @@ export type Absender = {
   rueckkehr: string | null;
 };
 
-type StoreAntwort = { status: number; daten: unknown; token: string | null };
+export type StoreAntwort = { status: number; daten: unknown; token: string | null };
 
 export async function store(
   pfad: string,
@@ -94,6 +94,42 @@ export async function store(
   };
 }
 
+/**
+ * Mehrere Schreibvorgänge in EINER Anfrage an den Shop (Store API, /batch) —
+ * der Shop arbeitet sie der Reihe nach ab und antwortet einmal.
+ *
+ * Gebraucht für das erste Teil eines Besuchers: Lieferland vorwählen und Teil
+ * hinzufügen (app/api/shop/warenkorb/route.ts). Einzeln wären das zwei Anfragen
+ * an WordPress nacheinander, am 05.12.2026 gemessen je rund 0,65 s; zusammen
+ * 0,80 s. Der Klick auf "In den Warenkorb" soll durch die Vorgabe nicht
+ * langsamer werden.
+ *
+ * Am selben Tag gemessen: Der Cart-Token der äusseren Anfrage gilt für die
+ * Teilanfragen NICHT — ohne ihn antwortet jede mit 401
+ * "woocommerce_rest_missing_nonce". Er muss in jeder Teilanfrage einzeln
+ * mitgehen. Die Währung (X-OneFam-Waehrung) dagegen wirkt von aussen.
+ *
+ * Gibt je Teilanfrage eine Antwort zurück — oder null, wenn der Shop gar keine
+ * Teilantworten liefert (dann ist nichts ausgeführt worden, und der Aufrufer
+ * kann den gewöhnlichen Weg nehmen).
+ */
+export async function storeSammel(
+  absender: Absender,
+  anfragen: { pfad: string; koerper: object }[],
+): Promise<StoreAntwort[] | null> {
+  const antwort = await store('/batch', absender, {
+    requests: anfragen.map((a) => ({
+      path: `/wc/store/v1${a.pfad}`,
+      method: 'POST',
+      headers: absender.token ? { 'Cart-Token': absender.token } : {},
+      body: a.koerper,
+    })),
+  });
+  const teile = (antwort.daten as { responses?: { status: number; body: unknown }[] } | null)?.responses;
+  if (!Array.isArray(teile) || teile.length !== anfragen.length) return null;
+  return teile.map((teil) => ({ status: teil.status, daten: teil.body, token: antwort.token }));
+}
+
 type StoreWarenkorb = {
   items: {
     key: string;
@@ -106,7 +142,7 @@ type StoreWarenkorb = {
     totals: { line_subtotal: string; line_subtotal_tax: string };
   }[];
   items_count: number;
-  shipping_address: { country: string };
+  shipping_address: { country: string; state?: string; city?: string; postcode?: string };
   shipping_rates: { shipping_rates: { price: string; selected: boolean }[] }[];
   totals: {
     currency_code: string;

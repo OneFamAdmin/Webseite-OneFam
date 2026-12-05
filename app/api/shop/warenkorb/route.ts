@@ -1,13 +1,18 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { SHOP_AUF_ONEFAM } from '@/i18n/routing';
+import { COUNTRY_HEADER } from '@/i18n/geo';
 import { absenderAus } from '@/lib/shop/absender';
 import { holeLieferlaender } from '@/lib/shop/katalog';
+import { type StoreAdresse, istUnberuehrt, vorgabeLieferland } from '@/lib/shop/lieferland';
 import {
+  type Absender,
+  type StoreAntwort,
   BESTELLT_COOKIE,
   WARENKORB_COOKIE,
   WARENKORB_COOKIE_MAX_AGE,
   alsWarenkorb,
   store,
+  storeSammel,
 } from '@/lib/shop/storeApi';
 
 // /api/shop/warenkorb — der Warenkorb auf onefam.ch (Probeaufbau 20.11.2026).
@@ -17,7 +22,8 @@ import {
 // eigenen, für JavaScript unsichtbaren Cookie.
 //
 //   GET                                   Warenkorb lesen
-//   POST {aktion:'hinzu', id, menge}      Variante hinzufügen
+//   POST {aktion:'hinzu', id, menge}      Variante hinzufügen; beim ersten Teil
+//                                         wird das Lieferland vorgewählt
 //   POST {aktion:'menge', key, menge}     Menge ändern
 //   POST {aktion:'entfernen', key}        Position entfernen
 //   POST {aktion:'land', land}            Versandland setzen
@@ -48,6 +54,62 @@ async function antworten(ergebnis: { status: number; daten: unknown; token: stri
     });
   }
   return antwort;
+}
+
+// Lieferland vorwählen, solange noch niemand eines gesetzt hat (05.12.2026).
+//
+// Der Shop belegt jeden neuen Warenkorb mit der Schweiz vor; ein Besucher aus
+// Deutschland sah deshalb zuerst 19,80 € Versand statt 7,70 €. Regel und
+// Begründung: lib/shop/lieferland.ts. Gesetzt wird beim ersten Teil, auf zwei
+// Wegen (siehe 'hinzu' unten):
+//
+//   Frischer Warenkorb — der Besucher hatte noch keinen Token. Das ist der
+//   übliche Weg: Produktseite, "In den Warenkorb". Land und Teil gehen in EINER
+//   Anfrage an den Shop (storeSammel), der Klick dauert so lang wie vorher.
+//
+//   Warenkorb mit Token, aber noch unberührt — wer zuerst den leeren Warenkorb
+//   geöffnet hat. Ob er unberührt ist, steht erst in einer Antwort des Shops,
+//   und die liefert das Hinzufügen ohnehin; danach folgt eine zweite Anfrage
+//   (rund 0,6 s, einmal). Nacheinander, nie gleichzeitig: WooCommerce speichert
+//   die Sitzung als Ganzes, und zwei gleichzeitige Schreiber könnten sich das
+//   Teil im Warenkorb gegenseitig überschreiben.
+
+/** So nimmt die Store API ein Lieferland an: Bundesland mitleeren (lib/shop/storeApi.ts). */
+function alsLand(land: string) {
+  const adresse = { country: land, state: '' };
+  return { shipping_address: adresse, billing_address: adresse };
+}
+
+/** Das Land, auf das dieser Warenkorb umzustellen ist — oder null, wenn nichts zu tun ist. */
+async function vorzuwaehlen(request: NextRequest, absender: Absender, korb: StoreAntwort): Promise<string | null> {
+  const adresse = (korb.daten as { shipping_address?: StoreAdresse } | null)?.shipping_address;
+  if (korb.status >= 400 || !istUnberuehrt(adresse)) return null;
+  const land = vorgabeLieferland({
+    waehrung: absender.waehrung,
+    ipLand: request.headers.get(COUNTRY_HEADER),
+    sprache: absender.sprache,
+    laender: await holeLieferlaender(),
+  });
+  return land && land !== adresse?.country ? land : null;
+}
+
+/**
+ * Der zweite Weg: nach dem Hinzufügen umstellen. Scheitert das, bleibt die
+ * Antwort des Hinzufügens gültig — das Teil liegt im Warenkorb, nur eben mit dem
+ * Land des Shops.
+ */
+async function mitLieferlandVorgabe(
+  request: NextRequest,
+  absender: Absender,
+  hinzu: StoreAntwort,
+): Promise<StoreAntwort> {
+  const land = await vorzuwaehlen(request, absender, hinzu);
+  if (!land) return hinzu;
+  const umgestellt = await store('/cart/update-customer', { ...absender, token: hinzu.token }, alsLand(land)).catch(
+    () => null,
+  );
+  const daten = umgestellt?.daten as object | null | undefined;
+  return umgestellt && umgestellt.status < 400 && daten && 'items' in daten ? umgestellt : hinzu;
 }
 
 export async function GET(request: NextRequest) {
@@ -90,8 +152,12 @@ export async function POST(request: NextRequest) {
   // "In den Warenkorb" in einem frischen Browser (im curl-Test fiel es nicht auf,
   // weil dort zuerst gelesen wurde). Deshalb zuerst einen Token holen: Den gibt
   // jede lesende Anfrage mit.
+  // Die Antwort dieser Anfrage ist zugleich der Beleg, dass der Warenkorb frisch
+  // ist — 'hinzu' wählt daran das Lieferland vor.
+  let frischerKorb: StoreAntwort | null = null;
   if (!absender.token) {
-    absender.token = (await store('/cart', absender)).token;
+    frischerKorb = await store('/cart', absender);
+    absender.token = frischerKorb.token;
   }
   const key = typeof eingabe?.key === 'string' && /^[a-f0-9]{32}$/.test(eingabe.key) ? eingabe.key : null;
 
@@ -100,7 +166,22 @@ export async function POST(request: NextRequest) {
       const id = ganzzahl(eingabe.id, 1, 10_000_000);
       const menge = ganzzahl(eingabe.menge, 1, 10);
       if (!id || !menge) break;
-      return antworten(await store('/cart/add-item', absender, { id, quantity: menge }));
+      const teil = { id, quantity: menge };
+      if (frischerKorb && absender.token) {
+        const land = await vorzuwaehlen(request, absender, frischerKorb);
+        const beides = land
+          ? await storeSammel(absender, [
+              { pfad: '/cart/update-customer', koerper: alsLand(land) },
+              { pfad: '/cart/add-item', koerper: teil },
+            ])
+          : null;
+        // Die Antwort auf das Hinzufügen zählt — auch wenn sie ein Fehler ist
+        // (ausverkauft): Dann ist das Teil NICHT im Warenkorb, und ein zweiter
+        // Versuch unten wäre derselbe Fehler noch einmal.
+        if (beides) return antworten(beides[1]);
+      }
+      const hinzu = await store('/cart/add-item', absender, teil);
+      return antworten(await mitLieferlandVorgabe(request, absender, hinzu));
     }
     case 'menge': {
       const menge = ganzzahl(eingabe.menge, 1, 10);
@@ -114,10 +195,7 @@ export async function POST(request: NextRequest) {
     case 'land': {
       const land = typeof eingabe.land === 'string' ? eingabe.land : '';
       if (!(await holeLieferlaender()).includes(land)) break;
-      const adresse = { country: land, state: '' };
-      return antworten(
-        await store('/cart/update-customer', absender, { shipping_address: adresse, billing_address: adresse }),
-      );
+      return antworten(await store('/cart/update-customer', absender, alsLand(land)));
     }
   }
   return NextResponse.json({ fehler: 'Ungültige Eingabe.' }, { status: 400 });
