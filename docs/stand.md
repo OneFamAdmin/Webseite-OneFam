@@ -1,6 +1,6 @@
 # Stand — 05.12.2026
 
-## 💱 05.12.2026 (abends): Währungsregel berichtigt und Lieferland vorgewählt — GEBAUT, NICHT LIVE
+## 💱 05.12.2026 (abends): Währungsregel berichtigt und Lieferland vorgewählt — LIVE, nachgemessen
 
 Auslöser: Labi sah am iPhone EUR — über VPN in die Schweiz und im Swisscom-Netz, Telefon in der Schweiz gekauft.
 
@@ -16,7 +16,8 @@ ausserdem `Europe/Busingen` und `-LI`. Im Kommentar stand „dieselbe Regel wie 
 hat die Funktion gegen sich selbst gehalten und das als richtig gemeldet. Gegen Snippet 25 gehalten wäre es
 aufgefallen. Die Messwerte unten stimmen, die Bewertung dieser einen Zeile nicht.
 
-**Gebaut (lokal, nichts committet, nichts gepusht):**
+**Gebaut und nach Labis Ja gepusht** (05.12.2026, 21:13 Uhr; Commits `e32a445` Währung, `7c2ae88` Lieferland,
+`45d4dd5` Werkzeuge, `e4bede6` Stand; neuer Bau nach rund 60 s live):
 
 1. **Währung wie im Shop** — `lib/shop/waehrung.ts`: CHF bei Zeitzone Zürich/Vaduz/Büsingen **oder** IP-Land
    CH/LI **oder** Browsersprache `-CH`/`-LI`. Der Browser kennt sein IP-Land nicht (Seiten sind
@@ -67,9 +68,23 @@ aufgefallen. Die Messwerte unten stimmen, die Bewertung dieser einen Zeile nicht
   `/de/produkt/albania-hoodie`, `/de/warenkorb`, `/de/kasse`, `/api/shop/warenkorb` → 404; `/de`, `/de/widerruf`,
   `/de/agb`, `/de/join` → 200. `npm run lint` und `npx tsc --noEmit` sauber, alle vier Testdateien grün.
 
-**Nach dem Push nachzumessen (geht nur live):** Vercel muss `x-vercel-ip-country` liefern und das Cookie `of_ip`
-auch auf zwischengespeicherten Seiten setzen. Von dieser Leitung aus erwartet: `of_ip=x`. Die Gegenprobe mit
-Schweizer IP kann nur Labi machen (Swisscom oder VPN) — dann CHF.
+**Live nachgemessen (05.12.2026, 21:14–21:20 Uhr, ausgeloggt, von dieser Leitung — Vercel ordnet sie Deutschland zu):**
+
+- **Cookie `of_ip=x`** kommt auf allen 8 geprüften Wegen an, auch auf den zwischengespeicherten Seiten
+  (`/de/shop-by-country`, `/de/albania`, `/de/produkt/albania-hoodie`, `/de/warenkorb`, `/de`, `/de/agb`, `/login`,
+  `/api/shop/warenkorb`). Mit `of_ip=x` in der Anfrage: kein erneutes Setzen. Mit `of_ip=ch`: zurück auf `x`.
+  **Eine mitgeschickte Kopfzeile `x-vercel-ip-country: CH` überschreibt Vercel** — das Cookie bleibt `x`.
+- **Sprache der Seiten unverändert:** `<html lang>` en, de, fr, es auf 6 von 6 Adressen richtig.
+  `/de/irgendwas` → 404; `/de/widerruf`, `/de/kasse`, `/de/join`, `/sitemap.xml`, `/robots.txt`, `/hero.webm` → 200.
+- **Warenkorb-Route:** `of_geo=ch` → CHF, `of_geo=x` → EUR (je mit de-CH und de-DE); ohne Cookie de-CH → CHF,
+  de-DE → EUR. 6 von 6.
+- **8 Geräte im Browser, 8 von 8**, Seite = Warenkorb = Server = Kasse, kein Fehlerbild, Warenkörbe geleert:
+  Berlin + de-CH → **CHF**, Lieferland CH, 18.00 / 93.00 (vorher EUR), alle 18 Produktseiten mit Sollpreis ·
+  Berlin + de-DE → EUR, Lieferland **DE**, 7,70 € / 77,69 € (vorher CH, 19,80 € / 89,79 €), alle 18 Produktseiten ·
+  Zürich + de-CH → CHF, CH · Zürich + en-US → CHF, CH · Paris + fr-FR → EUR, DE (IP-Land vor Sprache) ·
+  New York + en-US → EUR, DE · Vaduz + de-LI → CHF, CH (IP nicht LI) · Paris + fr-CH → CHF, CH.
+- **Offen, nur Labi kann es messen:** iPhone im Swisscom-Netz oder über VPN in die Schweiz → muss CHF zeigen
+  (Signal IP-Land; live von hier aus nicht nachstellbar, lokal mit vorgespielter Kopfzeile geprüft).
 
 **Was die Regel NICHT kann:** Ein Schweizer Telefon im Ausland, dessen Zeitzone umgestellt ist, das über eine
 ausländische Leitung surft **und** dessen Sprache keine Region Schweiz trägt (z. B. `de-DE`), sieht EUR. Kein

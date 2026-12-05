@@ -407,6 +407,10 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   eigener Betreff, Antwort steht aus. Vorher war sie im PodOS-Chat schon einmal
   gestellt worden und **untergegangen**, weil sie neben einem anderen Thema
   stand. → `docs/entwuerfe/anfrage-ausfuehrer-heldenwerbung.md`
+- **Datenschutzerklärung auf onefam.ch passt seit dem Umzug des Shops (22.11.2026) nicht mehr** —
+  sie verweist für den Shop auf shop.onefam.ch und sagt „Meldest du dich nicht an, werden keine
+  Cookies gesetzt“; gesetzt werden `of_warenkorb`, `of_geo`, `of_ip`, `NEXT_LOCALE` (alle technisch
+  nötig). Gefunden am 05.12.2026, **nichts geändert — Entscheidung bei Labi**, vier Sprachen. → `docs/stand.md`
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
   nur im Zustand `buyer` sichtbar) ist am 08.09.2026 behoben. → `docs/stand.md`
