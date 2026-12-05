@@ -48,31 +48,47 @@ Die Kacheln unter „Jetzt verfügbar“ sind jetzt bei jedem Land ein Nahfoto d
     307 auf `/de/shop-by-country` (die gewollte Spracherkennung), mit `NEXT_LOCALE=en` 200 mit den vier Bildern.
   - `/de/albania` 200, `/de/argentina` 200, `/de` 200, `/de/irgendwas` 404.
 
-### Offen: Länderwand mit Stick-Kacheln — Vorschlag liegt zur Ansicht bereit (05.12.2026)
+### Länderwand: Raster aus Stick-Kacheln eingebaut (05.12.2026)
 
-Labi hat „Auf Stick-Kacheln umbauen“ gewählt, zuerst als Vorschlag zur Ansicht. **Nichts davon ist auf `main`
-oder live.**
+Labi hat „Auf Stick-Kacheln umbauen“ gewählt. Zur Ansicht lagen zwei Fassungen vor (A Raster, B Liste wie
+bisher mit kleinem Stick-Bild); Labi: „ich folge deiner Empfehlung“ = A.
 
-- **Zweig `vorschlag-laenderwand-stick`** (nur lokal, Commit `8466d9b`). Ohne Zusatz zeigt die Wand Fassung A, mit
-  `?wand=liste` Fassung B. Der Schalter ist nur für den Vergleich da.
-- **Vergleichsblätter:** `~/Projekte/onefam-material/mockups/zeichen-stick/erhaben-04122026/vorschlag-laenderwand/`
-  (`laenderwand_vorschlag_bildschirm-1440.png`, `laenderwand_vorschlag_handy-390.png`).
-- **A, Raster aus Stick-Kacheln:** 6 je Reihe ab 1024 px, 4 ab 768 px, 3 am Telefon. Gemessen: bei 1440 px Kachel
-  210 × 262,5 px, Wand (24 Länder) 1588 px hoch; bei 390 px Kachel 111,3 × 139,2 px, Wand 1858 px hoch.
-  Am Telefon steht der Name ohne Nummer in 13 px, sonst werden „Äquatorialguinea“ und „Aserbaidschan“ getrennt.
-- **B, Liste wie heute mit kleinem Stick-Bild** (40 × 50 px, auf das Motiv beschnitten): bei 1440 px Wand 853 px
-  hoch, bei 390 px 1915 px. In dieser Grösse ist vom Stick nichts zu erkennen; um das beschnittene Bild steht
-  ein schwacher Kasten.
-- **Ladegrösse:** kleine Fassungen 400 × 500, WebP Q72, 35 378–55 614 Bytes, im Mittel 44,3 KB, alle 250 zusammen
-  11,08 MB (`public/shop/zeichen/klein/`, nur im Zweig). Die 24 eingeklappten Kacheln: 1 080 696 Bytes, geladen
-  erst beim Hinscrollen. Heute sind es 24 runde Kacheln zu je rund 8 KB. Probe an 10 Ländern: 320 × 400 Q72 wären
-  im Mittel 28,5 KB.
-- **Aufgenommen** mit Chrome ohne Fenster über die Geräte-Nachbildung (390 px, doppelte Dichte). Ein 390 px
-  breiter Rahmen von aussen geht nicht: die Seite sendet `X-Frame-Options: SAMEORIGIN`.
-- **Noch zu entscheiden (Labi):** A, B oder gar nicht. Bei A widerspricht das Raster dem Entscheid vom 22.11.2026
-  (Namensliste statt Kästchen, Vorbild Offform) — die Stick-Kacheln haben aber keinen Kasten.
-  Bei einem Einbau: nicht gewählte Fassung und Schalter entfernen, `EIGENE_KACHEL` und `public/shop/kacheln/`
-  prüfen (die runden Kacheln wären dann unbenutzt), Wartelisten-Fenster unverändert.
+- **Die Wunschwand ist ein Raster aus Stick-Kacheln:** 6 je Reihe ab 1024 px, 4 ab 768 px, 3 am Telefon. Kein
+  Kasten, das Bild läuft oval aus. Die Liste mit Nummer, runder Kachel, „Mitentscheiden“ und Pfeil ist weg; das
+  Wartelisten-Fenster ist unverändert. Begründung im Kopfkommentar von `components/shop/LaenderWand.tsx`
+  („UMBAU AM 05.12.2026“), auch warum das dem Entscheid vom 22.11. (keine Kästchen) nicht widerspricht.
+- **Warum nicht B:** bei 40 × 50 px ist vom Stick nichts zu erkennen, um das beschnittene Bild stand ein Kasten.
+- **Kleine Fassungen:** `public/shop/zeichen/klein/<slug>.webp`, 250 Stück, 400 × 500, WebP Q72,
+  35 378–55 614 Bytes, im Mittel 44,3 KB, zusammen 11,08 MB. Neues Werkzeug `tools/zeichen-klein.py`
+  (`<slug>`, `--alle`, `--pruefen`); `--pruefen` am 05.12.2026: 250 grosse = 250 kleine, alle passen Byte für Byte.
+- **Runde Kacheln:** `EIGENE_KACHEL` und der Verweis auf `onefam-assets/collections` sind aus dem Bauteil
+  entfernt (Liste in Git bis Commit `9de3089`). **Die 47 Dateien in `public/shop/kacheln/` liegen noch da,**
+  unbenutzt. Nicht gelöscht, weil nicht geprüft ist, ob ausserhalb der Seite etwas auf sie zeigt. Offen für Labi.
+- **Geprüft (Produktionsbau lokal, Chrome ohne Fenster über die Geräte-Nachbildung):**
+  - `tsc` sauber, Lint nur die 6 bekannten Warnungen. Bau ohne Schalter: `/de/irgendwas` 404, `/de` 200,
+    `/de/shop-by-country` 404. Bau mit Schalter grün.
+  - 1440 px eingeklappt: 24 Einträge, 6 Spalten, Kachel 210 × 262,5 px, Wand 1588 px hoch, 1 080 696 Bytes.
+  - 1440 px ausgeklappt: 246 Einträge, 246 Bilder geladen (jedes 400 × 500), keins kaputt, Wand 13 530 px hoch,
+    9 678 612 Bytes für alle 246.
+  - 800 px: 4 Spalten, Kachel 173 × 216,3 px.
+  - 390 px eingeklappt: 3 Spalten, Kachel 111,3 × 139,2 px, Wand 1858 px hoch, Seitenbreite 390 (kein Überlauf).
+  - 390 px ausgeklappt in de, en, fr, es: je 246 Einträge, 246 Bilder, keins kaputt, kein Name über den Rand.
+    Wand 16 489 px (de), 16 382 (fr), 16 346 (es) hoch. Englisch mit Cookie `NEXT_LOCALE=en` gemessen; der
+    erste Lauf zeigte wegen des Cookies der Vorseite Deutsch und zählte nicht.
+  - Suche: „schweiz“ 1 Treffer, „tuerkei“ 1 (Türkei), „insel“ 13, „xyzxyz“ 0.
+  - Klick auf eine Kachel öffnet das Fenster („Amerikanische Jungferninseln“, Knopf „Ich will die
+    Amerikanischen Jungferninseln“).
+  - Alle 246 Kacheln der ausgeklappten Wand bei 1440 px angesehen: keine leere, keine falsch platzierte.
+- **Beobachtet, nicht geändert:** Der Stoff ist nicht bei allen Kacheln gleich hell. Gemessen an allen 250
+  (Helligkeit 0–255): Mittel 25,6, kleinste 19,7 (Lettland), grösste 32,7 (Guadeloupe), Streuung 2,5. Am
+  hellsten: Guadeloupe 32,7, Somalia 32,5, Bhutan 32,1, Belarus 31,9, Indonesien 31,0, Ukraine 31,0. Im Raster
+  sieht man das als etwas helleren Hof. Das ist eine Sache der Bilder (`onefam-material`), nicht der Seite.
+- **Vergleichsblätter der beiden Fassungen:**
+  `~/Projekte/onefam-material/mockups/zeichen-stick/erhaben-04122026/vorschlag-laenderwand/`.
+  Der Zweig `vorschlag-laenderwand-stick` ist nach der Übernahme gelöscht.
+- **Geänderte Dateien:** `components/shop/LaenderWand.tsx`, `public/shop/zeichen/klein/` (250 neu),
+  `tools/zeichen-klein.py` (neu), `lib/shop/zeichenbilder.ts`, `lib/shop/laender.ts` (nur Kommentar),
+  `docs/RUNBOOK-laenderlauf.md` (Abschnitt 8a), `docs/stand.md`.
 
 ## 🧩 25.11.2026: Alle Gesichter in allen sieben Formaten auf der neuen Fassung, 45 Kacheln der Wunschwand neu
 

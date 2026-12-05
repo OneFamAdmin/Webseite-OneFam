@@ -41,54 +41,56 @@ import { useWaehrung } from './useWaehrung';
 //      Karte breit. Vorbild Thebe Magugu: jede Kollektion ist ein eigenes Ding.
 //      Seit 04.12.2026 ist dieses Bild bei jedem Land ein Nahfoto des Sticks, kein
 //      Ausschnitt aus dem Hoodie-Bild mehr (Grund und Quelle in zeichenbilder.ts).
-//      Die Wunschwand unten zeigt weiter die runden Flaggen-Kacheln.
 //   2. Darunter drei ruhige Zeilen mit feinen Linien — Land und Preis, die Teile,
 //      die Farben — wie auf der Länderseite und wie bei Unimatic. Vorher zwei
 //      Zeilen, Preis und Teile in einem Satz.
 //   3. Die Wunschwand ist eine nummerierte Namensliste statt eines Rasters aus
 //      Kästchen (Vorbild Offform). Das Wort "Mitentscheiden" erscheint erst beim
 //      Darüberfahren; am Telefon steht nur der Pfeil.
+//      → Am 05.12.2026 abgelöst, siehe nächster Absatz.
+//
+// UMBAU AM 05.12.2026 (Labi: "Auf Stick-Kacheln umbauen", nach zwei Fassungen zur Ansicht
+// "ich folge deiner Empfehlung"): Die Wunschwand ist ein RASTER AUS STICK-KACHELN, dieselben
+// Nahfotos wie unter "Jetzt verfügbar", nur kleiner — 6 je Reihe ab 1024 px, 4 ab 768 px,
+// 3 am Telefon; "Jetzt verfügbar" bleibt mit 4 und 2 je Reihe das Grössere.
+//   - Warum nicht die Liste mit kleinem Stick-Bild (die zweite Fassung): Bei 40 x 50 px ist
+//     vom Stick nichts zu erkennen, und um das beschnittene Bild stand ein schwacher Kasten.
+//     Der Stick zeigt sich erst ab rund 110 px Breite.
+//   - Warum das dem Entscheid vom 22.11. nicht widerspricht: Der war gegen ein Raster aus
+//     KÄSTCHEN. Die Stick-Kacheln haben keinen Kasten, sie laufen oval aus.
+//   - Das Wort "Mitentscheiden" und der Pfeil je Zeile sind mit der Liste entfallen; der
+//     Satz über der Wand sagt es einmal, das Fenster der Warteliste trägt das Wort weiter.
+//   - Gemessen am 05.12.2026: bei 1440 px Kachel 210 x 262,5 px, bei 390 px 111,3 x 139,2 px;
+//     die 24 eingeklappten Kacheln wiegen 1 080 696 Bytes und laden erst beim Hinscrollen
+//     (vorher 24 runde Kacheln zu je rund 8 KB).
 
 const WARTELISTE = 'https://shop.onefam.ch/wp-json/onefam/v1/waitlist';
-const KACHELBILDER = 'https://shop.onefam.ch/wp-content/uploads/onefam-assets/collections';
 /**
- * Länder, deren Motiv sich NACH dem Kachel-Import in den alten Shop geändert hat oder die es dort nie gab, bekommen eine
- * eigene Kachel aus public/shop/kacheln/ — der alte Shop bleibt unberührt.
- * KOKOSINSELN (24.11.2026, Labi, "Variante A"): neu angelegt, die Palmenscheibe 2fach vergrössert in
- * der Gesichtsmitte; vorher war das Gesicht zu 83 % Grün auf Grün. Quelle
- * ~/Projekte/onefam-material/designs/gesichter-nach-land/png-transparent/Kokosinseln.png, gemacht wie
- * die Shop-Kacheln (an "netherlands.webp" nachgemessen): Lanczos auf 176 x 176, WebP Qualität 50.
- * RUSSLAND (24.11.2026): gab es im Shop nie, Motiv neu gebaut (lib/shop/laender.ts, Kopfkommentar).
- * 45 LÄNDER (25.11.2026): Die Shop-Kacheln sind aus dem transparenten PNG-Satz des Designers gemacht, und der
- * zeigte bei 45 Ländern eine ÄLTERE Fassung als EPS und NFT — andere Wappenlage, fehlende Sterne und Blätter,
- * bei Cookinseln, Neuseeland und Nördlichen Marianen ein grauerer Ton. Alle 250 Motive in allen sieben Formaten
- * Pixel für Pixel gegen die eingefärbte EPS geprüft, die abweichenden Dateien aus der EPS neu erzeugt
- * (~/Projekte/onefam-material/designs/gesichter-nach-land/LIESMICH.md), die Kacheln daraus wie oben.
- * Welche Kachel betroffen war, ist gemessen, nicht geschätzt: die Live-Kachel lag näher an der alten Datei
- * (_vorher/) als an der neuen. Bis 24.11.2026 war das ein Objekt Kennung → Pfad; seit alle Pfade demselben
- * Muster folgen, genügt die Kennung.
+ * Die kleinen Fassungen der Stick-Kacheln für die Wunschwand: public/shop/zeichen/klein/<id>.webp,
+ * 400 x 500, WebP Qualität 72, im Mittel 44 KB (die grossen in public/shop/zeichen/ wiegen 144–247 KB
+ * und wären für 246 Länder 47 MB). Gemacht mit tools/zeichen-klein.py aus der grossen Kachel; wer eine
+ * grosse Kachel ersetzt, lässt das Werkzeug danach für dieses Land laufen.
+ *
+ * BIS 05.12.2026 zeigte die Wand je Land eine runde Kachel mit dem flachen Motiv (176 x 176, rund 8 KB):
+ * aus dem alten Shop (/wp-content/uploads/onefam-assets/collections/<id>.webp), und für 47 Länder eine
+ * eigene aus public/shop/kacheln/ (Liste EIGENE_KACHEL) — Kokosinseln und Russland (24.11.2026) sowie
+ * 45 Länder, bei denen die Shop-Kachel eine ältere Fassung des Designers zeigte (25.11.2026, gemessen
+ * gegen die EPS, ~/Projekte/onefam-material/designs/gesichter-nach-land/LIESMICH.md). Liste und
+ * ausführliche Begründung stehen in Git bis Commit 9de3089. Die 47 Dateien in public/shop/kacheln/
+ * liegen weiter da, die Seite benutzt sie nicht mehr; gelöscht sind sie nicht, weil nicht geprüft ist,
+ * ob ausserhalb der Seite etwas auf sie zeigt.
  */
-const EIGENE_KACHEL = new Set<string>([
-  'cocos-islands',
-  'russia',
-  // 25.11.2026, neue Fassung des Designers:
-  'belize', 'brazil', 'british-indian-ocean-territory', 'burundi', 'cambodia', 'central-african-republic',
-  'cook-islands', 'costa-rica', 'croatia', 'dominican-republic', 'egypt', 'eritrea', 'eswatini', 'ethiopia',
-  'falkland-islands', 'french-polynesia', 'french-southern-and-antarctic-lands', 'gibraltar', 'guatemala', 'haiti',
-  'india', 'iran', 'isle-of-man', 'kazakhstan', 'kenya', 'kiribati', 'liechtenstein', 'malawi', 'malta', 'mayotte',
-  'nepal', 'new-caledonia', 'new-zealand', 'nicaragua', 'northern-ireland', 'northern-mariana-islands', 'oman',
-  'portugal', 'saint-barthelemy', 'serbia', 'singapore', 'spain', 'turkmenistan', 'uzbekistan', 'vanuatu',
-]);
+const ZEICHEN_KLEIN = '/shop/zeichen/klein';
 
 /** Ab so vielen Einträgen plant OneFam die Auflage — derselbe Wert wie im Shop (WZIEL). */
 const ZIEL = 100;
 /** Erst ab so vielen bestätigten Einträgen wird der Stand gezeigt — wie im Shop. */
 const STAND_AB = 10;
 /**
- * Eingeklappt zeigt die Wand so viele Länder. Muss durch 3 und 2 teilbar sein
- * (die Liste steht in einer, zwei oder drei Spalten), sonst bleibt in der letzten
- * Reihe eine Lücke. Ausgeklappt wären es am Telefon rund 190 Zeilen; gesucht wird
- * ohnehin das eigene Land.
+ * Eingeklappt zeigt die Wand so viele Länder. Muss durch 3, 4 und 6 teilbar sein
+ * (das Raster steht in drei, vier oder sechs Spalten), sonst bleibt in der letzten
+ * Reihe eine Lücke. Bis 05.12.2026 war es eine Liste in einer, zwei oder drei Spalten.
+ * Ausgeklappt wären es am Telefon 82 Reihen; gesucht wird ohnehin das eigene Land.
  */
 const ZEIGEN = 24;
 
@@ -344,45 +346,37 @@ export default function LaenderWand({
         {treffer.length === 0 && trefferVerfuegbar.length === 0 ? (
           <p className="mt-8 font-body text-secondary">{t('kein_treffer')}</p>
         ) : (
-          // Namensliste statt Kästchen. Die Linie über der ersten Zeile braucht je Spaltenzahl
-          // eine eigene Regel (eine, zwei oder drei Spalten), sonst fehlt sie in Spalte zwei und drei.
-          <ol className="mt-8 grid grid-cols-1 gap-x-12 md:grid-cols-2 xl:grid-cols-3">
+          // Raster aus Stick-Kacheln (Umbau vom 05.12.2026, Kopfkommentar). Kein Kasten: Das Bild läuft
+          // oval aus und steht direkt auf der Seite, wie unter "Jetzt verfügbar".
+          <ol className="mt-6 grid grid-cols-3 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-5 lg:grid-cols-6">
             {gezeigt.map((l) => (
-              <li
-                key={l.id}
-                className="border-b border-white/10 first:border-t md:[&:nth-child(-n+2)]:border-t xl:[&:nth-child(-n+3)]:border-t"
-              >
+              <li key={l.id}>
                 <button
                   type="button"
                   aria-haspopup="dialog"
                   onClick={() => oeffnen(l)}
-                  className="group relative flex min-h-[3.5rem] w-full items-center gap-4 py-2 text-left"
+                  className="group block w-full text-left"
                 >
-                  <span aria-hidden="true" className="w-8 flex-none font-body text-xs tabular-nums text-faint">
-                    {nummer.get(l.id)}
+                  <span className="relative block aspect-[4/5] w-full">
+                    <Image
+                      src={`${ZEICHEN_KLEIN}/${l.id}.webp`}
+                      alt=""
+                      fill
+                      unoptimized
+                      loading="lazy"
+                      className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                    />
                   </span>
-                  <Image
-                    src={EIGENE_KACHEL.has(l.id) ? `/shop/kacheln/${l.id}.webp` : `${KACHELBILDER}/${l.id}.webp`}
-                    alt=""
-                    width={40}
-                    height={40}
-                    unoptimized
-                    loading="lazy"
-                    className="flex-none transition-transform duration-300 ease-out group-hover:scale-[1.3]"
-                  />
-                  {/* Der Name bricht um, statt abgeschnitten zu werden ("Amerikanische Jungferninseln",
-                      "Südgeorgien und die Südlichen Sandwichinseln"). */}
-                  <span className="min-w-0 flex-1 font-body text-base leading-snug text-primary transition-colors group-hover:text-gold">
-                    {l.name}
-                  </span>
-                  {/* Liegt ÜBER der Zeile und belegt keinen Platz: Als unsichtbares Wort im Fluss nahm es dem
-                      Namen rund 130 px weg, lange Namen wurden abgeschnitten (gemessen am 22.11.2026). Der
-                      Grund in Seitenfarbe deckt das Ende eines langen Namens ab, solange das Wort zu sehen ist. */}
-                  <span className="pointer-events-none absolute right-8 top-1/2 -translate-y-1/2 bg-bg pl-3 font-body text-[11px] uppercase tracking-[0.14em] text-gold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 max-lg:hidden">
-                    {t('mitentscheiden')}
-                  </span>
-                  <span aria-hidden="true" className="flex-none font-body text-faint transition-colors group-hover:text-gold">
-                    →
+                  <span className="flex items-baseline gap-2 border-t border-white/10 pt-2">
+                    {/* Am Telefon ohne Nummer und in 13 px: Die Spalte ist dort 111 px breit, mit Nummer blieben
+                        dem Namen 88 px, und "Äquatorialguinea" oder "Aserbaidschan" wurden getrennt (gemessen
+                        am 05.12.2026 bei 390 px). Lange Namen brechen um oder werden getrennt, nie abgeschnitten. */}
+                    <span aria-hidden="true" className="flex-none font-body text-[11px] tabular-nums text-faint max-md:hidden">
+                      {nummer.get(l.id)}
+                    </span>
+                    <span className="min-w-0 hyphens-auto break-words font-body text-[13px] leading-snug text-primary transition-colors group-hover:text-gold md:text-base">
+                      {l.name}
+                    </span>
                   </span>
                 </button>
               </li>

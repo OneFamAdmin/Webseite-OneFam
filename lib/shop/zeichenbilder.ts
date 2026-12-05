@@ -37,6 +37,12 @@
 // laender.ts ist nur für den Server gedacht (rund 30 KB). Diese Datei also ebenfalls nur
 // serverseitig einbinden; heute tut das allein app/[locale]/shop-by-country/page.tsx.
 //
+// KLEINE FASSUNGEN FÜR DIE WUNSCHWAND (seit 05.12.2026): public/shop/zeichen/klein/<slug>.webp,
+// 400 x 500, im Mittel 44 KB. Die Wand (components/shop/LaenderWand.tsx) zeigt sie als Raster.
+// Sie entstehen mit tools/zeichen-klein.py aus der grossen Kachel und stehen NICHT in dieser
+// Liste: Die Wand baut den Pfad selbst aus der Kennung. Wer eine grosse Kachel ersetzt oder ein
+// Land ergänzt, lässt das Werkzeug für dieses Land laufen; "--pruefen" zeigt, ob alles passt.
+//
 // Schlüssel ist der Kategorie-Slug des Shops (derselbe wie in lib/shop/laender.ts).
 
 import { LAENDER } from './laender';

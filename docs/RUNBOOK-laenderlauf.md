@@ -580,9 +580,22 @@ zusammen 48 MB). Quelle, Weg und Prüfung:
 - **Für ein Land, das neu Produkte bekommt, ist nichts zu tun.** `lib/shop/zeichenbilder.ts` leitet die
   Liste aus `lib/shop/laender.ts` ab; das Bild liegt schon da.
 - **Ein Foto neu machen:** Abschnitt „Neu machen (ein Land)“ in der LIESMICH.md, dann die neue Kachel
-  von Hand nach `public/shop/zeichen/<slug>.webp` kopieren.
-- **Ein Land neu in `laender.ts`:** zuerst die Kachel hier ablegen. Ohne Datei zeigt die Karte ein
-  kaputtes Bild, nicht mehr das Produktbild.
+  von Hand nach `public/shop/zeichen/<slug>.webp` kopieren **und die kleine Fassung nachziehen**
+  (siehe unten).
+- **Ein Land neu in `laender.ts`:** zuerst die Kachel hier ablegen und die kleine Fassung machen. Ohne
+  Datei zeigt die Karte ein kaputtes Bild, nicht mehr das Produktbild.
+
+**Kleine Fassungen für die Wunschwand (seit 05.12.2026).** Die Wunschwand zeigt ein Raster aus
+Stick-Kacheln. Dafür liegt je Land eine Verkleinerung in `public/shop/zeichen/klein/<slug>.webp`
+(400 × 500, WebP Qualität 72, im Mittel 44 KB, alle 250 zusammen 11 MB):
+
+```bash
+python3 tools/zeichen-klein.py <slug>      # ein Land neu machen
+python3 tools/zeichen-klein.py --pruefen   # nichts schreiben: fehlt eine, passt eine nicht mehr?
+```
+
+Die grosse Kachel bleibt dabei unberührt. `--pruefen` vor jedem Push laufen lassen, wenn an den
+Kacheln etwas geändert wurde.
 - Slug = Kategorie-Slug des Shops (`albania`, nicht `albanien`).
 
 **`tools/zeichen-ausschnitt.py` gibt es nicht mehr.** Es schnitt bis 04.12.2026 die Brust aus dem
