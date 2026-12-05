@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr';
 import createIntlMiddleware from 'next-intl/middleware';
 import { DEFAULT_LOCALE, LOCALES, PFAD_OHNE_SPRACHE_HEADER, istOhneSprache, routing } from '@/i18n/routing';
 import { COUNTRY_HEADER, LOCALE_COOKIE, detectLocale } from '@/i18n/geo';
+import { IP_COOKIE, istSchweizerLand } from '@/lib/shop/waehrung';
 
 // Zwei Aufgaben in einer Middleware, Reihenfolge ist wichtig:
 //
@@ -75,6 +76,29 @@ function spracheUmleiten(request: NextRequest): NextResponse | null {
   return antwort;
 }
 
+// Das IP-Land als Signal für die Währung (lib/shop/waehrung.ts), seit 05.12.2026.
+//
+// Die Shop-Seiten sind für alle gleich und werden zwischengespeichert; welche
+// Währung gilt, entscheidet erst der Browser. Sein IP-Land kennt er aber nicht —
+// das weiss nur diese Stelle, aus der Länderkopfzeile von Vercel. Deshalb legt
+// sie es als Cookie of_ip ab: 'ch' für Schweiz und Liechtenstein, sonst 'x'.
+// Ohne dieses Cookie entschied allein die Zeitzone, und ein Schweizer Telefon,
+// das im Ausland die Zone des Aufenthaltsorts meldet, sah auch im Swisscom-Netz
+// EUR.
+//
+// Gesetzt wird nur, wenn sich der Wert ändert (neue Leitung, VPN an oder aus) —
+// sonst trüge jede Antwort ein Set-Cookie. Fehlt die Kopfzeile (lokal), wird
+// nichts behauptet. Das Cookie wird AUF die übergebene Antwort gesetzt; eine
+// neue Antwort zu bauen wäre die Falle, die oben beschrieben ist.
+function ipSignalSetzen(request: NextRequest, antwort: NextResponse) {
+  const land = request.headers.get(COUNTRY_HEADER);
+  if (!land) return;
+  const wert = istSchweizerLand(land) ? 'ch' : 'x';
+  if (request.cookies.get(IP_COOKIE)?.value === wert) return;
+  // Nicht httpOnly: Der Browser muss es lesen (components/shop/useWaehrung.ts).
+  antwort.cookies.set(IP_COOKIE, wert, { path: '/', sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 });
+}
+
 export async function middleware(request: NextRequest) {
   const umleitung = spracheUmleiten(request);
   if (umleitung) return umleitung;
@@ -100,6 +124,8 @@ export async function middleware(request: NextRequest) {
   } else {
     response = intlMiddleware(request);
   }
+
+  ipSignalSetzen(request, response);
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
