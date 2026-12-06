@@ -7,15 +7,15 @@ Copy-Paste und einfallslos, sondern wirklich, was dieses Land ausmacht, was man 
 Sachen … Und ich würde dann sagen, auch auf dem Shop oder auf der Website sollte alles SEO angepasst sein.“
 
 **Live seit 06.12.2026, 20:34** (Push `a513151..1ee16dd`, von Labi freigegeben: „ja push“). Danach live gemessen
-und die Übersetzungen gegengelesen — siehe „Nach dem Push“ unten. **Die Korrekturen aus dem Gegenlesen liegen lokal
-in drei Commits (`230b7b5`, `85b0a89`, `503fd1b`) und sind nicht gepusht.** Die Freigabe galt für den einen Push;
-vor dem nächsten Labi fragen.
+und die Übersetzungen gegengelesen — siehe „Nach dem Push“ unten. **Die Korrekturen aus dem Gegenlesen sind seit
+06.12.2026, 20:55 live** (zweiter Push `1ee16dd..b314cf3` um 20:54, von Labi freigegeben: „ja push“). Jede
+Freigabe galt für einen Push; vor dem nächsten wieder fragen.
 
 ### Was jetzt gilt
 
 - **Ländertexte im Repo:** `content/laendertexte/{de,en,fr,es}.json`, je **250 Länder**, je sieben Felder (`fuer`,
-  `motiv`, `sagt`, `detail`, `zeichen`, `fuer_wen`, `schluss`). Grössen live: de 326 108 · en 317 679 · fr 358 489 ·
-  es 322 826 Bytes; nach dem Gegenlesen (lokal): en 319 441 · fr 358 873 · es 322 981. Gelesen nur serverseitig (`lib/shop/laendertexte.ts`). Snippet 68 und 70 im Shop sind nur noch
+  `motiv`, `sagt`, `detail`, `zeichen`, `fuer_wen`, `schluss`). Grössen (live, nach dem Gegenlesen): de 326 108 ·
+  en 319 441 · fr 358 873 · es 322 981 Bytes. Gelesen nur serverseitig (`lib/shop/laendertexte.ts`). Snippet 68 und 70 im Shop sind nur noch
   Rückfall für die Logo-Linien.
 - **Jede Länderadresse antwortet** (`/de/switzerland`, `/kosovo`, `/fr/turkey` …): mit Produkten als Kollektion
   (Albanien, Afghanistan, Andorra, Argentinien), sonst als Seite „noch nicht bestellbar“ mit Text, Zeichenbild und
@@ -131,6 +131,14 @@ die Grenze dieser Prüfung.
   92 bis 158, eigener Satz de 247 · en 249 · fr 222 · es 242. `/albania` (en): „… The double eagle sits inside the
   laugh. For everyone who never has to explain Besa.“
 
+**Zweiter Push, live nachgemessen** (ausgeloggt, https://onefam.ch): Push 20:54:28, neuer Text live um 20:55:44
+(`/albania` englisch: „… explain Besa.“). Danach **alle 250 Länder × 4 Sprachen: 1000 × Status 200, 0 Fehler**
+(fertig 21:02), 16 Kollektion, 984 Warteliste, Titel 43 bis 95, 255 über 60, Beschreibung 92 bis 158, eigener Satz
+de 247 · en 249 · fr 222 · es 242. Acht korrigierte Stellen wortgleich mit dem Repo auf der Live-Seite: `/georgia`
+und `/mexico` (sagt, „where you come from“), `/fr/jordan` (fuer, „terres émergées“), `/fr/senegal` (fuer_wen,
+„wolof“), `/es/monaco` (sagt, „algo más de dos“), `/es/gambia` (fuer_wen, klein), `/fr/antarctica` (detail,
+„hivernant“), `/afghanistan` (motiv, „A laugh“). Sitemap 1104 Adressen, 640 343 Bytes; `/de/irgendwas` 404.
+
 **Heikle Gebiete selbst gelesen** (deutsch, alle sieben Felder): Westsahara, Nordkorea, Zypern, Taiwan, Palästina,
 Israel, Kurdistan, Kosovo, Serbien, Russland, Ukraine, China, Iran, Myanmar, Hongkong, Afghanistan, Syrien,
 Saudi-Arabien, Irak. **Keiner nimmt Stellung** zu Status, Grenzen, Krieg oder Religion; alle bleiben bei Alltag,
@@ -142,7 +150,7 @@ Der Stand vor dem Lektorat liegt in `en.vor-lektorat/`, `fr.vor-lektorat/`, `es.
 
 ### Geänderte Dateien
 
-Nach dem Push, lokal: `content/laendertexte/{en,fr,es}.json` (ein Commit je Sprache), `docs/stand.md`.
+Zweiter Push (20:54): `content/laendertexte/{en,fr,es}.json` (ein Commit je Sprache), `docs/stand.md`.
 
 Neu: `content/laendertexte/{de,en,fr,es}.json`, `lib/shop/laendertexte.ts`, `lib/shop/seoTexte.ts`,
 `lib/shop/warteliste.ts`, `components/shop/WunschLand.tsx`.
@@ -187,7 +195,7 @@ Geändert: `app/[locale]/[kategorie]/page.tsx`, `app/[locale]/produkt/[slug]/pag
    die Länder, die er kennt.
 6. **Kennungen in den Adressen:** `bolivien`, `surinam`, `new-guinea` (statt bolivia, suriname, papua-new-guinea).
    **Seit 20:34 live und in der Sitemap** — ändern nur noch mit 301-Weiterleitung von der alten Adresse.
-9. **Push der Korrekturen aus dem Gegenlesen** (drei Commits, nur Texte in en, fr, es) — Labi fragen.
+9. ~~Push der Korrekturen aus dem Gegenlesen~~ — **Labi am 06.12.2026: „ja push“**, live seit 20:55.
 7. **Im alten Shop** (nur Vorschlag, nichts geändert): Snippet 118 leitet pauschal mit 302 auf die Übersicht —
    besser gezielt mit 301 auf die passende Seite von onefam.ch; Snippet 70 nennt „Sweater“ statt der Suchwörter;
    Snippet 68 trägt den alten Albanien-Satz.
