@@ -182,6 +182,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Auf Lieferantenantwort warten | `bash tools/postfach-waechter.sh` |
 | Shop vor und nach einem Eingriff vergleichen | `python3 tools/shop-vergleich-messen.py <datei.json>` |
 | Währungs- und Lieferland-Tests | `node --experimental-strip-types lib/shop/waehrung.test.ts` |
+| Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
 | Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
 
 `*.test.ts` ist aus `tsconfig.json` ausgeschlossen, weil es mit expliziter
@@ -409,12 +410,16 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   eigener Betreff, Antwort steht aus. Vorher war sie im PodOS-Chat schon einmal
   gestellt worden und **untergegangen**, weil sie neben einem anderen Thema
   stand. → `docs/entwuerfe/anfrage-ausfuehrer-heldenwerbung.md`
-- **⚠️ Bestellungen ohne Hersteller** — seit PodOS am 06.12.2026 getrennt ist, nimmt die Kasse weiter
-  Bestellungen an, aber niemand erhält sie von selbst. Die Produktseiten versprechen noch die Lieferzeit von
-  Shirt-King („3-7 Werktage“, „Wird erst für dich gedruckt“). **Labi am 06.12.2026: nur noch bezahlte
-  Vorbestellungen, er gibt den Auftrag ab einer Stückzahl, die er bestimmt.** Umgestellt ist noch nichts; es
-  fehlen Rundenende, Liefertermin, Schwelle, Regel unter der Schwelle und die betroffenen Produkte.
-  → `docs/stand.md`
+- **⚠️ Bestellungen ohne Hersteller → Vorbestellung** — seit PodOS am 06.12.2026 getrennt ist, steht hinter einer
+  Bestellung kein Hersteller. **Labi am 06.12.2026: nur noch bezahlte Vorbestellung in Runden** (längstens 8 Wochen,
+  Auftrag ab 50 Vorbestellungen, darunter volle Erstattung, Lieferung spätestens 8 Wochen nach Rundenende; zuerst
+  nur Albanien, alles andere gesperrt mit Warteliste). **Die Runde steht an einer Stelle — im Shop** (Snippet
+  „OneFam Vorbestellung“, Quelle `docs/shop-snippets/onefam-vorbestellung.php`); onefam.ch liest sie nur
+  (`lib/shop/vorbestellung.ts`). **Ohne Antwort des Shops ist nichts bestellbar — Absicht.** Die Bedingungen stehen
+  sinngleich an drei Stellen: `VorbestellHinweis.tsx` (Produktseite, Warenkorb, Kasse), Bestellbestätigung
+  (Snippet), AGB Ziffer 4 — wer eine ändert, ändert alle. **Am 06.12.2026 nur lokal gebaut: nicht gepusht, das
+  Snippet nicht im Shop, die AGB des Shops unverändert.** Stand der Auslieferung und offene Fragen (Starttag,
+  Versandweg, Rechtstexte des Shops): `docs/stand.md`, oberster Abschnitt.
 - **Datenschutzerklärung für Website und Shop** — am 06.12.2026 neu geschrieben (DSG und DSGVO, 17 Ziffern,
   vier Sprachen), auf Labis Wunsch **ohne Anwalt**; AGB Ziffer 1 und 7 und Impressum berichtigt, die Kasse
   verlinkt `onefam.ch/datenschutz`, die alte Datenschutzseite im Shop leitet dorthin (Snippet 118).

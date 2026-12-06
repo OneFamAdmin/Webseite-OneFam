@@ -1,6 +1,6 @@
 # Stand — 06.12.2026
 
-## 🧾 06.12.2026 (abends): Vorbestellung — Labis Entscheide, Umsetzung in Arbeit
+## 🧾 06.12.2026 (abends): Vorbestellung — Labis Entscheide; lokal gebaut, NICHT gepusht, NICHTS im Shop
 
 **Labi am 06.12.2026 (gesprochen, sinngemäss):** kein Enddatum, der Auftrag geht an den Hersteller, sobald
 **50 Bestellungen** zusammen sind; Lieferung „6 Wochen“ hält er für realistisch, weil Druckstoff rund 4 Wochen
@@ -29,6 +29,63 @@ Farben und XXS–5XL bei kleinen Stückzahlen.
 **Vor dem Start weiter offen (Labi):** Registrierung Konstanz (Steuer entsteht mit dem Zahlungseingang),
 Muster von Druckstoff (angekündigt bis etwa 18.12.), Guthaben im zahls-Konto für Erstattungen (Auszahlung
 monatlich am 31., Aufladen mindestens 200 über ein Support-Ticket — Abschnitt vom 08.11.2026).
+
+### Was gebaut ist (lokal, Stand 06.12.2026 spätabends)
+
+**Die Runde steht an EINER Stelle: im Shop.** onefam.ch liest sie nur (`GET /wp-json/onefam/v1/vorbestellung`)
+und zeigt sie an. Antwortet der Shop nicht oder fehlt das Snippet, ist **nichts bestellbar** — das ist Absicht.
+
+| Datei | was |
+|---|---|
+| `lib/shop/vorbestellung.ts` (neu) | Runde lesen und prüfen, `kaufstand` (Produktseite), `korbStand` (Warenkorb, Kasse), Datumstext je Sprache |
+| `lib/shop/vorbestellung.test.ts` (neu) | 39 Prüfungen, als das, was ein Besucher an einem Tag sieht |
+| `docs/shop-snippets/onefam-vorbestellung.php` (neu) | **Quelle des Shop-Snippets, noch nicht eingespielt.** Runde (Einstellung oben in der Datei), Kaufsperre (`woocommerce_is_purchasable`), Endpunkt, Runde an der Bestellung (`_onefam_vb_*`), Block in der Bestellbestätigung, Zähler für Verwalter |
+| `components/shop/VorbestellHinweis.tsx` (neu) | die Bedingungen, einmal formuliert: Produktseite, Warenkorb, Kasse |
+| `components/shop/WartelisteEintrag.tsx` (neu) | Eintrag in die Warteliste (Snippet 18) an der Stelle des Kaufknopfs |
+| `components/shop/ProduktAnsicht.tsx` | zwei Fassungen: vorbestellbar / gesperrt mit Warteliste; „Wird erst für dich gedruckt“ und die Lieferzeit-Zeile aus Snippet 102 entfallen |
+| `app/[locale]/produkt/[slug]/page.tsx` | bestimmt `kauf` und den Wartelisten-Schlüssel |
+| `app/api/shop/warenkorb/route.ts` | `hinzu` nur für Varianten der offenen Runde, sonst 409 `gesperrt`; jede Antwort trägt `vorbestellung` und `gesperrt` |
+| `app/api/shop/kasse/route.ts` | Schritt 3a: alle Teile in offener Runde, sonst 409 `gesperrt`; gesehener Liefertermin muss gelten, sonst 409 `runde` |
+| `components/shop/WarenkorbAnsicht.tsx`, `KasseAnsicht.tsx` | Hinweis vor „Zur Kasse“ und direkt über dem Bestellknopf; bei gesperrtem Inhalt kein Weg zur Kasse |
+| `lib/shop/typen.ts`, `storeApi.ts`, `laender.ts`, `LaenderWand.tsx` | Typen, `alsWarenkorb(roh, laender, runde, heute)`, `wartelistenSchluessel`, Überschrift „Die Kollektionen“ statt „Jetzt verfügbar“ |
+| `messages/{de,en,fr,es}.json` | 17 neue Texte je Sprache; `shop_seiten.auf_bestellung` entfernt; `shop_kasse.kein_widerruf` ohne „einzeln für dich gedruckt“ |
+
+**Gemessen:**
+
+- Tests: `vorbestellung.test.ts` 39 von 39, `waehrung.test.ts` bestanden; `npx tsc --noEmit` und `npm run lint` sauber
+  (nur die sechs bekannten `<img>`-Warnungen).
+- Bau **ohne** Schalter: `/de` 200 · `/de/irgendwas` 404 · `/de/produkt/albania-hoodie` 404 · `/de/shop-by-country` 404 ·
+  `/de/warenkorb` 404 · `/de/kasse` 404 · `/de/widerruf` 200 · `/de/datenschutz` 200 · `/api/shop/warenkorb` 404.
+- Shop heute: Store API 18 Produkte, **18 kaufbar**; `/wp-json/onefam/v1/vorbestellung` → **404** (Snippet fehlt).
+- Lokaler Bau mit **vorgespielter** offener Runde (Start 01.12.2026, Ende 25.01.2027, Lieferung 22.03.2027;
+  260 Varianten: Hoodie 84, Sweater 94, Shirt 82): Albanien-Seiten zeigen „Jetzt vorbestellen“, Rundenende,
+  Liefertermin, Erstattung; „In den Warenkorb“, „3-7 Werktage“, „Wird erst für dich gedruckt“ je 0 mal.
+  Argentinien und Logo Black: „Zurzeit nicht bestellbar“ mit E-Mail-Feld, kein Kaufknopf. Gleich in en, fr, es.
+- Im unsichtbaren Chrome (1440 und 390 px, Zeitzone Zürich): fremde Variante 5172 → **409 `gesperrt`**;
+  Albanien-Hoodie M über die Seite in den Warenkorb; Warenkorb und Kasse zeigen den Hinweis, Bestellknopf frei,
+  nirgends Überlauf. **Der Bestellknopf wurde nicht gedrückt**, der Warenkorb danach geleert (1 → 0).
+- **Nicht geprüft:** `POST /api/shop/kasse` (bei einem Fehler in der Sperre entstünde eine echte Bestellung — das
+  gehört in Labis Testkauf) und das PHP-Snippet (kein PHP auf dem Mac; nach dem Einspielen `code_error` ansehen,
+  dann `…/vorbestellung/mailvorschau?lang=de` und `…/vorbestellung/zaehler` als Verwalter).
+
+**Reihenfolge der Auslieferung (jeder Schritt nur mit Labis Ja):**
+
+1. **onefam.ch pushen.** Solange das Snippet fehlt, sind alle 18 Produkte gesperrt, überall steht die Warteliste.
+2. **Shop, eine Sitzung im wp-admin:** Snippet „OneFam Vorbestellung“ anlegen (Bereich global, aktiv, `start` leer →
+   weiterhin nichts bestellbar, Albanien zeigt „startet in Kürze“); Snippet 102 abschalten; Snippet 69 und 68
+   berichtigen (die Klappe „Versand und Rückgabe“ der Produktseite nennt noch „Produktion 2–4 Werktage“, „DHL oder
+   GLS“ und „einzeln für dich gedruckt“); WP Super Cache leeren; nachmessen.
+3. **Vor dem Start:** Rechtstexte des Shops (Snippet 11 englische Quelle, Snippet 42 Übersetzungen) nach
+   `docs/privat/vorbestellung-rechtstexte-entwurf-06122026.md`; dann `start` im Snippet setzen.
+
+**Offen bei Labi (im Entwurf, Teil C):** Starttag; Versandweg und Paketdienst (davon hängen Versandrichtlinie,
+Rückgabe Ziffer 6, AGB Ziffer 3 und 7 und der Einfuhr-Hinweis `shop_kasse.einfuhr` ab); Stornierung bis zum Auftrag;
+Erstattung binnen 14 Tagen gegen die Auszahlung von zahls am 31.; **50 Bestellungen sind nicht 25 je Motivgruppe**
+(Hoodie getrennt von Shirt/Sweater).
+
+**Falle:** Ein lokaler Bau prägt die Runde in die Produktseiten ein (`generateStaticParams`, 5 Minuten gültig).
+Wer lokal eine Runde vorspielt, muss auch den **Bau** damit laufen lassen
+(`NODE_OPTIONS="--import <vorspiel.mjs>"`, das `fetch` auf den Endpunkt abfängt) — sonst zeigt die Seite „gesperrt“.
 
 ## ✂️ 06.12.2026: PodOS (Shirt-King) vom Shop getrennt, Vertrag mit zahls.ch vorbereitet
 
