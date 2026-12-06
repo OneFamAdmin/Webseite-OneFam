@@ -1,19 +1,21 @@
 # Stand — 06.12.2026
 
-## 🌍 06.12.2026 (20:25): Ländertexte für 250 Länder in vier Sprachen, Shop-Seiten für Suchmaschinen geöffnet
+## 🌍 06.12.2026 (20:25, live seit 20:34): Ländertexte für 250 Länder in vier Sprachen, Shop-Seiten für Suchmaschinen geöffnet
 
 **Labi am 06.12.2026:** „was dieses Land ausmacht … auf alle Länder übernehmen. Aber bitte tu nicht irgendwie so
 Copy-Paste und einfallslos, sondern wirklich, was dieses Land ausmacht, was man wirklich über die sagt, belegte
 Sachen … Und ich würde dann sagen, auch auf dem Shop oder auf der Website sollte alles SEO angepasst sein.“
 
-**Nichts davon ist live.** Alles liegt lokal in Commits auf `main`, **nicht gepusht**. Der nächste Push nach `main`
-schaltet es frei — samt der Freigabe der Shop-Seiten für Google. Vorher Labi fragen.
+**Live seit 06.12.2026, 20:34** (Push `a513151..1ee16dd`, von Labi freigegeben: „ja push“). Danach live gemessen
+und die Übersetzungen gegengelesen — siehe „Nach dem Push“ unten. **Die Korrekturen aus dem Gegenlesen liegen lokal
+in drei Commits (`230b7b5`, `85b0a89`, `503fd1b`) und sind nicht gepusht.** Die Freigabe galt für den einen Push;
+vor dem nächsten Labi fragen.
 
 ### Was jetzt gilt
 
 - **Ländertexte im Repo:** `content/laendertexte/{de,en,fr,es}.json`, je **250 Länder**, je sieben Felder (`fuer`,
-  `motiv`, `sagt`, `detail`, `zeichen`, `fuer_wen`, `schluss`). Grössen: de 326 108 · en 317 679 · fr 358 489 ·
-  es 322 826 Bytes. Gelesen nur serverseitig (`lib/shop/laendertexte.ts`). Snippet 68 und 70 im Shop sind nur noch
+  `motiv`, `sagt`, `detail`, `zeichen`, `fuer_wen`, `schluss`). Grössen live: de 326 108 · en 317 679 · fr 358 489 ·
+  es 322 826 Bytes; nach dem Gegenlesen (lokal): en 319 441 · fr 358 873 · es 322 981. Gelesen nur serverseitig (`lib/shop/laendertexte.ts`). Snippet 68 und 70 im Shop sind nur noch
   Rückfall für die Logo-Linien.
 - **Jede Länderadresse antwortet** (`/de/switzerland`, `/kosovo`, `/fr/turkey` …): mit Produkten als Kollektion
   (Albanien, Afghanistan, Andorra, Argentinien), sonst als Seite „noch nicht bestellbar“ mit Text, Zeichenbild und
@@ -76,7 +78,71 @@ sind die elf Bestandstexte) → unabhängige Prüfer mit Websuche (`AUFTRAG-prue
   keine Shop-Adresse; `llms.txt` nennt wieder shop.onefam.ch.
 - `npx tsc --noEmit` ohne Meldung, `npm run lint` ohne Fehler (nur die bekannten `<img>`-Hinweise).
 
+### Nach dem Push (06.12.2026, 20:34 bis 20:50): live gemessen, Übersetzungen gegengelesen
+
+**Live, ausgeloggt, https://onefam.ch:**
+
+- 20:36:50, zwei Minuten nach dem Push: `/de/switzerland` 200 (96 321 B) · `/kosovo` 307 → `/de/kosovo` (Schweizer
+  IP, Spracherkennung) · `/fr/turkey` 200 (99 542 B) · `/es/brazil` 200 (96 022 B) · `/de/albania` 200 (108 098 B) ·
+  `/de/shop-by-country` 200 (331 239 B) · `/de/produkt/albania-hoodie` 200 (152 862 B) · `/sitemap.xml` 200,
+  **1104 Adressen, 640 343 Bytes** · `/llms.txt` 200 (1979 B) · `/robots.txt` 200 (137 B) · `/de/irgendwas` 404.
+- **Alle 250 Länder × 4 Sprachen live (fertig 20:44): 1000 × Status 200, 0 Fehler** (dieselbe Prüfung wie lokal: Titel,
+  Beschreibung, kanonische Adresse, kein noindex, fünf Sprachverweise, h1, Einstiegssatz, kein `InStock`).
+  16 Kollektionsseiten, 984 Wartelisten-Seiten. Titel 43 bis 95 Zeichen, 255 über 60, je Sprache 250 verschiedene.
+  Beschreibung 92 bis 158. Eigener Satz des Landes: de 247 · en 249 · fr 222 · es 242. **Deckt sich in jeder Zahl
+  mit der lokalen Messung.** Englisch von einer Schweizer IP nur mit Cookie `NEXT_LOCALE=en` messbar.
+
+**Übersetzungen gegengelesen** (im Bericht vor dem Push stand: nur per Skript und in Stichproben geprüft):
+30 unabhängige Lektoren, je Sprache und Ländergruppe einer, haben **alle 250 Länder in en, fr und es** gegen das
+Deutsche gelesen (`docs/privat/laendertexte/AUFTRAG-pruefung-uebersetzung.md`, Befunde in
+`pruefung-uebersetzung/<sprache>-<gruppe>.json`, 33 Dateien). Kein Muttersprachler aus Fleisch und Blut — das bleibt
+die Grenze dieser Prüfung.
+
+| | Befunde | davon „fehler“ | „stil“ | übernommen | von Hand gefasst | abgelehnt | geänderte Felder | Länder |
+|---|---|---|---|---|---|---|---|---|
+| en | 83 | 21 | 62 | 75 | 7 | 1 | 211 | 168 |
+| fr | 180 | 66 | 114 | 166 | 12 | 2 | 187 | 117 |
+| es | 123 | 67 | 56 | 115 | 8 | 0 | 126 | 86 |
+
+- **Kein Befund betraf eine falsche Tatsache oder ein verbotenes Wort.** Sinnfehler waren selten: fr Bulgarien
+  („hochement de tête“ = Nicken statt Kopfschütteln), fr Jordanien („sur terre“ = auf der Erde statt an Land),
+  es Monaco („apenas dos“ statt gut zwei Kilometer), es Namibia („menos poblada“ statt dünner besiedelt), es Irland
+  („un par de cervezas“ statt ein Bier), en Luxemburg („at the office“ statt bei der Behörde), en VAE (Bezug
+  verdreht). Deutsche Reste: fr Antarktis („Überwinterer“), fr Kurdistan („kurmandschi“).
+- **Rund 80 Befunde waren nur Gross-/Kleinschreibung:** Sprachnamen stehen im Französischen und Spanischen klein
+  (wolof, lingala, kiswahili), im Spanischen auch Völkernamen (los tuareg, los yoruba). Danach in allen Gruppen
+  nachgezogen (Gambia, Belize es; Papiamento, Jèrriais fr). **Bleiben gross, weil Eigennamen in eigener
+  Schreibung:** Kwéyòl, Kreyòl, Patwa, Lëtzebuergesch, Munegascu, CHamoru, Llanito, Dhivehi.
+- **„Lachen“ ist in allen Sprachen „laugh / rire / risa“** — bei Afghanistan und Albanien stand „smile / sourire /
+  sonrisa“ (aus den alten Bestandstexten). „Besa“ steht überall gross.
+- **Abgelehnt mit Grund:** fr China („Tu as déjà mangé ?“ bleibt — ein zitierter Gruss, keine Anrede), fr Tokelau
+  und Samoa („aux Samoa“ ist richtiges Französisch), en Liechtenstein („twice removed from the sea“ bleibt).
+- **Eigener Fund über die Lektorate hinaus:** Im Englischen stand „bei euch“ **166-mal wörtlich als „with you“**
+  („nobody eats alone with you“, „nobody who grew up with you“) — das liest sich als „zusammen mit dir“. An
+  **161 Stellen ersetzt** (123 nach Regel: „where you come from, …“, beim zweiten Mal im Feld „among you, …“;
+  38 von Hand), 5 bleiben, weil dort wirklich „mit dir“ gemeint ist. Werkzeug: `en-bei-euch.py`.
+- Danach: jede der 33 Gruppendateien im Prüfskript **0 Fehler**; Enddateien: je 250 Länder, gleiche Reihenfolge,
+  sieben Felder, kein gerades Anführungszeichen, kein „ß“; Wortprüfung en 0 · es 0 · fr 1 („prix de la mariée“).
+- **Bau mit den korrigierten Texten:** ohne Schalter exit 0 und `/de/irgendwas`, `/irgendwas`, `/de/switzerland`,
+  `/de/albania`, `/de/shop-by-country`, `/de/produkt/albania-hoodie`, `/de/warenkorb`, `/api/shop/katalog` → 404,
+  `/de`, `/de/widerruf`, `/sitemap.xml` → 200; mit Schalter exit 0.
+- **Mit den korrigierten Texten lokal nachgemessen** (neuer Bau mit Schalter, Port 3111, 20:47): wieder
+  **1000 × Status 200, 0 Fehler**, 16 Kollektion, 984 Warteliste, Titel 43 bis 95, 255 über 60, Beschreibung
+  92 bis 158, eigener Satz de 247 · en 249 · fr 222 · es 242. `/albania` (en): „… The double eagle sits inside the
+  laugh. For everyone who never has to explain Besa.“
+
+**Heikle Gebiete selbst gelesen** (deutsch, alle sieben Felder): Westsahara, Nordkorea, Zypern, Taiwan, Palästina,
+Israel, Kurdistan, Kosovo, Serbien, Russland, Ukraine, China, Iran, Myanmar, Hongkong, Afghanistan, Syrien,
+Saudi-Arabien, Irak. **Keiner nimmt Stellung** zu Status, Grenzen, Krieg oder Religion; alle bleiben bei Alltag,
+Sprache, Essen, Bräuchen. Das ist mein Urteil, kein Ersatz für Labis eigenes Lesen bei den Ländern, die er kennt.
+
+Werkzeuge im Arbeitsordner: `lektorat.py zeige|nimm <sprache>` (Befunde ansehen und übernehmen),
+`lektorat-abgelehnt.json`, `lektorat-hand.json`, `voll.py` (Deutsch, alt, neu nebeneinander), `en-bei-euch.py`.
+Der Stand vor dem Lektorat liegt in `en.vor-lektorat/`, `fr.vor-lektorat/`, `es.vor-lektorat/`.
+
 ### Geänderte Dateien
+
+Nach dem Push, lokal: `content/laendertexte/{en,fr,es}.json` (ein Commit je Sprache), `docs/stand.md`.
 
 Neu: `content/laendertexte/{de,en,fr,es}.json`, `lib/shop/laendertexte.ts`, `lib/shop/seoTexte.ts`,
 `lib/shop/warteliste.ts`, `components/shop/WunschLand.tsx`.
@@ -92,6 +158,12 @@ Geändert: `app/[locale]/[kategorie]/page.tsx`, `app/[locale]/produkt/[slug]/pag
   haben; dann fehlen die 984 Wartelisten-Seiten in der Sitemap, bis er wieder antwortet (alle fünf Minuten neu).
 - **Beim Messen im Browser trägt das Sprach-Cookie weiter.** Nach einem Besuch auf `/es/…` zeigt die Adresse ohne
   Präfix Spanisch (Umleitung über das Cookie). Englisch misst man ohne Cookies.
+- **Von einer Schweizer IP leitet die Adresse ohne Präfix live auf `/de/…`** (307, Spracherkennung über den
+  Vercel-Länderkopf). Englisch live messen: Cookie `NEXT_LOCALE=en` mitgeben. Lokal gibt es den Länderkopf nicht.
+- **„bei euch“ nie als „with you“ ins Englische.** Es heisst dort „zusammen mit dir“. Richtig: „where you come
+  from“, „among you“, „in your country“, „for you“ — je nach Satz.
+- **Ein Lektorat übernimmt man nicht blind.** Von 386 Vorschlägen waren 30 schlechter als der Text oder hatten den
+  deutschen Satz anders verstanden (Sint Maarten: „alle gemeint“ sind die Leute, nicht die vier Sprachen).
 - **Das Prüfskript der Übersetzungen ist mit Absicht zu streng:** Es trifft im Spanischen auch „ganado“ (Vieh),
   weil es auf „gan…“ sucht. Umschreiben statt Ausnahme.
 - **Wer einen Ländertext ändert, ändert ihn in allen vier Dateien** und lässt danach
@@ -111,9 +183,11 @@ Geändert: `app/[locale]/[kategorie]/page.tsx`, `app/[locale]/produkt/[slug]/pag
 4. **Flaggen mit religiöser Schrift** (Saudi-Arabien, Irak, Iran) auf Kleidung — für manche Träger heikel.
    Markiert, nicht entschieden.
 5. **Heikle Gebiete:** Westsahara, Nordkorea, Zypern, Kosovo, Taiwan, Palästina — die Texte bleiben beim Alltag und
-   nehmen keine Stellung. Bitte selbst lesen.
+   nehmen keine Stellung (am 06.12.2026 nach dem Push alle selbst gelesen, dazu 13 weitere, siehe oben). Labi liest
+   die Länder, die er kennt.
 6. **Kennungen in den Adressen:** `bolivien`, `surinam`, `new-guinea` (statt bolivia, suriname, papua-new-guinea).
-   Vor dem Push leicht zu ändern, danach nur mit Weiterleitung.
+   **Seit 20:34 live und in der Sitemap** — ändern nur noch mit 301-Weiterleitung von der alten Adresse.
+9. **Push der Korrekturen aus dem Gegenlesen** (drei Commits, nur Texte in en, fr, es) — Labi fragen.
 7. **Im alten Shop** (nur Vorschlag, nichts geändert): Snippet 118 leitet pauschal mit 302 auf die Übersicht —
    besser gezielt mit 301 auf die passende Seite von onefam.ch; Snippet 70 nennt „Sweater“ statt der Suchwörter;
    Snippet 68 trägt den alten Albanien-Satz.
