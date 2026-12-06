@@ -44,13 +44,36 @@ Railway, Vercel).
 | zahls.ch (siebenberge gmbh) | Vertrag über das Werkzeug `zahls.ch/de/tools/auftragsverarbeitungsvertrag` erzeugen (ohne Anmeldung), **unterschreiben** — laut Ziffer 1.4 wird er erst mit beiden Unterschriften verbindlich | PDF erzeugt (13 Seiten, Kundin OneFam / Labinot Bajrami, Instanz `onefam`, Basel, 06.12.2026): `docs/privat/vertraege/AVV_zahls-ch_OneFam_2026-12-06.pdf`. **Labi muss unterschreiben.** Kosten keine; Unterstützung bei Auskunftsbegehren „gegen separate Vergütung“ (Ziffer 8.2) |
 | Supabase | nichts: Der DPA „supplements and forms part of the Supabase Terms of Service“, gilt ab Vertragsbeginn, schliesst Schweizer Recht und Standardvertragsklauseln ein (`supabase.com/legal/dpa`, gelesen 06.12.) | erledigt |
 | Vercel, Resend | nichts: Teil der Nutzungsbedingungen (gelesen 06.12.) | erledigt |
-| Infomaniak | im Manager erzeugen: `manager.infomaniak.com/v3/ng/group-settings/certificate-rgpd` → „Generieren“ (nur Eigentümer/Administrator) | braucht Labis Anmeldung |
+| Infomaniak | im Manager erzeugen: `manager.infomaniak.com/v3/ng/group-settings/certificate-rgpd` → „Generate the DPA“ (nur Eigentümer/Administrator) | **erledigt 06.12.2026**: 8 Seiten, zwischen Labinot Bajrami (Riehenstrasse 236, 4058 Basel) und Infomaniak Network SA; „made electronically and is valid without signature“, in Kraft seit 06.12.2026, Schweizer Recht, Gerichtsstand Genf. Abzug: `docs/privat/vertraege/DPA_Infomaniak_OneFam_2026-12-06.pdf` |
 | Druckstoff | erst nötig, wenn Druckstoff direkt an Kunden verschickt | offen |
 
 **Vertreter in der EU (Art. 27 DSGVO):** Darf eine natürliche Person sein (Art. 4 Nr. 17 DSGVO: „natürliche
 oder juristische Person“), muss in einem EU-Staat niedergelassen sein, in dem Kunden wohnen, und schriftlich
 bestellt werden. Name und Anschrift gehören in die Datenschutzerklärung (Art. 13 Abs. 1 lit. a). Labi fragt, ob
-seine Mutter es sein kann — ja, wenn sie in der EU wohnt. Offen: ihre Angaben und ihr Einverständnis.
+seine Mutter es sein kann — ja, wenn sie in der EU wohnt. **Labi am 06.12.2026: Sie wohnt in Deutschland.**
+Offen: ihr Name, ihre Anschrift, eine E-Mail-Adresse und ihr Einverständnis, dass beides öffentlich in der
+Datenschutzerklärung steht. Danach: schriftliche Bestellung aufsetzen (beide unterschreiben), in Ziffer 1 der
+Datenschutzerklärung eintragen (vier Sprachen), eine Kopie des Verarbeitungsverzeichnisses bei ihr hinterlegen
+(Art. 30 DSGVO).
+
+**Gepusht am 06.12.2026** (`5df7d85..dd265d6`; `4c9e82d` de, `32fa6f9` en, `77cb178` fr, `3da9109` es,
+`dd265d6` Stand; mit hinaus ging `b99886a`). Bau ohne Shop-Schalter vorher: 68/68 Seiten, `/de/irgendwas` 404.
+**Live nachgemessen, ausgeloggt** (neuer Bau nach rund 60 s): Datenschutz in de, en, fr, es je mit dem neuen
+Satz zu zahls.ch, je 0 × Shirt-King, Heldenwerbung, PodOS, je 17 Überschriften und 55 Listenpunkte (vorher 54),
+`lang` richtig. `/de/irgendwas` 404, Kasse 200, Übersicht 200, `/de/produkt/albania-hoodie` 200.
+
+**Labis Entscheid zu den Bestellungen (06.12.2026, wörtlich):** „ich mache nur noch über vorbestellungen also
+ich bestimme ab wie viel vorbestellungen ich den auftrag gebe. die kunden müssen trotzdem zahlen im vorfeld
+oder das macht ja am meisten sinn.“ **Noch nichts umgestellt.** Die Produktseiten versprechen weiter 3-7
+Werktage. Für die Umstellung fehlen von Labi: bis wann eine Vorbestellrunde läuft, bis wann spätestens
+geliefert wird (die EU verlangt einen Termin; Vorschlag vom 08.11.: „spätestens 6 Wochen nach Ende“), die
+Schwelle, was unter der Schwelle geschieht (08.11.: volle Erstattung), und für welche Produkte es gilt.
+Betroffen sind die Produkttexte (Shop-Snippets), die Verkaufsbedingungen des Shops und die Widerrufsbelehrung
+(drei Stellen, eine Quelle). Aus dem Abschnitt vom 08.11.2026 gilt weiter: Registrierung beim Finanzamt
+Konstanz **vor** dem Start, und Erstattungen über zahls.ch gehen nur mit Guthaben im zahls-Konto.
+
+**PodOS-Konto selbst:** Labi will es auch dort abmelden. Anmeldeseite `podos.io/login` ist geöffnet, Anmeldung
+steht aus. Vor dem Löschen zeigen, was dort hängt.
 
 **Nicht angefasst:** `lib/podos/client.ts` (liest nur Herstellkosten aus der PodOS-Schnittstelle, ohne
 Schlüssel wirkungslos; lokal ist keiner gesetzt), die inaktiven Snippets 82–84 und 93 (Bilder nach einem

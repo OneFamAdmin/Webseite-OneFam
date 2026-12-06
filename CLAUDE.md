@@ -411,8 +411,10 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   stand. → `docs/entwuerfe/anfrage-ausfuehrer-heldenwerbung.md`
 - **⚠️ Bestellungen ohne Hersteller** — seit PodOS am 06.12.2026 getrennt ist, nimmt die Kasse weiter
   Bestellungen an, aber niemand erhält sie von selbst. Die Produktseiten versprechen noch die Lieferzeit von
-  Shirt-King („3-7 Werktage“, „Wird erst für dich gedruckt“). Labi entscheidet: von Hand bei Druckstoff
-  bestellen und Texte anpassen, oder das Bestellen sperren, bis der neue Ablauf steht. → `docs/stand.md`
+  Shirt-King („3-7 Werktage“, „Wird erst für dich gedruckt“). **Labi am 06.12.2026: nur noch bezahlte
+  Vorbestellungen, er gibt den Auftrag ab einer Stückzahl, die er bestimmt.** Umgestellt ist noch nichts; es
+  fehlen Rundenende, Liefertermin, Schwelle, Regel unter der Schwelle und die betroffenen Produkte.
+  → `docs/stand.md`
 - **Datenschutzerklärung für Website und Shop** — am 06.12.2026 neu geschrieben (DSG und DSGVO, 17 Ziffern,
   vier Sprachen), auf Labis Wunsch **ohne Anwalt**; AGB Ziffer 1 und 7 und Impressum berichtigt, die Kasse
   verlinkt `onefam.ch/datenschutz`, die alte Datenschutzseite im Shop leitet dorthin (Snippet 118).
@@ -420,7 +422,8 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   Shop etwas ändert, das Daten betrifft (neuer Dienstleister, neues Cookie, anderer Versand), zieht Ziffer 5,
   6, 12 und 13 nach — in allen vier Sprachen. Die Fristen aus Ziffer 13 stehen auch im Shop (WooCommerce →
   Konten & Datenschutz: 30 Tage / 132 Monate). Offen bleibt, was kein Text löst: Vertreter in der EU (Art. 27
-  DSGVO), Unterschrift unter den Vertrag mit zahls.ch (`docs/privat/vertraege/`), Vertrag bei Infomaniak.
+  DSGVO; Labis Mutter in Deutschland, Angaben fehlen noch), Unterschrift unter den Vertrag mit zahls.ch
+  (`docs/privat/vertraege/`). Der Vertrag mit Infomaniak ist seit 06.12.2026 erzeugt und gilt ohne Unterschrift.
   → `docs/stand.md`
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
