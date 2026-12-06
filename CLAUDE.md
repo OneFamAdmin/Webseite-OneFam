@@ -448,6 +448,16 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   EWR das 14-tägige Widerrufsrecht** (Schweiz weiter ausgenommen); Widerrufsbelehrung, Formular und
   die Funktion „Vertrag widerrufen“ (`onefam.ch/widerruf`) sind live. Die Texte kommen aus einer
   Quelle und stehen an drei Stellen im Shop — vor jeder Änderung `docs/stand.md` lesen.
+  **Seit 06.12.2026 nennt die Belehrung zwei Rücksendeadressen:** Basel und die Adresse in Rheinfelden
+  (Baden) — aus der EU dorthin (kein Zoll), aus Liechtenstein nach Basel. Der Satz steht wortgleich in
+  Snippet 11, 42 und 117; die Datenschutzerklärung nennt die Adresse in Ziffer 6 und 12.
+- **Rohware seit 06.12.2026: Stanley/Stella über Druckstoff** — Hoodie Cruiser 2.0 (STSU177), Sweater
+  Changer 2.0 (STSU178), **Shirt Sparker 2.0 (STTU171, 215 g/m², nur XXS–3XL)** statt Creator 2.0.
+  Stoff, Passform, Masse und Verarbeitung stehen in Snippet 61, 62 und 68 und kommen aus den
+  Produktblättern des Herstellers (`~/Projekte/onefam-material/produkte/stanley-stella/`) — nie aus dem
+  Gedächtnis ändern. **Offen:** Der Shop führt beim Shirt noch 4XL, 5XL und Farben, die es beim Sparker
+  nicht gibt; die Ländertexte (Snippet 70) und Meta-Beschreibungen (Snippet 65) sagen noch „XXS bis 5XL“.
+  → `docs/stand.md`
 
 ---
 

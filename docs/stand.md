@@ -1,8 +1,133 @@
 # Stand — 06.12.2026
 
+## 📦 06.12.2026 (19 Uhr): Rücksendeadresse in Deutschland, Produktangaben nach Stanley/Stella
+
+**Labi am 06.12.2026 (Antwort auf die drei offenen Punkte unten):** „ich verpacke und verschicke selbst.
+rücksendeungen aus eu gehen an die deutsche adresse. die produktbeschreibeung musst du aus den original tielen
+nehmen von den herstellern also stynly stella … dort findest du die aktuellen prodkukte cruiser 2.0 und so weiter
+und dort gibt auch druckstoff an welche grössen sie haben von den modellen“.
+
+### Was jetzt gilt
+
+| | |
+|---|---|
+| Packen und Versand | Labi selbst — **kein neuer Empfänger von Kundendaten**, Datenschutz Ziffer 6 („versenden wir selbst“) stimmte schon |
+| Rücksendung aus der EU | **OneFam, c/o N. Bajrami, Werderstrasse 34, 79618 Rheinfelden (Baden), Deutschland** — kein Zoll |
+| Rücksendung aus Liechtenstein | weiter Basel (Schweizer Zollgebiet) |
+| Hoodie | Stanley/Stella **Cruiser 2.0, STSU177** — 350 g/m², Relaxed Medium Fit, XXS–5XL (unverändert das Modell) |
+| Sweater | Stanley/Stella **Changer 2.0, STSU178** — 350 g/m², Relaxed Medium Fit, XXS–5XL (unverändert das Modell) |
+| Shirt | **neu Sparker 2.0, STTU171** statt Creator 2.0 (STTU169): **215** statt 180 g/m², Relaxed Fit, kardiert statt gekämmt, **nur XXS–3XL** |
+
+„Die deutsche Adresse“ ist **meine Lesart**: Es gibt im Projekt genau eine (`EU_VERTRETUNG` in `lib/schema.ts`).
+Die Belehrung nennt **beide** Adressen, wie es das
+amtliche Muster vorsieht („an uns oder an …“); der praktische Hinweis darunter sagt, welche man nimmt.
+
+**Quellen der Produktangaben:** Produktblätter des Herstellers in
+`~/Projekte/onefam-material/produkte/stanley-stella/` (`STSU177_`, `STSU178_`, `STTU171_Produktblatt.pdf`; das Blatt
+zum Cruiser am 06.12.2026 von der Seite des Herstellers geholt). Modelle laut Angebot Druckstoff AG20202888 vom
+27.11.2026. GOTS, OEKO-TEX und Fair Wear stehen auf allen drei Blättern; Herkunft Bangladesch (Weben, Färben, Nähen).
+
+| | Sparker 2.0 (Shirt) | Changer 2.0 (Sweater) und Cruiser 2.0 (Hoodie) |
+|---|---|---|
+| Grössen | XXS XS S M L XL 2XL 3XL | XXS XS S M L XL 2XL 3XL 4XL 5XL |
+| Halbe Brustweite | 47,5 · 49,5 · 51,5 · 55,5 · 58,5 · 61,5 · 65,5 · 69,5 | 51 · 53 · 55 · 59 · 62 · 65 · 69 · 73 · 78 · 83 |
+| Rückenlänge | 64 · 67 · 71 · 75 · 77 · 79 · 81 · 83 | 64 · 67 · 71 · 74 · 76 · 78 · 80 · 82 · 84 · 85 |
+| Ärmellänge | 20 · 21 · 22,5 · 24 · 24,5 · 25 · 25,5 · 26 | 58,5 · 60,5 · 64,5 · 66,5 · 68,5 · 69 · 69,5 · 69,5 · 69,5 · 69,5 |
+| Stoff | 100 % Bio-Baumwolle, ringgesponnen, kardiert, locker gestrickter Single Jersey, 215 g/m² | 100 % Bio-Baumwolle, ringgesponnen, gekämmt, innen angeraut, 350 g/m² |
+
+Der Satz „Bei melierten Farben: 80/20 …“ ist gestrichen: Laut Blatt weicht nur **Heather Haze** ab (80/20, GRS statt
+GOTS), und diese Farbe führt kein Produkt im Shop.
+
+### ⚠️ Widerspruch, den nur Labi oder Druckstoff auflösen kann
+
+- **Druckstoff** (27.11.2026): „Bei der Farbe schwarz sind alle Artikel von XXS bis 5XL verfügbar“.
+  **Der Hersteller** führt den Sparker 2.0 nur **XXS–3XL** (Produktblatt und Produktseite; für 4XL und 5XL gibt es
+  keine Masse). Ich habe beim Shirt den Hersteller genommen: Text „XXS bis 3XL“, Grössentabelle mit acht Spalten.
+- **Der Shop führt beim Shirt weiter 4XL und 5XL** (alle sechs Shirt-Produkte, zehn Grössen) — an den Varianten ist
+  nichts geändert. Text und Auswahl widersprechen sich also, bis das entschieden ist. Bestellbar ist bis 04.01.2027 nichts.
+- **Farben:** 7 der 15 Shirt-Farben im Shop gibt es beim Sparker 2.0 nicht (Aqua Blue, Cool Heather Grey, Cotton
+  Pink, Mid Heather Grey, Mindful Blue, Red, Spectra Yellow); beim Albanien-Shirt 3 von 9 (**Red, Cotton Pink, Cool
+  Heather Grey**). Alle Hoodie- (19) und Sweater-Farben (18) des Shops gibt es beim Cruiser 2.0 und Changer 2.0.
+  Druckstoff hat bisher nur Schwarz angeboten.
+- **Noch nicht nachgezogen, weil es an dieser Entscheidung hängt:** Snippet 70 (Ländertexte, „unisex von XXS bis
+  5XL“, 56 Stellen) und Snippet 65 (Meta-Beschreibungen, „Grössen XXS bis 5XL“, 4 Stellen).
+- **„GOTS-zertifiziert“** steht in den Produkttexten für die Rohware. Zertifiziert ist das Rohteil des Herstellers;
+  ob Druckstoff selbst zertifiziert ist, ist nicht geklärt. Wortlaut unverändert gelassen — Labi entscheidet.
+
+### Im Shop eingespielt (wp-admin, mit Labis Anmeldung) — Prüfsummen SHA-256, erste 12 Zeichen
+
+Paket aus `docs/privat/shop-snippets/paket_ruecksendung_produkt_bauen-06122026.py` (liest die Exporte, prüft alle
+Ersetzungen auf genau einen Treffer, schreibt `einspielen-ruecksendung-produkt-06122026.json` und
+`soll-nach-ruecksendung-produkt-06122026.json`). Das Paket kam über ein Datei-Feld in die Seite (371 KB), der Browser
+hat nur angewendet und Prüfsummen verglichen. Vor jedem Schreiben stimmte der Ausgangsstand, danach `code_error` leer,
+alle sechs aktiv, Geltungsbereich und Priorität unverändert.
+
+| Snippet | was | vorher → nachher (Zeichen) |
+|---|---|---|
+| **11** Router (englische Quelle) | Rückgaberichtlinie: zwei Absätze (Rücksendeadressen, praktischer Hinweis) | `8ddcec17ca92` → `674650269381` (2 561 647 → 2 561 846 Codepunkte, 2 562 346 UTF-16) |
+| **42** Wörterbuch `recht` | dieselben zwei Absätze in de, fr, es | `c250c9783352` → `2f431446b51f` (238 105 → 239 075) |
+| **117** Widerrufsbelehrung in der Bestellmail | dieselben zwei Absätze; Quelle `docs/shop-snippets/onefam-widerruf-mail.php` | `32ba79a70751` → `fbc2eb1116bd` (9 795 → 10 468) |
+| **61** Grössentabellen | Shirt: Sparker 2.0, acht Grössen; Kopfzeile richtet sich nach der Zahl der Werte | `f306e53ed49a` → `8d5f72a5edf0` (8 630 → 8 996) |
+| **62** Produktdetails | Stoff, Passform (eigene Zeile fürs Shirt), Verarbeitung nach den Blättern, STTU171 | `605ebb73b963` → `342b9da7c0bc` (9 476 → 10 341) |
+| **68** Produkttext „Wie es sich trägt“ | 12 Ersetzungen (3 Teile × 4 Sprachen) | `3ad529265cbe` → `28c0d30dafe8` (71 175 → 71 969) |
+
+Snippet 11 antwortete beim Schreiben wie immer mit leerem Rumpf (Status 200, 0 Zeichen, 8,0 s); nach dem Neuladen
+stimmten Länge und Prüfsumme. Snippet 69 (Klappe „Versand und Rückgabe“) nennt keine Rücksendeadresse — unverändert.
+
+### Gemessen
+
+- **Rückgaberichtlinie, ausgeloggt, vier Sprachen** (`/refund-policy/`, `/de/…`, `/fr/…`, `/es/…`): je 200
+  (289 284 · 289 446 · 289 557 · 289 470 Bytes); beide neuen Absätze je 1× im Seitenrumpf, die alten 0×; das
+  Wörterbuch der Seite enthält beide neuen Schlüssel. Im Browser gelesen: de, fr, es übersetzt, kein englischer Rest.
+- **Kaufbedingungen und Versandrichtlinie** (en) nach „Basel“, „customs declaration“, „return“ durchsucht: keine
+  weitere Stelle zu Rücksendungen.
+- **Bestellmail-Vorschau** (`/wp-json/onefam/v1/widerruf-mailvorschau?lang=…`, eingeloggt): 200 in de, en, fr, es;
+  21 Absätze; neue Adresse und neuer Hinweis je vorhanden, alter Hinweis weg, kein englischer Rest
+  (3 784 · 3 498 · 4 064 · 3 991 Zeichen).
+- **Produktseite direkt** (eingeloggt, `?of_alt=1`): Shirt mit acht Grössen XXS–3XL, „215 g/m²“, „STTU171“.
+- **Katalog** (19:05 Ortszeit, nach Ablauf des Zwischenspeichers von 10 Minuten, mit Cookie `ofl=<sprache>`):
+  18 Produkte × 4 Sprachen = **72 von 72** mit neuem Text, ohne „180 g“, „STTU169“, „moderne mittlere Passform“,
+  „melierten Farben“, „45,5“; Grössentabelle beim Shirt 8 Spalten, bei Sweater und Hoodie 10. Die ersten Durchgänge
+  zeigten 0 von 72: Der Katalog war um 18:55:37 gebaut worden (Vorher-Messung), also vor dem Einspielen. Geleert
+  wird er nur beim Speichern eines Produkts — sonst hilft nur warten.
+- **Vergleich** (`tools/shop-vergleich-messen.py`, 119 Adressen, vorher gegen nachher): **alle 119 mit gleichem
+  Status**; 27 gleich, 92 anders — 72 Produkte (Shirt −131 bis −189 Bytes, Sweater −23 bis +82, Hoodie +32 bis +116),
+  16 Rechtsseiten (je +992 Bytes durch das gemeinsame Wörterbuch, Rückgaberichtlinie +1 193), 4 Seiten von onefam.ch
+  (gleiche Länge, ändern sich bei jedem Abruf).
+- **onefam.ch live, ausgeloggt** (19:07): **72 von 72** Produktseiten mit neuem Text und ohne alte Angaben. Erster
+  Durchgang 1 von 72, zweiter 54 von 72 (jede Seite wird alle 300 s neu gerechnet, der erste Abruf stösst das an).
+  **Falle:** `/produkt/<slug>` ohne Sprachpräfix liefert von hier aus ohne Cookie Deutsch (Spracherkennung) — für
+  Englisch mit Cookie `NEXT_LOCALE=en` messen, sonst misst man die deutsche Seite zweimal.
+- **Nicht aus den Blättern, unverändert gelassen:** „Maschinenwäsche bei 30 °C“ und „Nicht in den Trockner“ in der
+  Pflegezeile (die Blätter nennen nur: ähnliche Farben zusammen, nicht über den Druck bügeln, auf links).
+
+### onefam.ch (lokal, **nicht gepusht**)
+
+| Datei | was |
+|---|---|
+| `messages/legal/{de,en,fr,es}.json` | Datenschutz Ziffer 6: neuer Punkt „Rücksendungen“ (Rücksendeadresse in Deutschland = Anschrift der Vertreterin; wer das Paket annimmt, sieht Namen und Anschrift des Absenders). Ziffer 12: Deutschland auch für Rücksendungen aus der EU |
+| `docs/shop-snippets/onefam-widerruf-mail.php` | Quelle von Snippet 117 nachgezogen |
+| `lib/shop/kasse.ts` | Kommentar zum Widerruf fortgeschrieben (zwei Adressen) |
+| `CLAUDE.md` | Rücksendeadressen; Rohware und offene Shirt-Frage |
+
+Lokal: `tsc` 0, Lint ohne Fehler, Bau sauber; gebaute Seite `/de/datenschutz`, `/datenschutz`, `/fr/…`, `/es/…` je 200
+mit dem neuen Punkt, `/de/irgendwas` 404. Nur lokal: Verarbeitungsverzeichnis Nr. 4 ergänzt und als PDF neu erzeugt
+(`docs/privat/vertraege/`) — **das Exemplar bei der Vertreterin ist damit alt.**
+
+### Offen bei Labi
+
+1. **Shirt:** Sparker 2.0 gibt es laut Hersteller nur bis 3XL und nicht in Red, Cotton Pink, Cool Heather Grey.
+   Druckstoff fragen (4XL/5XL beim STTU171? welche Farben?) — danach entweder die Varianten sperren oder ein anderes
+   Shirt-Modell. Erst dann Snippet 70 und 65 nachziehen.
+2. Push der Datenschutz-Ergänzung (vier Sprachen).
+3. Verarbeitungsverzeichnis neu ausdrucken und der Vertreterin geben.
+
 ## 🧾 06.12.2026 (spät): Vorbestellung in Gruppen — im Shop eingespielt, Versand neu, AGB neu
 
 **Dieser Abschnitt gilt. Der nächste (erste Fassung, „50 Vorbestellungen“) ist überholt und nur noch Herkunft.**
+
+**Nachtrag um 19 Uhr:** Rücksendeadresse und Produktangaben stehen im Abschnitt darüber; die Punkte 2 bis 4
+unter „Offen bei Labi“ sind damit erledigt.
 
 **Labi am 06.12.2026 (Antwort auf sieben Punkte):** Push ja · Start der ersten Runde **04.01.2027** · „aus
 deutschland wird an die eu länder geschickt. innerhalb schweiz nur von der schweiz aus“, Versandkosten nach
@@ -134,12 +259,11 @@ Beides gehört in Labis Testkauf am ersten Tag.
 ### Offen bei Labi
 
 1. **Vor dem 04.01.2027:** Registrierung Konstanz, Muster von Druckstoff, Rohware in zehn Farben klären. Sonst `start` leeren.
-2. **Wer packt und verschickt in Deutschland?** Macht das nicht Labi selbst, ist die Person ein neuer Empfänger von
-   Kundendaten → Datenschutzerklärung Ziffer 6 und Verarbeitungsverzeichnis nachführen.
-3. **Rücksendungen aus der EU gehen weiter nach Basel** und brauchen eine Zollinhaltserklärung (steht so in der
-   Rückgaberichtlinie). Eine Rücksendeadresse in Deutschland würde das ersparen.
-4. **Produktbeschreibungen** (Stoffgewicht, GOTS, Fair Wear, XXS–5XL) stammen von der Ware von Shirt-King — stimmen
-   sie für die Rohware von Druckstoff?
+2. ~~Wer packt und verschickt in Deutschland?~~ — Labi selbst (06.12.2026). Kein neuer Empfänger.
+3. ~~Rücksendungen aus der EU gehen weiter nach Basel~~ — seit 06.12.2026 an die Adresse in Rheinfelden (Baden),
+   siehe oberster Abschnitt.
+4. ~~Produktbeschreibungen~~ — am 06.12.2026 nach den Produktblättern von Stanley/Stella neu; **offen bleibt das
+   Shirt** (Sparker 2.0 nur bis 3XL, drei Albanien-Farben fehlen), siehe oberster Abschnitt.
 5. Guthaben im zahls-Konto für Erstattungen; Ware für die Schweiz muss verzollt ins Land (Ausführer/Zollanmelder).
 
 ## 🧾 06.12.2026 (abends): Vorbestellung — erste Fassung mit 50 Vorbestellungen (ÜBERHOLT, siehe oben)
