@@ -1,5 +1,35 @@
 # Stand — 06.12.2026
 
+## 🧾 06.12.2026 (abends): Vorbestellung — Labis Entscheide, Umsetzung in Arbeit
+
+**Labi am 06.12.2026 (gesprochen, sinngemäss):** kein Enddatum, der Auftrag geht an den Hersteller, sobald
+**50 Bestellungen** zusammen sind; Lieferung „6 Wochen“ hält er für realistisch, weil Druckstoff rund 4 Wochen
+braucht, ist aber unsicher; zuerst nur **Albanien**; „Das ist alles auf Vorbestellung eigentlich“.
+**iPhone im Swisscom-Netz zeigt auf onefam.ch CHF** — der Punkt vom 05.12. ist damit erledigt.
+
+**Rückfrage, weil EU-Recht bei Vorkasse einen Termin verlangt, bis zu dem geliefert wird — Labis Antworten:**
+
+| Frage | Entscheid |
+|---|---|
+| Wie lange läuft eine Runde höchstens? | **8 Wochen.** Ab 50 geht der Auftrag sofort raus; sind es am Ende weniger, volle Erstattung |
+| Lieferfrist ab Auftrag an Druckstoff | **spätestens 8 Wochen** (nicht 6) |
+| Die anderen 15 kaufbaren Produkte (Afghanistan, Andorra, Argentinien, Logo Black, OneFam Logo) | **Kauf sperren**, stattdessen Warteliste; später Land für Land freischalten |
+| Farben bei Albanien | **alle Farben wie heute** (nicht nur Black wie im November) |
+
+**Grundlage Druckstoff** (Antwort vom 27.11.2026, `onefam-material/kalkulation/anfrage-timeless-druckstoff-26112026/`):
+kein Einzelversand an Kunden, Sammellieferung an eine Adresse; Mindestmenge **25 je Motiv** (Siebdruck ohne
+Ausnahme; Shirt und Sweater zählen zusammen, Grössen gemischt); Produktion „aktuell 4 Wochen“, abhängig von der
+Auslastung; Vorkasse bei den ersten drei Aufträgen. **Mit Druckstoff noch zu klären:** Rohware in bis zu zehn
+Farben und XXS–5XL bei kleinen Stückzahlen.
+
+**Kaufbar am 06.12.2026 (Store API, 18):** Albanien 2681 Hoodie / 2722 Sweater / 3168 Shirt; Afghanistan 2566 /
+2668 / 3786; Andorra 3968 / 3888 / 3108; Argentinien 1787 / 1963 / 2985; Logo Black 758 / 849 / 928; OneFam Logo
+263 / 568 / 665.
+
+**Vor dem Start weiter offen (Labi):** Registrierung Konstanz (Steuer entsteht mit dem Zahlungseingang),
+Muster von Druckstoff (angekündigt bis etwa 18.12.), Guthaben im zahls-Konto für Erstattungen (Auszahlung
+monatlich am 31., Aufladen mindestens 200 über ein Support-Ticket — Abschnitt vom 08.11.2026).
+
 ## ✂️ 06.12.2026: PodOS (Shirt-King) vom Shop getrennt, Vertrag mit zahls.ch vorbereitet
 
 **Auftrag (Labi, 06.12.2026):** „ja podos trennen komplett und ich brauche das eigentlich garnicht mehr dann.“
