@@ -138,11 +138,14 @@
     "abschnitte": [
       {
         "nr": "1",
-        "titel": "Verantwortlicher",
+        "titel": "Verantwortlicher und Vertreterin in der EU",
         "bloecke": [
           { "art": "absatz", "text": "Verantwortlich für die Bearbeitung von Personendaten auf dieser Website und in unserem Online-Shop ist:" },
           { "art": "kontakt" },
-          { "art": "absatz", "text": "Dorthin richtest du auch alle Fragen zum Datenschutz und alle Anträge nach Ziffer 15." }
+          { "art": "absatz", "text": "Dorthin richtest du auch alle Fragen zum Datenschutz und alle Anträge nach Ziffer 15." },
+          { "art": "absatz", "text": "<b>Vertreterin in der Europäischen Union.</b> Weil wir unseren Sitz in der Schweiz haben und auch in die EU liefern, haben wir nach Art. 27 DSGVO eine Vertreterin in der EU benannt:" },
+          { "art": "vertreter" },
+          { "art": "absatz", "text": "Wohnst du in der EU oder im EWR, kannst du dich mit allen Fragen zum Datenschutz auch an sie wenden. Dasselbe gilt für die Aufsichtsbehörden." }
         ]
       },
       {
