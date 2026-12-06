@@ -229,6 +229,7 @@
             "punkte": [
               "<b>Zahlung:</b> Zum Bezahlen leiten wir dich auf die Zahlseite von zahls.ch weiter, einen Dienst der siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Schweiz. Dorthin übermitteln wir deinen Namen, die Rechnungsadresse, die E-Mail-Adresse und die Telefonnummer (falls angegeben), die Bestellnummer, die bestellten Artikel und den Betrag. Deine Zahlungsdaten gibst du dort ein; wir sehen und speichern sie nicht. Je nach Zahlungsmittel sind weitere Stellen beteiligt, etwa TWINT, deine Bank oder dein Kartenherausgeber.",
               "<b>Herstellung und Versand:</b> Hergestellt wird unsere Ware bei der Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburg, Deutschland. Verschickt Druckstoff deine Bestellung direkt an dich, erhält sie dafür deinen Namen, die Lieferadresse und die bestellten Artikel; versenden wir selbst, erhält sie keine Angaben zu deiner Person. Das Versandunternehmen (zum Beispiel DHL) erhält deinen Namen und die Lieferadresse, damit es das Paket zustellen kann.",
+              "<b>Rücksendungen:</b> Schickst du Ware aus einem Land der EU zurück, geht das Paket an unsere Rücksendeadresse in Deutschland – das ist die Anschrift unserer Vertreterin (Ziffer 1). Wer das Paket dort für uns entgegennimmt, sieht, was auf dem Paket steht: deinen Namen und deine Anschrift als Absender. Rücksendungen aus Liechtenstein gehen an unsere Adresse in Basel.",
               "<b>E-Mails zur Bestellung:</b> Bestellbestätigung und Versandmeldung verschickt das Shop-System über den Mailserver von Infomaniak in der Schweiz. Eine Kopie jeder versandten E-Mail bleibt 14 Tage im Shop-System gespeichert, damit wir Zustellprobleme klären können."
             ]
           },
@@ -294,7 +295,7 @@
           {
             "art": "liste",
             "punkte": [
-              "<b>Deutschland:</b> Herstellung und Versand deiner Bestellung (Ziffer 6).",
+              "<b>Deutschland:</b> Herstellung und Versand deiner Bestellung und Rücksendungen aus der EU (Ziffer 6).",
               "<b>Zahlung</b> (Ziffer 6): zahls.ch bearbeitet deine Daten in der Schweiz und in der EU; einzelne ihrer Dienstleister haben Server in den USA und in weiteren Ländern. zahls.ch sichert solche Übermittlungen vertraglich ab, mit den Standardvertragsklauseln der EU-Kommission oder gleichwertigen Garantien.",
               "<b>USA:</b> Hosting dieser Website durch Vercel Inc. (Ziffer 4), dessen Servernetz Anfragen auch über Standorte in anderen Ländern ausliefert, und Versand der E-Mails von onefam.ch durch Resend (Ziffer 8).",
               "<b>Messenger und Social Media</b> (Ziffer 10): je nach Anbieter USA und weitere Länder – nur wenn du diese Dienste nutzt."
