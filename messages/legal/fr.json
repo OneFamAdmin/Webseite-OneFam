@@ -20,7 +20,7 @@
         "bloecke": [
           { "art": "absatz", "text": "Le prestataire est :" },
           { "art": "kontakt" },
-          { "art": "absatz", "text": "Ces conditions s'appliquent à l'utilisation de ce site (liste d'attente, compte membre, contenus de la communauté). Les commandes passées dans notre boutique en ligne (shop.onefam.ch) sont régies exclusivement par les conditions générales distinctes qui y sont publiées." }
+          { "art": "absatz", "text": "Ces conditions s'appliquent à l'utilisation de ce site (liste d'attente, compte membre, contenus de la communauté). Les commandes passées dans notre boutique en ligne sont régies exclusivement par les conditions de vente distinctes de la boutique, dont le lien figure à la caisse." }
         ]
       },
       {
@@ -74,7 +74,7 @@
         "nr": "7",
         "titel": "Achats dans la boutique",
         "bloecke": [
-          { "art": "absatz", "text": "Les commandes se concluent exclusivement via shop.onefam.ch ; ce sont les conditions générales qui y figurent qui s'appliquent, y compris les règles sur les prix, la livraison, la rétractation et la garantie. Un achat ne confère aucun avantage au-delà des fonctions supplémentaires mentionnées au point 5." }
+          { "art": "absatz", "text": "Les commandes se concluent via notre boutique en ligne sur onefam.ch ; elles sont traitées par notre système de boutique sur shop.onefam.ch. Ce sont les conditions de vente de la boutique qui s'appliquent, y compris les règles sur les prix, la livraison, la rétractation et la garantie. Un achat ne confère aucun avantage au-delà des fonctions supplémentaires mentionnées au point 5." }
         ]
       },
       {
@@ -130,32 +130,33 @@
   },
   "datenschutz": {
     "meta_titel": "Politique de confidentialité — OneFam",
-    "meta_beschreibung": "Comment OneFam traite tes données – politique de confidentialité selon la loi fédérale suisse sur la protection des données (LPD).",
+    "meta_beschreibung": "Comment OneFam traite tes données – déclaration de protection des données pour le site et la boutique en ligne, selon la LPD suisse et le RGPD.",
     "eyebrow": "Mentions légales",
     "titel": "Politique de confidentialité",
-    "stand": "Octobre 2026",
-    "einleitung": "La protection de tes données nous tient à cœur. Cette déclaration t'informe des données personnelles que nous traitons lorsque tu visites ce site et des droits dont tu disposes. Elle suit la loi fédérale suisse révisée sur la protection des données (LPD).",
+    "stand": "Décembre 2026",
+    "einleitung": "La protection de tes données nous tient à cœur. Cette déclaration t'informe des données personnelles que nous traitons lorsque tu visites ce site et lorsque tu commandes dans notre boutique en ligne, ainsi que des droits dont tu disposes. Elle suit la loi fédérale suisse révisée sur la protection des données (LPD) et, lorsqu'il s'applique, le règlement général sur la protection des données de l'UE (RGPD).",
     "abschnitte": [
       {
         "nr": "1",
         "titel": "Responsable du traitement",
         "bloecke": [
-          { "art": "absatz", "text": "Le responsable du traitement des données personnelles sur ce site est :" },
-          { "art": "kontakt" }
+          { "art": "absatz", "text": "Le responsable du traitement des données personnelles sur ce site et dans notre boutique en ligne est :" },
+          { "art": "kontakt" },
+          { "art": "absatz", "text": "C'est aussi là que tu peux adresser toute question sur la protection des données et toute demande au sens du point 15." }
         ]
       },
       {
         "nr": "2",
         "titel": "Champ d'application",
         "bloecke": [
-          { "art": "absatz", "text": "Cette déclaration s'applique à ce site (onefam.ch). Notre boutique en ligne sur shop.onefam.ch fonctionne sur une plateforme distincte et dispose de sa propre politique de confidentialité. Les commandes, comptes clients et paiements dans la boutique sont régis exclusivement par les dispositions qui y figurent." }
+          { "art": "absatz", "text": "Cette déclaration s'applique à ce site (onefam.ch) – y compris à la boutique en ligne que tu vois ici : pages produits, panier, caisse et la fonction « Renoncer au contrat ». Les commandes sont gérées en arrière-plan par notre système de boutique sur shop.onefam.ch ; cette déclaration s'y applique également. Ce qu'il advient de tes données dans la boutique est décrit au point 6." }
         ]
       },
       {
         "nr": "3",
         "titel": "Principes",
         "bloecke": [
-          { "art": "absatz", "text": "Les données personnelles sont toutes les informations se rapportant à une personne identifiée ou identifiable. Nous traitons les données selon les principes de la bonne foi, de la proportionnalité et de la finalité – et uniquement dans la mesure nécessaire à l'exploitation de ce site." }
+          { "art": "absatz", "text": "Les données personnelles sont toutes les informations se rapportant à une personne identifiée ou identifiable. Nous traitons les données selon les principes de la bonne foi, de la proportionnalité et de la finalité – et uniquement dans la mesure nécessaire à l'exploitation de ce site et de notre boutique." }
         ]
       },
       {
@@ -174,7 +175,8 @@
             ]
           },
           { "art": "absatz", "text": "Ces données servent exclusivement au fonctionnement technique, à la sécurité et à la stabilité du site et ne sont pas regroupées avec d'autres sources de données." },
-          { "art": "absatz", "text": "L'hébergeur est Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Le traitement a lieu en partie sur des serveurs situés hors de Suisse (voir point 10)." }
+          { "art": "absatz", "text": "À partir de l'adresse IP, l'hébergeur détermine en outre le pays d'où provient la requête. Nous utilisons ce pays pour régler la langue du site, la devise et le pays de livraison présélectionné (points 5 et 6). Nous ne déterminons pas de localisation plus précise." },
+          { "art": "absatz", "text": "L'hébergeur est Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Le traitement a lieu en partie sur des serveurs situés hors de Suisse (voir point 12)." }
         ]
       },
       {
@@ -182,63 +184,150 @@
         "titel": "Cookies et suivi",
         "bloecke": [
           { "art": "absatz", "text": "Ce site n'utilise <b>aucun outil d'analyse, de suivi ou de publicité</b> (p. ex. Google Analytics, pixel Meta ou similaire). Aucun profil d'utilisation n'est créé et aucune donnée n'est transmise à des tiers à des fins publicitaires." },
-          { "art": "absatz", "text": "Nous utilisons uniquement des <b>cookies techniquement nécessaires</b> : lorsque tu te connectes, ton navigateur enregistre un cookie de session afin que tu restes connecté. Sans ce cookie, la connexion ne fonctionne pas. Si tu ne te connectes pas, aucun cookie n'est déposé. Si nous devions utiliser d'autres cookies à l'avenir, cette déclaration sera adaptée et – si nécessaire – ton consentement recueilli." }
+          { "art": "absatz", "text": "Nous utilisons uniquement des <b>cookies techniquement nécessaires</b> et des entrées dans le stockage local de ton navigateur. Ils ne servent ni à analyser ton comportement ni à la publicité. Sur onefam.ch, ce sont :" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>NEXT_LOCALE</b> – la langue dans laquelle tu vois le site. Si tu choisis toi-même la langue, ton choix est conservé un an ; sinon, le cookie ne vaut que pour la session en cours.",
+              "<b>of_ip</b> et <b>of_geo</b> – indiquent si ton appareil est rattaché à la Suisse ou au Liechtenstein (valeur « ch ») ou non (valeur « x »). Il en découle si tu vois les prix en CHF ou en EUR – de la même façon sur la page produit, dans le panier et à la caisse. Durée : un an.",
+              "<b>of_warenkorb</b> – une clé qui permet au système de boutique de retrouver ton panier. Déposé dès que tu ouvres le panier ou que tu y ajoutes un article. Durée : 48 heures.",
+              "<b>of_bestellt</b> – retient pendant deux heures au plus que tu viens de passer commande, afin que le panier soit vidé après le paiement.",
+              "<b>Cookies de session de la connexion</b> – uniquement si tu te connectes à l'espace membre. Sans eux, la connexion ne fonctionne pas.",
+              "<b>of_korb_anzahl</b> (stockage local, pas un cookie) – le nombre d'articles dans ton panier, pour l'affichage dans l'en-tête."
+            ]
+          },
+          { "art": "absatz", "text": "Si tu ouvres une page sur shop.onefam.ch – par exemple les conditions de vente ou le lien de confirmation de la liste d'attente par pays –, le système de boutique y dépose trois cookies qui lui sont propres, eux aussi techniquement nécessaires : <b>ofl</b> (langue, six mois), <b>of_geo</b> (CHF ou EUR, un an) et <b>wmc_current_currency</b> (devise, 30 jours)." },
+          { "art": "absatz", "text": "Sur la page de paiement de notre prestataire de paiement (point 6) s'appliquent ses propres cookies et règles de confidentialité. Si nous devions utiliser à l'avenir des cookies qui ne sont pas techniquement nécessaires, nous adapterons cette déclaration et recueillerons ton consentement au préalable." }
         ]
       },
       {
         "nr": "6",
-        "titel": "Liste d'attente (newsletter)",
+        "titel": "Boutique en ligne : panier, commande et paiement",
         "bloecke": [
-          { "art": "absatz", "text": "Si tu t'inscris sur notre liste d'attente, nous traitons ton adresse e-mail, un nom si tu choisis d'en indiquer un, ainsi que la date de l'inscription. La finalité est uniquement de t'informer au sujet de OneFam. La base est ton consentement." },
-          { "art": "absatz", "text": "Après ton inscription, nous t’envoyons un e-mail avec un lien de confirmation. Ce n’est qu’après avoir cliqué dessus que tu figures sur la liste (double confirmation) – ainsi, personne ne peut inscrire l’adresse de quelqu’un d’autre. Pour cela, nous enregistrons en plus la langue de la page ainsi que les dates d’envoi et de confirmation. Le lien est valable 30 jours ; passé ce délai, nous supprimons les inscriptions non confirmées. Les inscriptions confirmées sont conservées jusqu’à ta désinscription." },
-          { "art": "absatz", "text": "Tu peux te désinscrire à tout moment – via le lien de désinscription dans chaque e-mail ou simplement à info@onefam.ch. Nous supprimons ensuite ton inscription. Nous ne transmettons pas ces données à des tiers et ne les utilisons pas pour la publicité d'autres entreprises." }
+          { "art": "absatz", "text": "Tu vois la boutique sur onefam.ch. Le panier et les commandes sont gérés en arrière-plan par notre système de boutique (WooCommerce) sur shop.onefam.ch. Il fonctionne sur des serveurs d'Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Les Acacias (Genève), en Suisse. Ton navigateur charge une partie des images de produits directement depuis ce système – comme pour toute requête sur Internet, ton adresse IP est alors transmise." },
+          { "art": "absatz", "text": "<b>Devise et pays de livraison.</b> Pour t'afficher les prix dans la bonne devise, nous évaluons trois indications : le fuseau horaire de ton appareil, le pays de ton adresse IP et la langue de ton navigateur. Si l'une d'elles renvoie à la Suisse ou au Liechtenstein, tu vois des CHF, sinon des EUR. Le pays et la langue du navigateur déterminent aussi le pays de livraison présélectionné dans le panier ; tu peux le modifier à tout moment. Seul le résultat est enregistré (point 5)." },
+          { "art": "absatz", "text": "<b>Panier.</b> Lorsque tu ajoutes un article au panier, le système de boutique en enregistre le contenu. Pour cela, nous transmettons au système de boutique, à chaque requête du panier, ton adresse IP, la langue de ton navigateur et la devise. Si tu ne commandes pas, le panier expire après 48 heures et est supprimé." },
+          { "art": "absatz", "text": "<b>Commande.</b> Pour une commande, nous traitons :" },
+          {
+            "art": "liste",
+            "punkte": [
+              "prénom et nom",
+              "adresse de livraison et de facturation",
+              "adresse e-mail et – facultatif – numéro de téléphone",
+              "les articles commandés, le montant, la devise et la date de la commande",
+              "le moyen de paiement choisi (p. ex. TWINT ou la marque de la carte) et le numéro de la transaction – mais aucun numéro de carte ou de compte",
+              "l'adresse IP depuis laquelle la commande a été envoyée"
+            ]
+          },
+          { "art": "absatz", "text": "Nous avons besoin de ces indications pour conclure et exécuter le contrat avec toi : fabrication, expédition, facture, questions et annulation. Un compte client n'est pas nécessaire. Le système de boutique enregistre l'adresse IP afin de pouvoir retracer les abus et les fraudes." },
+          { "art": "absatz", "text": "<b>Qui reçoit tes données à cette fin :</b>" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Paiement :</b> pour payer, nous te redirigeons vers la page de paiement de zahls.ch, un service de siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Suisse. Nous y transmettons ton nom, l'adresse de facturation, l'adresse e-mail et le numéro de téléphone (s'il est indiqué), le numéro de commande, les articles commandés et le montant. Tu y saisis tes données de paiement ; nous ne les voyons pas et ne les enregistrons pas. Selon le moyen de paiement, d'autres acteurs interviennent, par exemple TWINT, ta banque ou l'émetteur de ta carte.",
+              "<b>Fabrication et expédition :</b> nos articles sont fabriqués en Allemagne, par Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hambourg, et par Heldenwerbung GmbH (Shirt-King), Oderstr. 63, 14513 Teltow. Shirt-King fabrique à la commande et t'expédie directement le colis ; elle reçoit pour cela, via sa plateforme PodOS, les indications de commande énumérées ci-dessus. Druckstoff ne reçoit ton nom, l'adresse de livraison et les articles commandés que si elle t'expédie directement ta commande ; si nous expédions nous-mêmes, elle ne reçoit aucune indication te concernant. Le transporteur (par exemple DHL) reçoit ton nom et l'adresse de livraison afin de pouvoir livrer le colis.",
+              "<b>E-mails relatifs à la commande :</b> la confirmation de commande et l'avis d'expédition sont envoyés par le système de boutique via le serveur de messagerie d'Infomaniak, en Suisse. Une copie de chaque e-mail envoyé reste enregistrée 14 jours dans le système de boutique, afin que nous puissions résoudre les problèmes de distribution."
+            ]
+          },
+          { "art": "absatz", "text": "<b>Sur onefam.ch même</b>, nous enregistrons pour une commande payée le numéro de commande, ton adresse e-mail, le montant, la devise et le statut (chez Supabase, région de Zurich). Nous en avons besoin pour notre comptabilité interne et pour te reconnaître comme acheteuse ou acheteur dans l'espace membre (point 8)." },
+          { "art": "absatz", "text": "<b>Renoncer au contrat.</b> Si tu utilises sur onefam.ch la fonction « Renoncer au contrat », nous traitons ton nom, le numéro de commande, ton adresse e-mail et tes indications sur les articles concernés. La déclaration est notée sur la commande dans le système de boutique, et tu reçois aussitôt une confirmation par e-mail. Pour prévenir les abus, ton adresse IP est alors conservée pendant une heure sous forme de valeur de hachage." }
         ]
       },
       {
         "nr": "7",
-        "titel": "Compte membre et base de données",
+        "titel": "Liste d'attente (newsletter)",
         "bloecke": [
-          { "art": "absatz", "text": "Pour la connexion, nous traitons ton adresse e-mail ainsi que des informations techniques sur la session. La connexion se fait par un lien envoyé par e-mail ; nous n'enregistrons pas de mot de passe. Si tu as commandé dans notre boutique, nous enregistrons en plus l'information qu'une commande existe, afin de débloquer des fonctions supplémentaires." },
-          { "art": "absatz", "text": "La liste d'attente et les données de compte sont hébergées chez Supabase (région de Zurich, Suisse). L'envoi des e-mails passe par un prestataire qui traite les adresses exclusivement pour notre compte." }
+          { "art": "absatz", "text": "Si tu t'inscris sur notre liste d'attente, nous traitons ton adresse e-mail, un nom si tu choisis d'en indiquer un, ainsi que la date de l'inscription. La finalité est uniquement de t'informer au sujet de OneFam. La base est ton consentement." },
+          { "art": "absatz", "text": "Après ton inscription, nous t’envoyons un e-mail avec un lien de confirmation. Ce n’est qu’après avoir cliqué dessus que tu figures sur la liste (double confirmation) – ainsi, personne ne peut inscrire l’adresse de quelqu’un d’autre. Pour cela, nous enregistrons en plus la langue de la page ainsi que les dates d’envoi et de confirmation. Le lien est valable 30 jours ; passé ce délai, nous supprimons les inscriptions non confirmées. Les inscriptions confirmées sont conservées jusqu’à ta désinscription." },
+          { "art": "absatz", "text": "Tu peux te désinscrire à tout moment – via le lien de désinscription dans chaque e-mail ou simplement à info@onefam.ch. Nous supprimons ensuite ton inscription. Nous ne transmettons pas ces données à des tiers et ne les utilisons pas pour la publicité d'autres entreprises." },
+          { "art": "absatz", "text": "<b>Liste d'attente par pays dans la boutique.</b> Sur la vue d'ensemble des pays de la boutique, tu peux t'inscrire pour un pays qui n'est pas encore disponible. Nous traitons pour cela ton adresse e-mail, le pays choisi, la langue de la page ainsi que les dates de l'inscription et de la confirmation. La finalité est uniquement de t'informer au sujet de ce pays – si et quand une collection lui sera consacrée – et de voir quel pays est demandé combien de fois. La base est ton consentement." },
+          { "art": "absatz", "text": "Ici aussi, tu ne figures sur la liste qu'après avoir confirmé le lien reçu par e-mail. Le lien est valable 30 jours ; nous supprimons ensuite les inscriptions non confirmées. Les inscriptions confirmées restent enregistrées jusqu'à ta désinscription. Pour empêcher les inscriptions en masse, nous enregistrons ton adresse IP pendant une heure sous forme de valeur de hachage. Cette liste se trouve dans la base de données du système de boutique, qui envoie aussi ses e-mails (point 6) ; tu peux te désinscrire par le lien présent dans chaque e-mail ou par simple message à info@onefam.ch." }
         ]
       },
       {
         "nr": "8",
+        "titel": "Compte membre et base de données",
+        "bloecke": [
+          { "art": "absatz", "text": "Pour la connexion, nous traitons ton adresse e-mail ainsi que des informations techniques sur la session. La connexion se fait par un lien envoyé par e-mail ; nous n'enregistrons pas de mot de passe. Si tu as commandé dans notre boutique, nous enregistrons en plus l'information qu'une commande existe, afin de débloquer des fonctions supplémentaires." },
+          { "art": "absatz", "text": "La liste d'attente et les données de compte sont hébergées chez Supabase (région de Zurich, Suisse). Les e-mails de onefam.ch – par exemple le lien de confirmation de la liste d'attente et le lien de connexion – sont envoyés par Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) et par Supabase. Tous deux traitent les adresses exclusivement pour notre compte ; Resend conserve les e-mails envoyés pendant 30 jours (voir point 12)." }
+        ]
+      },
+      {
+        "nr": "9",
         "titel": "Prise de contact",
         "bloecke": [
           { "art": "absatz", "text": "Si tu nous contactes par e-mail, par téléphone ou via une messagerie, les informations que tu fournis (p. ex. nom, coordonnées et contenu du message) sont enregistrées et utilisées pour traiter ta demande. Nous ne transmettons pas ces données sans ton accord et les supprimons dès qu'elles ne sont plus nécessaires et qu'aucune obligation légale de conservation ne s'y oppose." }
         ]
       },
       {
-        "nr": "9",
+        "nr": "10",
         "titel": "Messageries et réseaux sociaux",
         "bloecke": [
           { "art": "absatz", "text": "Sur ce site, nous renvoyons vers des plateformes externes et des messageries (notamment Instagram, Facebook, WhatsApp, Telegram, Threema). Ces liens sont de simples renvois – la seule consultation de notre site ne transmet aucune donnée à ces fournisseurs. Ce n'est qu'en cliquant sur un lien que tu arrives sur la plateforme concernée, où s'appliquent ses propres règles de protection des données et sur le traitement de laquelle nous n'avons aucune influence. Si tu nous contactes via une messagerie, tes données transitent en plus par les serveurs du fournisseur concerné." }
         ]
       },
       {
-        "nr": "10",
-        "titel": "Transfert de données à l'étranger",
-        "bloecke": [
-          { "art": "absatz", "text": "Dans le cadre de l'hébergement ainsi que lors de l'utilisation de messageries et de réseaux sociaux, des données peuvent être transférées à l'étranger – y compris aux États-Unis. Un transfert n'a lieu que si un niveau de protection adéquat est assuré ou si des garanties appropriées (p. ex. clauses contractuelles types) existent, comme l'exige la LPD." }
-        ]
-      },
-      {
         "nr": "11",
-        "titel": "Conservation",
+        "titel": "Bases juridiques selon le RGPD",
         "bloecke": [
-          { "art": "absatz", "text": "Nous ne conservons les données personnelles que le temps nécessaire aux finalités concernées ou aussi longtemps que des délais légaux de conservation l'exigent. Ensuite, les données sont supprimées ou anonymisées." }
+          { "art": "absatz", "text": "Si tu résides dans l'Union européenne ou dans l'Espace économique européen, le règlement général sur la protection des données (RGPD) s'applique en plus au traitement de tes données en lien avec notre offre. Nous nous fondons alors sur les bases juridiques suivantes :" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Contrat et mesures précontractuelles</b> (art. 6, par. 1, let. b RGPD) : panier, commande, paiement, fabrication et expédition, compte membre ainsi que questions relatives à une commande.",
+              "<b>Consentement</b> (art. 6, par. 1, let. a RGPD) : liste d'attente et liste d'attente par pays. Tu peux retirer ton consentement à tout moment, avec effet pour l'avenir.",
+              "<b>Obligation légale</b> (art. 6, par. 1, let. c RGPD) : traitement d'une rétractation et conservation des données de commande et de facturation, dans la mesure où le droit de l'UE ou d'un État membre nous y oblige.",
+              "<b>Intérêts légitimes</b> (art. 6, par. 1, let. f RGPD) : exploitation sûre et stable du site (fichiers journaux du serveur), affichage dans la bonne langue et la bonne devise, protection de nos formulaires et de la caisse contre les abus, conservation selon le droit suisse, exercice et défense de droits en justice ainsi que réponse aux demandes générales."
+            ]
+          },
+          { "art": "absatz", "text": "Les indications nécessaires à une commande (nom, adresse, adresse e-mail) nous sont indispensables pour le contrat ; sans elles, nous ne pouvons pas livrer. Toutes les autres indications sont facultatives. Il n'y a ni décision individuelle automatisée ni profilage." }
         ]
       },
       {
         "nr": "12",
+        "titel": "Transfert de données à l'étranger",
+        "bloecke": [
+          { "art": "absatz", "text": "Nous traitons tes données en Suisse. Elles partent à l'étranger dans les cas suivants :" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Allemagne :</b> fabrication et expédition de ta commande (point 6).",
+              "<b>États-Unis :</b> hébergement de ce site par Vercel Inc. (point 4), dont le réseau de serveurs achemine aussi les requêtes par des sites situés dans d'autres pays, et envoi des e-mails de onefam.ch par Resend (point 8).",
+              "<b>Messageries et réseaux sociaux</b> (point 10) : selon le prestataire, les États-Unis et d'autres pays – uniquement si tu utilises ces services."
+            ]
+          },
+          { "art": "absatz", "text": "La Suisse et les États de l'UE et de l'EEE se reconnaissent mutuellement un niveau de protection adéquat. Pour les États-Unis, cela ne vaut que pour les entreprises certifiées selon le Data Privacy Framework ; Vercel est certifiée selon le Swiss-U.S. et l'EU-U.S. Data Privacy Framework. Pour le reste – notamment pour Resend –, le transfert repose sur les clauses contractuelles types de la Commission européenne, avec les adaptations nécessaires pour la Suisse. Tu peux nous demander une copie de ces garanties." }
+        ]
+      },
+      {
+        "nr": "13",
+        "titel": "Conservation",
+        "bloecke": [
+          { "art": "absatz", "text": "Nous ne conservons les données personnelles que le temps nécessaire aux finalités concernées ou aussi longtemps que des délais légaux de conservation l'exigent. Ensuite, les données sont supprimées ou anonymisées. En détail :" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Fichiers journaux du serveur :</b> entre une heure et 30 jours, selon les réglages de l'hébergeur.",
+              "<b>Panier :</b> 48 heures.",
+              "<b>Données de commande et de facturation :</b> jusqu'à l'expiration du délai légal de conservation. Le droit suisse exige dix ans à compter de la fin de l'exercice (art. 958f CO) ; nous anonymisons donc les commandes onze ans après la date de commande. Les commandes non payées ou abandonnées sont supprimées au plus tard après 60 jours.",
+              "<b>Déclarations de rétractation :</b> avec la commande.",
+              "<b>Liste d'attente et liste d'attente par pays :</b> jusqu'à ta désinscription ; inscriptions non confirmées : 30 jours.",
+              "<b>Compte membre :</b> jusqu'à ce que tu en demandes la suppression.",
+              "<b>Demandes :</b> jusqu'à ce que ta demande soit traitée ; si elle concerne une commande, aussi longtemps que les données de commande.",
+              "<b>Copies des e-mails envoyés :</b> 14 jours dans le système de boutique, 30 jours chez Resend."
+            ]
+          }
+        ]
+      },
+      {
+        "nr": "14",
         "titel": "Sécurité des données",
         "bloecke": [
           { "art": "absatz", "text": "Ce site est diffusé de manière chiffrée via HTTPS (TLS). Nous prenons des mesures techniques et organisationnelles appropriées pour protéger tes données contre l'accès non autorisé, la perte ou l'usage abusif." }
         ]
       },
       {
-        "nr": "13",
+        "nr": "15",
         "titel": "Tes droits",
         "bloecke": [
           { "art": "absatz", "text": "Dans le cadre du droit applicable en matière de protection des données, tu disposes notamment des droits suivants :" },
@@ -249,21 +338,23 @@
               "rectification des données inexactes",
               "effacement ou destruction de tes données",
               "limitation du traitement ainsi qu'opposition à un traitement",
-              "remise ou transmission de tes données"
+              "remise ou transmission de tes données",
+              "retrait d'un consentement donné, avec effet pour l'avenir"
             ]
           },
-          { "art": "absatz", "text": "Un message aux coordonnées indiquées ci-dessus suffit pour les exercer. Pour traiter ta demande, nous devons le cas échéant vérifier ton identité." }
+          { "art": "absatz", "text": "Un message aux coordonnées indiquées ci-dessus suffit pour les exercer. Pour traiter ta demande, nous devons le cas échéant vérifier ton identité." },
+          { "art": "absatz", "text": "Si le RGPD s'applique à toi (point 11), ces droits découlent des art. 15 à 21 RGPD. Tu peux t'opposer, pour des raisons tenant à ta situation particulière, à un traitement que nous fondons sur des intérêts légitimes. Nous répondons gratuitement et en règle générale dans un délai de 30 jours." }
         ]
       },
       {
-        "nr": "14",
+        "nr": "16",
         "titel": "Droit de réclamation",
         "bloecke": [
-          { "art": "absatz", "text": "Tu as le droit de déposer une réclamation auprès de l'autorité de surveillance compétente. En Suisse, il s'agit du Préposé fédéral à la protection des données et à la transparence (PFPDT), Feldeggweg 1, 3003 Berne (www.edoeb.admin.ch)." }
+          { "art": "absatz", "text": "Tu as le droit de déposer une réclamation auprès de l'autorité de surveillance compétente. En Suisse, il s'agit du Préposé fédéral à la protection des données et à la transparence (PFPDT), Feldeggweg 1, 3003 Berne (www.edoeb.admin.ch). Si le RGPD s'applique à toi, tu peux aussi t'adresser à une autorité de protection des données de l'UE ou de l'EEE – en particulier dans l'État où tu résides ou travailles." }
         ]
       },
       {
-        "nr": "15",
+        "nr": "17",
         "titel": "Modifications de la présente déclaration",
         "bloecke": [
           { "art": "absatz", "text": "Nous pouvons adapter cette politique de confidentialité à tout moment, par exemple si le traitement des données ou la situation juridique évolue. La version publiée sur ce site fait foi." }
@@ -275,7 +366,7 @@
     "meta_titel": "Mentions légales — OneFam",
     "meta_beschreibung": "Informations sur l’éditeur de OneFam : société, propriétaire, adresse et contact.",
     "titel": "Mentions légales",
-    "einleitung": "Informations sur l’éditeur de ce site et de la boutique shop.onefam.ch.",
+    "einleitung": "Informations sur l’éditeur de ce site et de la boutique en ligne sur onefam.ch (système de boutique : shop.onefam.ch).",
     "label_firma": "Société",
     "label_inhaber": "Propriétaire",
     "label_adresse": "Adresse",
