@@ -111,7 +111,13 @@ export default function LegalDoc({ doc, dsHref }: { doc: Rechtstext; dsHref: str
         <Section key={a.nr} n={a.nr} title={a.titel}>
           {a.bloecke.map((b, i) => {
             if (b.art === 'kontakt') return <ContactCard key={i} />;
-            if (b.art === 'liste') return <Bullets key={i} items={b.punkte} />;
+            // Auch die Punkte einer Aufzählung laufen durch RichText (seit 06.12.2026).
+            // Vorher gingen sie als roher Text hinaus: Ein <b> in einem Listenpunkt stand
+            // dann buchstäblich auf der Seite. Die Cookie-Liste der Datenschutzerklärung
+            // hebt die Cookie-Namen hervor und braucht das.
+            if (b.art === 'liste') {
+              return <Bullets key={i} items={b.punkte.map((p, j) => <RichText key={j} text={p} dsHref={dsHref} />)} />;
+            }
             return (
               <p key={i}>
                 <RichText text={b.text} dsHref={dsHref} />

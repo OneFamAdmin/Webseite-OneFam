@@ -1,4 +1,4 @@
-import type { Locale } from '@/i18n/routing';
+import { legalPath, type Locale } from '@/i18n/routing';
 
 // lib/shop/kasse.ts — die Kasse auf onefam.ch (21.11.2026).
 //
@@ -49,8 +49,18 @@ export async function holeKassenDaten(locale: Locale): Promise<LandRegel[]> {
  * leiten nur per 301 hierher weiter. Eine Datenschutzseite ist in WooCommerce nicht
  * hinterlegt; die Kasse des Shops zeigt das Wort deshalb ohne Link — hier ist es einer.
  *
- * Es sind die Texte des Shops und nicht die von onefam.ch (/agb, /datenschutz):
+ * Es sind die Texte des Shops und nicht die von onefam.ch (/agb):
  * Jene regeln den Kauf, diese die Website und die Warteliste.
+ *
+ * AUSNAHME seit 06.12.2026 — der Datenschutz: 'datenschutz' führt auf die Erklärung
+ * von onefam.ch (legalPath), nicht mehr auf shop.onefam.ch/…/privacy-policy. Seit
+ * diesem Tag deckt die Erklärung von onefam.ch Website UND Shop ab (messages/legal,
+ * Ziffer 6: Warenkorb, Bestellung, Zahlung, Herstellung, Widerruf; dazu die
+ * Rechtsgrundlagen nach DSGVO). Die Datenschutzseite des Shops war eine allgemeine
+ * englische Vorlage — auch unter /de/ — und nannte Dinge, die OneFam nicht tut:
+ * Werbung nach Warenkorb, Weitergabe an "marketing partners", Kundenkonten mit
+ * Passwort, Wunschlisten. Die Kasse verwies damit auf einen Text, der nicht stimmte.
+ * Wer den Eintrag in RECHTS_PFAD wieder benutzt, verlinkt wieder die Vorlage.
  */
 export type RechtsSeite = 'agb' | 'datenschutz' | 'rueckgabe' | 'versand' | 'impressum';
 
@@ -63,6 +73,7 @@ const RECHTS_PFAD: Record<RechtsSeite, string> = {
 };
 
 export function rechtsAdresse(locale: Locale, seite: RechtsSeite): string {
+  if (seite === 'datenschutz') return legalPath(locale, 'datenschutz');
   return `${SHOP}${locale === 'en' ? '' : `/${locale}`}/${RECHTS_PFAD[seite]}/`;
 }
 
