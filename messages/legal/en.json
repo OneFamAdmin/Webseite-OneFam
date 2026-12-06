@@ -20,7 +20,7 @@
         "bloecke": [
           { "art": "absatz", "text": "The provider is:" },
           { "art": "kontakt" },
-          { "art": "absatz", "text": "These terms apply to the use of this website (waiting list, member account, community content). Orders in our online shop (shop.onefam.ch) are governed exclusively by the separate terms and conditions published there." }
+          { "art": "absatz", "text": "These terms apply to the use of this website (waiting list, member account, community content). Orders in our online shop are governed exclusively by the shop's separate terms of sale, which are linked at checkout." }
         ]
       },
       {
@@ -74,7 +74,7 @@
         "nr": "7",
         "titel": "Purchases in the shop",
         "bloecke": [
-          { "art": "absatz", "text": "Orders are concluded exclusively via shop.onefam.ch; the terms and conditions published there apply, including the rules on prices, shipping, withdrawal and warranty. A purchase grants no advantages beyond the extra features named in section 5." }
+          { "art": "absatz", "text": "Orders are concluded via our online shop on onefam.ch and are handled by our shop system at shop.onefam.ch. The shop's terms of sale apply, including the rules on prices, shipping, withdrawal and warranty. A purchase grants no advantages beyond the extra features named in section 5." }
         ]
       },
       {
@@ -130,32 +130,33 @@
   },
   "datenschutz": {
     "meta_titel": "Privacy policy — OneFam",
-    "meta_beschreibung": "How OneFam handles your data – privacy policy under the Swiss Federal Act on Data Protection (FADP).",
+    "meta_beschreibung": "How OneFam handles your data – privacy policy for website and online shop under the Swiss FADP and the GDPR.",
     "eyebrow": "Legal",
     "titel": "Privacy policy",
-    "stand": "October 2026",
-    "einleitung": "Protecting your data matters to us. This policy tells you which personal data we process when you visit this website and which rights you have. It follows the revised Swiss Federal Act on Data Protection (FADP).",
+    "stand": "December 2026",
+    "einleitung": "Protecting your data matters to us. This policy tells you which personal data we process when you visit this website and when you order from our online shop, and which rights you have. It follows the revised Swiss Federal Act on Data Protection (FADP) and, where it applies, the EU General Data Protection Regulation (GDPR).",
     "abschnitte": [
       {
         "nr": "1",
         "titel": "Controller",
         "bloecke": [
-          { "art": "absatz", "text": "Responsible for processing personal data on this website is:" },
-          { "art": "kontakt" }
+          { "art": "absatz", "text": "Responsible for processing personal data on this website and in our online shop is:" },
+          { "art": "kontakt" },
+          { "art": "absatz", "text": "Please also send all questions about data protection and all requests under section 15 there." }
         ]
       },
       {
         "nr": "2",
         "titel": "Scope",
         "bloecke": [
-          { "art": "absatz", "text": "This policy applies to this website (onefam.ch). Our online shop at shop.onefam.ch runs on a separate platform and has its own privacy policy. Orders, customer accounts and payments in the shop are governed exclusively by the provisions published there." }
+          { "art": "absatz", "text": "This policy applies to this website (onefam.ch) – including the online shop you see here: product pages, cart, checkout and the «Withdraw from contract» function. Orders are managed in the background by our shop system at shop.onefam.ch; this policy applies to it as well. What happens to your data in the shop is described in section 6." }
         ]
       },
       {
         "nr": "3",
         "titel": "Principles",
         "bloecke": [
-          { "art": "absatz", "text": "Personal data is any information relating to an identified or identifiable person. We process data in accordance with the principles of good faith, proportionality and purpose limitation – and only as far as it is necessary to operate this website." }
+          { "art": "absatz", "text": "Personal data is any information relating to an identified or identifiable person. We process data in accordance with the principles of good faith, proportionality and purpose limitation – and only as far as it is necessary to operate this website and our shop." }
         ]
       },
       {
@@ -174,7 +175,8 @@
             ]
           },
           { "art": "absatz", "text": "This data serves solely the technical operation, the security and the stability of the website and is not combined with other data sources." },
-          { "art": "absatz", "text": "The hosting provider is Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Processing takes place partly on servers outside Switzerland (see section 10)." }
+          { "art": "absatz", "text": "From the IP address the hosting provider also determines the country the request comes from. We use this country to set the language of the site, the currency and the preselected delivery country (sections 5 and 6). We do not determine a more precise location." },
+          { "art": "absatz", "text": "The hosting provider is Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Processing takes place partly on servers outside Switzerland (see section 12)." }
         ]
       },
       {
@@ -182,63 +184,150 @@
         "titel": "Cookies and tracking",
         "bloecke": [
           { "art": "absatz", "text": "This website uses <b>no analytics, tracking or advertising tools</b> (e.g. Google Analytics, Meta Pixel or similar). No usage profiles are created and no data is passed on to third parties for advertising purposes." },
-          { "art": "absatz", "text": "We use <b>strictly necessary cookies</b> only: when you sign in, your browser stores a session cookie so that you stay logged in. Without this cookie signing in does not work. If you do not sign in, no cookies are set. Should we use further cookies in future, this policy will be adjusted and – where required – your consent obtained." }
+          { "art": "absatz", "text": "We use <b>strictly necessary cookies</b> and entries in your browser's local storage only. They are not used to analyse your behaviour or for advertising. On onefam.ch these are:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>NEXT_LOCALE</b> – the language in which you see the site. If you choose the language yourself, your choice is kept for one year; otherwise the cookie only lasts for the current session.",
+              "<b>of_ip</b> and <b>of_geo</b> – whether your device is assigned to Switzerland or Liechtenstein (value «ch») or not (value «x»). This decides whether you see prices in CHF or in EUR – the same on the product page, in the cart and at checkout. Lifetime: one year.",
+              "<b>of_warenkorb</b> – a key that lets the shop system find your cart again. Set as soon as you open the cart or add something to it. Lifetime: 48 hours.",
+              "<b>of_bestellt</b> – remembers for no more than two hours that you have just placed an order, so that the cart is emptied after payment.",
+              "<b>Session cookies for signing in</b> – only if you sign in to the member area. Without them signing in does not work.",
+              "<b>of_korb_anzahl</b> (local storage, not a cookie) – the number of items in your cart, for the display in the header."
+            ]
+          },
+          { "art": "absatz", "text": "If you open a page at shop.onefam.ch – for example the terms of sale or the confirmation link of the country waiting list – the shop system sets three cookies of its own there, which are also strictly necessary: <b>ofl</b> (language, six months), <b>of_geo</b> (CHF or EUR, one year) and <b>wmc_current_currency</b> (currency, 30 days)." },
+          { "art": "absatz", "text": "On the payment page of our payment service provider (section 6), that provider's own cookies and privacy terms apply. Should we use cookies in future that are not strictly necessary, we will adjust this policy and obtain your consent beforehand." }
         ]
       },
       {
         "nr": "6",
-        "titel": "Waiting list (newsletter)",
+        "titel": "Online shop: cart, order and payment",
         "bloecke": [
-          { "art": "absatz", "text": "If you join our waiting list, we process your email address, a name if you choose to give one, and the time you signed up. The sole purpose is to keep you informed about OneFam. The basis is your consent." },
-          { "art": "absatz", "text": "After you sign up, we send you an email with a confirmation link. Only once you click it are you on the list (double opt-in) – so nobody can sign up someone else’s address. For this we also store the language of the page and the times the email was sent and confirmed. The link is valid for 30 days; unconfirmed sign-ups are deleted after that. Confirmed sign-ups are kept until you unsubscribe." },
-          { "art": "absatz", "text": "You can unsubscribe at any time – via the unsubscribe link in every email or informally to info@onefam.ch. We then delete your entry. We do not pass this data on to third parties and do not use it to advertise other companies." }
+          { "art": "absatz", "text": "You see the shop on onefam.ch. Cart and orders are managed in the background by our shop system (WooCommerce) at shop.onefam.ch. It runs on servers of Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Les Acacias (Geneva), in Switzerland. Your browser loads some of the product images directly from there – as with any request on the internet, your IP address is transmitted in the process." },
+          { "art": "absatz", "text": "<b>Currency and delivery country.</b> To show you prices in the right currency we look at three things: your device's time zone, the country of your IP address and your browser language. If one of them points to Switzerland or Liechtenstein you see CHF, otherwise EUR. The country and the browser language also determine the delivery country preselected in the cart; you can change it at any time. Only the result is stored (section 5)." },
+          { "art": "absatz", "text": "<b>Cart.</b> When you add something to the cart, the shop system stores its contents. For this we pass your IP address, your browser language and the currency to the shop system with every cart request. If you do not order, the cart expires after 48 hours and is deleted." },
+          { "art": "absatz", "text": "<b>Order.</b> For an order we process:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "first and last name",
+              "delivery and billing address",
+              "email address and – optionally – phone number",
+              "the items ordered, amount, currency and time of the order",
+              "the means of payment chosen (e.g. TWINT or the card brand) and the transaction number – but no card or account numbers",
+              "the IP address from which the order was submitted"
+            ]
+          },
+          { "art": "absatz", "text": "We need this information to conclude and perform the contract with you: production, shipping, invoice, queries and reversal. You do not need a customer account for this. The shop system stores the IP address so that misuse and fraud can be traced." },
+          { "art": "absatz", "text": "<b>Who receives your data for this:</b>" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Payment:</b> To pay, we forward you to the payment page of zahls.ch, a service of siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Switzerland. We send your name, billing address, email address and phone number (if given), the order number, the items ordered and the amount there. You enter your payment details there; we neither see nor store them. Depending on the means of payment, further parties are involved, such as TWINT, your bank or your card issuer.",
+              "<b>Production and shipping:</b> Our goods are made in Germany, by Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburg, and by Heldenwerbung GmbH (Shirt-King), Oderstr. 63, 14513 Teltow. Shirt-King produces to order and ships directly to you; for this it receives the order details listed above through its platform PodOS. Druckstoff receives your name, the delivery address and the items ordered only if it ships your order directly to you; if we ship ourselves, it receives no information about you. The carrier (for example DHL) receives your name and the delivery address so that it can deliver the parcel.",
+              "<b>Emails about your order:</b> Order confirmation and shipping notice are sent by the shop system via the mail server of Infomaniak in Switzerland. A copy of every email sent stays stored in the shop system for 14 days so that we can resolve delivery problems."
+            ]
+          },
+          { "art": "absatz", "text": "<b>On onefam.ch itself</b> we store, for a paid order, the order number, your email address, amount, currency and status (with Supabase, Zurich region). We need this for our internal accounting and to recognise you as a buyer in the member area (section 8)." },
+          { "art": "absatz", "text": "<b>Withdraw from contract.</b> If you use the «Withdraw from contract» function on onefam.ch, we process your name, the order number, your email address and what you tell us about the items concerned. The declaration is noted on the order in the shop system, and you receive a confirmation by email straight away. To prevent abuse, your IP address is kept for one hour as a hash value in the process." }
         ]
       },
       {
         "nr": "7",
-        "titel": "Member account and database",
+        "titel": "Waiting list (newsletter)",
         "bloecke": [
-          { "art": "absatz", "text": "For signing in we process your email address as well as technical details about the session. Signing in works through a login link sent by email; we do not store a password. If you have ordered from our shop, we additionally store the information that an order exists, in order to unlock extra features for you." },
-          { "art": "absatz", "text": "Waiting list and account data are stored with Supabase (Zurich region, Switzerland). Emails are sent through a service provider that processes the addresses exclusively on our behalf." }
+          { "art": "absatz", "text": "If you join our waiting list, we process your email address, a name if you choose to give one, and the time you signed up. The sole purpose is to keep you informed about OneFam. The basis is your consent." },
+          { "art": "absatz", "text": "After you sign up, we send you an email with a confirmation link. Only once you click it are you on the list (double opt-in) – so nobody can sign up someone else’s address. For this we also store the language of the page and the times the email was sent and confirmed. The link is valid for 30 days; unconfirmed sign-ups are deleted after that. Confirmed sign-ups are kept until you unsubscribe." },
+          { "art": "absatz", "text": "You can unsubscribe at any time – via the unsubscribe link in every email or informally to info@onefam.ch. We then delete your entry. We do not pass this data on to third parties and do not use it to advertise other companies." },
+          { "art": "absatz", "text": "<b>Country waiting list in the shop.</b> On the shop's country overview you can sign up for a country that is not available yet. For this we process your email address, the country you chose, the language of the page and the times of sign-up and confirmation. The sole purpose is to keep you informed about this country – whether and when a collection for it arrives – and to see which country is asked for how often. The basis is your consent." },
+          { "art": "absatz", "text": "Here too you are only on the list once you confirm the link in our email. The link is valid for 30 days; we delete unconfirmed sign-ups after that. Confirmed sign-ups stay stored until you unsubscribe. To prevent mass sign-ups we store your IP address for one hour as a hash value. This list is kept in the database of the shop system, which also sends its emails (section 6); you can unsubscribe through the link in every email or informally at info@onefam.ch." }
         ]
       },
       {
         "nr": "8",
+        "titel": "Member account and database",
+        "bloecke": [
+          { "art": "absatz", "text": "For signing in we process your email address as well as technical details about the session. Signing in works through a login link sent by email; we do not store a password. If you have ordered from our shop, we additionally store the information that an order exists, in order to unlock extra features for you." },
+          { "art": "absatz", "text": "Waiting list and account data are stored with Supabase (Zurich region, Switzerland). Emails from onefam.ch – such as the confirmation link of the waiting list and the login link – are sent through Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) and through Supabase. Both process the addresses exclusively on our behalf; Resend keeps sent emails for 30 days (see section 12)." }
+        ]
+      },
+      {
+        "nr": "9",
         "titel": "Getting in touch",
         "bloecke": [
           { "art": "absatz", "text": "If you contact us by email, phone or through a messenger service, the details you provide (e.g. name, contact details and the content of your message) are stored and used to handle your enquiry. We do not pass this data on without your consent and delete it as soon as it is no longer needed and no statutory retention obligations stand in the way." }
         ]
       },
       {
-        "nr": "9",
+        "nr": "10",
         "titel": "Messengers and social media",
         "bloecke": [
           { "art": "absatz", "text": "On this website we link to external platforms and messenger services (including Instagram, Facebook, WhatsApp, Telegram, Threema). These links are plain references – simply opening our website transmits no data to those providers. Only when you click a link do you reach the respective platform, where their own data protection provisions apply and over whose data processing we have no influence. If you contact us through a messenger, your data is additionally processed via that provider's servers." }
         ]
       },
       {
-        "nr": "10",
-        "titel": "Transfer of data abroad",
-        "bloecke": [
-          { "art": "absatz", "text": "In the course of hosting and when using messenger and social media services, data may be transferred abroad – including to the USA. A transfer only takes place where an adequate level of data protection is ensured or suitable safeguards (e.g. standard contractual clauses) are in place, as the FADP requires." }
-        ]
-      },
-      {
         "nr": "11",
-        "titel": "Retention",
+        "titel": "Legal bases under the GDPR",
         "bloecke": [
-          { "art": "absatz", "text": "We keep personal data only for as long as it is necessary for the respective purposes or as statutory retention periods require. After that the data is deleted or anonymised." }
+          { "art": "absatz", "text": "If you live in the European Union or the European Economic Area, the General Data Protection Regulation (GDPR) additionally applies to the processing of your data in connection with our offer. We then rely on the following legal bases:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Contract and pre-contractual steps</b> (Art. 6(1)(b) GDPR): cart, order, payment, production and shipping, member account and queries about an order.",
+              "<b>Consent</b> (Art. 6(1)(a) GDPR): waiting list and country waiting list. You can withdraw your consent at any time with effect for the future.",
+              "<b>Legal obligation</b> (Art. 6(1)(c) GDPR): handling a withdrawal from the contract and keeping order and invoice data, where the law of the EU or of a member state obliges us to do so.",
+              "<b>Legitimate interests</b> (Art. 6(1)(f) GDPR): secure and stable operation of the website (server log files), display in the right language and currency, protecting our forms and the checkout against abuse, retention under Swiss law, asserting and defending legal claims, and answering general enquiries."
+            ]
+          },
+          { "art": "absatz", "text": "We need the information required for an order (name, address, email address) for the contract; without it we cannot deliver. All other information is optional. Automated individual decisions and profiling do not take place." }
         ]
       },
       {
         "nr": "12",
+        "titel": "Transfer of data abroad",
+        "bloecke": [
+          { "art": "absatz", "text": "We process your data in Switzerland. It goes abroad in these cases:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Germany:</b> production and shipping of your order (section 6).",
+              "<b>USA:</b> hosting of this website by Vercel Inc. (section 4), whose server network also delivers requests via locations in other countries, and sending of the emails from onefam.ch by Resend (section 8).",
+              "<b>Messengers and social media</b> (section 10): depending on the provider, the USA and other countries – only if you use these services."
+            ]
+          },
+          { "art": "absatz", "text": "Switzerland and the states of the EU and the EEA mutually recognise an adequate level of data protection. For the USA this only applies to companies certified under the Data Privacy Framework; Vercel is certified under the Swiss-U.S. and the EU-U.S. Data Privacy Framework. Otherwise – in particular for Resend – the transfer is based on the standard contractual clauses of the European Commission, with the adjustments required for Switzerland. You can ask us for a copy of these safeguards." }
+        ]
+      },
+      {
+        "nr": "13",
+        "titel": "Retention",
+        "bloecke": [
+          { "art": "absatz", "text": "We keep personal data only for as long as it is necessary for the respective purposes or as statutory retention periods require. After that the data is deleted or anonymised. In detail:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Server log files:</b> between one hour and 30 days, depending on the hosting provider's settings.",
+              "<b>Cart:</b> 48 hours.",
+              "<b>Order and invoice data:</b> until the statutory retention period ends. Swiss law requires ten years from the end of the financial year (Art. 958f CO); we therefore anonymise orders eleven years after the order date. Unpaid and abandoned orders are deleted after 60 days at the latest.",
+              "<b>Declarations of withdrawal:</b> together with the order.",
+              "<b>Waiting list and country waiting list:</b> until you unsubscribe; unconfirmed sign-ups for 30 days.",
+              "<b>Member account:</b> until you ask for deletion.",
+              "<b>Enquiries:</b> until your request has been dealt with; if it concerns an order, as long as the order data.",
+              "<b>Copies of emails sent:</b> 14 days in the shop system, 30 days at Resend."
+            ]
+          }
+        ]
+      },
+      {
+        "nr": "14",
         "titel": "Data security",
         "bloecke": [
           { "art": "absatz", "text": "This website is delivered encrypted via HTTPS (TLS). We take appropriate technical and organisational measures to protect your data against unauthorised access, loss or misuse." }
         ]
       },
       {
-        "nr": "13",
+        "nr": "15",
         "titel": "Your rights",
         "bloecke": [
           { "art": "absatz", "text": "Under the applicable data protection law you have in particular the following rights:" },
@@ -249,21 +338,23 @@
               "correction of inaccurate data",
               "deletion or destruction of your data",
               "restriction of processing and objection to processing",
-              "release or transfer of your data"
+              "release or transfer of your data",
+              "withdrawal of consent you have given, with effect for the future"
             ]
           },
-          { "art": "absatz", "text": "A message to the contact details given above is enough to exercise them. To handle your request we may have to verify your identity." }
+          { "art": "absatz", "text": "A message to the contact details given above is enough to exercise them. To handle your request we may have to verify your identity." },
+          { "art": "absatz", "text": "If the GDPR applies to you (section 11), these rights follow from Art. 15 to 21 GDPR. You can object to processing that we base on legitimate interests on grounds relating to your particular situation. We reply free of charge and as a rule within 30 days." }
         ]
       },
       {
-        "nr": "14",
+        "nr": "16",
         "titel": "Right to complain",
         "bloecke": [
-          { "art": "absatz", "text": "You have the right to complain to the competent supervisory authority. In Switzerland this is the Federal Data Protection and Information Commissioner (FDPIC), Feldeggweg 1, 3003 Bern (www.edoeb.admin.ch)." }
+          { "art": "absatz", "text": "You have the right to complain to the competent supervisory authority. In Switzerland this is the Federal Data Protection and Information Commissioner (FDPIC), Feldeggweg 1, 3003 Bern (www.edoeb.admin.ch). If the GDPR applies to you, you can also turn to a data protection supervisory authority in the EU or the EEA – in particular in the state where you live or work." }
         ]
       },
       {
-        "nr": "15",
+        "nr": "17",
         "titel": "Changes to this policy",
         "bloecke": [
           { "art": "absatz", "text": "We may adjust this privacy policy at any time, for instance if the data processing or the legal situation changes. The version published on this website at the time applies." }
@@ -275,7 +366,7 @@
     "meta_titel": "Legal notice — OneFam",
     "meta_beschreibung": "Provider details for OneFam: company, owner, address and contact.",
     "titel": "Legal notice",
-    "einleitung": "Details of the provider of this website and of the shop at shop.onefam.ch.",
+    "einleitung": "Details of the provider of this website and of the online shop on onefam.ch (shop system: shop.onefam.ch).",
     "label_firma": "Company",
     "label_inhaber": "Owner",
     "label_adresse": "Address",
