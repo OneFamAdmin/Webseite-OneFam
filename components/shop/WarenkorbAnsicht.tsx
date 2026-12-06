@@ -194,7 +194,9 @@ export default function WarenkorbAnsicht({ weiterPfad, kassePfad }: { weiterPfad
             {tKasse('abbruch')}
           </p>
         )}
-        {/* Einfuhrabgaben gehören zum Endpreis — der Hinweis steht bei der Summe. */}
+        {/* Bis 06.12.2026 stand hier die Warnung vor Einfuhrabgaben. Seit dem neuen Versandweg
+            (Schweiz und Liechtenstein aus der Schweiz) sagt der Satz, dass keine anfallen —
+            weiter bei der Summe, weil er den Endpreis betrifft (lib/shop/kasse.ts). */}
         {LAENDER_MIT_EINFUHR.includes(korb.land) && (
           <p className="mt-4 rounded-[4px] border border-white/15 p-3 font-body text-sm leading-[1.6] text-primary">
             {tKasse('einfuhr')}

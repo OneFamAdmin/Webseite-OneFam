@@ -6,20 +6,25 @@
 // (Sammelauftrag, kein Einzelversand), verschickt wird danach von OneFam selbst.
 //
 // LABIS ENTSCHEIDE VOM 06.12.2026 (docs/stand.md):
-//   - Eine Runde läuft höchstens 8 Wochen. Der Auftrag an den Hersteller geht hinaus,
-//     sobald 50 Vorbestellungen da sind; die Runde nimmt danach nichts mehr an.
-//   - Sind es am Ende weniger als 50: keine Herstellung, volle Erstattung.
+//   - Eine Runde läuft höchstens 8 Wochen.
+//   - Hergestellt wird JE GRUPPE, sobald 25 Stück vorbestellt sind (am Nachmittag
+//     waren es noch 50 über alles; am Abend berichtigt). Druckstoff verlangt 25 Stück
+//     je Motiv: Der Hoodie wird im Siebdruck gemacht und zählt für sich, Shirt und
+//     Sweater zählen zusammen. Deshalb hat eine Runde GRUPPEN, jede mit eigener
+//     Mindestmenge — und jede kann für sich in Auftrag gehen oder scheitern.
+//   - Wird die Mindestmenge einer Gruppe bis zum Ende nicht erreicht: keine
+//     Herstellung, das Geld für diese Teile geht zurück.
 //   - Geliefert wird spätestens 8 Wochen nach dem Auftrag. Auf der Seite steht deshalb
 //     EIN fester Tag: Rundenende + 8 Wochen. Bei Vorkasse muss ein Termin dastehen,
 //     bis zu dem geliefert wird (Art. 18 Abs. 1 RL 2011/83/EU: ohne Vereinbarung
-//     30 Tage); "sobald 50 zusammen sind" ist kein Termin.
+//     30 Tage); "sobald 25 zusammen sind" ist kein Termin.
 //   - Zuerst nur Albanien (Hoodie, Sweater, Shirt), alle Farben und Grössen.
 //   - Alles andere ist NICHT bestellbar: Die Seiten bleiben, statt des Kaufknopfs
 //     steht der Eintrag in die Warteliste.
 //
 // EINE QUELLE: Die Runde steht im SHOP (Snippet "OneFam Vorbestellung", Quelle im Repo:
 // docs/shop-snippets/onefam-vorbestellung.php). Dort wird auch der Kauf gesperrt
-// (Filter woocommerce_is_purchasable) — für alles, was nicht zu einer offenen Runde
+// (Filter woocommerce_is_purchasable) — für alles, was nicht zu einer offenen Gruppe
 // gehört. onefam.ch LIEST die Runde nur (GET /wp-json/onefam/v1/vorbestellung) und
 // zeigt sie an. Bewusst nicht zweimal: Die Währungsregel stand zweimal (Snippet 25
 // und lib/shop/waehrung.ts), und am 05.12.2026 liefen die beiden auseinander.
@@ -37,30 +42,42 @@ const SHOP = 'https://shop.onefam.ch';
 /**
  * geplant      Start fehlt oder liegt in der Zukunft
  * offen        es kann vorbestellt werden
- * herstellung  der Auftrag ist beim Hersteller; die Runde nimmt nichts mehr an
+ * herstellung  der Auftrag ist beim Hersteller; die Gruppe nimmt nichts mehr an
  * beendet      das Ende ist vorbei, der Auftrag ist (noch) nicht hinaus
  */
 export type RundenStatus = 'geplant' | 'offen' | 'herstellung' | 'beendet';
 
+/** Teile, die zusammen hergestellt werden und zusammen ihre Mindestmenge erreichen müssen. */
+export type Gruppe = {
+  /** "hoodie" oder "shirt_sweater" — danach wählt die Seite den Satz (VorbestellHinweis.tsx). */
+  id: string;
+  status: RundenStatus;
+  /** Produkt-Slugs der Gruppe, z. B. "albania-hoodie". */
+  produkte: string[];
+  /** WooCommerce-Variations-IDs dieser Produkte — genau sie dürfen in den Warenkorb. */
+  varianten: number[];
+  /** So viele Stück müssen vorbestellt sein, damit die Gruppe hergestellt wird. */
+  schwelle: number;
+  /** Bis zu diesem Tag wird geliefert. */
+  liefertermin: string | null;
+};
+
 export type Runde = {
   nr: number;
-  status: RundenStatus;
-  /** Produkt-Slugs der Runde, z. B. "albania-hoodie". */
-  produkte: string[];
-  /** WooCommerce-Variations-IDs aller Produkte der Runde — genau sie dürfen in den Warenkorb. */
-  varianten: number[];
   /** Erster Tag, JJJJ-MM-TT (Zeit des Shops, Europe/Zurich). null: noch kein Start festgelegt. */
   start: string | null;
   /** Letzter Tag, an dem vorbestellt werden kann. */
   ende: string | null;
-  /** Bis zu diesem Tag wird geliefert. */
-  liefertermin: string | null;
-  /** So viele Vorbestellungen braucht es, damit hergestellt wird. */
-  schwelle: number;
+  gruppen: Gruppe[];
 };
 
 /** Was Produktseite, Warenkorb und Kasse von einer offenen Runde zeigen. */
-export type Vorbestellung = { ende: string; liefertermin: string; schwelle: number };
+export type Vorbestellung = {
+  ende: string;
+  liefertermin: string;
+  /** Die Gruppen, um die es geht: eine auf der Produktseite, eine oder mehrere im Warenkorb. */
+  gruppen: { id: string; schwelle: number }[];
+};
 
 /** Was die Produktseite mit einem Produkt tut. */
 export type Kaufstand =
@@ -85,20 +102,27 @@ export function alsRunde(roh: unknown): Runde | null {
   const r = roh as Record<string, unknown>;
   const tag = (x: unknown) => (typeof x === 'string' && TAG.test(x) ? x : null);
   const ganz = (x: unknown) => typeof x === 'number' && Number.isInteger(x) && x > 0;
-  if (!ganz(r.nr) || !ganz(r.schwelle)) return null;
-  if (typeof r.status !== 'string' || !STATUS.includes(r.status as RundenStatus)) return null;
-  if (!Array.isArray(r.produkte) || !r.produkte.every((s) => typeof s === 'string' && /^[a-z0-9-]+$/.test(s))) return null;
-  if (!Array.isArray(r.varianten) || !r.varianten.every(ganz)) return null;
-  return {
-    nr: r.nr as number,
-    status: r.status as RundenStatus,
-    produkte: r.produkte as string[],
-    varianten: r.varianten as number[],
-    start: tag(r.start),
-    ende: tag(r.ende),
-    liefertermin: tag(r.liefertermin),
-    schwelle: r.schwelle as number,
-  };
+  if (!ganz(r.nr)) return null;
+  if (!Array.isArray(r.gruppen) || r.gruppen.length === 0) return null;
+  const gruppen: Gruppe[] = [];
+  for (const eintrag of r.gruppen) {
+    if (!eintrag || typeof eintrag !== 'object') return null;
+    const g = eintrag as Record<string, unknown>;
+    if (typeof g.id !== 'string' || !/^[a-z0-9_]+$/.test(g.id)) return null;
+    if (typeof g.status !== 'string' || !STATUS.includes(g.status as RundenStatus)) return null;
+    if (!ganz(g.schwelle)) return null;
+    if (!Array.isArray(g.produkte) || !g.produkte.every((x) => typeof x === 'string' && /^[a-z0-9-]+$/.test(x))) return null;
+    if (!Array.isArray(g.varianten) || !g.varianten.every(ganz)) return null;
+    gruppen.push({
+      id: g.id,
+      status: g.status as RundenStatus,
+      produkte: g.produkte as string[],
+      varianten: g.varianten as number[],
+      schwelle: g.schwelle as number,
+      liefertermin: tag(g.liefertermin),
+    });
+  }
+  return { nr: r.nr as number, start: tag(r.start), ende: tag(r.ende), gruppen };
 }
 
 /**
@@ -127,29 +151,30 @@ export function heuteImShop(jetzt: Date = new Date()): string {
 }
 
 /**
- * Die offene Runde — oder null, wenn gerade nichts vorbestellt werden kann.
+ * Ist diese Gruppe offen — und wenn ja, bis wann und mit welchem Liefertermin?
  * Offen ist sie nur, wenn der Shop es sagt UND alle drei Tage vorliegen UND heute
  * zwischen Start und Ende liegt. Tage als JJJJ-MM-TT lassen sich als Text vergleichen.
  */
-export function offeneRunde(runde: Runde | null, heute: string): (Runde & Vorbestellung) | null {
-  if (!runde || runde.status !== 'offen') return null;
-  const { start, ende, liefertermin } = runde;
-  if (!start || !ende || !liefertermin) return null;
+function offen(runde: Runde, gruppe: Gruppe, heute: string): { ende: string; liefertermin: string } | null {
+  if (gruppe.status !== 'offen') return null;
+  const { start, ende } = runde;
+  if (!start || !ende || !gruppe.liefertermin) return null;
   if (heute < start || heute > ende) return null;
-  return { ...runde, ende, liefertermin };
+  return { ende, liefertermin: gruppe.liefertermin };
 }
 
 /** Kann dieses Produkt gerade vorbestellt werden — und wenn nein, warum nicht? */
 export function kaufstand(slug: string, runde: Runde | null, heute: string): Kaufstand {
-  if (!runde || !runde.produkte.includes(slug)) return { art: 'gesperrt', grund: 'ohne_runde', start: null };
-  const offen = offeneRunde(runde, heute);
-  if (offen) return { art: 'vorbestellung', ende: offen.ende, liefertermin: offen.liefertermin, schwelle: offen.schwelle };
+  const gruppe = runde?.gruppen.find((g) => g.produkte.includes(slug));
+  if (!runde || !gruppe) return { art: 'gesperrt', grund: 'ohne_runde', start: null };
+  const o = offen(runde, gruppe, heute);
+  if (o) return { art: 'vorbestellung', ...o, gruppen: [{ id: gruppe.id, schwelle: gruppe.schwelle }] };
   // Den Grund nennt der Shop. Nur wenn er "offen" sagt und die eigene Uhr widerspricht
   // (alte Antwort, fehlende Tage), entscheidet der Kalender.
-  if (runde.status === 'herstellung' || runde.status === 'beendet') {
-    return { art: 'gesperrt', grund: runde.status, start: null };
+  if (gruppe.status === 'herstellung' || gruppe.status === 'beendet') {
+    return { art: 'gesperrt', grund: gruppe.status, start: null };
   }
-  if (runde.status === 'offen' && runde.ende && heute > runde.ende) {
+  if (gruppe.status === 'offen' && runde.ende && heute > runde.ende) {
     return { art: 'gesperrt', grund: 'beendet', start: null };
   }
   // Ein Starttag wird nur genannt, wenn er noch bevorsteht.
@@ -159,9 +184,10 @@ export function kaufstand(slug: string, runde: Runde | null, heute: string): Kau
 
 /**
  * Was Warenkorb und Kasse über ihren Inhalt wissen müssen.
- *   vorbestellung  die Runde, wenn ALLE Teile im Warenkorb zu ihr gehören
+ *   vorbestellung  die Runde mit den Gruppen des Inhalts, wenn JEDES Teil zu einer offenen Gruppe gehört
  *   gesperrt       true, wenn mindestens ein Teil gerade nicht bestellt werden kann
  *                  (alter Warenkorb aus der Zeit vor der Umstellung, Runde zu Ende)
+ * Dieselbe Funktion entscheidet, ob eine einzelne Variante in den Warenkorb darf.
  */
 export function korbStand(
   ids: number[],
@@ -169,12 +195,25 @@ export function korbStand(
   heute: string,
 ): { vorbestellung: Vorbestellung | null; gesperrt: boolean } {
   if (ids.length === 0) return { vorbestellung: null, gesperrt: false };
-  const offen = offeneRunde(runde, heute);
-  if (!offen || !ids.every((id) => offen.varianten.includes(id))) return { vorbestellung: null, gesperrt: true };
-  return {
-    vorbestellung: { ende: offen.ende, liefertermin: offen.liefertermin, schwelle: offen.schwelle },
-    gesperrt: false,
-  };
+  const zu = { vorbestellung: null, gesperrt: true };
+  if (!runde) return zu;
+  // Ein Teil, das zu keiner Gruppe gehört?
+  if (!ids.every((id) => runde.gruppen.some((g) => g.varianten.includes(id)))) return zu;
+  let ende = '';
+  let liefertermin = '';
+  const gruppen: Vorbestellung['gruppen'] = [];
+  // In der Reihenfolge der Runde, damit der Hinweis immer gleich aufgebaut ist.
+  for (const gruppe of runde.gruppen) {
+    if (!ids.some((id) => gruppe.varianten.includes(id))) continue;
+    const o = offen(runde, gruppe, heute);
+    if (!o) return zu;
+    ende = o.ende;
+    // Offene Gruppen einer Runde haben denselben Liefertermin. Wichen sie je ab, gilt
+    // für die Bestellung als Ganzes der spätere Tag.
+    if (o.liefertermin > liefertermin) liefertermin = o.liefertermin;
+    gruppen.push({ id: gruppe.id, schwelle: gruppe.schwelle });
+  }
+  return { vorbestellung: { ende, liefertermin, gruppen }, gesperrt: false };
 }
 
 /** Schreibweise des Datums je Sprache der Seite. */

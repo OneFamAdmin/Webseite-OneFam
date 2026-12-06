@@ -95,6 +95,15 @@ export function rechtsAdressen(locale: Locale): Record<RechtsSeite, string> {
  * müsste dort selbst Umsatzsteuer erheben und sich registrieren (Vereinigtes
  * Königreich bis £135 Warenwert, Norwegen VOEC). Kommen sie zurück, gehören sie
  * wieder hierher.
+ *
+ * SEIT 06.12.2026 SAGT DER HINWEIS DAS GEGENTEIL: Labi hat den Versandweg geändert —
+ * in die EU wird aus Deutschland verschickt, in die Schweiz und nach Liechtenstein aus
+ * der Schweiz. Für den Kunden fallen dort also KEINE Einfuhrabgaben mehr an, und der
+ * Text (messages, shop_kasse.einfuhr) sagt genau das. Die Liste bleibt, weil der Satz
+ * nur für diese beiden Länder stimmt und nur dort etwas klärt: Wer bisher bestellt hat,
+ * hat für die Schweiz Zoll erwartet. Dasselbe steht in der Versandrichtlinie des Shops
+ * (Abschnitt „Zölle & Einfuhrsteuern“) — wer den Versandweg wieder ändert, ändert beide.
+ * Der Name der Liste ist geblieben, damit die Geschichte oben lesbar bleibt.
  */
 export const LAENDER_MIT_EINFUHR = ['CH', 'LI'];
 

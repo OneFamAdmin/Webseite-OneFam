@@ -14,7 +14,7 @@ import {
   store,
   storeSammel,
 } from '@/lib/shop/storeApi';
-import { heuteImShop, holeRunde, offeneRunde } from '@/lib/shop/vorbestellung';
+import { heuteImShop, holeRunde, korbStand } from '@/lib/shop/vorbestellung';
 
 // /api/shop/warenkorb — der Warenkorb auf onefam.ch (Probeaufbau 20.11.2026).
 //
@@ -153,16 +153,15 @@ export async function POST(request: NextRequest) {
   const absender = absenderAus(request);
 
   // KAUFSPERRE (06.12.2026): In den Warenkorb kommt nur, was zu einer offenen
-  // Vorbestellrunde gehört. Seit PodOS getrennt ist, steht hinter allem anderen
+  // Gruppe der Vorbestellrunde gehört. Seit PodOS getrennt ist, steht hinter allem anderen
   // kein Hersteller. Die Regel und ihre Quelle: lib/shop/vorbestellung.ts — die
   // Runde hält der Shop, und er sperrt selbst noch einmal (Snippet "OneFam
   // Vorbestellung"). Diese Prüfung steht davor, damit onefam.ch auch dann nichts
   // annimmt, wenn das Snippet fehlt oder der Shop die Runde nicht nennt.
   // Vor der Anfrage an den Shop: Für ein gesperrtes Teil soll dort keine Sitzung entstehen.
   if (eingabe?.aktion === 'hinzu') {
-    const offen = offeneRunde(await holeRunde(), heuteImShop());
     const id = typeof eingabe.id === 'number' ? eingabe.id : null;
-    if (!offen || id == null || !offen.varianten.includes(id)) {
+    if (id == null || korbStand([id], await holeRunde(), heuteImShop()).gesperrt) {
       return NextResponse.json({ fehler: 'gesperrt' }, { status: 409 });
     }
   }

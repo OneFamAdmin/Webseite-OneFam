@@ -3,7 +3,7 @@
  * Shop-Snippet "OneFam Vorbestellung (Runde und Kaufsperre)"
  * Geschrieben am 06.12.2026. Diese Datei ist die Quelle; im Shop steht derselbe
  * Code ohne die erste Zeile. Bereich: ueberall ausfuehren (global).
- * STAND 06.12.2026: NOCH NICHT IM SHOP — eingespielt wird erst nach Labis Ja.
+ * Labis Ja zum Einspielen: 06.12.2026 abends. Ob und seit wann es im Shop steht: docs/stand.md.
  * PHP liess sich lokal nicht pruefen (kein php auf dem Mac); nach dem Einspielen
  * code_error der REST-Antwort ansehen und die Live-Seite messen.
  *
@@ -13,9 +13,11 @@
  *
  * LABIS ENTSCHEIDE VOM 06.12.2026 (docs/stand.md im Repo von onefam.ch):
  *   - Eine Runde laeuft hoechstens 8 Wochen (56 Tage, erster und letzter Tag zaehlen).
- *   - Der Auftrag geht hinaus, sobald 50 Vorbestellungen da sind; die Runde nimmt
- *     danach nichts mehr an.
- *   - Weniger als 50 am Ende: keine Herstellung, volle Erstattung.
+ *   - Hergestellt wird JE GRUPPE, sobald 25 Stueck vorbestellt sind (Druckstoff:
+ *     25 je Motiv). Der Hoodie (Siebdruck) zaehlt fuer sich, Shirt und Sweater zaehlen
+ *     zusammen. Jede Gruppe geht fuer sich in Auftrag und nimmt danach nichts mehr an.
+ *   - Mindestmenge einer Gruppe am Ende nicht erreicht: keine Herstellung, das Geld
+ *     fuer diese Teile geht zurueck.
  *   - Lieferung spaetestens 8 Wochen nach dem Auftrag. Oeffentlich steht EIN fester
  *     Tag: Rundenende + 56 Tage.
  *   - Zuerst nur Albanien; alles andere ist nicht bestellbar.
@@ -25,24 +27,27 @@
  *      ueber GET /wp-json/onefam/v1/vorbestellung und zeigt sie an
  *      (lib/shop/vorbestellung.ts). Die Runde steht bewusst nicht zweimal.
  *   2) Sperrt den Kauf: Bestellbar ist ein Produkt nur, wenn es zu einer OFFENEN
- *      Runde gehoert. Das gilt fuer jeden Weg in den Warenkorb, auch fuer die Store
+ *      Gruppe gehoert. Das gilt fuer jeden Weg in den Warenkorb, auch fuer die Store
  *      API, ueber die onefam.ch bestellt. Ohne Starttag ist NICHTS bestellbar.
  *      WooCommerce nimmt Teile, die nicht mehr bestellbar sind, selbst aus einem
  *      alten Warenkorb.
  *   3) Schreibt an jede Bestellung, zu welcher Runde sie gehoert und welche Tage dem
  *      Kunden zugesagt sind (_onefam_vb_runde, _onefam_vb_ende,
- *      _onefam_vb_liefertermin, _onefam_vb_schwelle).
+ *      _onefam_vb_liefertermin, _onefam_vb_gruppen = Gruppe und Mindestmenge).
  *   4) Haengt die Bedingungen der Vorbestellung an die Bestellbestaetigung. Der
  *      Liefertermin und der Ruecktrittsvorbehalt muessen dem Kunden auf einem
  *      dauerhaften Datentraeger zugehen (Art. 8 Abs. 7 RL 2011/83/EU).
  *   5) GET /wp-json/onefam/v1/vorbestellung/zaehler (nur Shop-Verwalter): wie viele
- *      bezahlte Bestellungen und Teile die Runde hat.
+ *      Stueck jede Gruppe in bezahlten Bestellungen hat.
  *
  * SO WIRD EINE RUNDE GEFUEHRT (alles in onefam_vb_einstellung):
- *   Start:    'start' auf den ersten Tag setzen. Ab diesem Tag ist die Runde offen.
- *   Auftrag:  Sobald der Auftrag an den Hersteller gegangen ist, 'auftrag' auf diesen
- *             Tag setzen. Die Runde nimmt dann nichts mehr an.
- *   Naechste: 'nr' um eins erhoehen, 'produkte' setzen, 'start' neu, 'auftrag' leeren.
+ *   Start:    'start' auf den ersten Tag setzen. AB DIESEM TAG OEFFNET DIE RUNDE VON
+ *             SELBST. Soll sie nicht oeffnen: 'start' leeren.
+ *   Auftrag:  Sobald der Auftrag einer Gruppe an den Hersteller gegangen ist, in dieser
+ *             Gruppe 'auftrag' auf diesen Tag setzen. Die Gruppe nimmt dann nichts mehr
+ *             an; die andere sammelt weiter.
+ *   Naechste: 'nr' um eins erhoehen, 'produkte' der Gruppen setzen, 'start' neu,
+ *             'auftrag' leeren.
  *   Der Liefertermin, der Kunden zugesagt wurde, steht an ihrer Bestellung und
  *   aendert sich dadurch nicht.
  *
@@ -55,18 +60,23 @@
 function onefam_vb_einstellung() {
 	return array(
 		'nr'          => 1,
-		// Albanien: Hoodie 2681, Sweater 2722, Shirt 3168 (im Katalog gemessen am 06.12.2026).
-		'produkte'    => array( 2681, 2722, 3168 ),
 		// Erster Tag der Runde, JJJJ-MM-TT. Leer: Die Runde ist geplant, nichts ist bestellbar.
-		'start'       => '',
-		// Tag, an dem der Auftrag an den Hersteller gegangen ist, JJJJ-MM-TT. Leer: noch nicht.
-		'auftrag'     => '',
+		// Labi am 06.12.2026: Start am 04.01.2027.
+		'start'       => '2027-01-04',
 		// Laenge der Runde in Tagen; erster und letzter Tag zaehlen mit (56 = 8 Wochen).
 		'tage'        => 56,
-		// So viele Vorbestellungen braucht es, damit hergestellt wird.
-		'schwelle'    => 50,
 		// Lieferung spaetestens so viele Tage nach dem Auftrag bzw. nach dem Ende der Runde.
 		'liefer_tage' => 56,
+		// Was zusammen hergestellt wird. 'schwelle': so viele Stueck braucht die Gruppe.
+		// 'auftrag': Tag, an dem ihr Auftrag an den Hersteller gegangen ist (JJJJ-MM-TT), sonst leer.
+		// Die Namen 'hoodie' und 'shirt_sweater' kennt auch onefam.ch (VorbestellHinweis.tsx)
+		// und dieses Snippet (onefam_vb_mailtexte) — danach wird der Satz gewaehlt.
+		'gruppen'     => array(
+			// Albanien Hoodie 2681 (im Katalog gemessen am 06.12.2026). Siebdruck, zaehlt fuer sich.
+			'hoodie'        => array( 'produkte' => array( 2681 ), 'schwelle' => 25, 'auftrag' => '' ),
+			// Albanien Sweater 2722 und Shirt 3168 zaehlen zusammen.
+			'shirt_sweater' => array( 'produkte' => array( 2722, 3168 ), 'schwelle' => 25, 'auftrag' => '' ),
+		),
 	);
 }
 
@@ -82,47 +92,63 @@ function onefam_vb_stand() {
 	if ( null !== $fertig ) {
 		return $fertig;
 	}
-	$e       = onefam_vb_einstellung();
-	$muster  = '/^\d{4}-\d{2}-\d{2}$/';
-	$start   = preg_match( $muster, (string) $e['start'] ) ? $e['start'] : null;
-	$auftrag = preg_match( $muster, (string) $e['auftrag'] ) ? $e['auftrag'] : null;
+	$e      = onefam_vb_einstellung();
+	$muster = '/^\d{4}-\d{2}-\d{2}$/';
+	$start  = preg_match( $muster, (string) $e['start'] ) ? $e['start'] : null;
 	// Der Tag in der Schweiz, unabhaengig von der Zeitzone in den WordPress-Einstellungen.
 	// onefam.ch rechnet mit derselben Zeitzone (heuteImShop in lib/shop/vorbestellung.ts).
-	$jetzt   = new DateTimeImmutable( 'now', new DateTimeZone( 'Europe/Zurich' ) );
-	$heute   = $jetzt->format( 'Y-m-d' );
+	$jetzt  = new DateTimeImmutable( 'now', new DateTimeZone( 'Europe/Zurich' ) );
+	$heute  = $jetzt->format( 'Y-m-d' );
+	$ende   = $start ? onefam_vb_plus( $start, (int) $e['tage'] - 1 ) : null;
 
-	$ende         = $start ? onefam_vb_plus( $start, (int) $e['tage'] - 1 ) : null;
-	$liefertermin = $ende ? onefam_vb_plus( $ende, (int) $e['liefer_tage'] ) : null;
-	// Ging der Auftrag frueher hinaus, wird frueher geliefert — nie spaeter als zugesagt.
-	if ( $auftrag && $liefertermin ) {
-		$frueher = onefam_vb_plus( $auftrag, (int) $e['liefer_tage'] );
-		if ( $frueher && $frueher < $liefertermin ) {
-			$liefertermin = $frueher;
+	$gruppen = array();
+	foreach ( (array) $e['gruppen'] as $id => $g ) {
+		$auftrag      = preg_match( $muster, (string) $g['auftrag'] ) ? $g['auftrag'] : null;
+		$liefertermin = $ende ? onefam_vb_plus( $ende, (int) $e['liefer_tage'] ) : null;
+		// Ging der Auftrag frueher hinaus, wird frueher geliefert — nie spaeter als zugesagt.
+		if ( $auftrag && $liefertermin ) {
+			$frueher = onefam_vb_plus( $auftrag, (int) $e['liefer_tage'] );
+			if ( $frueher && $frueher < $liefertermin ) {
+				$liefertermin = $frueher;
+			}
 		}
-	}
-
-	if ( ! $start || ! $ende || ! $liefertermin ) {
-		$status = 'geplant';
-	} elseif ( $auftrag ) {
-		$status = 'herstellung';
-	} elseif ( $heute < $start ) {
-		$status = 'geplant';
-	} elseif ( $heute > $ende ) {
-		$status = 'beendet';
-	} else {
-		$status = 'offen';
+		if ( ! $start || ! $ende || ! $liefertermin ) {
+			$status = 'geplant';
+		} elseif ( $auftrag ) {
+			$status = 'herstellung';
+		} elseif ( $heute < $start ) {
+			$status = 'geplant';
+		} elseif ( $heute > $ende ) {
+			$status = 'beendet';
+		} else {
+			$status = 'offen';
+		}
+		$gruppen[ (string) $id ] = array(
+			'status'       => $status,
+			'ids'          => array_map( 'intval', (array) $g['produkte'] ),
+			'schwelle'     => (int) $g['schwelle'],
+			'liefertermin' => $liefertermin,
+		);
 	}
 
 	$fertig = array(
-		'nr'           => (int) $e['nr'],
-		'status'       => $status,
-		'ids'          => array_map( 'intval', (array) $e['produkte'] ),
-		'start'        => $start,
-		'ende'         => $ende,
-		'liefertermin' => $liefertermin,
-		'schwelle'     => (int) $e['schwelle'],
+		'nr'      => (int) $e['nr'],
+		'start'   => $start,
+		'ende'    => $ende,
+		'gruppen' => $gruppen,
 	);
 	return $fertig;
+}
+
+/** Zu welcher Gruppe gehoert ein Produkt (Elternprodukt, nicht Variante)? null: zu keiner. */
+function onefam_vb_gruppe_von( $produkt_id ) {
+	$stand = onefam_vb_stand();
+	foreach ( $stand['gruppen'] as $id => $g ) {
+		if ( in_array( (int) $produkt_id, $g['ids'], true ) ) {
+			return (string) $id;
+		}
+	}
+	return null;
 }
 
 /* ── 2) Kaufsperre ─────────────────────────────────────────────────────────── */
@@ -131,38 +157,45 @@ function onefam_vb_kaufbar( $kaufbar, $produkt ) {
 	if ( ! $kaufbar || ! ( $produkt instanceof WC_Product ) ) {
 		return $kaufbar;
 	}
-	$stand = onefam_vb_stand();
 	// Eine Variante gehoert zu ihrem Elternprodukt.
-	$id = $produkt->get_parent_id() ? $produkt->get_parent_id() : $produkt->get_id();
-	return 'offen' === $stand['status'] && in_array( (int) $id, $stand['ids'], true );
+	$id     = $produkt->get_parent_id() ? $produkt->get_parent_id() : $produkt->get_id();
+	$gruppe = onefam_vb_gruppe_von( $id );
+	if ( null === $gruppe ) {
+		return false;
+	}
+	$stand = onefam_vb_stand();
+	return 'offen' === $stand['gruppen'][ $gruppe ]['status'];
 }
 add_filter( 'woocommerce_is_purchasable', 'onefam_vb_kaufbar', 50, 2 );
 add_filter( 'woocommerce_variation_is_purchasable', 'onefam_vb_kaufbar', 50, 2 );
 
 /* ── 3) Runde an der Bestellung festhalten ─────────────────────────────────── */
 
-/** Enthaelt die Bestellung ein Teil der Runde? */
-function onefam_vb_in_bestellung( $order, $ids ) {
-	foreach ( $order->get_items() as $position ) {
-		if ( in_array( (int) $position->get_product_id(), $ids, true ) ) {
-			return true;
-		}
-	}
-	return false;
-}
-
 function onefam_vb_merken( $order ) {
 	if ( ! ( $order instanceof WC_Order ) || $order->get_meta( '_onefam_vb_runde' ) ) {
 		return;
 	}
-	$stand = onefam_vb_stand();
-	if ( 'offen' !== $stand['status'] || ! onefam_vb_in_bestellung( $order, $stand['ids'] ) ) {
+	$stand        = onefam_vb_stand();
+	$gruppen      = array();
+	$liefertermin = '';
+	foreach ( $order->get_items() as $position ) {
+		$gruppe = onefam_vb_gruppe_von( (int) $position->get_product_id() );
+		if ( null === $gruppe || 'offen' !== $stand['gruppen'][ $gruppe ]['status'] ) {
+			continue;
+		}
+		$gruppen[ $gruppe ] = (int) $stand['gruppen'][ $gruppe ]['schwelle'];
+		if ( (string) $stand['gruppen'][ $gruppe ]['liefertermin'] > $liefertermin ) {
+			$liefertermin = (string) $stand['gruppen'][ $gruppe ]['liefertermin'];
+		}
+	}
+	if ( ! $gruppen ) {
 		return;
 	}
 	$order->update_meta_data( '_onefam_vb_runde', $stand['nr'] );
 	$order->update_meta_data( '_onefam_vb_ende', $stand['ende'] );
-	$order->update_meta_data( '_onefam_vb_liefertermin', $stand['liefertermin'] );
-	$order->update_meta_data( '_onefam_vb_schwelle', $stand['schwelle'] );
+	$order->update_meta_data( '_onefam_vb_liefertermin', $liefertermin );
+	// Gruppe => Mindestmenge, wie sie dem Kunden beim Bestellen genannt wurde.
+	$order->update_meta_data( '_onefam_vb_gruppen', wp_json_encode( $gruppen ) );
 	$order->save();
 }
 // Block-Kasse (auch Bestellungen ueber onefam.ch) und die alte Kasse — dieselben
@@ -202,50 +235,69 @@ function onefam_vb_datum( $tag, $lang ) {
  * Die Bedingungen der Vorbestellung, wie sie auch auf der Produktseite und an der
  * Kasse von onefam.ch stehen (messages/<sprache>.json, shop_seiten.vb_*). Wer hier
  * einen Satz aendert, aendert ihn auch dort — und in den AGB des Shops, Ziffer 4.
- * %1$s = letzter Tag der Runde, %2$d = Mindestzahl, %3$s = spaetester Liefertag.
+ * Die Saetze 'g_...' nennen die Mindestmenge einer Gruppe (%d).
  */
 function onefam_vb_mailtexte() {
 	return array(
 		'de' => array(
-			'titel' => 'Deine Vorbestellung',
-			'p1'    => 'Das ist eine Vorbestellung. Die Runde läuft längstens bis und mit %1$s. Sobald %2$d Vorbestellungen eingegangen sind, geben wir die Herstellung in Auftrag.',
-			'p2'    => 'Liefertermin: Wir liefern spätestens am %3$s.',
-			'p3'    => 'Kommen bis zum %1$s keine %2$d Vorbestellungen zusammen, wird nicht hergestellt und wir treten vom Vertrag zurück. Wir benachrichtigen dich dann unverzüglich und erstatten dir unverzüglich, spätestens innerhalb von 14 Tagen nach dem Ende der Runde, den gesamten Betrag einschliesslich der Versandkosten – über das Zahlungsmittel, mit dem du bezahlt hast.',
+			'titel'           => 'Deine Vorbestellung',
+			'p1'              => 'Das ist eine Vorbestellung. Die Runde läuft längstens bis und mit %s.',
+			'g_hoodie'        => 'Hoodies werden hergestellt, sobald %d Stück dieser Kollektion vorbestellt sind.',
+			'g_shirt_sweater' => 'Shirts und Sweater werden hergestellt, sobald zusammen %d Stück dieser Kollektion vorbestellt sind.',
+			'g_sonst'         => 'Hergestellt wird, sobald %d Stück vorbestellt sind.',
+			'p2'              => 'Liefertermin: Wir liefern spätestens am %s.',
+			'p3'              => 'Wird die Mindestmenge bis zum %s nicht erreicht, werden diese Teile nicht hergestellt und wir treten insoweit vom Vertrag zurück. Wir benachrichtigen dich dann unverzüglich und erstatten dir unverzüglich, spätestens innerhalb von 14 Tagen nach dem Ende der Runde, den Kaufpreis dieser Teile über das Zahlungsmittel, mit dem du bezahlt hast. Wird dadurch nichts aus deiner Bestellung geliefert, erstatten wir auch die Versandkosten.',
 		),
 		'en' => array(
-			'titel' => 'Your pre-order',
-			'p1'    => 'This is a pre-order. The round runs up to and including %1$s at the latest. As soon as %2$d pre-orders have been received, we place the production order.',
-			'p2'    => 'Delivery date: we deliver on %3$s at the latest.',
-			'p3'    => 'If fewer than %2$d pre-orders have been received by %1$s, nothing is produced and we withdraw from the contract. We will then inform you without undue delay and refund the full amount including shipping costs without undue delay, within 14 days of the end of the round at the latest, using the means of payment you paid with.',
+			'titel'           => 'Your pre-order',
+			'p1'              => 'This is a pre-order. The round runs up to and including %s at the latest.',
+			'g_hoodie'        => 'Hoodies are produced as soon as %d pieces of this collection have been pre-ordered.',
+			'g_shirt_sweater' => 'Shirts and sweaters are produced as soon as %d pieces of this collection have been pre-ordered in total.',
+			'g_sonst'         => 'Production starts as soon as %d pieces have been pre-ordered.',
+			'p2'              => 'Delivery date: we deliver on %s at the latest.',
+			'p3'              => 'If the minimum quantity is not reached by %s, these pieces are not produced and we withdraw from the contract to that extent. We will then inform you without undue delay and refund the price of these pieces without undue delay, within 14 days of the end of the round at the latest, using the means of payment you paid with. If nothing from your order is delivered as a result, we also refund the shipping costs.',
 		),
 		'fr' => array(
-			'titel' => 'Ta précommande',
-			'p1'    => 'Il s’agit d’une précommande. La période de précommande court au plus tard jusqu’au %1$s inclus. Dès que %2$d précommandes sont enregistrées, nous lançons la fabrication.',
-			'p2'    => 'Date de livraison : nous livrons au plus tard le %3$s.',
-			'p3'    => 'Si moins de %2$d précommandes sont enregistrées au %1$s, rien n’est fabriqué et nous résilions le contrat. Nous t’en informons alors sans délai et te remboursons sans délai, au plus tard dans les 14 jours suivant la fin de la période, la totalité du montant, frais de livraison compris, par le moyen de paiement que tu as utilisé.',
+			'titel'           => 'Ta précommande',
+			'p1'              => 'Il s’agit d’une précommande. La période de précommande court au plus tard jusqu’au %s inclus.',
+			'g_hoodie'        => 'Les hoodies sont fabriqués dès que %d pièces de cette collection sont précommandées.',
+			'g_shirt_sweater' => 'Les shirts et les sweaters sont fabriqués dès que %d pièces de cette collection sont précommandées au total.',
+			'g_sonst'         => 'La fabrication est lancée dès que %d pièces sont précommandées.',
+			'p2'              => 'Date de livraison : nous livrons au plus tard le %s.',
+			'p3'              => 'Si la quantité minimale n’est pas atteinte au %s, ces pièces ne sont pas fabriquées et nous résilions le contrat dans cette mesure. Nous t’en informons alors sans délai et te remboursons sans délai, au plus tard dans les 14 jours suivant la fin de la période, le prix de ces pièces par le moyen de paiement que tu as utilisé. Si plus rien de ta commande n’est livré, nous remboursons aussi les frais de livraison.',
 		),
 		'es' => array(
-			'titel' => 'Tu reserva',
-			'p1'    => 'Este pedido es una reserva anticipada. El periodo de reserva dura como muy tarde hasta el %1$s inclusive. En cuanto se reciban %2$d reservas, encargamos la fabricación.',
-			'p2'    => 'Fecha de entrega: entregamos como muy tarde el %3$s.',
-			'p3'    => 'Si el %1$s no se han alcanzado %2$d reservas, no se fabrica y desistimos del contrato. En ese caso te avisamos sin demora y te devolvemos sin demora, como muy tarde en los 14 días siguientes al final del periodo, el importe íntegro, gastos de envío incluidos, por el mismo medio de pago que utilizaste.',
+			'titel'           => 'Tu reserva',
+			'p1'              => 'Este pedido es una reserva anticipada. El periodo de reserva dura como muy tarde hasta el %s inclusive.',
+			'g_hoodie'        => 'Los hoodies se fabrican en cuanto haya %d unidades reservadas de esta colección.',
+			'g_shirt_sweater' => 'Los shirts y los sweaters se fabrican en cuanto haya %d unidades reservadas de esta colección en total.',
+			'g_sonst'         => 'La fabricación se encarga en cuanto haya %d unidades reservadas.',
+			'p2'              => 'Fecha de entrega: entregamos como muy tarde el %s.',
+			'p3'              => 'Si el %s no se ha alcanzado la cantidad mínima, estas piezas no se fabrican y desistimos del contrato en esa parte. En ese caso te avisamos sin demora y te devolvemos sin demora, como muy tarde en los 14 días siguientes al final del periodo, el precio de estas piezas por el mismo medio de pago que utilizaste. Si no se entrega nada de tu pedido, devolvemos también los gastos de envío.',
 		),
 	);
 }
 
-function onefam_vb_mailblock( $lang, $ende, $liefertermin, $schwelle, $nur_text = false ) {
+/** $gruppen: Gruppe => Mindestmenge, wie an der Bestellung gemerkt. */
+function onefam_vb_mailblock( $lang, $ende, $liefertermin, $gruppen, $nur_text = false ) {
 	$alle = onefam_vb_mailtexte();
 	$lang = isset( $alle[ $lang ] ) ? $lang : 'en';
 	$t    = $alle[ $lang ];
 	$e    = onefam_vb_datum( $ende, $lang );
 	$l    = onefam_vb_datum( $liefertermin, $lang );
-	$abs  = array(
-		sprintf( $t['p1'], $e, (int) $schwelle, $l ),
-		sprintf( $t['p2'], $e, (int) $schwelle, $l ),
-		sprintf( $t['p3'], $e, (int) $schwelle, $l ),
+	$ab   = array();
+	foreach ( (array) $gruppen as $gruppe => $schwelle ) {
+		$satz = isset( $t[ 'g_' . $gruppe ] ) ? $t[ 'g_' . $gruppe ] : $t['g_sonst'];
+		$ab[] = sprintf( $satz, (int) $schwelle );
+	}
+	$abs = array(
+		sprintf( $t['p1'], $e ) . ( $ab ? ' ' . implode( ' ', $ab ) : '' ),
+		sprintf( $t['p2'], $l ),
+		sprintf( $t['p3'], $e ),
 	);
 	if ( $nur_text ) {
-		return "\n" . mb_strtoupper( $t['titel'], 'UTF-8' ) . "\n\n" . implode( "\n\n", $abs ) . "\n\n";
+		$titel = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $t['titel'], 'UTF-8' ) : $t['titel'];
+		return "\n" . $titel . "\n\n" . implode( "\n\n", $abs ) . "\n\n";
 	}
 	$aus = '<h2 style="margin:28px 0 10px;">' . esc_html( $t['titel'] ) . '</h2>';
 	foreach ( $abs as $a ) {
@@ -268,11 +320,12 @@ add_action( 'woocommerce_email_after_order_table', function ( $order, $sent_to_a
 	if ( $sent_to_admin ) {
 		$lang = 'de';
 	}
+	$gruppen = json_decode( (string) $order->get_meta( '_onefam_vb_gruppen' ), true );
 	echo onefam_vb_mailblock( // phpcs:ignore WordPress.Security.EscapeOutput
 		$lang,
 		(string) $order->get_meta( '_onefam_vb_ende' ),
 		(string) $order->get_meta( '_onefam_vb_liefertermin' ),
-		(int) $order->get_meta( '_onefam_vb_schwelle' ),
+		is_array( $gruppen ) ? $gruppen : array(),
 		(bool) $plain_text
 	);
 }, 15, 4 );
@@ -286,37 +339,44 @@ add_action( 'rest_api_init', function () {
 		'methods'             => 'GET',
 		'permission_callback' => '__return_true',
 		'callback'            => function () {
-			$stand     = onefam_vb_stand();
-			$slugs     = array();
-			$varianten = array();
-			foreach ( $stand['ids'] as $id ) {
-				$p = wc_get_product( $id );
-				if ( ! $p || 'publish' !== $p->get_status() ) {
-					continue;
+			$stand   = onefam_vb_stand();
+			$gruppen = array();
+			foreach ( $stand['gruppen'] as $id => $g ) {
+				$slugs     = array();
+				$varianten = array();
+				foreach ( $g['ids'] as $produkt_id ) {
+					$p = wc_get_product( $produkt_id );
+					if ( ! $p || 'publish' !== $p->get_status() ) {
+						continue;
+					}
+					$slugs[] = $p->get_slug();
+					foreach ( $p->get_children() as $kind ) {
+						$varianten[] = (int) $kind;
+					}
 				}
-				$slugs[] = $p->get_slug();
-				foreach ( $p->get_children() as $kind ) {
-					$varianten[] = (int) $kind;
-				}
+				$gruppen[] = array(
+					'id'           => (string) $id,
+					'status'       => $g['status'],
+					'produkte'     => $slugs,
+					'varianten'    => $varianten,
+					'schwelle'     => $g['schwelle'],
+					'liefertermin' => $g['liefertermin'],
+				);
 			}
 			$antwort = rest_ensure_response( array(
-				'nr'           => $stand['nr'],
-				'status'       => $stand['status'],
-				'produkte'     => $slugs,
-				'varianten'    => $varianten,
-				'start'        => $stand['start'],
-				'ende'         => $stand['ende'],
-				'liefertermin' => $stand['liefertermin'],
-				'schwelle'     => $stand['schwelle'],
-				'stand'        => gmdate( 'c' ),
+				'nr'      => $stand['nr'],
+				'start'   => $stand['start'],
+				'ende'    => $stand['ende'],
+				'gruppen' => $gruppen,
+				'stand'   => gmdate( 'c' ),
 			) );
 			$antwort->header( 'Cache-Control', 'public, max-age=300' );
 			return $antwort;
 		},
 	) );
 
-	// Nur fuer Shop-Verwalter: wie weit ist die Runde? Gezaehlt werden bezahlte
-	// Bestellungen (in Bearbeitung, abgeschlossen) mit dem Merker dieser Runde.
+	// Nur fuer Shop-Verwalter: wie weit ist jede Gruppe? Gezaehlt werden die STUECK in
+	// bezahlten Bestellungen (in Bearbeitung, abgeschlossen) mit dem Merker dieser Runde.
 	register_rest_route( 'onefam/v1', '/vorbestellung/zaehler', array(
 		'methods'             => 'GET',
 		'permission_callback' => function () {
@@ -325,7 +385,10 @@ add_action( 'rest_api_init', function () {
 		'callback'            => function () {
 			$stand        = onefam_vb_stand();
 			$bestellungen = 0;
-			$teile        = array();
+			$zahl         = array();
+			foreach ( $stand['gruppen'] as $id => $g ) {
+				$zahl[ $id ] = array( 'stueck' => 0, 'schwelle' => $g['schwelle'], 'status' => $g['status'], 'teile' => array() );
+			}
 			if ( $stand['start'] ) {
 				$alle = wc_get_orders( array(
 					'limit'        => 1000,
@@ -338,18 +401,23 @@ add_action( 'rest_api_init', function () {
 					}
 					$bestellungen++;
 					foreach ( $order->get_items() as $position ) {
-						$name           = $position->get_name();
-						$teile[ $name ] = ( isset( $teile[ $name ] ) ? $teile[ $name ] : 0 ) + (int) $position->get_quantity();
+						$gruppe = onefam_vb_gruppe_von( (int) $position->get_product_id() );
+						if ( null === $gruppe ) {
+							continue;
+						}
+						$menge                      = (int) $position->get_quantity();
+						$name                       = $position->get_name();
+						$zahl[ $gruppe ]['stueck'] += $menge;
+						$zahl[ $gruppe ]['teile'][ $name ] = ( isset( $zahl[ $gruppe ]['teile'][ $name ] ) ? $zahl[ $gruppe ]['teile'][ $name ] : 0 ) + $menge;
 					}
 				}
 			}
-			ksort( $teile );
 			return rest_ensure_response( array(
-				'runde'        => $stand,
+				'nr'           => $stand['nr'],
+				'start'        => $stand['start'],
+				'ende'         => $stand['ende'],
 				'bestellungen' => $bestellungen,
-				'schwelle'     => $stand['schwelle'],
-				'teile_gesamt' => array_sum( $teile ),
-				'teile'        => $teile,
+				'gruppen'      => $zahl,
 			) );
 		},
 	) );
@@ -361,16 +429,24 @@ add_action( 'rest_api_init', function () {
 			return current_user_can( 'manage_woocommerce' );
 		},
 		'callback'            => function ( WP_REST_Request $anfrage ) {
-			$stand = onefam_vb_stand();
-			$lang  = (string) $anfrage->get_param( 'lang' );
+			$stand   = onefam_vb_stand();
+			$lang    = (string) $anfrage->get_param( 'lang' );
+			$gruppen = array();
+			$lt      = '';
+			foreach ( $stand['gruppen'] as $id => $g ) {
+				$gruppen[ $id ] = $g['schwelle'];
+				if ( (string) $g['liefertermin'] > $lt ) {
+					$lt = (string) $g['liefertermin'];
+				}
+			}
 			// Ohne Starttag gibt es keine Tage; dann mit Beispieltagen, damit der Wortlaut pruefbar ist.
-			$ende  = $stand['ende'] ? $stand['ende'] : '2027-02-28';
-			$lt    = $stand['liefertermin'] ? $stand['liefertermin'] : '2027-04-25';
+			$ende = $stand['ende'] ? $stand['ende'] : '2027-02-28';
+			$lt   = $lt ? $lt : '2027-04-25';
 			return rest_ensure_response( array(
 				'lang'     => $lang,
 				'beispiel' => ! $stand['ende'],
-				'html'     => onefam_vb_mailblock( $lang, $ende, $lt, $stand['schwelle'], false ),
-				'text'     => onefam_vb_mailblock( $lang, $ende, $lt, $stand['schwelle'], true ),
+				'html'     => onefam_vb_mailblock( $lang, $ende, $lt, $gruppen, false ),
+				'text'     => onefam_vb_mailblock( $lang, $ende, $lt, $gruppen, true ),
 			) );
 		},
 	) );

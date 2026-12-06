@@ -425,9 +425,11 @@ export default function KasseAnsicht({
           </div>
         </dl>
 
-        {/* Einfuhrabgaben gehören zum Preis, den der Kunde am Ende zahlt, stehen
-            aber nicht in der Summe. Der Hinweis steht deshalb direkt unter ihr —
-            Wortlaut aus der Rückgaberichtlinie des Shops, Ziff. 6. */}
+        {/* Bis 06.12.2026 stand hier die Warnung vor Einfuhrabgaben (Wortlaut aus der
+            Rückgaberichtlinie des Shops, Ziff. 6). Seit dem neuen Versandweg — Schweiz und
+            Liechtenstein aus der Schweiz — sagt der Satz, dass keine anfallen. Er steht
+            weiter direkt unter der Summe, weil er den Preis betrifft, den der Kunde am
+            Ende zahlt (lib/shop/kasse.ts, LAENDER_MIT_EINFUHR). */}
         {LAENDER_MIT_EINFUHR.includes(lieferung.land) && (
           <p className="mt-4 rounded-[4px] border border-white/15 p-3 font-body text-sm leading-[1.6] text-primary">
             {t('einfuhr')}

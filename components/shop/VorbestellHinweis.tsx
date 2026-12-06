@@ -19,6 +19,14 @@ import { datumText, type Vorbestellung } from '@/lib/shop/vorbestellung';
 // verspricht die Seite etwas anderes als der Vertrag (CLAUDE.md, Arbeitsregel 7).
 //
 // Bewusst ohne Zähler und ohne ablaufende Uhr: Die Seite nennt Tage, sie drängt nicht.
+//
+// GRUPPEN (seit 06.12.2026 abends): Hergestellt wird je Gruppe ab ihrer Mindestmenge —
+// der Hoodie für sich, Shirt und Sweater zusammen (lib/shop/vorbestellung.ts). Auf der
+// Produktseite steht deshalb EIN Satz, im Warenkorb je Gruppe einer. Eine Gruppe, die
+// die Seite nicht kennt, bekommt den allgemeinen Satz.
+
+/** Der Satz zur Mindestmenge je Gruppe (messages, shop_seiten). */
+const SATZ = { hoodie: 'vb_ablauf_hoodie', shirt_sweater: 'vb_ablauf_shirt_sweater' } as const;
 
 export default function VorbestellHinweis({ vb, className = '' }: { vb: Vorbestellung; className?: string }) {
   const t = useTranslations('shop_seiten');
@@ -30,11 +38,13 @@ export default function VorbestellHinweis({ vb, className = '' }: { vb: Vorbeste
     <div className={className}>
       <p className="font-body text-sm text-primary">{t('vb_titel', { ende })}</p>
       <p className="mt-2 font-body text-sm leading-[1.6] text-secondary">
-        {t('vb_ablauf', { schwelle: vb.schwelle })}{' '}
+        {vb.gruppen.map((g) => (
+          <span key={g.id}>{t(SATZ[g.id as keyof typeof SATZ] ?? 'vb_ablauf', { schwelle: g.schwelle })} </span>
+        ))}
         <span className="text-primary">{t('vb_lieferung', { liefertermin })}</span>
       </p>
       <p className="mt-2 font-body text-sm leading-[1.6] text-secondary">
-        {t('vb_erstattung', { schwelle: vb.schwelle, ende })}
+        {t('vb_erstattung', { ende })}
       </p>
     </div>
   );
