@@ -138,11 +138,14 @@
     "abschnitte": [
       {
         "nr": "1",
-        "titel": "Responsable",
+        "titel": "Responsable y representante en la UE",
         "bloecke": [
           { "art": "absatz", "text": "El responsable del tratamiento de datos personales en este sitio y en nuestra tienda en línea es:" },
           { "art": "kontakt" },
-          { "art": "absatz", "text": "Ahí puedes dirigir también cualquier pregunta sobre protección de datos y cualquier solicitud conforme al punto 15." }
+          { "art": "absatz", "text": "Ahí puedes dirigir también cualquier pregunta sobre protección de datos y cualquier solicitud conforme al punto 15." },
+          { "art": "absatz", "text": "<b>Representante en la Unión Europea.</b> Como tenemos nuestra sede en Suiza y también enviamos a la UE, hemos designado una representante en la UE conforme al art. 27 del RGPD:" },
+          { "art": "vertreter" },
+          { "art": "absatz", "text": "Si resides en la UE o en el EEE, también puedes dirigirte a ella con cualquier pregunta sobre protección de datos. Lo mismo vale para las autoridades de control." }
         ]
       },
       {
