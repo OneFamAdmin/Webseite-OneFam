@@ -1,5 +1,61 @@
 # Stand — 06.12.2026
 
+## ✂️ 06.12.2026: PodOS (Shirt-King) vom Shop getrennt, Vertrag mit zahls.ch vorbereitet
+
+**Auftrag (Labi, 06.12.2026):** „ja podos trennen komplett und ich brauche das eigentlich garnicht mehr dann.“
+
+**Was am Shop hing — und nichts sonst:** kein Plugin (13 aktive, keines von PodOS), ein WordPress-Benutzer
+(`onefam_admin`), alle 846 Produktbilder liegen auf shop.onefam.ch (42 Produkte, über `wc/v3` gezählt).
+PodOS war nur über einen Webhook und drei REST-Schlüssel angeschlossen.
+
+| Was | vorher | jetzt |
+|---|---|---|
+| Webhook Nr. 2 „Order updated“, `order.updated` → `connector.api.podos.io/v1/woocommerce/orderUpdated` (angelegt 22.07.2026) | aktiv | **endgültig gelöscht** |
+| REST-Schlüssel Nr. 3 „heldenwerbung-409340 - API (2026-07-22 16:48:04)“, Lesen/Schreiben, letzter Zugriff 06.12.2026 07:38 | gültig | **widerrufen** |
+| REST-Schlüssel Nr. 2 „heldenwerbung-409340 - API (2026-07-22 13:11:45)“, Lesen/Schreiben, letzter Zugriff 22.07.2026 | gültig | **widerrufen** |
+| REST-Schlüssel Nr. 1 „PodOS Fulfillment“, Lesen/Schreiben, nie benutzt | gültig | **widerrufen** |
+| Webhook Nr. 4 „OneFam Webseite — Kaeufer Pool“ → `onefam.ch/api/woo/webhook` | aktiv | unverändert aktiv |
+| REST-Schlüssel Nr. 4 „Claude Code lokal (nur Lesen)“ | gültig | unverändert |
+
+**Nachgemessen, ausgeloggt:** Katalog 200 (1099), Store API 200, `onefam.ch/de/shop-by-country` 200,
+`/de/albania` 200, `/de/produkt/albania-hoodie` 200, Warenkorb 200, Kasse 200, `/api/shop/warenkorb` 200.
+
+**Rückweg:** Es gibt keinen Knopf. Wer PodOS wieder will, verbindet den Shop im PodOS-Konto neu; PodOS legt
+Schlüssel und Webhook dabei selbst an. **Reihenfolge beachtet:** erst die Schlüssel im Shop widerrufen, dann
+erst (wenn überhaupt) den Shop im PodOS-Konto entfernen — so kann PodOS beim Abmelden keine Produkte löschen.
+
+**Was das für Bestellungen heisst (⚠️ offen, Labis Entscheidung):** Die Kasse auf onefam.ch nimmt weiter
+Bestellungen und Zahlungen an. Bisher ging jede Bestellung von selbst an Shirt-King; **jetzt geht sie an
+niemanden.** Die Produktseiten versprechen weiter „Wird erst für dich gedruckt“, „Lieferzeit 3-7 Werktage
+(Produktion 2-4, Versand 1-3)“, „Gedruckt und verschickt wird aus Deutschland … DHL oder GLS“ — das waren die
+Zusagen von Shirt-King. Bestand am 06.12.2026: eine einzige Bestellung „in Arbeit“ (Nr. 4145 vom 23.07.2026,
+Labis eigener Test über das Admin-Konto), sonst keine bezahlte.
+
+**Datenschutzerklärung nachgezogen (vier Sprachen):** Ziffer 6 nennt nur noch Druckstoff. Ziffer 12 hat
+einen neuen Punkt „Zahlung“: zahls.ch bearbeitet in der Schweiz und der EU, einzelne Dienstleister haben
+Server in den USA und weiteren Ländern, abgesichert über Standardvertragsklauseln — so steht es in Ziffer 4.3
+und Anlage 1 des Auftragsverarbeitungsvertrags von zahls.ch (u. a. AWS Frankfurt, Google Cloud, Payrexx AG,
+Railway, Vercel).
+
+**Auftragsverarbeitungsverträge — Stand 06.12.2026:**
+
+| Dienst | Was nötig ist | Stand |
+|---|---|---|
+| zahls.ch (siebenberge gmbh) | Vertrag über das Werkzeug `zahls.ch/de/tools/auftragsverarbeitungsvertrag` erzeugen (ohne Anmeldung), **unterschreiben** — laut Ziffer 1.4 wird er erst mit beiden Unterschriften verbindlich | PDF erzeugt (13 Seiten, Kundin OneFam / Labinot Bajrami, Instanz `onefam`, Basel, 06.12.2026): `docs/privat/vertraege/AVV_zahls-ch_OneFam_2026-12-06.pdf`. **Labi muss unterschreiben.** Kosten keine; Unterstützung bei Auskunftsbegehren „gegen separate Vergütung“ (Ziffer 8.2) |
+| Supabase | nichts: Der DPA „supplements and forms part of the Supabase Terms of Service“, gilt ab Vertragsbeginn, schliesst Schweizer Recht und Standardvertragsklauseln ein (`supabase.com/legal/dpa`, gelesen 06.12.) | erledigt |
+| Vercel, Resend | nichts: Teil der Nutzungsbedingungen (gelesen 06.12.) | erledigt |
+| Infomaniak | im Manager erzeugen: `manager.infomaniak.com/v3/ng/group-settings/certificate-rgpd` → „Generieren“ (nur Eigentümer/Administrator) | braucht Labis Anmeldung |
+| Druckstoff | erst nötig, wenn Druckstoff direkt an Kunden verschickt | offen |
+
+**Vertreter in der EU (Art. 27 DSGVO):** Darf eine natürliche Person sein (Art. 4 Nr. 17 DSGVO: „natürliche
+oder juristische Person“), muss in einem EU-Staat niedergelassen sein, in dem Kunden wohnen, und schriftlich
+bestellt werden. Name und Anschrift gehören in die Datenschutzerklärung (Art. 13 Abs. 1 lit. a). Labi fragt, ob
+seine Mutter es sein kann — ja, wenn sie in der EU wohnt. Offen: ihre Angaben und ihr Einverständnis.
+
+**Nicht angefasst:** `lib/podos/client.ts` (liest nur Herstellkosten aus der PodOS-Schnittstelle, ohne
+Schlüssel wirkungslos; lokal ist keiner gesetzt), die inaktiven Snippets 82–84 und 93 (Bilder nach einem
+PodOS-Sync — ohne PodOS gibt es keinen Sync mehr) und Snippet 89 (EUR-Festpreis-Wächter, schadet nicht).
+
 ## 🔒 06.12.2026: Datenschutzerklärung für Website UND Shop neu — nach Labis Ja gepusht
 
 Auftrag Labi (06.12.): „alles rechtskräftig fertig machen und die Datenschutzerklärung schreiben, ohne einen
@@ -48,7 +104,7 @@ Stellen, 54 Listenpunkte, keine Auszeichnung als Text sichtbar; `/de/agb`, `/agb
 
 **Drei Punkte, die der Text zusagte, aber noch nicht stimmten — von Labi am 06.12.2026 entschieden, umgesetzt:**
 
-1. **PodOS hängt noch am Shop → beide Hersteller stehen im Text.** Im wp-admin (WooCommerce → Erweitert):
+1. **(Überholt noch am 06.12.2026: PodOS ist getrennt, Shirt-King steht nicht mehr im Text — siehe Abschnitt oben.)** PodOS hing noch am Shop → beide Hersteller standen im Text. Im wp-admin (WooCommerce → Erweitert):
    drei REST-Schlüssel von PodOS/Heldenwerbung (Lesen/Schreiben; einer mit **letztem Zugriff 06.12.2026 07:38**,
    einer zuletzt am 22.07., einer nie benutzt); Webhook „Order
    updated“ → `connector.api.podos.io`, **aktiv**. Heldenwerbung GmbH (Shirt-King, Oderstr. 63, 14513 Teltow)
