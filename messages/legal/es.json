@@ -229,6 +229,7 @@
             "punkte": [
               "<b>Pago:</b> para pagar te redirigimos a la página de pago de zahls.ch, un servicio de siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Suiza. Allí transmitimos tu nombre, la dirección de facturación, la dirección de correo electrónico y el número de teléfono (si lo has indicado), el número de pedido, los artículos pedidos y el importe. Introduces allí tus datos de pago; nosotros no los vemos ni los guardamos. Según el medio de pago intervienen otras entidades, por ejemplo TWINT, tu banco o el emisor de tu tarjeta.",
               "<b>Fabricación y envío:</b> nuestros artículos los fabrica Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburgo, Alemania. Si Druckstoff te envía el pedido directamente, recibe para ello tu nombre, la dirección de entrega y los artículos pedidos; si lo enviamos nosotros, no recibe ningún dato sobre ti. La empresa de transporte (por ejemplo DHL) recibe tu nombre y la dirección de entrega para poder entregar el paquete.",
+              "<b>Devoluciones:</b> si devuelves un artículo desde un país de la UE, el paquete va a nuestra dirección de devolución en Alemania: es la dirección de nuestra representante (punto 1). Quien recibe allí el paquete por nosotros ve lo que figura en él: tu nombre y tu dirección como remitente. Las devoluciones desde Liechtenstein van a nuestra dirección en Basilea.",
               "<b>Correos sobre el pedido:</b> la confirmación del pedido y el aviso de envío los manda el sistema de tienda a través del servidor de correo de Infomaniak, en Suiza. Una copia de cada correo enviado queda guardada 14 días en el sistema de tienda, para que podamos resolver problemas de entrega."
             ]
           },
@@ -294,7 +295,7 @@
           {
             "art": "liste",
             "punkte": [
-              "<b>Alemania:</b> fabricación y envío de tu pedido (punto 6).",
+              "<b>Alemania:</b> fabricación y envío de tu pedido, y devoluciones desde la UE (punto 6).",
               "<b>Pago</b> (punto 6): zahls.ch trata tus datos en Suiza y en la UE; algunos de sus proveedores tienen servidores en EE. UU. y en otros países. zahls.ch garantiza esas transferencias por contrato, mediante las cláusulas contractuales tipo de la Comisión Europea o garantías equivalentes.",
               "<b>EE. UU.:</b> alojamiento de este sitio por Vercel Inc. (punto 4), cuya red de servidores entrega las solicitudes también a través de ubicaciones en otros países, y envío de los correos de onefam.ch por Resend (punto 8).",
               "<b>Mensajería y redes sociales</b> (punto 10): según el proveedor, EE. UU. y otros países, solo si utilizas esos servicios."
