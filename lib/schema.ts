@@ -33,6 +33,29 @@ export const FIRMA = {
   telefon: '+41762258058',
 };
 
+// Vertreterin in der EU nach Art. 27 DSGVO (seit 06.12.2026).
+// OneFam sitzt in der Schweiz und liefert regelmässig an Kunden in der EU. Dafür
+// verlangt die DSGVO eine Vertretung in einem Mitgliedstaat, in dem Kunden wohnen;
+// Name und Kontaktdaten gehören in die Datenschutzerklärung (Art. 13 Abs. 1 lit. a).
+// Benannt ist eine Privatperson — Art. 4 Nr. 17 DSGVO lässt das ausdrücklich zu.
+// Sie ist mit der Veröffentlichung von Name und Anschrift einverstanden; eine eigene
+// E-Mail-Adresse hat sie nicht, deshalb steht hier eine Adresse des Inhabers.
+// Die schriftliche Bestellung liegt nur lokal (docs/privat/vertraege/).
+//
+// Steht aus demselben Grund hier wie FIRMA: Tatsachen dürfen sich nicht je Sprache
+// unterscheiden. Angezeigt wird sie in Ziffer 1 der Datenschutzerklärung über den
+// Block { "art": "vertreter" } (components/LegalDoc.tsx). Wer die Vertretung
+// beendet, nimmt den Block und die zwei Absätze darum in ALLEN vier Dateien
+// messages/legal/<sprache>.json heraus — nicht nur diesen Eintrag.
+export const EU_VERTRETUNG = {
+  name: 'N. Bajrami',
+  strasse: 'Werderstrasse 34',
+  plz: '79618',
+  ort: 'Rheinfelden',
+  land: 'Deutschland',
+  email: 'labinot.bajrami@t-online.de',
+};
+
 const SOCIAL = [
   'https://www.instagram.com/onefam_official/',
   'https://www.facebook.com/profile.php?id=61568690728641',

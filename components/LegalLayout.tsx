@@ -128,3 +128,34 @@ export function ContactCard() {
     </div>
   );
 }
+
+/**
+ * Vertreterin in der EU nach Art. 27 DSGVO (seit 06.12.2026) — Ziffer 1 der
+ * Datenschutzerklärung. Gleiche Karte wie die Kontaktkarte darüber, damit beide
+ * Anschriften gleich gewichtet dastehen. Die Angaben kommen als Eigenschaft herein
+ * und nicht per Import: Diese Datei läuft im Browser, die Quelle (lib/schema.ts)
+ * baut daneben die Auszeichnung für Suchmaschinen und gehört nicht ins Browser-Paket.
+ */
+export function VertreterCard({
+  vertretung,
+}: {
+  vertretung: { name: string; strasse: string; plz: string; ort: string; land: string; email: string };
+}) {
+  return (
+    <div className="rounded-[8px] border border-line bg-surface p-5">
+      <p className="font-body text-primary">{vertretung.name}</p>
+      <p className="font-body">
+        {vertretung.strasse}, {vertretung.plz} {vertretung.ort}, {vertretung.land}
+      </p>
+      <p className="mt-2 font-body">
+        E-Mail:{' '}
+        <a
+          href={`mailto:${vertretung.email}`}
+          className="text-gold transition-colors duration-[180ms] hover:text-gold-hover"
+        >
+          {vertretung.email}
+        </a>
+      </p>
+    </div>
+  );
+}
