@@ -421,9 +421,12 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   **Hersteller im Text: nur Druckstoff** — PodOS/Shirt-King ist seit 06.12.2026 vom Shop getrennt. Wer am
   Shop etwas ändert, das Daten betrifft (neuer Dienstleister, neues Cookie, anderer Versand), zieht Ziffer 5,
   6, 12 und 13 nach — in allen vier Sprachen. Die Fristen aus Ziffer 13 stehen auch im Shop (WooCommerce →
-  Konten & Datenschutz: 30 Tage / 132 Monate). Offen bleibt, was kein Text löst: Vertreter in der EU (Art. 27
-  DSGVO; Labis Mutter in Deutschland, Angaben fehlen noch), Unterschrift unter den Vertrag mit zahls.ch
-  (`docs/privat/vertraege/`). Der Vertrag mit Infomaniak ist seit 06.12.2026 erzeugt und gilt ohne Unterschrift.
+  Konten & Datenschutz: 30 Tage / 132 Monate). **Vertreterin in der EU (Art. 27 DSGVO) steht seit 06.12.2026 in
+  Ziffer 1:** Angaben in `lib/schema.ts` (`EU_VERTRETUNG`), Block `vertreter`; endet die Vertretung, Block und
+  die zwei Absätze darum in allen vier Sprachen herausnehmen. Offen: Labi und sie unterschreiben die
+  schriftliche Bestellung von Hand, und sie bekommt das Verarbeitungsverzeichnis (beides nur lokal in
+  `docs/privat/vertraege/`; **das Verzeichnis bei jeder Änderung der Datenverarbeitung nachführen**). Der
+  Vertrag mit zahls.ch ist seit 06.12.2026 unterschrieben, der mit Infomaniak gilt ohne Unterschrift.
   → `docs/stand.md`
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,

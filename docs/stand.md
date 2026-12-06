@@ -41,7 +41,7 @@ Railway, Vercel).
 
 | Dienst | Was nötig ist | Stand |
 |---|---|---|
-| zahls.ch (siebenberge gmbh) | Vertrag über das Werkzeug `zahls.ch/de/tools/auftragsverarbeitungsvertrag` erzeugen (ohne Anmeldung), **unterschreiben** — laut Ziffer 1.4 wird er erst mit beiden Unterschriften verbindlich | PDF erzeugt (13 Seiten, Kundin OneFam / Labinot Bajrami, Instanz `onefam`, Basel, 06.12.2026): `docs/privat/vertraege/AVV_zahls-ch_OneFam_2026-12-06.pdf`. **Labi muss unterschreiben.** Kosten keine; Unterstützung bei Auskunftsbegehren „gegen separate Vergütung“ (Ziffer 8.2) |
+| zahls.ch (siebenberge gmbh) | Vertrag über das Werkzeug `zahls.ch/de/tools/auftragsverarbeitungsvertrag` erzeugen (ohne Anmeldung), **unterschreiben** — laut Ziffer 1.4 wird er erst mit beiden Unterschriften verbindlich | PDF erzeugt (13 Seiten, Kundin OneFam / Labinot Bajrami, Instanz `onefam`, Basel, 06.12.2026): `docs/privat/vertraege/AVV_zahls-ch_OneFam_2026-12-06.pdf`. **Unterschrieben am 06.12.2026:** Labis Unterschrift als Bild auf Seite 5 neben „Für Kundin:“ gesetzt, von ihm freigegeben („Du kannst den vertrag mit meiner digitalen unterschrift setzten“) → `…_unterschrieben.pdf` daneben (13 Seiten, Text zeichengleich mit dem Original, 22221 Zeichen; Original bleibt liegen). Zurückschicken muss man ihn nicht — die Werkzeugseite sagt: „Drucke den Vertrag aus und unterschreibe ihn“, „Bewahre eine Kopie für deine Unterlagen auf“, zwei Exemplare per Post nur, „wenn du eine physische Unterzeichnung wünschst“. Kosten keine; Unterstützung bei Auskunftsbegehren „gegen separate Vergütung“ (Ziffer 8.2) |
 | Supabase | nichts: Der DPA „supplements and forms part of the Supabase Terms of Service“, gilt ab Vertragsbeginn, schliesst Schweizer Recht und Standardvertragsklauseln ein (`supabase.com/legal/dpa`, gelesen 06.12.) | erledigt |
 | Vercel, Resend | nichts: Teil der Nutzungsbedingungen (gelesen 06.12.) | erledigt |
 | Infomaniak | im Manager erzeugen: `manager.infomaniak.com/v3/ng/group-settings/certificate-rgpd` → „Generate the DPA“ (nur Eigentümer/Administrator) | **erledigt 06.12.2026**: 8 Seiten, zwischen Labinot Bajrami (Riehenstrasse 236, 4058 Basel) und Infomaniak Network SA; „made electronically and is valid without signature“, in Kraft seit 06.12.2026, Schweizer Recht, Gerichtsstand Genf. Abzug: `docs/privat/vertraege/DPA_Infomaniak_OneFam_2026-12-06.pdf` |
@@ -51,10 +51,28 @@ Railway, Vercel).
 oder juristische Person“), muss in einem EU-Staat niedergelassen sein, in dem Kunden wohnen, und schriftlich
 bestellt werden. Name und Anschrift gehören in die Datenschutzerklärung (Art. 13 Abs. 1 lit. a). Labi fragt, ob
 seine Mutter es sein kann — ja, wenn sie in der EU wohnt. **Labi am 06.12.2026: Sie wohnt in Deutschland.**
-Offen: ihr Name, ihre Anschrift, eine E-Mail-Adresse und ihr Einverständnis, dass beides öffentlich in der
-Datenschutzerklärung steht. Danach: schriftliche Bestellung aufsetzen (beide unterschreiben), in Ziffer 1 der
-Datenschutzerklärung eintragen (vier Sprachen), eine Kopie des Verarbeitungsverzeichnisses bei ihr hinterlegen
-(Art. 30 DSGVO).
+**Labi am 06.12.2026 (später):** Angaben geliefert, sie ist einverstanden; eine eigene E-Mail-Adresse hat
+sie nicht, es gilt Labis t-online-Adresse.
+
+**Eingetragen in Ziffer 1 der Datenschutzerklärung, vier Sprachen:** Titel „Verantwortlicher und Vertreterin
+in der EU“, zwei neue Absätze und der neue Block `{ "art": "vertreter" }`. Name und Anschrift stehen als
+Tatsachen in `lib/schema.ts` (`EU_VERTRETUNG`), die Karte in `components/LegalLayout.tsx` (`VertreterCard`),
+die Blockart in `components/LegalDoc.tsx`. Lokal gemessen (Bau ohne Schalter, `next start`): `/datenschutz`,
+`/de/datenschutz`, `/fr/datenschutz`, `/es/datenschutz` je 200, `lang` richtig, 17 Überschriften, Name 1×,
+`mailto` der Vertreterin 1×; `/de/irgendwas` 404, `/de/kasse` 404, `/de/agb` 200; Lint ohne Fehler, `tsc` sauber.
+
+**Nur lokal in `docs/privat/vertraege/`** (je mit der `.html` daneben, daraus mit Chrome ohne Fenster
+erzeugt: `--headless=new --no-pdf-header-footer --print-to-pdf=…`):
+
+- `Bestellung_EU-Vertreterin_Art27-DSGVO_2026-12-06.pdf` — 2 Seiten. **Beide unterschreiben von Hand, zweifach;**
+  sie trägt Vornamen und Namen in Blockschrift ein. Art. 27 Abs. 1 verlangt die Bestellung schriftlich.
+- `Verzeichnis_Verarbeitungstaetigkeiten_Art30-DSGVO_2026-12-06.pdf` — 3 Seiten quer, 9 Tätigkeiten,
+  Schutzmassnahmen, Verträge. Ein Ausdruck gehört zu ihr (Art. 30 Abs. 1). **Wer die Datenverarbeitung
+  ändert, führt es nach** — zusammen mit Ziffer 5, 6, 12 und 13 der Erklärung.
+
+Zwei Dinge, die Labi wissen muss: Im Text steht ihr Vorname abgekürzt, so wie er ihn genannt hat. Und nach
+§ 44 Abs. 3 BDSG gilt eine Vertreterin als bevollmächtigt, in Deutschland Zustellungen in Zivilverfahren
+gegen OneFam entgegenzunehmen — Post von Behörden und Gerichten kann also bei ihr ankommen.
 
 **Gepusht am 06.12.2026** (`5df7d85..dd265d6`; `4c9e82d` de, `32fa6f9` en, `77cb178` fr, `3da9109` es,
 `dd265d6` Stand; mit hinaus ging `b99886a`). Bau ohne Shop-Schalter vorher: 68/68 Seiten, `/de/irgendwas` 404.
