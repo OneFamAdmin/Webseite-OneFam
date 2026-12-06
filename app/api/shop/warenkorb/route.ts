@@ -14,6 +14,7 @@ import {
   store,
   storeSammel,
 } from '@/lib/shop/storeApi';
+import { heuteImShop, holeRunde, offeneRunde } from '@/lib/shop/vorbestellung';
 
 // /api/shop/warenkorb — der Warenkorb auf onefam.ch (Probeaufbau 20.11.2026).
 //
@@ -23,7 +24,8 @@ import {
 //
 //   GET                                   Warenkorb lesen
 //   POST {aktion:'hinzu', id, menge}      Variante hinzufügen; beim ersten Teil
-//                                         wird das Lieferland vorgewählt
+//                                         wird das Lieferland vorgewählt. Nur Teile
+//                                         einer offenen Vorbestellrunde, sonst 409.
 //   POST {aktion:'menge', key, menge}     Menge ändern
 //   POST {aktion:'entfernen', key}        Position entfernen
 //   POST {aktion:'land', land}            Versandland setzen
@@ -43,7 +45,10 @@ async function antworten(ergebnis: { status: number; daten: unknown; token: stri
       { status: ergebnis.status >= 400 ? ergebnis.status : 502 },
     );
   }
-  const antwort = NextResponse.json(alsWarenkorb(daten, await holeLieferlaender()));
+  // Die Runde geht mit: Daraus weiss die Seite, ob der Inhalt bestellt werden kann
+  // und welcher Liefertermin gilt (lib/shop/vorbestellung.ts).
+  const [laender, runde] = await Promise.all([holeLieferlaender(), holeRunde()]);
+  const antwort = NextResponse.json(alsWarenkorb(daten, laender, runde, heuteImShop()));
   if (ergebnis.token) {
     antwort.cookies.set(WARENKORB_COOKIE, ergebnis.token, {
       httpOnly: true,
@@ -146,6 +151,21 @@ export async function POST(request: NextRequest) {
   }
 
   const absender = absenderAus(request);
+
+  // KAUFSPERRE (06.12.2026): In den Warenkorb kommt nur, was zu einer offenen
+  // Vorbestellrunde gehört. Seit PodOS getrennt ist, steht hinter allem anderen
+  // kein Hersteller. Die Regel und ihre Quelle: lib/shop/vorbestellung.ts — die
+  // Runde hält der Shop, und er sperrt selbst noch einmal (Snippet "OneFam
+  // Vorbestellung"). Diese Prüfung steht davor, damit onefam.ch auch dann nichts
+  // annimmt, wenn das Snippet fehlt oder der Shop die Runde nicht nennt.
+  // Vor der Anfrage an den Shop: Für ein gesperrtes Teil soll dort keine Sitzung entstehen.
+  if (eingabe?.aktion === 'hinzu') {
+    const offen = offeneRunde(await holeRunde(), heuteImShop());
+    const id = typeof eingabe.id === 'number' ? eingabe.id : null;
+    if (!offen || id == null || !offen.varianten.includes(id)) {
+      return NextResponse.json({ fehler: 'gesperrt' }, { status: 409 });
+    }
+  }
 
   // Ohne Cart-Token verlangt die Store API für jede Änderung einen Nonce und
   // antwortet mit 401 — so geschehen am 20.11.2026 beim ersten Klick auf

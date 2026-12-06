@@ -1,5 +1,6 @@
 import { schwebeBild } from './schwebebilder';
 import type { Warenkorb } from './typen';
+import { type Runde, korbStand } from './vorbestellung';
 
 // lib/shop/storeApi.ts — NUR serverseitig benutzen.
 //
@@ -156,8 +157,12 @@ type StoreWarenkorb = {
   errors: { message: string }[];
 };
 
-/** Rohantwort der Store API → das, was onefam.ch anzeigt. Beträge bleiben in Rappen/Cent. */
-export function alsWarenkorb(roh: unknown, laender: string[]): Warenkorb {
+/**
+ * Rohantwort der Store API → das, was onefam.ch anzeigt. Beträge bleiben in Rappen/Cent.
+ * `runde` und `heute` (seit 06.12.2026): Daraus ergibt sich, ob der Inhalt gerade
+ * bestellt werden kann und welche Vorbestellrunde für ihn gilt.
+ */
+export function alsWarenkorb(roh: unknown, laender: string[], runde: Runde | null, heute: string): Warenkorb {
   const w = roh as StoreWarenkorb;
   const zahl = (s: string | null | undefined) => (s == null ? 0 : Number(s));
   const rate = w.shipping_rates?.[0]?.shipping_rates?.find((r) => r.selected) ?? w.shipping_rates?.[0]?.shipping_rates?.[0];
@@ -184,5 +189,6 @@ export function alsWarenkorb(roh: unknown, laender: string[]): Warenkorb {
     land: w.shipping_address?.country ?? '',
     laender,
     fehler: (w.errors ?? []).map((e) => e.message),
+    ...korbStand(w.items.map((i) => i.id), runde, heute),
   };
 }

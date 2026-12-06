@@ -19,6 +19,7 @@ import { merkeKorbAnzahl } from '@/lib/shop/korbZaehler';
 import type { Warenkorb } from '@/lib/shop/typen';
 import { preisText } from '@/lib/shop/waehrung';
 import { useWaehrung } from './useWaehrung';
+import VorbestellHinweis from './VorbestellHinweis';
 
 // Die Kasse auf onefam.ch (21.11.2026). Aufbau wie die Kasse des Shops:
 // Kontakt, Lieferadresse, wahlweise abweichende Rechnungsadresse, Zahlart,
@@ -34,6 +35,12 @@ import { useWaehrung } from './useWaehrung';
 //
 // Der Bestellknopf trägt den Markenverlauf: Er ist auf dieser Seite die eine
 // Hauptaktion (Labis Entscheid vom 21.11.2026).
+//
+// SEIT 06.12.2026 (Vorbestellung, lib/shop/vorbestellung.ts): Direkt über dem
+// Bestellknopf stehen die Bedingungen der Runde — Ende, Mindestmenge, spätester
+// Liefertermin, Erstattung. Beim Bestellen geht der GESEHENE Liefertermin mit, wie
+// die gesehene Summe: Gilt inzwischen ein anderer, bestellt der Server nicht. Liegt
+// ein nicht bestellbares Teil im Warenkorb, ist der Knopf gesperrt.
 
 type Zustand = 'frei' | 'sendet' | 'weiter' | 'gesperrt';
 
@@ -254,6 +261,7 @@ export default function KasseAnsicht({
           rechnung: gleich ? null : rechnung,
           gesehenTotal: korb.total,
           gesehenWaehrung: korb.waehrung,
+          gesehenLiefertermin: korb.vorbestellung?.liefertermin ?? null,
         }),
       });
       const daten = (await antwort.json().catch(() => null)) as {
@@ -272,6 +280,11 @@ export default function KasseAnsicht({
         // Die Summe ist eine andere als die gezeigte: neu laden, nichts bestellt.
         await korbAnfrage().catch(() => {});
         setMeldung(t('summe_geaendert'));
+      } else if (daten?.fehler === 'runde' || daten?.fehler === 'gesperrt') {
+        // Die Runde ist eine andere als die gezeigte, oder ein Teil ist nicht mehr
+        // bestellbar: neu laden, nichts bestellt. Die Seite zeigt danach den neuen Stand.
+        await korbAnfrage().catch(() => {});
+        setMeldung(t(daten.fehler === 'runde' ? 'runde_geaendert' : 'gesperrt'));
       } else if (daten?.fehler === 'zahlung') {
         // Bestellung angelegt, kein Zahlungsfenster: der Knopf bleibt gesperrt,
         // sonst entstünde beim zweiten Klick eine zweite Bestellung.
@@ -421,6 +434,18 @@ export default function KasseAnsicht({
           </p>
         )}
 
+        {/* Die Bedingungen der Vorbestellung, hervorgehoben und unmittelbar vor der
+            Bestellung: Liefertermin und Rücktrittsvorbehalt gehören zu dem, was der
+            Kunde wissen muss, bevor er sich bindet (Art. 8 Abs. 2 RL 2011/83/EU). */}
+        {korb.vorbestellung && (
+          <VorbestellHinweis vb={korb.vorbestellung} className="mt-5 rounded-[4px] border border-white/15 p-3" />
+        )}
+        {korb.gesperrt && (
+          <p className="mt-5 rounded-[4px] border border-white/15 p-3 font-body text-sm leading-[1.6] text-primary" role="status">
+            {t('gesperrt')}
+          </p>
+        )}
+
         <p className="mt-6 font-body text-sm leading-[1.7] text-secondary">
           {t.rich('agb_satz', {
             agb: (teile) => (
@@ -436,9 +461,11 @@ export default function KasseAnsicht({
           })}
         </p>
 
-        {/* Die Rückgaberegel des Shops, bevor der Kunde sich bindet (Wortlaut aus
-            Snippet 69, dritte Klappe der Produktseite). Wer bestellt, soll sie
+        {/* Die Rückgaberegel des Shops, bevor der Kunde sich bindet. Wer bestellt, soll sie
             gesehen haben — nicht erst in den AGB suchen müssen.
+            Für die Schweiz stand hier bis 06.12.2026 der Wortlaut aus Snippet 69 ("Weil jedes
+            Teil einzeln für dich gedruckt wird …"). Der Ausschluss gilt weiter, die Begründung
+            nicht mehr: Hergestellt wird seither in Runden, nicht einzeln (lib/shop/vorbestellung.ts).
             Für Lieferländer in EU und EWR steht hier das Widerrufsrecht, sobald
             WIDERRUF_EU_AKTIV eingeschaltet ist (lib/shop/kasse.ts) — bis dahin
             für alle derselbe Satz wie im Shop. */}
@@ -463,7 +490,7 @@ export default function KasseAnsicht({
             nennen die Zahlung nicht — am 21.11.2026 ersetzt. Nicht kürzen. */}
         <Button
           type="submit"
-          disabled={zustand !== 'frei'}
+          disabled={zustand !== 'frei' || korb.gesperrt}
           className="mt-5 w-full disabled:cursor-wait disabled:opacity-60"
           style={{ background: BRAND_GRADIENT_CTA }}
         >

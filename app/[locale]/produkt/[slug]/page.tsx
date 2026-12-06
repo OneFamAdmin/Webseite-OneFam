@@ -6,6 +6,8 @@ import MaxWidth from '@/components/MaxWidth';
 import SiteFooter from '@/components/SiteFooter';
 import ProduktAnsicht from '@/components/shop/ProduktAnsicht';
 import { holeProdukt, holeProduktSlugs } from '@/lib/shop/katalog';
+import { wartelistenSchluessel } from '@/lib/shop/laender';
+import { heuteImShop, holeRunde, kaufstand } from '@/lib/shop/vorbestellung';
 import { SHOP_AUF_ONEFAM, LOCALES, isLocale, kategoriePfad, warenkorbPfad } from '@/i18n/routing';
 
 // Produktseite auf onefam.ch — Probeaufbau vom 20.11.2026, nur lokal.
@@ -67,6 +69,13 @@ export default async function ProduktSeite({ params }: Props) {
   const produkt = await holeProdukt(slug, locale);
   if (!produkt) notFound();
 
+  // Vorbestellbar oder gesperrt (06.12.2026): Bestellt werden kann nur, was zu einer
+  // offenen Vorbestellrunde gehört; die Runde hält der Shop (lib/shop/vorbestellung.ts).
+  // Antwortet er nicht, ist das Teil gesperrt — die Seite steht trotzdem.
+  // Die Seite wird alle fünf Minuten neu gerechnet (revalidate oben); so alt kann die
+  // Auskunft höchstens sein. Der Server prüft beim Hineinlegen und an der Kasse noch einmal.
+  const kauf = kaufstand(produkt.slug, await holeRunde(), heuteImShop());
+
   // Die Zeile über dem Produktnamen führt zur Länderseite und heisst wie sie
   // ("Albanien", nicht der englische WooCommerce-Name "Albania"). Die Linie "Logo Black"
   // hiess bis 22.11.2026 auf Deutsch "Schwarzes Logo" — direkt über "Logo Black Hoodie";
@@ -86,6 +95,8 @@ export default async function ProduktSeite({ params }: Props) {
             warenkorbPfad={warenkorbPfad(locale)}
             kategoriePfad={katSlug ? kategoriePfad(locale, katSlug) : null}
             kategorieName={kategorieName}
+            kauf={kauf}
+            warteliste={wartelistenSchluessel(katSlug)}
           />
         </MaxWidth>
       </main>

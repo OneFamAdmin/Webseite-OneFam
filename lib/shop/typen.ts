@@ -9,6 +9,8 @@
 // Die Quelle (seit 20.11.2026 der eigene Katalog-Endpunkt im Shop, Snippet 114)
 // steckt allein in lib/shop/katalog.ts.
 
+import type { Vorbestellung } from './vorbestellung';
+
 export type Waehrung = 'CHF' | 'EUR';
 
 export type Bild = {
@@ -60,7 +62,13 @@ export type Produkt = {
    * Lässt sich das HTML nicht zerlegen, steht alles in `erzaehlung`.
    */
   abschnitte: { stueck: string | null; erzaehlung: string | null; klappen: { titel: string; html: string }[] };
-  /** Lieferzeit-Zeile in der Sprache der Seite (Shop-Snippet 102). */
+  /**
+   * Lieferzeit-Zeile in der Sprache der Seite (Shop-Snippet 102).
+   * Seit 06.12.2026 NICHT MEHR ANGEZEIGT: Sie nannte die Lieferzeit von Shirt-King
+   * ("3-7 Werktage"), und PodOS ist getrennt. Den Liefertermin nennt seither die
+   * Vorbestellrunde (lib/shop/vorbestellung.ts). Das Feld bleibt, solange der
+   * Katalog es liefert.
+   */
   lieferzeit: string | null;
   kategorie: { slug: string; name: string } | null;
   farben: Farbe[];
@@ -135,4 +143,8 @@ export type Warenkorb = {
   land: string;
   laender: string[];
   fehler: string[];
+  /** Die offene Vorbestellrunde, wenn ALLE Teile im Warenkorb zu ihr gehören (lib/shop/vorbestellung.ts). */
+  vorbestellung: Vorbestellung | null;
+  /** true: mindestens ein Teil kann gerade nicht bestellt werden — dann führt kein Weg zur Kasse. */
+  gesperrt: boolean;
 };

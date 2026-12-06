@@ -10,6 +10,7 @@ import {
   type Adresse,
 } from '@/lib/shop/kasse';
 import { BESTELLT_COOKIE, WARENKORB_COOKIE, WARENKORB_COOKIE_MAX_AGE, store } from '@/lib/shop/storeApi';
+import { heuteImShop, holeRunde, korbStand } from '@/lib/shop/vorbestellung';
 
 // POST /api/shop/kasse — gibt die Bestellung auf (21.11.2026).
 //
@@ -21,6 +22,9 @@ import { BESTELLT_COOKIE, WARENKORB_COOKIE, WARENKORB_COOKIE_MAX_AGE, store } fr
 //      Weicht sie ab (anderes Versandland, geänderter Preis, andere Währung),
 //      wird NICHT bestellt, sondern die neue Summe gezeigt. Niemand soll einen
 //      anderen Betrag bestellen als den, der vor ihm stand.
+//   3a. (seit 06.12.2026) Bestellt wird nur, wenn JEDES Teil im Warenkorb zu einer
+//      offenen Vorbestellrunde gehört — und nur zu dem Liefertermin, den der
+//      Kunde auf der Seite gesehen hat. Sonst: nichts bestellt.
 //   4. Bestellung über die Store API anlegen, Zahlart zahls.
 //   5. Die Adresse des Zahlungsfensters zurückgeben — nur wenn sie zu zahls.ch
 //      oder zur eigenen Website gehört.
@@ -71,6 +75,7 @@ export async function POST(request: NextRequest) {
   const rechnung = eingabe?.rechnung == null ? lieferung : adresseAus(eingabe.rechnung);
   const gesehen = typeof eingabe?.gesehenTotal === 'number' ? eingabe.gesehenTotal : null;
   const gesehenWaehrung = typeof eingabe?.gesehenWaehrung === 'string' ? eingabe.gesehenWaehrung : null;
+  const gesehenLiefertermin = typeof eingabe?.gesehenLiefertermin === 'string' ? eingabe.gesehenLiefertermin : null;
 
   if (!lieferung || !rechnung || gesehen == null || !gesehenWaehrung) {
     return NextResponse.json({ fehler: 'eingabe' }, { status: 400 });
@@ -117,6 +122,21 @@ export async function POST(request: NextRequest) {
       { fehler: 'summe', total, waehrung: k.totals.currency_code },
       { status: 409 },
     );
+  }
+
+  // 3a. Vorbestellrunde: gehört alles dazu, und gilt noch der gesehene Liefertermin?
+  // Seit PodOS getrennt ist (06.12.2026), steht hinter einer Bestellung ausserhalb
+  // einer offenen Runde kein Hersteller — sie darf nicht entstehen. Der Shop sperrt
+  // selbst (Snippet "OneFam Vorbestellung"); diese Prüfung gilt auch ohne ihn.
+  // Der Liefertermin ist eine Zusage des Vertrags: Hat die Runde gewechselt, seit
+  // die Seite geladen wurde, sieht der Kunde zuerst den neuen Termin.
+  const ids = (k.items as { id?: unknown }[]).map((i) => (typeof i.id === 'number' ? i.id : -1));
+  const stand = korbStand(ids, await holeRunde(), heuteImShop());
+  if (stand.gesperrt || !stand.vorbestellung) {
+    return NextResponse.json({ fehler: 'gesperrt' }, { status: 409 });
+  }
+  if (stand.vorbestellung.liefertermin !== gesehenLiefertermin) {
+    return NextResponse.json({ fehler: 'runde' }, { status: 409 });
   }
 
   // 4. Bestellung anlegen

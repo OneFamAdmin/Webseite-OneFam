@@ -9,6 +9,7 @@ import { merkeKorbAnzahl } from '@/lib/shop/korbZaehler';
 import type { Warenkorb } from '@/lib/shop/typen';
 import { preisText } from '@/lib/shop/waehrung';
 import { useWaehrung } from './useWaehrung';
+import VorbestellHinweis from './VorbestellHinweis';
 
 // Warenkorb auf onefam.ch (Probeaufbau 20.11.2026). Liest und ändert über
 // /api/shop/warenkorb; Preise, Versand und Summen rechnet WooCommerce, nicht
@@ -16,6 +17,13 @@ import { useWaehrung } from './useWaehrung';
 //
 // "Zur Kasse" führt seit 21.11.2026 auf die Kasse von onefam.ch
 // (components/shop/KasseAnsicht.tsx).
+//
+// SEIT 06.12.2026 (Vorbestellung, lib/shop/vorbestellung.ts): Der Warenkorb bringt mit,
+// ob sein Inhalt bestellt werden kann. Gehört alles zur offenen Runde, stehen ihre
+// Bedingungen bei der Summe — der Liefertermin gehört zu dem, was der Kunde vor der
+// Kasse wissen muss. Liegt ein Teil darin, das nicht bestellbar ist (alter Warenkorb
+// aus der Zeit vor der Umstellung, Runde zu Ende), gibt es keinen Weg zur Kasse,
+// sondern den Hinweis, es zu entfernen.
 
 export default function WarenkorbAnsicht({ weiterPfad, kassePfad }: { weiterPfad: string; kassePfad: string }) {
   const t = useTranslations('shop_seiten');
@@ -192,10 +200,21 @@ export default function WarenkorbAnsicht({ weiterPfad, kassePfad }: { weiterPfad
             {tKasse('einfuhr')}
           </p>
         )}
-        {/* Der Weg zum Kauf: Markenverlauf, wie auf Produktseite und Kasse. */}
-        <Button as="a" href={kassePfad} className="mt-6 w-full" style={{ background: BRAND_GRADIENT_CTA }}>
-          {t('zur_kasse')}
-        </Button>
+        {/* Die Bedingungen der Vorbestellung, bevor es zur Kasse geht. */}
+        {korb.vorbestellung && (
+          <VorbestellHinweis vb={korb.vorbestellung} className="mt-5 rounded-[4px] border border-white/15 p-3" />
+        )}
+        {korb.gesperrt ? (
+          // Kein Knopf: Die Kasse nähme die Bestellung ohnehin nicht an (app/api/shop/kasse/route.ts).
+          <p className="mt-5 rounded-[4px] border border-white/15 p-3 font-body text-sm leading-[1.6] text-primary" role="status">
+            {t('korb_gesperrt')}
+          </p>
+        ) : (
+          // Der Weg zum Kauf: Markenverlauf, wie auf Produktseite und Kasse.
+          <Button as="a" href={kassePfad} className="mt-6 w-full" style={{ background: BRAND_GRADIENT_CTA }}>
+            {t('zur_kasse')}
+          </Button>
+        )}
         {/* Lieferbeschränkungen und Zahlungsmittel müssen "spätestens bei Beginn des
             Bestellvorgangs" klar angegeben sein (Art. 8 Abs. 3 RL 2011/83/EU;
             § 312j Abs. 1 BGB; L221-14 C. consom.; Art. 98.3 TRLGDCU; reg. 14(6) UK).

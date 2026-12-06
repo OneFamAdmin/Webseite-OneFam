@@ -9,6 +9,7 @@ import type { KachelProdukt } from '@/lib/shop/typen';
 import { kategoriePfad, type Locale } from '@/i18n/routing';
 import { preisText } from '@/lib/shop/waehrung';
 import { useWaehrung } from './useWaehrung';
+import { WARTELISTE } from './WartelisteEintrag';
 
 // "Nach Land shoppen" auf onefam.ch (21.11.2026): Suche, die Länder und Linien,
 // die es schon gibt, und die Wunschwand mit allen übrigen Ländern samt
@@ -60,11 +61,16 @@ import { useWaehrung } from './useWaehrung';
 //     KÄSTCHEN. Die Stick-Kacheln haben keinen Kasten, sie laufen oval aus.
 //   - Das Wort "Mitentscheiden" und der Pfeil je Zeile sind mit der Liste entfallen; der
 //     Satz über der Wand sagt es einmal, das Fenster der Warteliste trägt das Wort weiter.
+//
+// SEIT 06.12.2026 heisst die Überschrift über den Ländern mit Produkten "Die Kollektionen"
+// statt "Jetzt verfügbar" (messages, shop_laender.jetzt): Bestellt werden kann nur noch, was
+// gerade zur Vorbestellung offen ist (lib/shop/vorbestellung.ts) — "verfügbar" stimmte für
+// die übrigen nicht mehr. Die Adresse der Warteliste (WARTELISTE) steht seither in
+// WartelisteEintrag.tsx, weil auch die Produktseite sie braucht.
 //   - Gemessen am 05.12.2026: bei 1440 px Kachel 210 x 262,5 px, bei 390 px 111,3 x 139,2 px;
 //     die 24 eingeklappten Kacheln wiegen 1 080 696 Bytes und laden erst beim Hinscrollen
 //     (vorher 24 runde Kacheln zu je rund 8 KB).
 
-const WARTELISTE = 'https://shop.onefam.ch/wp-json/onefam/v1/waitlist';
 /**
  * Die kleinen Fassungen der Stick-Kacheln für die Wunschwand: public/shop/zeichen/klein/<id>.webp,
  * 400 x 500, WebP Qualität 72, im Mittel 44 KB (die grossen in public/shop/zeichen/ wiegen 144–247 KB

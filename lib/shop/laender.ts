@@ -312,3 +312,18 @@ export const LOGO_BALD: { en: string; bild: string }[] = [
   { en: 'Logo White', bild: '/wp-content/uploads/2026/07/onefam-card-white-logo-v2-opt.webp' },
   { en: 'Logo Pink', bild: '/wp-content/uploads/2026/08/onefam-card-logo-pink.webp' },
 ];
+
+/**
+ * Unter welchem Namen führt die Länder-Warteliste des Shops (Snippet 18) eine
+ * Kategorie, die Produkte hat? Gebraucht seit 06.12.2026: Was gerade nicht zur
+ * Vorbestellung offen ist, zeigt auf der Produktseite statt des Kaufknopfs den
+ * Eintrag in die Warteliste (lib/shop/vorbestellung.ts).
+ * Länder: der englische Name, wie auf der Wunschwand. Die beiden Logo-Linien heissen
+ * dort wie ihre Produkte — dieselbe Schreibweise wie "Logo White" und "Logo Pink" oben.
+ */
+const LINIEN_WARTELISTE: Record<string, string> = { 'logo-black': 'Logo Black', 'onefam-logo': 'OneFam Logo' };
+
+export function wartelistenSchluessel(kategorie: string | null | undefined): string | null {
+  if (!kategorie) return null;
+  return LAENDER.find((l) => l.id === kategorie)?.en ?? LINIEN_WARTELISTE[kategorie] ?? null;
+}

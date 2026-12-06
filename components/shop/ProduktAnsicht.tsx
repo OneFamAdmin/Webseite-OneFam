@@ -10,8 +10,11 @@ import { BRAND_GRADIENT_CTA } from '@/lib/brand';
 import { ZAHLARTEN_BILDER } from '@/lib/shop/kasse';
 import { merkeKorbAnzahl } from '@/lib/shop/korbZaehler';
 import type { Produkt, Warenkorb } from '@/lib/shop/typen';
+import { type Kaufstand, datumText } from '@/lib/shop/vorbestellung';
 import { preisText } from '@/lib/shop/waehrung';
 import { useWaehrung } from './useWaehrung';
+import VorbestellHinweis from './VorbestellHinweis';
+import WartelisteEintrag from './WartelisteEintrag';
 
 // Produktseite auf onefam.ch (Probeaufbau 20.11.2026, umgebaut am 21.11.2026).
 //
@@ -44,8 +47,28 @@ import { useWaehrung } from './useWaehrung';
 //      mit drei Klappen am Ende. Alle Reiter stehen im HTML (nur ausgeblendet).
 //   7. Die Galerie bleibt am Bildschirm stehen, während rechts gelesen wird —
 //      vorher blieben links rund 500 px leer.
+//
+// UMBAU VOM 06.12.2026 — VORBESTELLUNG. PodOS (Shirt-King) ist seit diesem Tag vom
+// Shop getrennt; niemand druckt mehr ein einzelnes Teil auf Bestellung. Labis
+// Entscheid: nur noch bezahlte Vorbestellung in Runden, zuerst Albanien; alles
+// andere bleibt sichtbar, ist aber nicht bestellbar. Die Regel und ihre Quelle
+// stehen in lib/shop/vorbestellung.ts. Die Seite kennt seither zwei Fassungen
+// (`kauf`):
+//
+//   vorbestellung  Grössenwahl und Knopf wie bisher, der Knopf heisst "Jetzt
+//                  vorbestellen". Darunter stehen Rundenende, Mindestmenge,
+//                  spätester Liefertermin und die Erstattung
+//                  (VorbestellHinweis) — an der Stelle der Lieferzeit-Zeile.
+//   gesperrt       Keine Grössenwahl, kein Knopf, keine Kaufleiste. An ihrer
+//                  Stelle steht, warum, und der Eintrag in die Warteliste.
+//
+// Was dabei entfallen ist: Punkt 4 "Wird erst für dich gedruckt" und die
+// Lieferzeit-Zeile des Shops ("3-7 Werktage", Snippet 102) — beides waren Zusagen
+// von Shirt-King. Bei der Grösse steht jetzt, dass nur die bestellte Menge
+// hergestellt wird; der Grund, genau hinzusehen, ist derselbe geblieben.
 
-type Zustand = 'frei' | 'laeuft' | 'drin' | 'fehler' | 'ohne_groesse';
+// 'abgelehnt': Der Server nimmt das Teil nicht an, weil es (nicht mehr) zu einer offenen Runde gehört.
+type Zustand = 'frei' | 'laeuft' | 'drin' | 'fehler' | 'ohne_groesse' | 'abgelehnt';
 
 const FLIESSTEXT = clsx(
   'font-body leading-[1.75] tracking-[0.012em] text-secondary',
@@ -61,11 +84,17 @@ export default function ProduktAnsicht({
   warenkorbPfad,
   kategoriePfad,
   kategorieName,
+  kauf,
+  warteliste,
 }: {
   produkt: Produkt;
   warenkorbPfad: string;
   kategoriePfad: string | null;
   kategorieName: string | null;
+  /** Vorbestellbar oder gesperrt — auf dem Server aus der Runde des Shops bestimmt (lib/shop/vorbestellung.ts). */
+  kauf: Kaufstand;
+  /** Schlüssel der Länder-Warteliste für diese Kollektion; null, wenn es keinen gibt. */
+  warteliste: string | null;
 }) {
   const t = useTranslations('shop_seiten');
   const locale = useLocale();
@@ -75,6 +104,23 @@ export default function ProduktAnsicht({
   const [groesse, setGroesse] = useState<string | null>(null);
   const [bildNr, setBildNr] = useState(0);
   const [zustand, setZustand] = useState<Zustand>('frei');
+
+  const vb = kauf.art === 'vorbestellung' ? kauf : null;
+  // Warum das Teil nicht bestellbar ist. Der Satz nennt die Kollektion nicht beim
+  // Namen: "für Albanien" bräuchte je Sprache und Land eine eigene Form
+  // (lib/shop/laender.ts, `satz`), und für die vier kaufbaren Länder fehlt sie dort.
+  const gesperrtText =
+    kauf.art !== 'gesperrt'
+      ? ''
+      : kauf.grund === 'geplant'
+        ? kauf.start
+          ? t('gesperrt_geplant_am', { start: datumText(kauf.start, locale) })
+          : t('gesperrt_geplant')
+        : kauf.grund === 'herstellung'
+          ? t('gesperrt_herstellung')
+          : kauf.grund === 'beendet'
+            ? t('gesperrt_beendet')
+            : t('gesperrt_ohne_runde');
 
   const bilder = produkt.farben.find((f) => f.name === farbe)?.bilder ?? [];
   const bild = bilder[Math.min(bildNr, bilder.length - 1)];
@@ -144,7 +190,8 @@ export default function ProduktAnsicht({
         body: JSON.stringify({ aktion: 'hinzu', id: variante.id, menge: 1 }),
       });
       if (antwort.ok) merkeKorbAnzahl(((await antwort.json()) as Warenkorb).anzahl);
-      setZustand(antwort.ok ? 'drin' : 'fehler');
+      // 409: nicht (mehr) bestellbar — etwa weil die Runde seit dem Laden der Seite endete.
+      setZustand(antwort.ok ? 'drin' : antwort.status === 409 ? 'abgelehnt' : 'fehler');
     } catch {
       setZustand('fehler');
     }
@@ -264,98 +311,119 @@ export default function ProduktAnsicht({
             </div>
           </div>
 
-          <div ref={groesseRef} className="mt-8">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="font-body text-sm text-secondary">
-                {t('groesse')}
-                {groesse && <span className="text-primary">: {groesse}</span>}
-              </p>
-              {hat('groessen') && (
-                <button
+          {vb ? (
+            <>
+              <div ref={groesseRef} className="mt-8">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="font-body text-sm text-secondary">
+                    {t('groesse')}
+                    {groesse && <span className="text-primary">: {groesse}</span>}
+                  </p>
+                  {hat('groessen') && (
+                    <button
+                      type="button"
+                      onClick={() => zeigeReiter('groessen')}
+                      className="-my-3 py-3 font-body text-sm text-gold underline-offset-4 hover:underline"
+                    >
+                      {t('groessentabelle')} →
+                    </button>
+                  )}
+                </div>
+                <div className="mt-3 grid grid-cols-5 gap-2">
+                  {produkt.groessen.map((g) => {
+                    const v = produkt.varianten.find((x) => x.farbe === farbe && x.groesse === g);
+                    const geht = !!v?.lieferbar;
+                    return (
+                      <button
+                        key={g}
+                        type="button"
+                        disabled={!geht}
+                        onClick={() => {
+                          setGroesse(g);
+                          setZustand('frei');
+                        }}
+                        aria-pressed={g === groesse}
+                        title={geht ? g : `${g} – ${t('nicht_lieferbar')}`}
+                        className={clsx(
+                          'rounded-[3px] border py-3 font-body text-sm transition-colors',
+                          g === groesse ? 'border-gold text-primary' : 'border-white/20 text-secondary hover:border-white/40',
+                          !geht && 'cursor-not-allowed line-through opacity-40',
+                        )}
+                      >
+                        {g}
+                      </button>
+                    );
+                  })}
+                </div>
+                {/* Vorbestellung: gehört zur Grössenwahl, weil es der Grund ist, genau
+                    hinzusehen — hergestellt wird nur, was bestellt ist. Ein Punkt in Gold,
+                    kein Schild. (Bis 06.12.2026 stand hier "Wird erst für dich gedruckt".) */}
+                <p className="mt-4 flex items-center gap-2 font-body text-sm text-secondary">
+                  <span aria-hidden className="inline-block h-1.5 w-1.5 flex-none rounded-full bg-gold" />
+                  {t('vb_hinweis')}
+                </p>
+              </div>
+
+              <div ref={knopfRef} className="mt-7 flex flex-col gap-3">
+                <Button
                   type="button"
-                  onClick={() => zeigeReiter('groessen')}
-                  className="-my-3 py-3 font-body text-sm text-gold underline-offset-4 hover:underline"
+                  onClick={hinzufuegen}
+                  disabled={gesperrt}
+                  className="w-full disabled:cursor-wait disabled:opacity-60"
+                  // Der Markenverlauf auf dem Kaufknopf: Labis Entscheid vom 21.11.2026
+                  // ("wie im Entwurf"). Auf den Shop-Seiten ist das die eine Hauptaktion;
+                  // "Join the Fam" in der Kopfzeile tritt dort zurück (components/Nav.tsx).
+                  // Die Schrift steht in der Mitte des breiten Knopfs, weit weg vom
+                  // violetten Ende — Kontrastregel in lib/brand.ts.
+                  style={{ background: BRAND_GRADIENT_CTA }}
                 >
-                  {t('groessentabelle')} →
-                </button>
+                  {zustand === 'laeuft' ? t('wird_gelegt') : t('vb_knopf')}
+                </Button>
+                <p className="min-h-6 font-body text-sm" aria-live="polite">
+                  {zustand === 'ohne_groesse' && <span className="text-secondary">{t('groesse_waehlen')}</span>}
+                  {zustand === 'fehler' && <span className="text-secondary">{t('fehler')}</span>}
+                  {zustand === 'abgelehnt' && <span className="text-secondary">{t('nicht_bestellbar')}</span>}
+                  {zustand === 'drin' && (
+                    <span className="text-primary">
+                      {t('hinzugefuegt')}{' '}
+                      <Link href={warenkorbPfad} className="-my-3 inline-block py-3 text-gold underline-offset-4 hover:underline">
+                        {t('zum_warenkorb')} →
+                      </Link>
+                    </span>
+                  )}
+                </p>
+              </div>
+
+              {/* Was vor dem Kauf zählt, direkt unter dem Knopf: bis wann die Runde läuft,
+                  bis wann geliefert wird, was unter der Mindestmenge geschieht — und womit
+                  man zahlt. (Bis 06.12.2026 stand hier die Lieferzeit-Zeile des Shops,
+                  Snippet 102: die 3-7 Werktage von Shirt-King.) */}
+              <div className="border-t border-white/10 pt-5">
+                <VorbestellHinweis vb={vb} />
+                <ul aria-label={t('zahlarten')} className="mt-4 flex flex-wrap items-center gap-2">
+                  {ZAHLARTEN_BILDER.map((z) => (
+                    <li key={z.name}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+            </>
+          ) : (
+            // Nicht bestellbar: An der Stelle von Grössenwahl und Knopf steht, warum —
+            // und der Eintrag in die Warteliste (Labis Entscheid vom 06.12.2026).
+            <div className="mt-8 rounded-[4px] border border-white/15 p-5">
+              <p className="font-serif text-xl font-normal text-primary">{t('gesperrt_titel')}</p>
+              <p className="mt-3 font-body text-sm leading-[1.7] text-secondary">{gesperrtText}</p>
+              {warteliste && (
+                <div className="mt-5">
+                  <WartelisteEintrag schluessel={warteliste} />
+                </div>
               )}
             </div>
-            <div className="mt-3 grid grid-cols-5 gap-2">
-              {produkt.groessen.map((g) => {
-                const v = produkt.varianten.find((x) => x.farbe === farbe && x.groesse === g);
-                const geht = !!v?.lieferbar;
-                return (
-                  <button
-                    key={g}
-                    type="button"
-                    disabled={!geht}
-                    onClick={() => {
-                      setGroesse(g);
-                      setZustand('frei');
-                    }}
-                    aria-pressed={g === groesse}
-                    title={geht ? g : `${g} – ${t('nicht_lieferbar')}`}
-                    className={clsx(
-                      'rounded-[3px] border py-3 font-body text-sm transition-colors',
-                      g === groesse ? 'border-gold text-primary' : 'border-white/20 text-secondary hover:border-white/40',
-                      !geht && 'cursor-not-allowed line-through opacity-40',
-                    )}
-                  >
-                    {g}
-                  </button>
-                );
-              })}
-            </div>
-            {/* Auf Bestellung gedruckt: gehört zur Grössenwahl, weil es der Grund ist,
-                genau hinzusehen. Ein Punkt in Gold, kein Schild. */}
-            <p className="mt-4 flex items-center gap-2 font-body text-sm text-secondary">
-              <span aria-hidden className="inline-block h-1.5 w-1.5 flex-none rounded-full bg-gold" />
-              {t('auf_bestellung')}
-            </p>
-          </div>
-
-          <div ref={knopfRef} className="mt-7 flex flex-col gap-3">
-            <Button
-              type="button"
-              onClick={hinzufuegen}
-              disabled={gesperrt}
-              className="w-full disabled:cursor-wait disabled:opacity-60"
-              // Der Markenverlauf auf dem Kaufknopf: Labis Entscheid vom 21.11.2026
-              // ("wie im Entwurf"). Auf den Shop-Seiten ist das die eine Hauptaktion;
-              // "Join the Fam" in der Kopfzeile tritt dort zurück (components/Nav.tsx).
-              // Die Schrift steht in der Mitte des breiten Knopfs, weit weg vom
-              // violetten Ende — Kontrastregel in lib/brand.ts.
-              style={{ background: BRAND_GRADIENT_CTA }}
-            >
-              {zustand === 'laeuft' ? t('wird_gelegt') : t('in_warenkorb')}
-            </Button>
-            <p className="min-h-6 font-body text-sm" aria-live="polite">
-              {zustand === 'ohne_groesse' && <span className="text-secondary">{t('groesse_waehlen')}</span>}
-              {zustand === 'fehler' && <span className="text-secondary">{t('fehler')}</span>}
-              {zustand === 'drin' && (
-                <span className="text-primary">
-                  {t('hinzugefuegt')}{' '}
-                  <Link href={warenkorbPfad} className="-my-3 inline-block py-3 text-gold underline-offset-4 hover:underline">
-                    {t('zum_warenkorb')} →
-                  </Link>
-                </span>
-              )}
-            </p>
-          </div>
-
-          {/* Was vor dem Kauf zählt, direkt unter dem Knopf: wann es kommt und womit
-              man zahlt. Die Lieferzeit-Zeile ist der Wortlaut des Shops (Snippet 102). */}
-          <div className="border-t border-white/10 pt-5">
-            {produkt.lieferzeit && <p className="font-body text-sm leading-[1.6] text-secondary">{produkt.lieferzeit}</p>}
-            <ul aria-label={t('zahlarten')} className="mt-3 flex flex-wrap items-center gap-2">
-              {ZAHLARTEN_BILDER.map((z) => (
-                <li key={z.name}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
-                </li>
-              ))}
-            </ul>
-          </div>
+          )}
 
           {/* Die Angaben zum Teil: Schnitt, Stoff, Herkunft — eine Zeile aus dem Shop. */}
           {produkt.abschnitte.stueck && (
@@ -406,7 +474,9 @@ export default function ProduktAnsicht({
       </div>
 
       {/* Kaufleiste am Handy. Schmal, ohne Schatten und ohne Bild: Preis links, der
-          eine Knopf rechts. Ist keine Grösse gewählt, führt der Knopf zur Grössenwahl. */}
+          eine Knopf rechts. Ist keine Grösse gewählt, führt der Knopf zur Grössenwahl.
+          Nur wenn bestellt werden kann — sonst gibt es nichts, wohin sie führt. */}
+      {vb && (
       <div
         className={clsx(
           'fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-bg/95 px-4 py-3 backdrop-blur-sm transition-transform duration-200 lg:hidden',
@@ -445,13 +515,14 @@ export default function ProduktAnsicht({
               className="flex-none !px-5 !py-3 !text-sm disabled:cursor-wait disabled:opacity-60"
               style={{ background: BRAND_GRADIENT_CTA }}
             >
-              {t('in_warenkorb')}
+              {t('vb_knopf')}
             </Button>
           </div>
         )}
       </div>
+      )}
       {/* Platz, damit die Leiste am Handy nicht die Fusszeile verdeckt. */}
-      <div aria-hidden className="h-16 lg:hidden" />
+      {vb && <div aria-hidden className="h-16 lg:hidden" />}
     </>
   );
 }
