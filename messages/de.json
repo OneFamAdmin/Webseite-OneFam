@@ -365,7 +365,7 @@
   },
   "shop_laender": {
     "titel": "Nach Land shoppen",
-    "intro": "Finde das Land, das sich wie Zuhause anfühlt.",
+    "intro": "Hoodie, Pullover und T-Shirt mit dem Lachen deines Landes. Finde das Land, das sich wie Zuhause anfühlt.",
     "suche": "Nach deinem Land suchen…",
     "jetzt": "Die Kollektionen",
     "signature_titel": "Signature — das Zeichen selbst",
@@ -392,7 +392,10 @@
     "teilen": "Teilen",
     "teilen_text": "Ich will ein OneFam-Shirt für {land}. Trag dich auch ein – je mehr wir sind, desto eher kommt es:",
     "schliessen": "Schliessen",
-    "bis_dahin": "Bis dahin: das OneFam-Zeichen gibt es für alle Länder"
+    "bis_dahin": "Bis dahin: das OneFam-Zeichen gibt es für alle Länder",
+    "wunsch_stand": "Noch nicht bestellbar",
+    "wunsch_bild_alt": "{name}: das lachende Gesicht in den Farben der Flagge",
+    "mehr_land": "Mehr über {land}"
   },
   "shop_kasse": {
     "titel": "Kasse",
@@ -465,5 +468,19 @@
     "eingegangen_ohne_mail": "Eingegangen am {zeit}. Die Bestätigungs-Mail liess sich gerade nicht verschicken. Bitte heb diese Anzeige auf (Bildschirmfoto) und schreib uns zur Sicherheit an info@onefam.ch.",
     "zurueck": "Zur Startseite",
     "sendet": "Deine Erklärung wird übermittelt …"
+  },
+  "shop_seo": {
+    "uebersicht_titel": "Hoodies, Pullover & T-Shirts mit Flagge: 250 Länder",
+    "uebersicht_beschreibung": "Hoodie, Pullover und T-Shirt mit der Flagge deines Landes in einem lachenden Gesicht. 250 Länder: sieh, was es schon gibt, und trag dich für dein Land ein.",
+    "kategorie_titel": "{name} Hoodie, Pullover & T-Shirt",
+    "kategorie_beschreibung": "{name} Hoodie, Pullover und T-Shirt aus Bio-Baumwolle, unisex. {motiv} {fuer}",
+    "produkt_titel_hoodie": "{name} – Kapuzenpullover unisex",
+    "produkt_titel_sweater": "{name} – Pullover unisex",
+    "produkt_titel_shirt": "{name} – T-Shirt unisex",
+    "produkt_beschreibung": "{name} aus Bio-Baumwolle, unisex, Grössen {von} bis {bis}, {n} Farben. {motiv} {fuer}",
+    "bild_alt": "{name} in {farbe}",
+    "wunsch_titel": "{name} Hoodie, Pullover & T-Shirt – Warteliste",
+    "wunsch_beschreibung": "{name} als Hoodie, Pullover und T-Shirt: noch nicht bestellbar. Trag dich ein, dann erfährst du es zuerst.",
+    "wunsch_beschreibung_kurz": "{name} als Hoodie, Pullover und T-Shirt: noch nicht bestellbar, Warteliste offen."
   }
 }
