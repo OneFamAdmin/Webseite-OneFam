@@ -61,6 +61,14 @@ die Blockart in `components/LegalDoc.tsx`. Lokal gemessen (Bau ohne Schalter, `n
 `/de/datenschutz`, `/fr/datenschutz`, `/es/datenschutz` je 200, `lang` richtig, 17 Überschriften, Name 1×,
 `mailto` der Vertreterin 1×; `/de/irgendwas` 404, `/de/kasse` 404, `/de/agb` 200; Lint ohne Fehler, `tsc` sauber.
 
+**Gepusht am 06.12.2026 nach Labis Ja** (`dd265d6..0a4aa6b`; `458264e` Karte, `270ca2d` de, `bedea63` en,
+`bbf4ce9` fr, `04b8729` es, `0a4aa6b` Stand; mit hinaus `2cbf49e` und `dfb3bc0`). Live nach rund 72 s,
+ausgeloggt gemessen: `/de/datenschutz`, `/fr/datenschutz`, `/es/datenschutz` je 200 und `/datenschutz` mit
+gewählter Sprache Englisch 200 — überall `lang` richtig, 17 Überschriften, Name 1×, Anschrift 1×, `mailto` der
+Vertreterin 1×, Kontaktkarte 1×. `/de/irgendwas` 404, `/de/agb`, `/de/kasse`, `/de/shop-by-country` und
+`/de/produkt/albania-hoodie` je 200. (`/datenschutz` ohne Sprachangabe leitet von einer deutschen Leitung mit
+307 auf `/de/datenschutz` — die Spracherkennung, kein Fehler.)
+
 **Nur lokal in `docs/privat/vertraege/`** (je mit der `.html` daneben, daraus mit Chrome ohne Fenster
 erzeugt: `--headless=new --no-pdf-header-footer --print-to-pdf=…`):
 
