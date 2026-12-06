@@ -101,10 +101,11 @@ Geändert: `app/[locale]/[kategorie]/page.tsx`, `app/[locale]/produkt/[slug]/pag
 
 ### Offen — Labi entscheidet
 
-1. **Push und damit Freigabe für Google.** Danach: Sitemap in der Google Search Console und bei Bing einreichen.
-2. **Motive, die nicht die heutige amtliche Flagge zeigen** (der Text beschreibt das Bild, nicht die Flagge):
-   Syrien (Flagge bis Dezember 2024), Kirgisistan (Flagge vor Dezember 2023), Afghanistan, Nordirland
-   (Ulster-Banner). Neu zeichnen oder so lassen?
+1. ~~Push und damit Freigabe für Google~~ — **Labi am 06.12.2026: „ja push“.** Offen bleibt, was nur Labi kann:
+   Sitemap in der Google Search Console und bei Bing einreichen.
+2. ~~Motive, die nicht die heutige amtliche Flagge zeigen~~ — **entschieden, Labi am 06.12.2026: „ja so
+   lassen.“** Syrien (Flagge bis Dezember 2024), Kirgisistan (Flagge vor Dezember 2023), Afghanistan und Nordirland
+   (Ulster-Banner) bleiben, wie sie sind. Der Text beschreibt das Bild, nicht die amtliche Flagge.
 3. **Örtliche oder inoffizielle Flaggen:** Französisch-Guayana, St. Pierre und Miquelon, Guadeloupe, Martinique,
    Neukaledonien, Karibische Niederlande.
 4. **Flaggen mit religiöser Schrift** (Saudi-Arabien, Irak, Iran) auf Kleidung — für manche Träger heikel.

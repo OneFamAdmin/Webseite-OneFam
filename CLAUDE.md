@@ -251,7 +251,8 @@ ginge mit jeder Seite an den Browser. Snippet 68 und 70 im Shop sind nur noch R�
 Sprache). Wer einen Ländertext ändert, ändert ihn hier, in allen vier Sprachen. Jede Tatsache darin ist geprüft
 (Arbeitsordner mit Befunden und Skripten nur lokal: `docs/privat/laendertexte/`); neue Angaben erst belegen.
 Für die Texte gelten die Sprachregeln unten — auch „Preis“ als Auszeichnung und Redensarten wie „um die Wette“
-bleiben draussen.
+bleiben draussen. **`motiv` und `zeichen` beschreiben das Bild, nicht die amtliche Flagge:** Syrien, Kirgisistan,
+Afghanistan und Nordirland zeigen ältere oder inoffizielle Flaggen und bleiben so (Labi, 06.12.2026).
 
 **Eine Länderadresse hat zwei Gestalten** (`app/[locale]/[kategorie]/page.tsx`): mit Produkten die Kollektion,
 ohne Produkte, aber mit Text die Seite „noch nicht bestellbar“ mit Warteliste (`components/shop/WunschLand.tsx`).
