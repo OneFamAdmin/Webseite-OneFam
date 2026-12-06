@@ -1,5 +1,123 @@
 # Stand — 06.12.2026
 
+## 🌍 06.12.2026 (20:25): Ländertexte für 250 Länder in vier Sprachen, Shop-Seiten für Suchmaschinen geöffnet
+
+**Labi am 06.12.2026:** „was dieses Land ausmacht … auf alle Länder übernehmen. Aber bitte tu nicht irgendwie so
+Copy-Paste und einfallslos, sondern wirklich, was dieses Land ausmacht, was man wirklich über die sagt, belegte
+Sachen … Und ich würde dann sagen, auch auf dem Shop oder auf der Website sollte alles SEO angepasst sein.“
+
+**Nichts davon ist live.** Alles liegt lokal in Commits auf `main`, **nicht gepusht**. Der nächste Push nach `main`
+schaltet es frei — samt der Freigabe der Shop-Seiten für Google. Vorher Labi fragen.
+
+### Was jetzt gilt
+
+- **Ländertexte im Repo:** `content/laendertexte/{de,en,fr,es}.json`, je **250 Länder**, je sieben Felder (`fuer`,
+  `motiv`, `sagt`, `detail`, `zeichen`, `fuer_wen`, `schluss`). Grössen: de 326 108 · en 317 679 · fr 358 489 ·
+  es 322 826 Bytes. Gelesen nur serverseitig (`lib/shop/laendertexte.ts`). Snippet 68 und 70 im Shop sind nur noch
+  Rückfall für die Logo-Linien.
+- **Jede Länderadresse antwortet** (`/de/switzerland`, `/kosovo`, `/fr/turkey` …): mit Produkten als Kollektion
+  (Albanien, Afghanistan, Andorra, Argentinien), sonst als Seite „noch nicht bestellbar“ mit Text, Zeichenbild und
+  Warteliste (`components/shop/WunschLand.tsx`).
+- **Übersicht „Nach Land shoppen“:** jede der 250 Kacheln ist ein Link auf ihre Länderseite und steht im HTML;
+  das Fenster mit der Warteliste bleibt, darin neu „Mehr über <Land>“.
+- **Suchmaschinen:** Länderübersicht, Länderseiten und Produktseiten sind nicht mehr auf „noindex“, haben eigene
+  Titel und Beschreibungen (`lib/shop/seoTexte.ts`, Muster in `messages/*.json` → `shop_seo`), kanonische Adresse,
+  Sprachverweise (en, de, fr, es, x-default), Brotkrumen und Produktdaten als JSON-LD (`lib/schema.ts`) und stehen
+  in der Sitemap. `llms.txt` nennt den Shop auf onefam.ch.
+- **Wonach gesucht wird** (an den Suchvorschlägen von Google abgelesen): immer „Land + Kleidungsstück“ —
+  „albanien hoodie“, „albanien pullover“, „albania flag hoodie“, „sweat albanie“, „sudadera argentina“. Deshalb
+  steht das vorn im Titel. **Nicht** benutzt: Trikot, Nationalmannschaft, Fanartikel (wer das sucht, will ein
+  Fussballtrikot, und die Wörter gehören den Verbänden), Urlaub, Reisen (andere Suchabsicht).
+
+### Wie die Texte entstanden sind
+
+Arbeitsordner nur lokal: `docs/privat/laendertexte/`. Ablauf: Schreiber je Ländergruppe (`AUFTRAG-de.md`, Vorlage
+sind die elf Bestandstexte) → unabhängige Prüfer mit Websuche (`AUFTRAG-pruefung.md`, Ergebnis in
+`pruefung/<gruppe>.json`) → Annahme (`angenommen.json`) und Handkorrekturen (`korrekturen-hand.json`) →
+`zusammenfuehren.py` → `final-de/` → Übersetzer je Sprache und Gruppe (`AUFTRAG-uebersetzung.md`) →
+`pruefe-uebersetzung.py` → `zusammenfuehren-sprachen.py`.
+
+- Prüfung der 239 neuen deutschen Texte: **266 Befunde** (zu stark 80 · Farbe 41 · Sprache 37 · unbelegt 29 ·
+  heikel 27 · falsch 25 · nicht eigen 25 · Wort 2), **234 Angaben mit Quelle bestätigt**. 251 Vorschläge der Prüfer
+  übernommen, die übrigen und weitere Stellen von Hand: **55 Handkorrekturen**.
+- Die elf Bestandstexte gegengelesen. Berichtigt: **Albanien** („Sprache, die mit keiner verwandt ist“ war falsch —
+  Albanisch ist ein eigener Zweig der indoeuropäischen Sprachen), **Brasilien** („ein Wort, das keine andere
+  Sprache hat“ war zu stark), **Anguilla** („gewinnt“ — Sprachregel), **Antigua** (Doppelung). **Snippet 68 im Shop
+  trägt noch den alten Albanien-Satz** — er wird nicht mehr gezeigt, solange die Seite den Repo-Text hat.
+- Übersetzung: 30 Aufträge (3 Sprachen × 10 Gruppen), jede Gruppe im Prüfskript mit 0 Fehlern. Anrede: en „you“,
+  fr „vous“ (Mehrzahl), es „vosotros“ — wie die Bestandstexte, auch für Lateinamerika. Von Hand nachgebessert:
+  Burkina Faso fr („pays des hommes intègres“), Katar fr („bordeaux“), Litauen (Vergleich mit dem Wort der
+  jeweiligen Sprache: fire, feu, fuego), Costa Rica („kleiner als Irland“ statt Bayern), Belgien und Schweiz es,
+  Syrien es, Haiti es (Rufe ohne ¿ ¡), São Tomé (XVI), zwei englische Stellen mit „draw“.
+- Wortprüfung über alle 250 Länder je Sprache (Glück, Gewinn, Preis als Auszeichnung, Los, Trikot und ihre
+  Entsprechungen): **0 Treffer** in de, en, es; fr 1 Treffer „prix de la mariée“ (Brautpreis, kein Wort der
+  Auszeichnung — bleibt). Kein „ß“, kein gerades Anführungszeichen, alle vier Dateien in gleicher Reihenfolge.
+
+### Gemessen (lokal, Bau mit `NEXT_PUBLIC_SHOP_AUF_ONEFAM=1`, `next start` auf Port 3111, 20:20)
+
+- **Alle 250 Länderadressen × 4 Sprachen = 1000 Abrufe: 1000 × Status 200, 0 Fehler.** Geprüft je Seite: Titel,
+  Beschreibung ≤ 160, kanonische Adresse, kein noindex (Meta und Kopfzeile), fünf Sprachverweise, h1, der
+  Einstiegssatz des Landes in der richtigen Sprache, kein `InStock`. 16 Kollektionsseiten, 984 Wartelisten-Seiten.
+- Titel: 43 bis 95 Zeichen, je Sprache 250 verschiedene. **255 von 1000 über 60 Zeichen** (lange Ländernamen, vor
+  allem fr und es; vor dem Weglassen der Marke bei langen Titeln waren es 591). Beschreibung: 92 bis 158 Zeichen.
+- **Beschreibung mit eigenem Satz des Landes:** de 247 · en 249 · fr 222 · es 242 von je 250 (mit nur einer
+  Fassung des Pflichtteils: 174 · 156 · 94 · 189).
+- **Sitemap: 1104 Adressen, 640 343 Bytes**, keine doppelt, jede mit fünf Sprachverweisen (Länder und Linien
+  1008, Produkte 72, Übersicht 4, feste Seiten 20). Vorher 366 Adressen.
+- Übersicht: in jeder der vier Sprachen **250 Links auf Länderseiten** (326 508 bis 333 036 Bytes).
+- Produktseiten: `OutOfStock` (Runde 1 ist „geplant“, Start 04.01.2027), Angebote CHF 75.00 / 65.00 / 40.00 für
+  CH und LI, EUR 69.99 / 59.99 / 34.95 für die EU. `/fr/produkt/albania-shirt`: 2XS bis 3XL, 6 Farben.
+- Handybreite 360 / 375 / 393 / 430 px (Chrome ohne Fenster über das Fernsteuer-Protokoll): `/de/switzerland`,
+  `/de/shop-by-country`, `/fr/south-georgia`, `/es/saint-vincent-and-the-grenadines`,
+  `/es/british-indian-ocean-territory` — **kein Überlauf**.
+- **Gegenprobe ohne Schalter** (`NEXT_PUBLIC_SHOP_AUF_ONEFAM=0`, Port 3112): `/de/irgendwas`, `/irgendwas`,
+  `/de/switzerland`, `/de/albania`, `/de/shop-by-country`, `/de/produkt/albania-hoodie`, `/de/warenkorb`,
+  `/api/shop/katalog` → **404**; `/de`, `/de/widerruf`, `/llms.txt`, `/sitemap.xml` → 200; Sitemap 20 Adressen,
+  keine Shop-Adresse; `llms.txt` nennt wieder shop.onefam.ch.
+- `npx tsc --noEmit` ohne Meldung, `npm run lint` ohne Fehler (nur die bekannten `<img>`-Hinweise).
+
+### Geänderte Dateien
+
+Neu: `content/laendertexte/{de,en,fr,es}.json`, `lib/shop/laendertexte.ts`, `lib/shop/seoTexte.ts`,
+`lib/shop/warteliste.ts`, `components/shop/WunschLand.tsx`.
+Geändert: `app/[locale]/[kategorie]/page.tsx`, `app/[locale]/produkt/[slug]/page.tsx`,
+`app/[locale]/shop-by-country/page.tsx`, `app/sitemap.ts`, `components/shop/LaenderWand.tsx`,
+`components/shop/WartelisteEintrag.tsx`, `lib/llms.ts`, `lib/schema.ts`, `lib/seo.ts`, `lib/shop/katalog.ts`,
+`lib/shop/typen.ts`, `messages/{de,en,fr,es}.json` (`shop_seo` neu; `shop_laender`: `intro`, `wunsch_stand`,
+`wunsch_bild_alt`, `mehr_land`), `CLAUDE.md`, `docs/stand.md`.
+
+### Fallen
+
+- **Die Sitemap braucht den Katalog.** Antwortet der Shop nicht, ist nicht zu wissen, welche Länder Produkte
+  haben; dann fehlen die 984 Wartelisten-Seiten in der Sitemap, bis er wieder antwortet (alle fünf Minuten neu).
+- **Beim Messen im Browser trägt das Sprach-Cookie weiter.** Nach einem Besuch auf `/es/…` zeigt die Adresse ohne
+  Präfix Spanisch (Umleitung über das Cookie). Englisch misst man ohne Cookies.
+- **Das Prüfskript der Übersetzungen ist mit Absicht zu streng:** Es trifft im Spanischen auch „ganado“ (Vieh),
+  weil es auf „gan…“ sucht. Umschreiben statt Ausnahme.
+- **Wer einen Ländertext ändert, ändert ihn in allen vier Dateien** und lässt danach
+  `python3 docs/privat/laendertexte/pruefe-uebersetzung.py <sprache> <gruppe>` laufen, wenn er über die
+  Gruppendateien geht. Direkt in `content/laendertexte/` geändert: Form mit einem kurzen Skript prüfen (gleiche
+  Kennungen, sieben Felder, nichts leer).
+
+### Offen — Labi entscheidet
+
+1. **Push und damit Freigabe für Google.** Danach: Sitemap in der Google Search Console und bei Bing einreichen.
+2. **Motive, die nicht die heutige amtliche Flagge zeigen** (der Text beschreibt das Bild, nicht die Flagge):
+   Syrien (Flagge bis Dezember 2024), Kirgisistan (Flagge vor Dezember 2023), Afghanistan, Nordirland
+   (Ulster-Banner). Neu zeichnen oder so lassen?
+3. **Örtliche oder inoffizielle Flaggen:** Französisch-Guayana, St. Pierre und Miquelon, Guadeloupe, Martinique,
+   Neukaledonien, Karibische Niederlande.
+4. **Flaggen mit religiöser Schrift** (Saudi-Arabien, Irak, Iran) auf Kleidung — für manche Träger heikel.
+   Markiert, nicht entschieden.
+5. **Heikle Gebiete:** Westsahara, Nordkorea, Zypern, Kosovo, Taiwan, Palästina — die Texte bleiben beim Alltag und
+   nehmen keine Stellung. Bitte selbst lesen.
+6. **Kennungen in den Adressen:** `bolivien`, `surinam`, `new-guinea` (statt bolivia, suriname, papua-new-guinea).
+   Vor dem Push leicht zu ändern, danach nur mit Weiterleitung.
+7. **Im alten Shop** (nur Vorschlag, nichts geändert): Snippet 118 leitet pauschal mit 302 auf die Übersicht —
+   besser gezielt mit 301 auf die passende Seite von onefam.ch; Snippet 70 nennt „Sweater“ statt der Suchwörter;
+   Snippet 68 trägt den alten Albanien-Satz.
+8. Grössenname „2XS“ (Shirt) gegen „XXS“ (Hoodie, Sweater) im Katalog — uneinheitlich.
+
 ## 👕 06.12.2026 (19:25): Shirt nur bis 3XL, sieben Farben abgeschaltet
 
 **Labi am 06.12.2026:** „shirt bis 3xl dann halt so ausschreiben und im shop anpassen und überall wo nogtwendig.

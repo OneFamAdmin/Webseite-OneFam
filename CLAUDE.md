@@ -242,6 +242,28 @@ konkurrierende Weiterleitungen.
 Texte: `messages/<locale>.json`, in `i18n/request.ts` verschmolzen mit
 `messages/legal/<locale>.json` unter dem Namensraum `legal`.
 
+### Ländertexte und Suchmaschinen (seit 06.12.2026)
+
+**„Was dieses Land ausmacht“ steht im Repo, nicht mehr im Shop:** `content/laendertexte/<sprache>.json`,
+250 Länder × vier Sprachen, je sieben Felder (`fuer`, `motiv`, `sagt`, `detail`, `zeichen`, `fuer_wen`,
+`schluss`). Gelesen wird nur serverseitig über `lib/shop/laendertexte.ts` — **nie in `messages/` legen**, das
+ginge mit jeder Seite an den Browser. Snippet 68 und 70 im Shop sind nur noch Rückfall (Logo-Linien, fehlende
+Sprache). Wer einen Ländertext ändert, ändert ihn hier, in allen vier Sprachen. Jede Tatsache darin ist geprüft
+(Arbeitsordner mit Befunden und Skripten nur lokal: `docs/privat/laendertexte/`); neue Angaben erst belegen.
+Für die Texte gelten die Sprachregeln unten — auch „Preis“ als Auszeichnung und Redensarten wie „um die Wette“
+bleiben draussen.
+
+**Eine Länderadresse hat zwei Gestalten** (`app/[locale]/[kategorie]/page.tsx`): mit Produkten die Kollektion,
+ohne Produkte, aber mit Text die Seite „noch nicht bestellbar“ mit Warteliste (`components/shop/WunschLand.tsx`).
+Antwortet der Katalog nicht, wirft die Seite für Länder mit Produkten einen Fehler, statt die falsche Gestalt
+zu zeigen — Absicht.
+
+**Shop-Seiten dürfen in den Index:** Titel und Beschreibung kommen aus `lib/shop/seoTexte.ts` und
+`messages/<sprache>.json` → `shop_seo` (Muster „Land + Kleidungsstück“, mit den Wörtern, die getippt werden:
+Pullover, Sweatshirt, sweat à capuche, sudadera). Produktdaten (`lib/schema.ts`) melden **nie `InStock`** — nur
+`PreOrder` in einer offenen Runde, sonst `OutOfStock`. Kein Preis in der Beschreibung, kein „kaufen“, keine
+Wörter wie Trikot, Nationalmannschaft, Fanartikel (falsche Suchabsicht, Begriffe der Verbände).
+
 ### Supabase und die Auth-Grenze
 
 Drei Clients, und der falsche ist ein Sicherheitsfehler:
