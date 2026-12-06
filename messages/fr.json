@@ -365,8 +365,8 @@
   },
   "shop_laender": {
     "titel": "Acheter par pays",
-    "intro": "Trouvez le pays qui vous ressemble.",
-    "suche": "Cherchez votre pays…",
+    "intro": "Sweat à capuche, pull et t-shirt avec le rire de ton pays. Trouve le pays qui te ressemble.",
+    "suche": "Cherche ton pays…",
     "jetzt": "Les collections",
     "signature_titel": "Signature — le signe lui-même",
     "signature_text": "Un signe, pas un pays. Qui le porte sait pourquoi — qui le reconnaît en fait partie.",
@@ -375,7 +375,7 @@
     "alle": "Tous les pays",
     "alle_text": "Tu aides à choisir le prochain pays. Inscris-toi pour le tien — plus vous êtes nombreux, plus vite il arrive.",
     "mehr": "Afficher les {n} pays",
-    "kein_treffer": "Aucun pays ne correspond encore à votre recherche.",
+    "kein_treffer": "Aucun pays ne correspond encore à ta recherche.",
     "mitentscheiden": "Participe",
     "bald": "Bientôt disponible",
     "email": "E-mail",
@@ -392,7 +392,10 @@
     "teilen": "Partager",
     "teilen_text": "Je veux un t-shirt OneFam pour {land}. Inscris-toi aussi – plus on est nombreux, plus vite il arrive :",
     "schliessen": "Fermer",
-    "bis_dahin": "En attendant : le signe OneFam existe pour tout le monde"
+    "bis_dahin": "En attendant : le signe OneFam existe pour tout le monde",
+    "wunsch_stand": "Pas encore disponible à la commande",
+    "wunsch_bild_alt": "{name} : le visage qui rit aux couleurs du drapeau",
+    "mehr_land": "En savoir plus sur {land}"
   },
   "shop_kasse": {
     "titel": "Validation de la commande",
@@ -465,5 +468,19 @@
     "eingegangen_ohne_mail": "Reçue le {zeit}. L’e-mail d’accusé de réception n’a pas pu être envoyé. Conservez cet affichage (capture d’écran) et, par sécurité, écrivez-nous à info@onefam.ch.",
     "zurueck": "Retour à l’accueil",
     "sendet": "Envoi de votre déclaration …"
+  },
+  "shop_seo": {
+    "uebersicht_titel": "Sweats, pulls et t-shirts aux couleurs de 250 pays",
+    "uebersicht_beschreibung": "Sweat à capuche, pull et t-shirt avec le drapeau de ton pays dans un visage qui rit. 250 pays : vois ce qui existe déjà et inscris-toi pour le tien.",
+    "kategorie_titel": "{name} : sweat à capuche, pull et t-shirt",
+    "kategorie_beschreibung": "Sweat à capuche, pull et t-shirt {name} en coton biologique, unisexes. {motiv} {fuer}",
+    "produkt_titel_hoodie": "{name} – sweat à capuche unisexe",
+    "produkt_titel_sweater": "{name} – sweat col rond unisexe",
+    "produkt_titel_shirt": "{name} – t-shirt unisexe",
+    "produkt_beschreibung": "{name} en coton biologique, unisexe, tailles {von} à {bis}, {n} coloris. {motiv} {fuer}",
+    "bild_alt": "{name}, coloris {farbe}",
+    "wunsch_titel": "{name} : sweat à capuche, pull et t-shirt – liste d’attente",
+    "wunsch_beschreibung": "{name} en sweat à capuche, pull et t-shirt : pas encore disponible. Inscris-toi pour le savoir en premier.",
+    "wunsch_beschreibung_kurz": "{name} en sweat à capuche, pull et t-shirt : pas encore disponible, liste d’attente ouverte."
   }
 }
