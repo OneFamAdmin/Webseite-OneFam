@@ -20,7 +20,7 @@
         "bloecke": [
           { "art": "absatz", "text": "Anbieter ist:" },
           { "art": "kontakt" },
-          { "art": "absatz", "text": "Diese Bedingungen gelten für die Nutzung dieser Website (Warteliste, Mitgliederkonto, Community-Inhalte). Für Bestellungen in unserem Online-Shop (shop.onefam.ch) gelten ausschliesslich die dort hinterlegten, separaten Geschäftsbedingungen." }
+          { "art": "absatz", "text": "Diese Bedingungen gelten für die Nutzung dieser Website (Warteliste, Mitgliederkonto, Community-Inhalte). Für Bestellungen in unserem Online-Shop gelten ausschliesslich die separaten Verkaufsbedingungen des Shops, die an der Kasse verlinkt sind." }
         ]
       },
       {
@@ -74,7 +74,7 @@
         "nr": "7",
         "titel": "Käufe im Shop",
         "bloecke": [
-          { "art": "absatz", "text": "Bestellungen kommen ausschliesslich über shop.onefam.ch zustande; dafür gelten die dortigen Geschäftsbedingungen samt Regelungen zu Preisen, Versand, Widerruf und Gewährleistung. Ein Kauf verschafft keine Vorteile ausserhalb der in Ziffer 5 genannten Zusatzfunktionen." }
+          { "art": "absatz", "text": "Bestellungen kommen über unseren Online-Shop auf onefam.ch zustande; abgewickelt werden sie über unser Shop-System unter shop.onefam.ch. Dafür gelten die Verkaufsbedingungen des Shops samt Regelungen zu Preisen, Versand, Widerruf und Gewährleistung. Ein Kauf verschafft keine Vorteile ausserhalb der in Ziffer 5 genannten Zusatzfunktionen." }
         ]
       },
       {
@@ -130,32 +130,33 @@
   },
   "datenschutz": {
     "meta_titel": "Datenschutzerklärung — OneFam",
-    "meta_beschreibung": "Wie OneFam mit deinen Daten umgeht – Datenschutzerklärung nach dem Schweizer Datenschutzgesetz (DSG).",
+    "meta_beschreibung": "Wie OneFam mit deinen Daten umgeht – Datenschutzerklärung für Website und Online-Shop nach DSG und DSGVO.",
     "eyebrow": "Rechtliches",
     "titel": "Datenschutzerklärung",
-    "stand": "Oktober 2026",
-    "einleitung": "Der Schutz deiner Daten ist uns wichtig. Diese Erklärung informiert dich darüber, welche Personendaten wir beim Besuch dieser Website bearbeiten und welche Rechte dir zustehen. Sie richtet sich nach dem revidierten Schweizer Datenschutzgesetz (DSG).",
+    "stand": "Dezember 2026",
+    "einleitung": "Der Schutz deiner Daten ist uns wichtig. Diese Erklärung informiert dich darüber, welche Personendaten wir beim Besuch dieser Website und bei einer Bestellung in unserem Online-Shop bearbeiten und welche Rechte dir zustehen. Sie richtet sich nach dem revidierten Schweizer Datenschutzgesetz (DSG) und, soweit sie anwendbar ist, nach der Datenschutz-Grundverordnung der EU (DSGVO).",
     "abschnitte": [
       {
         "nr": "1",
         "titel": "Verantwortlicher",
         "bloecke": [
-          { "art": "absatz", "text": "Verantwortlich für die Bearbeitung von Personendaten auf dieser Website ist:" },
-          { "art": "kontakt" }
+          { "art": "absatz", "text": "Verantwortlich für die Bearbeitung von Personendaten auf dieser Website und in unserem Online-Shop ist:" },
+          { "art": "kontakt" },
+          { "art": "absatz", "text": "Dorthin richtest du auch alle Fragen zum Datenschutz und alle Anträge nach Ziffer 15." }
         ]
       },
       {
         "nr": "2",
         "titel": "Geltungsbereich",
         "bloecke": [
-          { "art": "absatz", "text": "Diese Erklärung gilt für diese Website (onefam.ch). Unser Online-Shop unter shop.onefam.ch wird über eine separate Plattform betrieben und verfügt über eine eigene Datenschutzerklärung. Für Bestellungen, Kundenkonten und Zahlungen im Shop gelten ausschliesslich die dortigen Bestimmungen." }
+          { "art": "absatz", "text": "Diese Erklärung gilt für diese Website (onefam.ch) – auch für den Online-Shop, den du hier siehst: Produktseiten, Warenkorb, Kasse und die Funktion «Vertrag widerrufen». Bestellungen verwaltet im Hintergrund unser Shop-System unter shop.onefam.ch; auch dafür gilt diese Erklärung. Was im Shop mit deinen Daten geschieht, steht in Ziffer 6." }
         ]
       },
       {
         "nr": "3",
         "titel": "Grundsätze",
         "bloecke": [
-          { "art": "absatz", "text": "Personendaten sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen. Wir bearbeiten Daten nach den Grundsätzen von Treu und Glauben, Verhältnismässigkeit und Zweckbindung – und nur, soweit dies für den Betrieb dieser Website erforderlich ist." }
+          { "art": "absatz", "text": "Personendaten sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen. Wir bearbeiten Daten nach den Grundsätzen von Treu und Glauben, Verhältnismässigkeit und Zweckbindung – und nur, soweit dies für den Betrieb dieser Website und unseres Shops erforderlich ist." }
         ]
       },
       {
@@ -174,7 +175,8 @@
             ]
           },
           { "art": "absatz", "text": "Diese Daten dienen ausschliesslich dem technischen Betrieb, der Sicherheit und der Stabilität der Website und werden nicht mit anderen Datenquellen zusammengeführt." },
-          { "art": "absatz", "text": "Hosting-Provider ist Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Die Bearbeitung erfolgt teilweise auf Servern ausserhalb der Schweiz (siehe Ziffer 10)." }
+          { "art": "absatz", "text": "Aus der IP-Adresse ermittelt der Hosting-Provider ausserdem das Land, aus dem der Aufruf kommt. Dieses Land verwenden wir, um die Sprache der Seite, die Währung und das vorgewählte Lieferland passend einzustellen (Ziffern 5 und 6). Einen genaueren Standort ermitteln wir nicht." },
+          { "art": "absatz", "text": "Hosting-Provider ist Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Die Bearbeitung erfolgt teilweise auf Servern ausserhalb der Schweiz (siehe Ziffer 12)." }
         ]
       },
       {
@@ -182,63 +184,150 @@
         "titel": "Cookies und Tracking",
         "bloecke": [
           { "art": "absatz", "text": "Diese Website setzt <b>keine Analyse-, Tracking- oder Werbe-Tools</b> ein (z. B. Google Analytics, Meta-Pixel o. Ä.). Es werden keine Nutzungsprofile erstellt und keine Daten zu Werbezwecken an Dritte weitergegeben." },
-          { "art": "absatz", "text": "Verwendet werden ausschliesslich <b>technisch notwendige Cookies</b>: Wenn du dich anmeldest, speichert dein Browser ein Sitzungs-Cookie, damit du eingeloggt bleibst. Ohne dieses Cookie funktioniert die Anmeldung nicht. Meldest du dich nicht an, werden keine Cookies gesetzt. Sollten wir künftig weitere Cookies einsetzen, wird diese Erklärung angepasst und – soweit erforderlich – deine Einwilligung eingeholt." }
+          { "art": "absatz", "text": "Verwendet werden ausschliesslich <b>technisch notwendige Cookies</b> und Einträge im lokalen Speicher deines Browsers. Sie dienen nicht dazu, dein Verhalten auszuwerten, und werden nicht für Werbung genutzt. Auf onefam.ch sind das:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>NEXT_LOCALE</b> – die Sprache, in der du die Seite siehst. Wählst du die Sprache selbst, bleibt die Wahl ein Jahr gespeichert; sonst gilt das Cookie nur für die laufende Sitzung.",
+              "<b>of_ip</b> und <b>of_geo</b> – ob dein Gerät der Schweiz oder Liechtenstein zugeordnet wird (Wert «ch») oder nicht (Wert «x»). Daraus ergibt sich, ob du Preise in CHF oder in EUR siehst – auf der Produktseite, im Warenkorb und an der Kasse gleich. Laufzeit: ein Jahr.",
+              "<b>of_warenkorb</b> – ein Schlüssel, über den das Shop-System deinen Warenkorb wiederfindet. Gesetzt, sobald du den Warenkorb öffnest oder etwas hineinlegst. Laufzeit: 48 Stunden.",
+              "<b>of_bestellt</b> – merkt für höchstens zwei Stunden, dass du gerade bestellt hast, damit der Warenkorb nach der Zahlung geleert wird.",
+              "<b>Sitzungs-Cookies der Anmeldung</b> – nur wenn du dich im Mitgliederbereich anmeldest. Ohne sie funktioniert die Anmeldung nicht.",
+              "<b>of_korb_anzahl</b> (lokaler Speicher, kein Cookie) – die Zahl der Teile in deinem Warenkorb, für die Anzeige in der Kopfzeile."
+            ]
+          },
+          { "art": "absatz", "text": "Rufst du eine Seite unter shop.onefam.ch auf – etwa die Verkaufsbedingungen oder den Bestätigungslink der Länder-Warteliste –, setzt das Shop-System dort drei eigene, ebenfalls technisch notwendige Cookies: <b>ofl</b> (Sprache, sechs Monate), <b>of_geo</b> (CHF oder EUR, ein Jahr) und <b>wmc_current_currency</b> (Währung, 30 Tage)." },
+          { "art": "absatz", "text": "Auf der Zahlseite unseres Zahlungsdienstleisters (Ziffer 6) gelten dessen eigene Cookies und Datenschutzbestimmungen. Sollten wir künftig Cookies einsetzen, die nicht technisch notwendig sind, passen wir diese Erklärung an und holen vorher deine Einwilligung ein." }
         ]
       },
       {
         "nr": "6",
-        "titel": "Warteliste (Newsletter)",
+        "titel": "Online-Shop: Warenkorb, Bestellung und Zahlung",
         "bloecke": [
-          { "art": "absatz", "text": "Trägst du dich in unsere Warteliste ein, bearbeiten wir deine E-Mail-Adresse, einen freiwillig angegebenen Namen sowie den Zeitpunkt der Eintragung. Zweck ist ausschliesslich, dich über OneFam zu informieren. Grundlage ist deine Einwilligung." },
-          { "art": "absatz", "text": "Nach der Eintragung schicken wir dir eine E-Mail mit einem Bestätigungslink. Erst wenn du darauf klickst, stehst du auf der Liste (doppelte Bestätigung) – so kann niemand eine fremde Adresse eintragen. Dafür speichern wir zusätzlich die Sprache der Seite sowie die Zeitpunkte von Versand und Bestätigung. Der Link gilt 30 Tage; unbestätigte Eintragungen löschen wir danach. Bestätigte Eintragungen bleiben gespeichert, bis du dich abmeldest." },
-          { "art": "absatz", "text": "Du kannst dich jederzeit abmelden – über den Abmeldelink in jeder E-Mail oder formlos an info@onefam.ch. Danach löschen wir deinen Eintrag. Wir geben diese Daten nicht an Dritte weiter und nutzen sie nicht für Werbung anderer Unternehmen." }
+          { "art": "absatz", "text": "Den Shop siehst du auf onefam.ch. Warenkorb und Bestellungen verwaltet im Hintergrund unser Shop-System (WooCommerce) unter shop.onefam.ch. Es läuft auf Servern der Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Les Acacias (Genf), in der Schweiz. Einen Teil der Produktbilder lädt dein Browser direkt von dort – dabei wird, wie bei jedem Abruf im Internet, deine IP-Adresse übertragen." },
+          { "art": "absatz", "text": "<b>Währung und Lieferland.</b> Damit du Preise in der richtigen Währung siehst, werten wir drei Angaben aus: die Zeitzone deines Geräts, das Land deiner IP-Adresse und die Sprache deines Browsers. Zeigt eine davon auf die Schweiz oder Liechtenstein, siehst du CHF, sonst EUR. Nach dem Land und der Browsersprache richtet sich auch das Lieferland, das im Warenkorb vorgewählt ist; du kannst es jederzeit ändern. Gespeichert wird nur das Ergebnis (Ziffer 5)." },
+          { "art": "absatz", "text": "<b>Warenkorb.</b> Legst du etwas in den Warenkorb, speichert das Shop-System den Inhalt. Dafür geben wir bei jeder Warenkorb-Anfrage deine IP-Adresse, die Sprache deines Browsers und die Währung an das Shop-System weiter. Bestellst du nicht, verfällt der Warenkorb nach 48 Stunden und wird gelöscht." },
+          { "art": "absatz", "text": "<b>Bestellung.</b> Für eine Bestellung bearbeiten wir:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "Vor- und Nachname",
+              "Liefer- und Rechnungsadresse",
+              "E-Mail-Adresse und – freiwillig – Telefonnummer",
+              "die bestellten Artikel, Betrag, Währung und Zeitpunkt der Bestellung",
+              "das gewählte Zahlungsmittel (z. B. TWINT oder die Kartenmarke) und die Nummer der Transaktion – aber keine Karten- oder Kontonummern",
+              "die IP-Adresse, von der aus die Bestellung abgeschickt wurde"
+            ]
+          },
+          { "art": "absatz", "text": "Wir brauchen diese Angaben, um den Vertrag mit dir zu schliessen und zu erfüllen: Herstellung, Versand, Rechnung, Rückfragen und Rückabwicklung. Ein Kundenkonto ist dafür nicht nötig. Die IP-Adresse speichert das Shop-System, damit sich Missbrauch und Betrug nachvollziehen lassen." },
+          { "art": "absatz", "text": "<b>Wer deine Daten dafür erhält:</b>" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Zahlung:</b> Zum Bezahlen leiten wir dich auf die Zahlseite von zahls.ch weiter, einen Dienst der siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Schweiz. Dorthin übermitteln wir deinen Namen, die Rechnungsadresse, die E-Mail-Adresse und die Telefonnummer (falls angegeben), die Bestellnummer, die bestellten Artikel und den Betrag. Deine Zahlungsdaten gibst du dort ein; wir sehen und speichern sie nicht. Je nach Zahlungsmittel sind weitere Stellen beteiligt, etwa TWINT, deine Bank oder dein Kartenherausgeber.",
+              "<b>Herstellung und Versand:</b> Hergestellt wird unsere Ware in Deutschland, bei der Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburg, und bei der Heldenwerbung GmbH (Shirt-King), Oderstr. 63, 14513 Teltow. Shirt-King fertigt auf Bestellung und verschickt direkt an dich; dafür erhält sie über ihre Plattform PodOS die oben aufgezählten Angaben zur Bestellung. Druckstoff erhält deinen Namen, die Lieferadresse und die bestellten Artikel nur, wenn sie deine Bestellung direkt an dich verschickt; versenden wir selbst, erhält sie keine Angaben zu deiner Person. Das Versandunternehmen (zum Beispiel DHL) erhält deinen Namen und die Lieferadresse, damit es das Paket zustellen kann.",
+              "<b>E-Mails zur Bestellung:</b> Bestellbestätigung und Versandmeldung verschickt das Shop-System über den Mailserver von Infomaniak in der Schweiz. Eine Kopie jeder versandten E-Mail bleibt 14 Tage im Shop-System gespeichert, damit wir Zustellprobleme klären können."
+            ]
+          },
+          { "art": "absatz", "text": "<b>Auf onefam.ch selbst</b> speichern wir zu einer bezahlten Bestellung die Bestellnummer, deine E-Mail-Adresse, Betrag, Währung und Status (bei Supabase, Region Zürich). Wir brauchen das für unsere interne Abrechnung und um dich als Käuferin oder Käufer im Mitgliederbereich wiederzuerkennen (Ziffer 8)." },
+          { "art": "absatz", "text": "<b>Vertrag widerrufen.</b> Nutzt du auf onefam.ch die Funktion «Vertrag widerrufen», bearbeiten wir deinen Namen, die Bestellnummer, deine E-Mail-Adresse und deine Angaben zu den betroffenen Artikeln. Die Erklärung wird im Shop-System bei der Bestellung vermerkt, und du erhältst sofort eine Bestätigung per E-Mail. Zum Schutz vor Missbrauch wird deine IP-Adresse dabei eine Stunde lang als Prüfwert vorgehalten." }
         ]
       },
       {
         "nr": "7",
-        "titel": "Mitgliederkonto und Datenbank",
+        "titel": "Warteliste (Newsletter)",
         "bloecke": [
-          { "art": "absatz", "text": "Für die Anmeldung bearbeiten wir deine E-Mail-Adresse sowie technische Angaben zur Sitzung. Die Anmeldung erfolgt über einen Login-Link per E-Mail; ein Passwort speichern wir nicht. Hast du in unserem Shop bestellt, speichern wir zudem die Information, dass eine Bestellung vorliegt, um dir Zusatzfunktionen freizuschalten." },
-          { "art": "absatz", "text": "Warteliste und Kontodaten werden bei Supabase (Region Zürich, Schweiz) gespeichert. Der Versand von E-Mails erfolgt über einen Dienstleister, der die Adressen ausschliesslich in unserem Auftrag bearbeitet." }
+          { "art": "absatz", "text": "Trägst du dich in unsere Warteliste ein, bearbeiten wir deine E-Mail-Adresse, einen freiwillig angegebenen Namen sowie den Zeitpunkt der Eintragung. Zweck ist ausschliesslich, dich über OneFam zu informieren. Grundlage ist deine Einwilligung." },
+          { "art": "absatz", "text": "Nach der Eintragung schicken wir dir eine E-Mail mit einem Bestätigungslink. Erst wenn du darauf klickst, stehst du auf der Liste (doppelte Bestätigung) – so kann niemand eine fremde Adresse eintragen. Dafür speichern wir zusätzlich die Sprache der Seite sowie die Zeitpunkte von Versand und Bestätigung. Der Link gilt 30 Tage; unbestätigte Eintragungen löschen wir danach. Bestätigte Eintragungen bleiben gespeichert, bis du dich abmeldest." },
+          { "art": "absatz", "text": "Du kannst dich jederzeit abmelden – über den Abmeldelink in jeder E-Mail oder formlos an info@onefam.ch. Danach löschen wir deinen Eintrag. Wir geben diese Daten nicht an Dritte weiter und nutzen sie nicht für Werbung anderer Unternehmen." },
+          { "art": "absatz", "text": "<b>Länder-Warteliste im Shop.</b> Auf der Länderübersicht des Shops kannst du dich für ein Land eintragen, das es noch nicht gibt. Dafür bearbeiten wir deine E-Mail-Adresse, das gewählte Land, die Sprache der Seite sowie die Zeitpunkte von Eintragung und Bestätigung. Zweck ist allein, dich über dieses Land zu informieren – ob und wann es eine Kollektion dafür gibt – und zu sehen, welches Land wie oft gewünscht wird. Grundlage ist deine Einwilligung." },
+          { "art": "absatz", "text": "Auch hier stehst du erst auf der Liste, wenn du den Link in unserer E-Mail bestätigst. Der Link gilt 30 Tage; unbestätigte Eintragungen löschen wir danach. Bestätigte Eintragungen bleiben gespeichert, bis du dich abmeldest. Um Masseneintragungen zu verhindern, speichern wir deine IP-Adresse eine Stunde lang als Prüfwert. Diese Liste liegt in der Datenbank des Shop-Systems, das auch ihre E-Mails verschickt (Ziffer 6); abmelden kannst du dich über den Link in jeder E-Mail oder formlos an info@onefam.ch." }
         ]
       },
       {
         "nr": "8",
+        "titel": "Mitgliederkonto und Datenbank",
+        "bloecke": [
+          { "art": "absatz", "text": "Für die Anmeldung bearbeiten wir deine E-Mail-Adresse sowie technische Angaben zur Sitzung. Die Anmeldung erfolgt über einen Login-Link per E-Mail; ein Passwort speichern wir nicht. Hast du in unserem Shop bestellt, speichern wir zudem die Information, dass eine Bestellung vorliegt, um dir Zusatzfunktionen freizuschalten." },
+          { "art": "absatz", "text": "Warteliste und Kontodaten werden bei Supabase (Region Zürich, Schweiz) gespeichert. E-Mails von onefam.ch – etwa den Bestätigungslink der Warteliste und den Login-Link – verschicken wir über Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) und über Supabase. Beide bearbeiten die Adressen ausschliesslich in unserem Auftrag; Resend bewahrt versandte E-Mails 30 Tage auf (siehe Ziffer 12)." }
+        ]
+      },
+      {
+        "nr": "9",
         "titel": "Kontaktaufnahme",
         "bloecke": [
           { "art": "absatz", "text": "Wenn du uns per E-Mail, Telefon oder über einen Messenger-Dienst kontaktierst, werden die von dir gemachten Angaben (z. B. Name, Kontaktdaten und Inhalt der Nachricht) zur Bearbeitung deiner Anfrage gespeichert und verwendet. Wir geben diese Daten nicht ohne deine Einwilligung weiter und löschen sie, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten entgegenstehen." }
         ]
       },
       {
-        "nr": "9",
+        "nr": "10",
         "titel": "Messenger und Social Media",
         "bloecke": [
           { "art": "absatz", "text": "Auf dieser Website verlinken wir auf externe Plattformen und Messenger-Dienste (u. a. Instagram, Facebook, WhatsApp, Telegram, Threema). Diese Links sind reine Verweise – beim blossen Aufruf unserer Website werden keine Daten an diese Anbieter übermittelt. Erst wenn du einen Link anklickst, gelangst du auf die jeweilige Plattform, für die deren eigene Datenschutzbestimmungen gelten und auf deren Datenbearbeitung wir keinen Einfluss haben. Kontaktierst du uns über einen Messenger, werden deine Daten zusätzlich über die Server des jeweiligen Anbieters verarbeitet." }
         ]
       },
       {
-        "nr": "10",
-        "titel": "Datenübermittlung ins Ausland",
-        "bloecke": [
-          { "art": "absatz", "text": "Im Rahmen des Hostings sowie bei der Nutzung von Messenger- und Social-Media-Diensten können Daten ins Ausland – auch in die USA – übermittelt werden. Eine Übermittlung erfolgt nur, wenn ein angemessenes Datenschutzniveau gewährleistet ist oder geeignete Garantien (z. B. Standardvertragsklauseln) bestehen, wie es das DSG verlangt." }
-        ]
-      },
-      {
         "nr": "11",
-        "titel": "Aufbewahrung",
+        "titel": "Rechtsgrundlagen nach der DSGVO",
         "bloecke": [
-          { "art": "absatz", "text": "Wir bewahren Personendaten nur so lange auf, wie es für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen es verlangen. Danach werden die Daten gelöscht oder anonymisiert." }
+          { "art": "absatz", "text": "Wohnst du in der Europäischen Union oder im Europäischen Wirtschaftsraum, gilt für die Bearbeitung deiner Daten im Zusammenhang mit unserem Angebot zusätzlich die Datenschutz-Grundverordnung (DSGVO). Wir stützen uns dann auf folgende Rechtsgrundlagen:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Vertrag und vorvertragliche Massnahmen</b> (Art. 6 Abs. 1 lit. b DSGVO): Warenkorb, Bestellung, Zahlung, Herstellung und Versand, Mitgliederkonto sowie Anfragen zu einer Bestellung.",
+              "<b>Einwilligung</b> (Art. 6 Abs. 1 lit. a DSGVO): Warteliste und Länder-Warteliste. Du kannst die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.",
+              "<b>Rechtliche Verpflichtung</b> (Art. 6 Abs. 1 lit. c DSGVO): Bearbeitung eines Widerrufs und Aufbewahrung von Bestell- und Rechnungsdaten, soweit das Recht der EU oder eines Mitgliedstaats uns dazu verpflichtet.",
+              "<b>Berechtigte Interessen</b> (Art. 6 Abs. 1 lit. f DSGVO): sicherer und stabiler Betrieb der Website (Server-Logfiles), Anzeige in der passenden Sprache und Währung, Schutz unserer Formulare und der Kasse vor Missbrauch, Aufbewahrung nach schweizerischem Recht, Durchsetzung und Abwehr von Rechtsansprüchen sowie die Beantwortung allgemeiner Anfragen."
+            ]
+          },
+          { "art": "absatz", "text": "Die für eine Bestellung nötigen Angaben (Name, Adresse, E-Mail-Adresse) brauchen wir für den Vertrag; ohne sie können wir nicht liefern. Alle anderen Angaben sind freiwillig. Automatisierte Entscheidungen im Einzelfall und Profiling finden nicht statt." }
         ]
       },
       {
         "nr": "12",
+        "titel": "Datenübermittlung ins Ausland",
+        "bloecke": [
+          { "art": "absatz", "text": "Wir bearbeiten deine Daten in der Schweiz. Ins Ausland gelangen sie in diesen Fällen:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Deutschland:</b> Herstellung und Versand deiner Bestellung (Ziffer 6).",
+              "<b>USA:</b> Hosting dieser Website durch Vercel Inc. (Ziffer 4), dessen Servernetz Anfragen auch über Standorte in anderen Ländern ausliefert, und Versand der E-Mails von onefam.ch durch Resend (Ziffer 8).",
+              "<b>Messenger und Social Media</b> (Ziffer 10): je nach Anbieter USA und weitere Länder – nur wenn du diese Dienste nutzt."
+            ]
+          },
+          { "art": "absatz", "text": "Die Schweiz und die Staaten der EU und des EWR anerkennen gegenseitig ein angemessenes Datenschutzniveau. Für die USA gilt das nur für Unternehmen, die nach dem Data Privacy Framework zertifiziert sind; Vercel ist nach dem Swiss-U.S. und dem EU-U.S. Data Privacy Framework zertifiziert. Im Übrigen – namentlich bei Resend – stützt sich die Übermittlung auf die Standardvertragsklauseln der EU-Kommission, mit den für die Schweiz nötigen Anpassungen. Eine Kopie dieser Garantien kannst du bei uns anfordern." }
+        ]
+      },
+      {
+        "nr": "13",
+        "titel": "Aufbewahrung",
+        "bloecke": [
+          { "art": "absatz", "text": "Wir bewahren Personendaten nur so lange auf, wie es für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen es verlangen. Danach werden die Daten gelöscht oder anonymisiert. Im Einzelnen:" },
+          {
+            "art": "liste",
+            "punkte": [
+              "<b>Server-Logfiles:</b> je nach Einstellung des Hosting-Providers zwischen einer Stunde und 30 Tagen.",
+              "<b>Warenkorb:</b> 48 Stunden.",
+              "<b>Bestell- und Rechnungsdaten:</b> bis zum Ablauf der gesetzlichen Aufbewahrungsfrist. Das schweizerische Recht verlangt zehn Jahre ab dem Ende des Geschäftsjahrs (Art. 958f OR); wir anonymisieren Bestellungen deshalb elf Jahre nach dem Bestelldatum. Nicht bezahlte und abgebrochene Bestellungen löschen wir nach spätestens 60 Tagen.",
+              "<b>Widerrufserklärungen:</b> zusammen mit der Bestellung.",
+              "<b>Warteliste und Länder-Warteliste:</b> bis du dich abmeldest; unbestätigte Eintragungen 30 Tage.",
+              "<b>Mitgliederkonto:</b> bis du die Löschung verlangst.",
+              "<b>Anfragen:</b> bis dein Anliegen erledigt ist; betrifft es eine Bestellung, so lange wie die Bestelldaten.",
+              "<b>Kopien versandter E-Mails:</b> 14 Tage im Shop-System, 30 Tage bei Resend."
+            ]
+          }
+        ]
+      },
+      {
+        "nr": "14",
         "titel": "Datensicherheit",
         "bloecke": [
           { "art": "absatz", "text": "Diese Website wird verschlüsselt über HTTPS (TLS) ausgeliefert. Wir treffen angemessene technische und organisatorische Massnahmen, um deine Daten vor unbefugtem Zugriff, Verlust oder Missbrauch zu schützen." }
         ]
       },
       {
-        "nr": "13",
+        "nr": "15",
         "titel": "Deine Rechte",
         "bloecke": [
           { "art": "absatz", "text": "Im Rahmen des anwendbaren Datenschutzrechts stehen dir insbesondere folgende Rechte zu:" },
@@ -249,21 +338,23 @@
               "Berichtigung unrichtiger Daten",
               "Löschung oder Vernichtung deiner Daten",
               "Einschränkung der Bearbeitung sowie Widerspruch gegen eine Bearbeitung",
-              "Herausgabe oder Übertragung deiner Daten"
+              "Herausgabe oder Übertragung deiner Daten",
+              "Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft"
             ]
           },
-          { "art": "absatz", "text": "Zur Ausübung genügt eine Mitteilung an die oben genannten Kontaktdaten. Zur Bearbeitung deiner Anfrage müssen wir gegebenenfalls deine Identität überprüfen." }
+          { "art": "absatz", "text": "Zur Ausübung genügt eine Mitteilung an die oben genannten Kontaktdaten. Zur Bearbeitung deiner Anfrage müssen wir gegebenenfalls deine Identität überprüfen." },
+          { "art": "absatz", "text": "Gilt für dich die DSGVO (Ziffer 11), ergeben sich diese Rechte aus den Art. 15 bis 21 DSGVO. Einer Bearbeitung, die wir auf berechtigte Interessen stützen, kannst du aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben. Wir antworten kostenlos und in der Regel innert 30 Tagen." }
         ]
       },
       {
-        "nr": "14",
+        "nr": "16",
         "titel": "Beschwerderecht",
         "bloecke": [
-          { "art": "absatz", "text": "Du hast das Recht, dich bei der zuständigen Aufsichtsbehörde zu beschweren. In der Schweiz ist dies der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB), Feldeggweg 1, 3003 Bern (www.edoeb.admin.ch)." }
+          { "art": "absatz", "text": "Du hast das Recht, dich bei der zuständigen Aufsichtsbehörde zu beschweren. In der Schweiz ist dies der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB), Feldeggweg 1, 3003 Bern (www.edoeb.admin.ch). Gilt für dich die DSGVO, kannst du dich auch an eine Datenschutz-Aufsichtsbehörde in der EU oder im EWR wenden – insbesondere in dem Staat, in dem du wohnst oder arbeitest." }
         ]
       },
       {
-        "nr": "15",
+        "nr": "17",
         "titel": "Änderungen dieser Erklärung",
         "bloecke": [
           { "art": "absatz", "text": "Wir können diese Datenschutzerklärung jederzeit anpassen, etwa wenn sich die Datenbearbeitung oder die Rechtslage ändert. Es gilt die jeweils auf dieser Website veröffentlichte Fassung." }
@@ -275,7 +366,7 @@
     "meta_titel": "Impressum — OneFam",
     "meta_beschreibung": "Anbieterkennzeichnung von OneFam: Firma, Inhaber, Anschrift und Kontakt.",
     "titel": "Impressum",
-    "einleitung": "Angaben zur Anbieterin dieser Website und des Shops shop.onefam.ch.",
+    "einleitung": "Angaben zur Anbieterin dieser Website und des Online-Shops auf onefam.ch (Shop-System: shop.onefam.ch).",
     "label_firma": "Firma",
     "label_inhaber": "Inhaber",
     "label_adresse": "Anschrift",
