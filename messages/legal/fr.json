@@ -229,6 +229,7 @@
             "punkte": [
               "<b>Paiement :</b> pour payer, nous te redirigeons vers la page de paiement de zahls.ch, un service de siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Suisse. Nous y transmettons ton nom, l'adresse de facturation, l'adresse e-mail et le numéro de téléphone (s'il est indiqué), le numéro de commande, les articles commandés et le montant. Tu y saisis tes données de paiement ; nous ne les voyons pas et ne les enregistrons pas. Selon le moyen de paiement, d'autres acteurs interviennent, par exemple TWINT, ta banque ou l'émetteur de ta carte.",
               "<b>Fabrication et expédition :</b> nos articles sont fabriqués par Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hambourg, Allemagne. Si Druckstoff t'expédie directement ta commande, elle reçoit pour cela ton nom, l'adresse de livraison et les articles commandés ; si nous expédions nous-mêmes, elle ne reçoit aucune indication te concernant. Le transporteur (par exemple DHL) reçoit ton nom et l'adresse de livraison afin de pouvoir livrer le colis.",
+              "<b>Retours :</b> si tu renvoies un article depuis un pays de l'UE, le colis va à notre adresse de retour en Allemagne – c'est l'adresse de notre représentante (point 1). La personne qui y réceptionne le colis pour nous voit ce qui figure dessus : ton nom et ton adresse d'expéditeur. Les retours depuis le Liechtenstein vont à notre adresse à Bâle.",
               "<b>E-mails relatifs à la commande :</b> la confirmation de commande et l'avis d'expédition sont envoyés par le système de boutique via le serveur de messagerie d'Infomaniak, en Suisse. Une copie de chaque e-mail envoyé reste enregistrée 14 jours dans le système de boutique, afin que nous puissions résoudre les problèmes de distribution."
             ]
           },
@@ -294,7 +295,7 @@
           {
             "art": "liste",
             "punkte": [
-              "<b>Allemagne :</b> fabrication et expédition de ta commande (point 6).",
+              "<b>Allemagne :</b> fabrication et expédition de ta commande, ainsi que retours depuis l'UE (point 6).",
               "<b>Paiement</b> (point 6) : zahls.ch traite tes données en Suisse et dans l'UE ; certains de ses prestataires ont des serveurs aux États-Unis et dans d'autres pays. zahls.ch encadre ces transferts par contrat, au moyen des clauses contractuelles types de la Commission européenne ou de garanties équivalentes.",
               "<b>États-Unis :</b> hébergement de ce site par Vercel Inc. (point 4), dont le réseau de serveurs achemine aussi les requêtes par des sites situés dans d'autres pays, et envoi des e-mails de onefam.ch par Resend (point 8).",
               "<b>Messageries et réseaux sociaux</b> (point 10) : selon le prestataire, les États-Unis et d'autres pays – uniquement si tu utilises ces services."
