@@ -455,9 +455,16 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   Changer 2.0 (STSU178), **Shirt Sparker 2.0 (STTU171, 215 g/m², nur XXS–3XL)** statt Creator 2.0.
   Stoff, Passform, Masse und Verarbeitung stehen in Snippet 61, 62 und 68 und kommen aus den
   Produktblättern des Herstellers (`~/Projekte/onefam-material/produkte/stanley-stella/`) — nie aus dem
-  Gedächtnis ändern. **Offen:** Der Shop führt beim Shirt noch 4XL, 5XL und Farben, die es beim Sparker
-  nicht gibt; die Ländertexte (Snippet 70) und Meta-Beschreibungen (Snippet 65) sagen noch „XXS bis 5XL“.
-  → `docs/stand.md`
+  Gedächtnis ändern. **Das Shirt gibt es nur bis 3XL und nur in Farben des Sparker** (Labi, 06.12.2026):
+  Bei allen sechs Shirts sind 4XL, 5XL und sieben Farben (Aqua Blue, Cool Heather Grey, Cotton Pink, Mid
+  Heather Grey, Mindful Blue, Red, Spectra Yellow) **abgeschaltet, nicht gelöscht** — 254 Varianten stehen
+  auf „privat“ und behalten ihre Preise; die Bilder dieser Farben sind aus den Galerien genommen. Der
+  Katalog liefert nur aktive Varianten, deshalb zeigt onefam.ch sie nicht mehr. **Wer eine Farbe oder
+  Grösse wieder einschaltet, nimmt auch ihre Bilder wieder in die Galerie** — sonst fehlt der Farbe das
+  Bild; wer eine Farbe abschaltet, nimmt ihre Bilder heraus — sonst hängen sie an jeder anderen Farbe
+  (`lib/shop/katalog.ts`, „ohneFarbe“). Welche Varianten und Bilder es waren: nur lokal in
+  `docs/privat/shop-snippets/shirts-plan-06122026.json`. Die Ländertexte (Snippet 70) und die
+  Meta-Beschreibung (Snippet 65) nennen das Shirt bis 3XL. → `docs/stand.md`
 
 ---
 

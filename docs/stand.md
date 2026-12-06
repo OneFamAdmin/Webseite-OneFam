@@ -1,5 +1,80 @@
 # Stand — 06.12.2026
 
+## 👕 06.12.2026 (19:25): Shirt nur bis 3XL, sieben Farben abgeschaltet
+
+**Labi am 06.12.2026:** „shirt bis 3xl dann halt so ausschreiben und im shop anpassen und überall wo nogtwendig.
+die farben die es nicht gibt rausnehmen.“ Damit ist der Widerspruch aus dem Abschnitt darunter entschieden.
+
+### Was jetzt gilt
+
+| Shirt | Varianten vorher → aktiv | Farben, die bleiben | abgeschaltete Farben | Galeriebilder vorher → jetzt |
+|---|---|---|---|---|
+| `albania-shirt` 3168 | 82 → **48** (34 aus) | Aloe, Anthracite, Black, Glazed Green, Green Bay, White | Cool Heather Grey, Cotton Pink, Red | 63 → 42 |
+| `afghanistan-shirt` 3786 | 84 → **48** (36 aus) | Anthracite, Black, Glazed Green, Green Bay, White, Worker Blue | Cotton Pink, Mindful Blue, Red | 45 → 30 |
+| `andorra-shirt` 3108 | 80 → **24** (56 aus) | Anthracite, Black, Worker Blue | Aqua Blue, Cool Heather Grey, Cotton Pink, Mid Heather Grey, Mindful Blue, Red | 46 → 13 |
+| `argentina-shirt` 2985 | 62 → **16** (46 aus) | Black, White | Aqua Blue, Cool Heather Grey, Cotton Pink, Mindful Blue, Red | 37 → 12 |
+| `logo-black-shirt` 928 | 62 → **24** (38 aus) | Aloe, Anthracite, White | Cool Heather Grey, Cotton Pink, Red, Spectra Yellow | 9 → 5 |
+| `onefam-logo-shirt` 665 | 84 → **40** (44 aus) | Anthracite, Black, Stargazer, White, Worker Blue | Cool Heather Grey, Cotton Pink, Mindful Blue, Red | 11 → 7 |
+
+Jede verbleibende Farbe hat acht Grössen (2XS bis 3XL). Zusammen **254 Varianten abgeschaltet, 200 aktiv, 102 Bilder
+aus den Galerien genommen.** Hoodies und Sweater sind unverändert (alle ihre Farben gibt es beim Cruiser 2.0 und
+Changer 2.0, beide bis 5XL).
+
+**Abgeschaltet, nicht gelöscht** — das ist meine Wahl, weil es sich zurücknehmen lässt: Die 254 Varianten stehen auf
+„privat“ (in wp-admin: Haken „Aktiviert“ weg) und behalten Preis und EUR-Festpreis. Gelöschte Varianten müsste man
+neu anlegen, und dabei fehlt der EUR-Festpreis (Fehlerbild 82,50). Die Bilder sind nur aus der Galerie genommen, die
+Dateien liegen weiter in der Mediathek. Welche Varianten und Bilder es waren, steht nur lokal:
+`docs/privat/shop-snippets/shirts-plan-06122026.json` (Plan) und `shirts-vorher-06122026.json` (vollständiger
+Stand davor: jede Variante mit Status, Farbe, Grösse, Preisen, Bild; jede Galerie in ihrer Reihenfolge).
+
+**Warum die Bilder mit herausmussten:** `lib/shop/katalog.ts` hängt jedes Galeriebild, das zu keiner angebotenen
+Farbe gehört, an **jede** Farbe hinten an („ohneFarbe“). Ohne das Herausnehmen stünden beim Albanien-Shirt 21 Bilder
+von roten, rosa und grauen Shirts hinter jeder anderen Farbe.
+
+**Was bewusst blieb:** Die Attribute der Produkte nennen weiter alle Werte (5XL, Red …) — die abgeschalteten
+Varianten hängen daran; die Store API zeigt diese Liste, Kunden sehen sie nicht. Snippet 119 zählt in der Gruppe
+`shirt_sweater` weiter 176 Varianten (darunter 34 abgeschaltete); kaufbar werden sie dadurch nicht, die Kaufsperre
+macht aus „nicht kaufbar“ nie „kaufbar“. Snippet 11 (Startseite des alten Shops, nicht mehr erreichbar) und
+Snippet 23 (alte Produktseite) führen noch eine Grössenliste bis 5XL.
+
+### Texte
+
+| Snippet | was | vorher → nachher (Zeichen) |
+|---|---|---|
+| **70** Ländertexte | 14 Sätze je Sprache: „… unisex von XXS bis 5XL, das Shirt bis 3XL.“ (en „the T-shirt up to 3XL“, fr „le t-shirt jusqu’au 3XL“, es „la camiseta hasta 3XL“) | `88d3f8d011e7` → `fbb5ca70438f` (19 402 → 20 852) |
+| **65** Meta-Beschreibung der alten Produktseite | Grösse je Teil: Shirt „XXS bis 3XL“, sonst „bis 5XL“ (erkannt am Slug-Ende `-shirt`) | `363dc0895ae4` → `04f1d4c3dede` (8 424 → 8 744) |
+
+Beide vor dem Schreiben mit dem Export vom 05.12. verglichen (gleiche Prüfsumme), danach `code_error` leer, aktiv,
+Geltungsbereich unverändert. Bauskript: `docs/privat/shop-snippets/paket_shirt_3xl_bauen-06122026.py`.
+Snippet 61, 62 und 68 (Grössentabelle, Details, „XXS bis 3XL“) stehen seit dem Abschnitt darunter richtig.
+
+### Gemessen
+
+- **wc/v3 im eingeloggten wp-admin, alle 454 Shirt-Varianten:** CHF 40 und EUR-Festpreis 34.95 bei **allen**, vor und
+  nach dem Eingriff; ausser dem Status hat sich an keiner Variante etwas geändert (Farbe, Grösse, Preise, Bild: 0
+  Abweichungen). Keine falsch abgeschaltete, keine vergessene.
+- **Katalog, ausgeloggt** (19:22): 18 Produkte × 4 Sprachen = **72 von 72 wie Soll** — Shirts mit 8 Grössen, ohne
+  4XL/5XL, ohne die sieben Farben, kein Bild einer abgeschalteten Farbe, jedes Variantenbild in der Galerie; Hoodies
+  und Sweater mit unveränderter Variantenzahl und 10 Grössen; Preise 40/34,95 · 65/59,99 · 75/69,99.
+- **Ländertexte:** 6 Kategorien × 4 Sprachen = **24 von 24** mit dem neuen Satz.
+- **Store API:** 18 Produkte, 0 kaufbar; Shirt-Varianten 48 · 48 · 24 · 16 · 24 · 40.
+- **Vorbestellung:** 200, Runde 1, 04.01.–28.02.2027, Gruppen `hoodie` (84) und `shirt_sweater` (176), je „geplant“.
+- **Meta-Beschreibung** (eingeloggt, `?of_alt=1`): Albanien-Shirt „Grössen XXS bis 3XL“, Hoodie und Sweater „bis 5XL“.
+- **Vergleich** (`tools/shop-vergleich-messen.py`, 119 Adressen gegen die Messung von 19:07): alle 119 mit gleichem
+  Status; anders sind die 24 Shirt-Seiten (Albanien de 41 505 → 28 959 Bytes, Andorra 35 184 → 14 325), 8 Kategorien,
+  die Store API (304 555 → 215 575) und 4 Seiten von onefam.ch.
+- **onefam.ch live, ausgeloggt** (19:24, zweiter Durchgang): **24 von 24** Shirt-Seiten ohne 4XL/5XL und ohne die
+  sieben Farben; **48 von 48** Hoodie- und Sweater-Seiten weiter mit 5XL; **24 von 24** Länderseiten mit dem neuen
+  Satz. Gegenprobe: Dasselbe Muster schlägt beim Albanien-Hoodie an (Cotton Pink, Red, 5XL) — es trifft das Richtige.
+  Albanien-Shirt zeigt Aloe, Anthracite, Black, Glazed Green, Green Bay, White.
+
+### Offen bei Labi
+
+1. **Druckstoff hat bisher nur Schwarz angeboten.** Ob es die verbleibenden Farben dort gibt, ist nicht bestätigt —
+   vor dem 04.01.2027 klären, sonst weitere Farben abschalten.
+2. „GOTS-zertifiziert“ in den Texten: gilt für die Rohware des Herstellers (siehe Abschnitt darunter).
+3. Push von `CLAUDE.md` und diesem Stand (nur Doku).
+
 ## 📦 06.12.2026 (19 Uhr): Rücksendeadresse in Deutschland, Produktangaben nach Stanley/Stella
 
 **Labi am 06.12.2026 (Antwort auf die drei offenen Punkte unten):** „ich verpacke und verschicke selbst.
@@ -38,7 +113,10 @@ zum Cruiser am 06.12.2026 von der Seite des Herstellers geholt). Modelle laut An
 Der Satz „Bei melierten Farben: 80/20 …“ ist gestrichen: Laut Blatt weicht nur **Heather Haze** ab (80/20, GRS statt
 GOTS), und diese Farbe führt kein Produkt im Shop.
 
-### ⚠️ Widerspruch, den nur Labi oder Druckstoff auflösen kann
+### ⚠️ Widerspruch — am selben Abend entschieden, siehe Abschnitt darüber
+
+**Stand 19:25: Shirt bis 3XL, die sieben Farben abgeschaltet, Snippet 70 und 65 nachgezogen.** Was folgt, ist der
+Befund davor.
 
 - **Druckstoff** (27.11.2026): „Bei der Farbe schwarz sind alle Artikel von XXS bis 5XL verfügbar“.
   **Der Hersteller** führt den Sparker 2.0 nur **XXS–3XL** (Produktblatt und Produktseite; für 4XL und 5XL gibt es
@@ -116,10 +194,11 @@ mit dem neuen Punkt, `/de/irgendwas` 404. Nur lokal: Verarbeitungsverzeichnis Nr
 
 ### Offen bei Labi
 
-1. **Shirt:** Sparker 2.0 gibt es laut Hersteller nur bis 3XL und nicht in Red, Cotton Pink, Cool Heather Grey.
-   Druckstoff fragen (4XL/5XL beim STTU171? welche Farben?) — danach entweder die Varianten sperren oder ein anderes
-   Shirt-Modell. Erst dann Snippet 70 und 65 nachziehen.
-2. Push der Datenschutz-Ergänzung (vier Sprachen).
+1. ~~Shirt: 4XL/5XL und fehlende Farben~~ — erledigt um 19:25, siehe Abschnitt darüber.
+2. ~~Push der Datenschutz-Ergänzung~~ — gepusht 19:13 (`e32d873..a70c0ef`); live um 19:14 gemessen: `/de/datenschutz`,
+   `/datenschutz`, `/fr/…`, `/es/…` je 200 mit dem neuen Punkt in Ziffer 6 und 12; `/de`, `/de/shop-by-country`,
+   `/de/albania`, `/de/produkt/albania-shirt`, `/de/warenkorb`, `/de/kasse`, `/de/widerruf`, `/fr`, `/es`, `/` je 200,
+   `/de/irgendwas` 404.
 3. Verarbeitungsverzeichnis neu ausdrucken und der Vertreterin geben.
 
 ## 🧾 06.12.2026 (spät): Vorbestellung in Gruppen — im Shop eingespielt, Versand neu, AGB neu
