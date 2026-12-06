@@ -72,8 +72,30 @@ Betroffen sind die Produkttexte (Shop-Snippets), die Verkaufsbedingungen des Sho
 (drei Stellen, eine Quelle). Aus dem Abschnitt vom 08.11.2026 gilt weiter: Registrierung beim Finanzamt
 Konstanz **vor** dem Start, und Erstattungen über zahls.ch gehen nur mit Guthaben im zahls-Konto.
 
-**PodOS-Konto selbst:** Labi will es auch dort abmelden. Anmeldeseite `podos.io/login` ist geöffnet, Anmeldung
-steht aus. Vor dem Löschen zeigen, was dort hängt.
+**PodOS-Konto selbst (06.12.2026, Labi angemeldet, jede Änderung von ihm freigegeben):**
+
+- **Vorgefunden** (Projekt `onefam-441595`, „OneFam - Heldenwerbung“): WooCommerce-Modul „ready to use“ mit
+  Store-URL `https://shop.onefam.ch/`; hinterlegte Karte Endziffer 8053 (Primary, Ablauf 04/31);
+  **automatisches Aufladen eingeschaltet** (Schwelle 25 €, Betrag 50 €, von der Karte); Guthaben **29,72 €**
+  (Aufladung 50,00 € am 23.07., Verkauf −20,28 € am 07.08.; Auszüge wst_26_00001 bis 00003); Rechnungen:
+  überfällig 0,00 €, fällig 0,00 €, noch nicht berechnet 0,00 €; Produkte angelegt (erste Seite 30, alle
+  „Enabled“, 0 Bestellungen in 30 Tagen); 5 Bestellungen, alle eigene Tests (5164 erstattet 52,57 €, 4143
+  zweimal „New“ 40,00 €, 4144 „New“ 39,07 €, 4145 „Complete“ 45,01 €); Nutzer: Labi (Owner), fünf Leute von
+  Heldenwerbung als Account Manager (einer zugleich Owner), fünf Dienstkonten.
+- **Geändert:** automatisches Aufladen **aus** (nach dem Neuladen bestätigt, Kachel zeigt „Auto Topup
+  Disabled“); Karte **gelöscht** („This action cannot be undone“, danach nur noch die Guthaben-Kachel);
+  WooCommerce-Modul **deinstalliert** (Kachel zeigt wieder „Get“). Danach ausgeloggt gemessen: Katalog 200
+  (1099), Store API 200 mit 18 Produkten, Übersicht, Produktseite und Kasse auf onefam.ch je 200.
+- **Vier ungelesene Nachrichten gelesen:** alle von Christian (Heldenwerbung) aus dem Oktober, im Faden zu
+  den verlorenen Variationen des White Logo Sweater: Hoodie wieder ganz auf DTG; De- und Aktivierung
+  ausgelöst; Vorschlag, die Mutter-ID wegzulassen; Antwort der Entwickler (Variationen werden bei jeder
+  Änderung absichtlich gelöscht und neu angelegt, hier brach der Bilder-Upload ab). Labi hatte alle
+  beantwortet, danach kam nichts mehr. Durch die Trennung erledigt.
+- **Nachricht an Shirt-King gesendet** (06.12.2026, Chat „onefam“, mit `@help` und `@HW-Christian`, Wortlaut
+  von Labi freigegeben): Restguthaben 29,72 € auszahlen, danach Projekt schliessen und Daten löschen.
+  **Antwort steht aus.** Für die Auszahlung wird Shirt-King Bankangaben brauchen — die gibt Labi selbst.
+- Chat gesichert: `docs/privat/podos-chat-onefam-06122026.txt` (Hauptverlauf und der Faden ab 21.09.2026,
+  mit dem Wortlaut der gesendeten Nachricht).
 
 **Nicht angefasst:** `lib/podos/client.ts` (liest nur Herstellkosten aus der PodOS-Schnittstelle, ohne
 Schlüssel wirkungslos; lokal ist keiner gesetzt), die inaktiven Snippets 82–84 und 93 (Bilder nach einem

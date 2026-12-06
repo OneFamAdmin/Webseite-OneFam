@@ -13,7 +13,7 @@ liegt in `docs/` und wird von hier verlinkt.
 | | |
 |---|---|
 | **Brand-Site** | `onefam.ch` — Next.js 15, Repo `OneFamAdmin/Webseite-OneFam`, Branch `main`. **Jeder Push nach `main` deployt sofort auf Vercel.** Das ist dieses Verzeichnis. |
-| **Shop** | `shop.onefam.ch` — WordPress, Divi, WooCommerce, Plugin Code Snippets. Die Produkte kamen über **PodOS** (Print-on-Demand, Shirt-King); **PodOS ist seit 06.12.2026 getrennt** (Webhook gelöscht, drei Schlüssel widerrufen) — Bestellungen gehen seither an niemanden von selbst. Liegt **nicht** in diesem Repo. |
+| **Shop** | `shop.onefam.ch` — WordPress, Divi, WooCommerce, Plugin Code Snippets. Die Produkte kamen über **PodOS** (Print-on-Demand, Shirt-King); **PodOS ist seit 06.12.2026 getrennt** (Webhook gelöscht, drei Schlüssel widerrufen; im PodOS-Konto Modul deinstalliert, Karte gelöscht, Aufladen aus; Auszahlung von 29,72 € und Schliessung bei Shirt-King angefragt, Antwort offen) — Bestellungen gehen seither an niemanden von selbst. Liegt **nicht** in diesem Repo. |
 
 Sprachen sind **Deutsch, Englisch, Französisch, Spanisch** — *kein Italienisch*
 (geprüft am 02.09.2026: `messages/{de,en,fr,es}.json`, `/it` ist keine Route).
