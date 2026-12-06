@@ -71,6 +71,16 @@ Stellen, 54 Listenpunkte, keine Auszeichnung als Text sichtbar; `/de/agb`, `/agb
    **Rückgängig:** im Snippet den Block „Datenschutz (06.12.2026)“ entfernen und `'/privacy-policy'` wieder in
    die Liste der Rechtstexte aufnehmen.
 
+**Gepusht am 06.12.2026** (`e4bede6..5df7d85`; Commits `938d1ec` de, `cd9b29d` en, `3c9eb72` fr, `402e6ac` es,
+`ec40628` Kasse und Aufzählungen, `5df7d85` Stand; mit hinaus ging der ältere `9d8d23a`). Vor dem Push der
+Bau ohne Shop-Schalter: 68/68 Seiten, `/de/irgendwas` 404, Shop-Adressen 404, Rechtsseiten 200.
+**Live nachgemessen, ausgeloggt** (neuer Bau nach rund 60 s; diese Leitung = Deutschland, Englisch mit
+`NEXT_LOCALE=en` gemessen): Datenschutz in de, en, fr, es je 6 von 6 Sollstellen (Stand, Ziffer 11, Druckstoff,
+Heldenwerbung, siebenberge, Art. 958f), je 17 Überschriften, 37 fette Stellen, 54 Listenpunkte, keine
+Auszeichnung als Text, `lang` richtig. AGB in allen vier Sprachen ohne den alten Satz, Impressum mit dem neuen.
+Kasse verlinkt `/de/datenschutz`, `/datenschutz`, `/fr/datenschutz`, `/es/datenschutz`. Alte Datenschutzseite
+des Shops: alle vier Adressen enden mit 200 auf onefam.ch. `/de/irgendwas` 404.
+
 **Was kein Text lösen kann — nur Labi:**
 
 - **Vertreter in der EU (Art. 27 DSGVO).** Wer von ausserhalb der EU regelmässig an Kunden in der EU verkauft,
