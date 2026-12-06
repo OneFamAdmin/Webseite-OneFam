@@ -223,7 +223,7 @@ Für Links auf „den Shop“ gilt seit 21.11.2026 `shopEinstieg(locale)`: Er f�
 shop.onefam.ch, solange `NEXT_PUBLIC_SHOP_AUF_ONEFAM` nicht `1` ist, sonst auf die
 Übersicht `/shop-by-country` auf onefam.ch (Shop-Aufbau: `docs/plan-zusammenfuehrung-onefam.md`).
 **Seit 22.11.2026 steht der Schalter in Vercel auf `1`: der Shop läuft auf onefam.ch** (Übersicht, Länder,
-Produkte, Warenkorb, Kasse). Der alte Shop auf shop.onefam.ch liefert im Hintergrund weiter Katalog, Preise, Kasse (Store API), zahls.ch, PodOS, Warteliste und Bilder. **Seine Kundenseiten sind seit 24.11.2026 abgeschaltet** (Snippet 118, leitet auf onefam.ch/shop-by-country; ausgenommen Rechtstexte, Warteliste-Links, wc-api, order-received/-pay, robots.txt; Admins sehen die alte Seite mit `?of_alt=1`). Rückgängig: Snippet 118 deaktivieren, WP Super Cache leeren.
+Produkte, Warenkorb, Kasse). Der alte Shop auf shop.onefam.ch liefert im Hintergrund weiter Katalog, Preise, Kasse (Store API), zahls.ch, PodOS, Warteliste und Bilder. **Seine Kundenseiten sind seit 24.11.2026 abgeschaltet** (Snippet 118, leitet auf onefam.ch/shop-by-country; ausgenommen Rechtstexte (ohne Datenschutz: der leitet seit 06.12.2026 auf onefam.ch/datenschutz), Warteliste-Links, wc-api, order-received/-pay, robots.txt; Admins sehen die alte Seite mit `?of_alt=1`). Rückgängig: Snippet 118 deaktivieren, WP Super Cache leeren.
 **Derselbe Schalter sperrt die Shop-Seiten selbst:** Ohne ihn antworten Länderseiten, Produktseiten,
 Warenkorb, Kasse und `/api/shop/*` mit 404; nur `/widerruf` ist immer erreichbar. Vor einem Push den
 Bau ohne Schalter prüfen (`NEXT_PUBLIC_SHOP_AUF_ONEFAM=0 npm run build`, dann `/de/irgendwas` → 404):
@@ -407,10 +407,15 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   eigener Betreff, Antwort steht aus. Vorher war sie im PodOS-Chat schon einmal
   gestellt worden und **untergegangen**, weil sie neben einem anderen Thema
   stand. → `docs/entwuerfe/anfrage-ausfuehrer-heldenwerbung.md`
-- **Datenschutzerklärung auf onefam.ch passt seit dem Umzug des Shops (22.11.2026) nicht mehr** —
-  sie verweist für den Shop auf shop.onefam.ch und sagt „Meldest du dich nicht an, werden keine
-  Cookies gesetzt“; gesetzt werden `of_warenkorb`, `of_geo`, `of_ip`, `NEXT_LOCALE` (alle technisch
-  nötig). Gefunden am 05.12.2026, **nichts geändert — Entscheidung bei Labi**, vier Sprachen. → `docs/stand.md`
+- **Datenschutzerklärung für Website und Shop** — am 06.12.2026 neu geschrieben (DSG und DSGVO, 17 Ziffern,
+  vier Sprachen), auf Labis Wunsch **ohne Anwalt**; AGB Ziffer 1 und 7 und Impressum berichtigt, die Kasse
+  verlinkt `onefam.ch/datenschutz`, die alte Datenschutzseite im Shop leitet dorthin (Snippet 118).
+  **Hersteller im Text: Druckstoff und Shirt-King** — Shirt-King nur, solange PodOS am Shop hängt (Webhook
+  aktiv, gemessen 06.12.); ist der Anschluss getrennt, Shirt-King aus Ziffer 6 streichen. Wer am Shop etwas
+  ändert, das Daten betrifft (neuer Dienstleister, neues Cookie, anderer Versand), zieht Ziffer 5, 6, 12 und
+  13 nach — in allen vier Sprachen. Die Fristen aus Ziffer 13 stehen auch im Shop (WooCommerce → Konten &
+  Datenschutz: 30 Tage / 132 Monate). Offen bleibt, was kein Text löst: Vertreter in der EU (Art. 27 DSGVO),
+  Auftragsverarbeitungsverträge. → `docs/stand.md`
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
   nur im Zustand `buyer` sichtbar) ist am 08.09.2026 behoben. → `docs/stand.md`

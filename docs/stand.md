@@ -1,4 +1,91 @@
-# Stand — 05.12.2026
+# Stand — 06.12.2026
+
+## 🔒 06.12.2026: Datenschutzerklärung für Website UND Shop neu — nach Labis Ja gepusht
+
+Auftrag Labi (06.12.): „alles rechtskräftig fertig machen und die Datenschutzerklärung schreiben, ohne einen
+Anwalt“. Während der Arbeit: **„anstatt Shirt-King nimm Druckstoff“**. Weil PodOS noch am Shop hängt, hat
+Labi danach entschieden: **beide nennen**, bis der Anschluss getrennt ist.
+
+**Geändert:**
+
+- `messages/legal/{de,en,fr,es}.json` — Datenschutzerklärung von 15 auf **17 Ziffern**, Stand „Dezember 2026“:
+  Ziffer 2 Geltungsbereich (gilt jetzt auch für den Shop und für shop.onefam.ch), Ziffer 4 (Land aus der
+  IP-Adresse), Ziffer 5 (die tatsächlichen Cookies), **neu Ziffer 6 Online-Shop** (Warenkorb, Bestellung,
+  Zahlung, Herstellung und Versand, Bestell-Mails, „Vertrag widerrufen“), Ziffer 7 (Länder-Warteliste),
+  Ziffer 8 (Resend und Supabase als Mail-Versender genannt), **neu Ziffer 11 Rechtsgrundlagen nach der
+  DSGVO**, Ziffer 12 Ausland (Deutschland, USA, Garantien), Ziffer 13 Aufbewahrung (Fristen einzeln),
+  Ziffer 15 Rechte (Widerruf der Einwilligung, Art. 15–21 DSGVO, 30 Tage), Ziffer 16 (EU-Behörde).
+  **AGB Ziffer 1 und 7 und Impressum-Einleitung:** der Satz „ausschliesslich über shop.onefam.ch“ ist
+  berichtigt — bestellt wird auf onefam.ch, es gelten weiter die Verkaufsbedingungen des Shops.
+- `lib/shop/kasse.ts` — der Datenschutz-Link der Kasse führt auf `onefam.ch/datenschutz` statt auf die
+  englische Vorlage im Shop.
+- `components/LegalDoc.tsx` — Listenpunkte laufen durch `RichText`; vorher stand ein `<b>` in einer
+  Aufzählung buchstäblich auf der Seite.
+
+**Geprüft:** `tsc` 0 Fehler, Lint nur die bekannten `<img>`-Hinweise, Bau 156/156 Seiten. Gerendert
+(`next start`, lokal): `/de/datenschutz`, `/datenschutz`, `/fr/…`, `/es/…` je 200, 17 Überschriften, 37 fette
+Stellen, 54 Listenpunkte, keine Auszeichnung als Text sichtbar; `/de/agb`, `/agb`, `/fr/agb`, `/es/agb`,
+`/de/impressum` 200 mit neuem Wortlaut; `/de/kasse` → Link `/de/datenschutz`, `/kasse` → `/datenschutz`;
+`/de/irgendwas` 404. Aufbau in allen vier Sprachen gleich (49 Blöcke), Verweise nur auf vorhandene Ziffern
+(4, 5, 6, 8, 10, 11, 12, 15), keine Gewinnspiel-Wörter.
+
+**Tatsachen, auf denen der Text steht (alle am 06.12.2026 gemessen oder nachgelesen):**
+
+| Aussage im Text | Beleg |
+|---|---|
+| Shop läuft bei Infomaniak, Schweiz | `shop.onefam.ch` → 185.176.225.11, Rückwärtsauflösung `h2web510.infomaniak.ch`, whois INFOMANIAK-HOSTING CH; MX `mta-gw.infomaniak.ch` |
+| Bestell-Mails über Infomaniak, Kopie 14 Tage | FluentSMTP im wp-admin: Server `mail.infomaniak.com`, `log_emails yes`, `log_saved_interval_days 14` |
+| zahls.ch = siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann | Impressum und Datenschutzseite von zahls.ch (UID CHE-236.282.765); von Payrexx steht im sichtbaren Text nichts |
+| An die Zahlseite gehen Name, Firma, Rechnungsadresse, Telefon, E-Mail, Bestellnummer, Artikel, Betrag | Quelltext `zahls-ch-payment-gateway`, `src/Service/ZahlsApiService.php` Zeilen 58–70; gespeichert werden an der Bestellung Zahlungsmittel-Marke und Transaktionsnummer |
+| Der Shop speichert die IP zur Bestellung | WooCommerce `StoreApi/Utilities/OrderController.php` Zeilen 140–141 (`set_customer_ip_address`); onefam.ch reicht die IP des Besuchers als `X-Forwarded-For` weiter, die Browser-Kennung nicht |
+| Cookies auf shop.onefam.ch | ausgeloggt gemessen: `wmc_current_currency` 30 Tage, `of_geo` 1 Jahr, `ofl` 15'552'000 s (6 Monate) |
+| Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburg | Impressum druckstoff.com (HRB 155914, AG Hamburg) |
+| Heldenwerbung GmbH (Shirt-King), Oderstr. 63, 14513 Teltow | Impressum shirt-king.de (HRB 170628, AG Berlin) |
+| Vercel: Data Privacy Framework, Logs 1 Stunde bis 30 Tage | vercel.com/legal/privacy-policy (EU-U.S., UK, Swiss-U.S. DPF); vercel.com/docs/logs/runtime (Hobby 1 h, Pro 1 Tag, mit Observability Plus 30 Tage) |
+| Resend = Plus Five Five, Inc., San Francisco; Standardvertragsklauseln | resend.com/legal/privacy-policy und /legal/dpa (DPA Teil der Nutzungsbedingungen; EU-U.S. DPF, Swiss-U.S. nicht genannt) |
+| onefam.ch speichert Bestellnummer, E-Mail, Betrag, Währung, Status | `app/api/woo/webhook/route.ts` (`purchases`, `pending_buyers`; `shop_events` nur Kennung und Thema) |
+| Login-Link kommt von Supabase | `components/LoginForm.tsx`, `supabase.auth.signInWithOtp` — ob Supabase dafür Resend als SMTP nutzt, steht nur im Supabase-Dashboard; der Text nennt deshalb beide |
+
+**Drei Punkte, die der Text zusagte, aber noch nicht stimmten — von Labi am 06.12.2026 entschieden, umgesetzt:**
+
+1. **PodOS hängt noch am Shop → beide Hersteller stehen im Text.** Im wp-admin (WooCommerce → Erweitert):
+   drei REST-Schlüssel von PodOS/Heldenwerbung (Lesen/Schreiben; einer mit **letztem Zugriff 06.12.2026 07:38**,
+   einer zuletzt am 22.07., einer nie benutzt); Webhook „Order
+   updated“ → `connector.api.podos.io`, **aktiv**. Heldenwerbung GmbH (Shirt-King, Oderstr. 63, 14513 Teltow)
+   erhält damit jede Bestellung samt Adresse, E-Mail, Telefon und IP. Labi: „Beide nennen“. Ziffer 6 nennt
+   deshalb Druckstoff **und** Shirt-King. **Sobald der PodOS-Anschluss getrennt ist: Shirt-King aus Ziffer 6
+   streichen (vier Sprachen).** Der Anschluss selbst ist nicht angefasst.
+2. **Aufbewahrung im Shop eingestellt** (WooCommerce → Einstellungen → Konten & Datenschutz, vorher alle fünf
+   Felder leer): unbezahlte, fehlgeschlagene und abgebrochene Bestellungen **30 Tage** → Papierkorb;
+   erstattete und abgeschlossene **132 Monate** → anonymisiert. Nach dem Neuladen nachgelesen: 30 days / 30 days /
+   30 days / 132 months / 132 months, Gastbestellung weiter an. Bestand am 06.12.2026: pending 0, failed 0,
+   **cancelled 8 (davon 4 älter als 30 Tage — die wandern beim nächsten täglichen Lauf in den Papierkorb)**,
+   on-hold 0, processing 1, completed 0, refunded 0.
+3. **Die englische Vorlage im Shop leitet um.** Snippet 118 über REST geändert (2938 → 3714 Zeichen, aktiv,
+   Bereich `front-end`, Rang 1, `code_error` leer; Abzug `docs/privat/shop-snippets/snippet-118.php`,
+   Prüfsumme gleich dem Shop): `/privacy-policy` ist nicht mehr ausgenommen und leitet mit 302 auf
+   `onefam.ch/datenschutz` in der Sprache der Adresse. Ausgeloggt gemessen, alle 20 Rechtsadressen: die vier
+   Datenschutzadressen 302 → `/datenschutz`, `/de/datenschutz`, `/fr/datenschutz`, `/es/datenschutz`; die
+   übrigen 16 weiter 200 mit **byte-gleicher Länge** wie vorher (z. B. `/de/terms-of-service` 274336,
+   `/de/refund-policy` 277264). Startseite des Shops 302 wie bisher, `robots.txt` 200, Katalog 200.
+   **Rückgängig:** im Snippet den Block „Datenschutz (06.12.2026)“ entfernen und `'/privacy-policy'` wieder in
+   die Liste der Rechtstexte aufnehmen.
+
+**Was kein Text lösen kann — nur Labi:**
+
+- **Vertreter in der EU (Art. 27 DSGVO).** Wer von ausserhalb der EU regelmässig an Kunden in der EU verkauft,
+  muss einen Vertreter in der EU benennen und in der Erklärung nennen. Die Ausnahme („gelegentlich“) passt auf
+  einen Shop nicht. Es gibt Dienstleister dafür. **Im Text steht keiner, weil es keinen gibt.**
+- **Auftragsverarbeitungsverträge.** zahls.ch: PDF und ein Werkzeug zum Unterschreiben auf
+  zahls.ch/de/datenschutz. Vercel und Resend: Der Vertrag ist Teil der Nutzungsbedingungen. Supabase und
+  Infomaniak: im jeweiligen Kundenkonto nachsehen. Druckstoff: nur nötig, wenn sie direkt an Kunden verschicken.
+- **Ändert sich der Ablauf** (Druckstoff verschickt direkt, anderer Paketdienst, E-Mail an den Paketdienst),
+  muss Ziffer 6 nachgezogen werden.
+
+**Einordnung:** Der Text ist nach DSG (Art. 19) und DSGVO (Art. 13) geschrieben und auf gemessene Tatsachen
+gestützt. Ein Anwalt hat ihn nicht gesehen — Labis Entscheidung vom 06.12.2026. Die Einstufung der Cookies
+`of_ip`/`of_geo`/`NEXT_LOCALE` als „technisch notwendig“ auch für EU-Besucher ist vertretbar, aber eine
+Wertung; sie tragen keine Kennung, nur `ch`/`x` bzw. die Sprache.
 
 ## 💱 05.12.2026 (abends): Währungsregel berichtigt und Lieferland vorgewählt — LIVE, nachgemessen
 
@@ -98,6 +185,16 @@ keine Cookies gesetzt.“ Live gemessen am 05.12.2026, ausgeloggt: `/api/shop/wa
 Shop-Seiten setzen `of_geo`; der Sprachumschalter `NEXT_LOCALE`. Mit dem Push käme `of_ip` dazu. Alle sind
 technisch nötig (Warenkorb, Währung, Sprache), keines dient der Auswertung — aber der Satz ist falsch.
 Derselbe Text steht in vier Sprachen.
+
+**Überholt am 06.12.2026 — die Erklärung ist geschrieben und eingebaut, siehe ganz oben.** Entwurf dazu (05.12.2026, auf Labis Auftrag):
+`docs/entwuerfe/datenschutz-shop-auf-onefam-05122026.md` — neue Fassung der Ziffern 2, 4, 5, 7 und 11, eine neue
+Ziffer 6 „Online-Shop“ (Warenkorb, Bestellung, Zahlung, Herstellung, „Vertrag widerrufen“), in vier Sprachen.
+Neun Stellen je Sprache tragen die Marke **[PRÜFEN]** (Firma und Adresse von Shirt-King und zahls.ch, Hosting des
+Shops, was die Empfänger wirklich erhalten, IP an der Bestellung, Aufbewahrungsfrist). Zehn Fragen an Anwalt
+und Labi stehen oben in der Datei. **Beim Schreiben gefunden:** Auch die Nutzungsbedingungen (AGB Ziffer 1 und 7)
+und das Impressum sagen noch, bestellt werde „ausschliesslich über shop.onefam.ch“ — nicht entworfen, zum Anwalt.
+Und: Die Kasse verlinkt als Datenschutzerklärung die englische Vorlage des Shops, die Werbung und Weitergabe an
+„marketing partners“ nennt.
 
 **Geänderte Dateien:** `lib/shop/waehrung.ts`, `components/shop/useWaehrung.ts`, `middleware.ts`,
 `lib/shop/lieferland.ts` (neu), `lib/shop/waehrung.test.ts` (neu), `lib/shop/storeApi.ts`,
