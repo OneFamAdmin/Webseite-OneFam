@@ -138,11 +138,14 @@
     "abschnitte": [
       {
         "nr": "1",
-        "titel": "Controller",
+        "titel": "Controller and EU representative",
         "bloecke": [
           { "art": "absatz", "text": "Responsible for processing personal data on this website and in our online shop is:" },
           { "art": "kontakt" },
-          { "art": "absatz", "text": "Please also send all questions about data protection and all requests under section 15 there." }
+          { "art": "absatz", "text": "Please also send all questions about data protection and all requests under section 15 there." },
+          { "art": "absatz", "text": "<b>Representative in the European Union.</b> Because we are based in Switzerland and also deliver to the EU, we have appointed a representative in the EU under Art. 27 GDPR:" },
+          { "art": "vertreter" },
+          { "art": "absatz", "text": "If you live in the EU or the EEA, you can also contact her with any question about data protection. The same applies to the supervisory authorities." }
         ]
       },
       {
