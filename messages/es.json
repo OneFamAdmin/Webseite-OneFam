@@ -365,7 +365,7 @@
   },
   "shop_laender": {
     "titel": "Comprar por país",
-    "intro": "Encuentra el país que sientes como tu hogar.",
+    "intro": "Sudadera con capucha, sudadera y camiseta con la risa de tu país. Encuentra el país que sientes como tu hogar.",
     "suche": "Busca tu país…",
     "jetzt": "Las colecciones",
     "signature_titel": "Signature — el signo en sí",
@@ -392,7 +392,10 @@
     "teilen": "Compartir",
     "teilen_text": "Quiero una camiseta OneFam de {land}. Apúntate tú también: cuantos más seamos, antes llegará:",
     "schliessen": "Cerrar",
-    "bis_dahin": "Mientras tanto: el signo OneFam está para todos"
+    "bis_dahin": "Mientras tanto: el signo OneFam está para todos",
+    "wunsch_stand": "Aún no se puede pedir",
+    "wunsch_bild_alt": "{name}: la cara que ríe con los colores de la bandera",
+    "mehr_land": "Más sobre {land}"
   },
   "shop_kasse": {
     "titel": "Finalizar compra",
@@ -465,5 +468,19 @@
     "eingegangen_ohne_mail": "Recibido el {zeit}. El correo de acuse de recibo no se ha podido enviar. Guarda este aviso (captura de pantalla) y, por seguridad, escríbenos a info@onefam.ch.",
     "zurueck": "Volver al inicio",
     "sendet": "Enviando tu declaración …"
+  },
+  "shop_seo": {
+    "uebersicht_titel": "Sudaderas y camisetas con bandera: 250 países",
+    "uebersicht_beschreibung": "Sudadera con capucha, sudadera y camiseta con la bandera de tu país dentro de una cara que se ríe. 250 países: mira lo que ya hay y apúntate para el tuyo.",
+    "kategorie_titel": "{name}: sudadera con capucha y camiseta",
+    "kategorie_beschreibung": "Sudadera con capucha, sudadera y camiseta de {name} en algodón orgánico, unisex. {motiv} {fuer}",
+    "produkt_titel_hoodie": "{name} – sudadera con capucha unisex",
+    "produkt_titel_sweater": "{name} – sudadera de cuello redondo unisex",
+    "produkt_titel_shirt": "{name} – camiseta unisex",
+    "produkt_beschreibung": "{name} en algodón orgánico, unisex, tallas {von} a {bis}, {n} colores. {motiv} {fuer}",
+    "bild_alt": "{name} en {farbe}",
+    "wunsch_titel": "{name}: sudadera con capucha y camiseta – lista de espera",
+    "wunsch_beschreibung": "{name} en sudadera con capucha y camiseta: aún no se puede pedir. Apúntate y entérate antes que nadie.",
+    "wunsch_beschreibung_kurz": "{name} en sudadera con capucha y camiseta: aún no se puede pedir, lista de espera abierta."
   }
 }
