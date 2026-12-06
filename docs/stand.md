@@ -120,6 +120,17 @@ Warenkorb und Kasse mit offener Runde im Gruppen-Aufbau, und die **Versandbeträ
 7,00 €, Österreich 15,00 €, Schweiz CHF 9.00; CHF-Gerät nach Deutschland CHF 6.36, EUR-Gerät in die Schweiz 9,90 €).
 Beides gehört in Labis Testkauf am ersten Tag.
 
+### Live nach dem Push `b45738f..e32d873` (06.12.2026, 18:24–18:28, ausgeloggt)
+
+- Albanien-Seiten nennen den Start: „Die Vorbestellung für diese Kollektion startet am 4. Januar 2027.“ — **12 von 12**
+  (3 Produkte × 4 Sprachen). Der alte Bau zeigte dort nur „Zurzeit nicht bestellbar“.
+- **Alle 72 Produktseiten** (18 × 4 Sprachen): neue Versandbeträge im Klapptext („7 € nach Deutschland, 15 € in die
+  übrigen EU-Länder, CHF 9 …“), „Hergestellt wird in Vorbestellrunden“, kein Kaufknopf, kein „3-7“, „DHL“, „GLS“,
+  „CHF 26“, „CHF 14“, „einzeln für dich gedruckt“. Erster Durchgang 8 von 72 (Zwischenspeicher von Vercel), 45 s später **72 von 72**.
+- Shop-Katalog: 72 von 72 mit den neuen Beträgen.
+- `/de` 200 · `/de/shop-by-country` 200 · `/de/albania` 200 · `/de/warenkorb` 200 · `/de/kasse` 200 · `/de/widerruf` 200 ·
+  `/de/datenschutz` 200 · `/de/irgendwas` 404 · `/en` `/fr` `/es` 200 · `/api/shop/warenkorb` 200 (leer, `gesperrt` false).
+
 ### Offen bei Labi
 
 1. **Vor dem 04.01.2027:** Registrierung Konstanz, Muster von Druckstoff, Rohware in zehn Farben klären. Sonst `start` leeren.
