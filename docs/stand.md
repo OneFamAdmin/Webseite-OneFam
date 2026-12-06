@@ -1,6 +1,137 @@
 # Stand — 06.12.2026
 
-## 🧾 06.12.2026 (abends): Vorbestellung — Labis Entscheide; lokal gebaut, NICHT gepusht, NICHTS im Shop
+## 🧾 06.12.2026 (spät): Vorbestellung in Gruppen — im Shop eingespielt, Versand neu, AGB neu
+
+**Dieser Abschnitt gilt. Der nächste (erste Fassung, „50 Vorbestellungen“) ist überholt und nur noch Herkunft.**
+
+**Labi am 06.12.2026 (Antwort auf sieben Punkte):** Push ja · Start der ersten Runde **04.01.2027** · „aus
+deutschland wird an die eu länder geschickt. innerhalb schweiz nur von der schweiz aus“, Versandkosten nach
+aktuellen Paketpreisen · **„ab 25 bestellungen … hoodie nur mit sieb druck also muss das separat sein“**, Shirt und
+Sweater zählen zusammen · das Geld bleibt liegen, bis die Mindestmenge erreicht ist, sonst Erstattung · Stornierung
+bis zum Auftrag kostenlos: „so lassen“, wenn es Sinn ergibt (tut es, siehe unten). **Nachtrag am selben Abend:**
+„muss deutsche versandpreise in euro und die in der schweiz und lichtenstein in chf“.
+
+### Was jetzt gilt
+
+| | |
+|---|---|
+| Runde 1 | Start **04.01.2027**, Ende **28.02.2027** (56 Tage), Lieferung spätestens **25.04.2027** (Ende + 56 Tage) |
+| Gruppe `hoodie` | Albanien-Hoodie (Produkt 2681, 84 Varianten), Mindestmenge **25 Stück** |
+| Gruppe `shirt_sweater` | Albanien-Sweater 2722 und -Shirt 3168 (176 Varianten), zusammen **25 Stück** |
+| Alles andere | gesperrt, auf onefam.ch steht die Warteliste |
+| Versand | Deutschland **7,00 €** · übrige 16 EU-Länder **15,00 €** · Schweiz und Liechtenstein **CHF 9.00** |
+| Versandweg | EU aus Deutschland, Schweiz und Liechtenstein aus der Schweiz — für den Kunden kein Zoll |
+
+**Gezählt werden Stück, nicht Bestellungen** — meine Lesart von „25 Bestellungen“, weil Druckstoff 25 Stück je
+Motivgrösse verlangt. Eine Zeile im Snippet, falls Labi es anders will.
+
+**⚠️ Die Runde öffnet am 04.01.2027 von selbst.** Bis dahin ist nichts bestellbar. Soll sie nicht öffnen (Konstanz
+nicht registriert, Muster von Druckstoff nicht gut): im Snippet 119 `start` leeren.
+
+### Im Shop eingespielt (wp-admin, mit Labis Anmeldung) — Prüfsummen SHA-256, erste 12 Zeichen
+
+| Snippet | was | vorher → nachher |
+|---|---|---|
+| **119 (neu)** „OneFam Vorbestellung (Runde und Kaufsperre)“ | global, aktiv, 21 593 Zeichen; Quelle `docs/shop-snippets/onefam-vorbestellung.php` | — → `f921d51e181b` |
+| **102** Lieferzeit „3-7 Werktage“ | **abgeschaltet** (Code unverändert, 1 910 Zeichen); Snippet 114 prüft `function_exists`, der Katalog liefert `lieferzeit` nicht mehr | aktiv → aus |
+| **68** Produkttext | „Gedruckt wird erst, wenn du bestellst.“ → „Hergestellt wird in Vorbestellrunden.“, vier Sprachen, je 3× | `4ddb07acfefe` → `3ad529265cbe` (71 175) |
+| **69** Klappe „Versand und Rückgabe“ | Vorbestellrunden, Versandweg, kein Zoll; abends: Beträge „7 € / 15 € / CHF 9“ | `0dfa8c734fa3` → `23f1633da6e1` → `68395c29f58d` (12 062) |
+| **11** Router (englische Quelle) | nachmittags Versandrichtlinie; abends AGB, Rückgaberichtlinie, Versandtabelle in Euro (33 Ersetzungen) | `4215df4b23e5` → `77fe7e2affec` → `8ddcec17ca92` (2 561 647 Codepunkte, 2 562 147 UTF-16) |
+| **42** Wörterbuch `recht` | die zugehörigen de/fr/es; 163 → 168 Einträge | `9b8af2700efb` → `b75929a1107b` → `c250c9783352` (238 105) |
+
+Snippet-Bestand danach: **70** (62 aktiv, 8 inaktiv — neu 119 aktiv, 102 inaktiv).
+
+**Versandzonen (WooCommerce → Versand), jede `flat_rate`, „Standard“:**
+
+| Zone | Länder | bis 06.12. | jetzt (CHF im Shop) | zeigt der Shop |
+|---|---|---|---|---|
+| 2 Deutschland | DE | 7 | **6.36** | 7,00 € · CHF 6.36 |
+| 3 Schweiz & Liechtenstein (umbenannt) | CH, **LI** (aus Zone 4 geholt) | 18 (nur CH) | **9** | CHF 9.00 · 9,90 € |
+| 4 Kern- & West-EU | AT BE CZ DK FR IT LU NL PL ES | 12 | **13.64** | 15,00 € · CHF 13.64 |
+| 5 Ost-EU & Baltikum | HR EE LV LT | 16 | **13.64** | 15,00 € |
+| 6 Nordeuropa | FI PT | 26 | **13.64** | 15,00 € |
+
+**Warum krumme CHF-Werte:** Die Grundwährung des Shops ist CHF, CURCY (kostenlose Fassung) rechnet Versand mit dem
+festen Kurs **1,10** um und kennt **keinen Versand-Festbetrag je Währung** (auf der Einstellungsseite nachgesehen:
+Kurs 1.10, Gebühr 0, 2 Dezimalstellen; Festpreise gibt es nur für Produkte). 6.36 × 1,10 = 6,996 → 7,00 €;
+13.64 × 1,10 = 15,004 → 15,00 €. **Wer den Kurs ändert, ändert die Euro-Versandpreise.** WooCommerce rundet die
+Kosten vorher auf zwei Stellen — 6,99 € liesse sich deshalb nicht sicher treffen. Steuern sind im Shop aus, 0 Steuersätze.
+
+**Recherche (06.12.2026), worauf die Beträge fussen:** DHL online ab Deutschland: Paket 2 kg Inland 6,19 €, 5 kg
+7,69 €; Päckchen M Inland 5,19 € (ab 01.01.2027 nur bis 1 kg, S nur 5 cm hoch — ein Hoodie geht als Paket 2 kg);
+EU einheitlich: Paket 2 kg 14,49 €, 5 kg 17,49 €, Päckchen M EU 10,49 € (Verfolgung nicht belegt). Schweizer Post:
+PostPac Economy bis 2 kg CHF 7.50 online (Liste 9.00), bis 10 kg 10.50; Priority 9.00 / 12.00; Haftung bis CHF 500.
+Liechtenstein: „Paketetiketten Inland“ gilt laut post.ch für Schweiz und Liechtenstein, der Inlandtarif ist nicht
+ausdrücklich belegt. **Die Pauschale deckt Etikett und Verpackung, aber nicht die Umsatzsteuer darauf** (7,00 €
+brutto sind bei 19 % 5,88 € netto, das Etikett kostet 6,19 €); ab drei Teilen braucht es das 5-kg-Paket.
+
+**Rechtstexte des Shops (vier Sprachen, Quelle `docs/privat/shop-snippets/paket_agb_bauen-06122026.py`,
+Lesefassung `docs/privat/vorbestellung-rechtstexte-entwurf-06122026.md`):**
+AGB Ziffer 1 (gelten für Bestellungen über onefam.ch **und** shop.onefam.ch — vorher nur shop.onefam.ch, die Kasse
+läuft aber auf onefam.ch), 3 (Zahlung bei Bestellung, Einfuhr-Satz weg), **4 neu** (Vorbestellrunden, Mindestmenge
+je Gruppe, verbindlicher Liefertermin, Teil-Rücktritt mit Erstattung binnen 14 Tagen, Nachfrist), 5 (Widerruf ab
+Vertragsschluss; Begründung „einzeln bedruckt“ weg), 7 (kein Zoll; Ausnahme Kanaren, Ceuta, Melilla).
+Rückgaberichtlinie Ziffer 1 Absatz 2, **2 neu** (kostenlos stornieren, bis der Auftrag an den Hersteller geht), 5
+(„Produktionspartner“ weg), **6 neu** (Zoll), 7 (Verweis auf AGB 4). Stand-Datum beider: 6. Dezember 2026.
+Versandrichtlinie: Vorbestellrunden, Versandweg, Tabelle (EUR 7.00 · 16× EUR 15.00 · 2× CHF 9.00), Zoll.
+**Widerrufsbelehrung und Musterformular sind wörtlich geblieben.**
+**Bewusst nicht geregelt: Teillieferungen** — eine Bestellung, eine Sendung; sonst passte die Widerrufsbelehrung
+(Frist ab Erhalt „der Ware“) nicht mehr.
+Garantiert ist nicht, dass ein Gericht jede Klausel hält (§ 308 Nr. 3 und 8 BGB, Art. 6 und 18 RL 2011/83/EU).
+
+### Gemessen, ausgeloggt
+
+- **Endpunkt** `GET /wp-json/onefam/v1/vorbestellung`: 200 · `nr` 1 · `start` 2027-01-04 · `ende` 2027-02-28 · Gruppen
+  `hoodie` (albania-hoodie, 84 Varianten) und `shirt_sweater` (albania-sweater, albania-shirt, 176 Varianten), je
+  Status `geplant`, Mindestmenge 25, Liefertermin 2027-04-25. Zähler (nur Verwalter): 0 von 25 und 0 von 25, ohne
+  Anmeldung 401. Mailvorschau 200 in de, en, fr, es (de 800, en 781, fr 812, es 798 Zeichen).
+- **Store API:** 18 Produkte, **0 kaufbar**, 18 auf Lager (vorher 18 kaufbar).
+- **Vergleich nachmittags** (`tools/shop-vergleich-messen.py`, 119 Adressen): 98 gleich, 21 anders — 16 Rechtsseiten
+  (Kaufbedingungen, Rückgabe, Impressum je −1 803 Bytes, Versandrichtlinie −2 125; alle laden dasselbe Wörterbuch),
+  4 Seiten von onefam.ch, 1 Store API. Datenschutz weiter 302.
+- **Katalog** (17:51, nach Ablauf des Zwischenspeichers, **mit Cookie `ofl=<sprache>`** — ohne antwortet er mit 409
+  `onefam_sprache`, das sah kurz wie ein Ausfall aus): 18 Produkte × 4 Sprachen = **72 von 72** mit neuem Text, ohne
+  „DHL“, „GLS“, „CHF 26“, „2–4“, „3-7“, ohne `lieferzeit`.
+- **Vergleich abends** (119 Adressen gegen den Nachmittag): **alle 119 mit gleichem Status.** Rechtsseiten je Sprache:
+  Kaufbedingungen 32 Textknoten, Rückgabe 42, Versand 36 — **0 ohne Übersetzung, 0 alte Angaben** in en, de, fr, es.
+  Versandtabelle: 19 Zeilen, EUR 7.00 × 1, EUR 15.00 × 16, CHF 9.00 × 2.
+- **Im Browser angesehen:** Versandrichtlinie de und fr übersetzt. **Falle:** Chrome übersetzt die spanische Seite
+  von sich aus ins Deutsche — die Anzeige taugt dort nicht als Beleg, das Wörterbuch im Quelltext schon.
+
+### onefam.ch (dieser Push)
+
+| Datei | was |
+|---|---|
+| `lib/shop/vorbestellung.ts`, `.test.ts` | Runde mit **Gruppen** (`gruppen[]` mit eigenem Status, Mindestmenge, Liefertermin); 47 Prüfungen. **Eine Antwort im alten Aufbau gilt als „keine Runde“** → alles gesperrt |
+| `app/api/shop/warenkorb/route.ts` | `hinzu` nur für Varianten einer offenen Gruppe, sonst 409 `gesperrt` |
+| `components/shop/VorbestellHinweis.tsx` | je Gruppe ein Satz zur Mindestmenge |
+| `lib/shop/kasse.ts`, `WarenkorbAnsicht.tsx`, `KasseAnsicht.tsx` | der Hinweis für CH und LI sagt jetzt, dass **kein** Zoll anfällt (`shop_kasse.einfuhr`) |
+| `messages/{de,en,fr,es}.json` | `vb_ablauf_hoodie`, `vb_ablauf_shirt_sweater`, `vb_ablauf`, `vb_erstattung`, `shop_kasse.einfuhr` |
+| `docs/shop-snippets/onefam-vorbestellung.php` | Quelle von Snippet 119 (Gruppen) |
+
+Lokal: Tests 47 von 47, `waehrung.test.ts` bestanden, `tsc` 0, Lint ohne Fehler. Bau **ohne** Schalter: `/de` 200 ·
+`/de/irgendwas` 404 · `/de/produkt/albania-hoodie` 404 · `/de/shop-by-country` 404 · `/de/warenkorb` 404 · `/de/kasse`
+404 · `/de/widerruf` 200 · `/de/datenschutz` 200 · `/api/shop/warenkorb` 404. Bau mit **vorgespielter** offener Runde
+(Start 01.12.2026, Ende 25.01.2027, Lieferung 22.03.2027): Albanien-Hoodie „Hoodies werden hergestellt, sobald
+25 Stück …“, Shirt und Sweater „… sobald zusammen 25 Stück …“, in de, en, fr, es; Argentinien und Logo Black gesperrt.
+
+**Nicht geprüft, weil der Shop bis 04.01.2027 nichts in den Warenkorb lässt** (keine Ausnahme für Verwalter):
+Warenkorb und Kasse mit offener Runde im Gruppen-Aufbau, und die **Versandbeträge an der Kasse** (Soll: Deutschland
+7,00 €, Österreich 15,00 €, Schweiz CHF 9.00; CHF-Gerät nach Deutschland CHF 6.36, EUR-Gerät in die Schweiz 9,90 €).
+Beides gehört in Labis Testkauf am ersten Tag.
+
+### Offen bei Labi
+
+1. **Vor dem 04.01.2027:** Registrierung Konstanz, Muster von Druckstoff, Rohware in zehn Farben klären. Sonst `start` leeren.
+2. **Wer packt und verschickt in Deutschland?** Macht das nicht Labi selbst, ist die Person ein neuer Empfänger von
+   Kundendaten → Datenschutzerklärung Ziffer 6 und Verarbeitungsverzeichnis nachführen.
+3. **Rücksendungen aus der EU gehen weiter nach Basel** und brauchen eine Zollinhaltserklärung (steht so in der
+   Rückgaberichtlinie). Eine Rücksendeadresse in Deutschland würde das ersparen.
+4. **Produktbeschreibungen** (Stoffgewicht, GOTS, Fair Wear, XXS–5XL) stammen von der Ware von Shirt-King — stimmen
+   sie für die Rohware von Druckstoff?
+5. Guthaben im zahls-Konto für Erstattungen; Ware für die Schweiz muss verzollt ins Land (Ausführer/Zollanmelder).
+
+## 🧾 06.12.2026 (abends): Vorbestellung — erste Fassung mit 50 Vorbestellungen (ÜBERHOLT, siehe oben)
 
 **Labi am 06.12.2026 (gesprochen, sinngemäss):** kein Enddatum, der Auftrag geht an den Hersteller, sobald
 **50 Bestellungen** zusammen sind; Lieferung „6 Wochen“ hält er für realistisch, weil Druckstoff rund 4 Wochen

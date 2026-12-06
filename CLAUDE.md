@@ -82,8 +82,8 @@ Beschreibung meldete das als richtig, Labis iPhone im Swisscom-Netz zeigte EUR.
 
 ## Arbeitsregeln
 
-1. **Vor dem Bauen nachsehen, ob es das schon gibt.** Der Shop hat 69 Snippets
-   (62 aktiv, 7 inaktive Werkzeuge; gezählt am 05.12.2026 nach dem Aufräumen) **und
+1. **Vor dem Bauen nachsehen, ob es das schon gibt.** Der Shop hat 70 Snippets
+   (62 aktiv, 8 inaktiv; Stand 06.12.2026: Snippet 119 „Vorbestellung“ neu, 102 „Lieferzeit“ aus) **und
    13 aktive Plugins** (gezählt am 08.11.2026, Liste in `docs/stand.md`). Für Währung, Preis-Festwerte, Kollektionspreise und HTTPS gibt es
    fertige Mechanismen. Doppelt gebaute Lösungen arbeiten gegeneinander. Am
    02.09.2026 wurde eine HTTPS-Umleitung von Hand in die `.htaccess` geschrieben —
@@ -410,16 +410,24 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   eigener Betreff, Antwort steht aus. Vorher war sie im PodOS-Chat schon einmal
   gestellt worden und **untergegangen**, weil sie neben einem anderen Thema
   stand. → `docs/entwuerfe/anfrage-ausfuehrer-heldenwerbung.md`
-- **⚠️ Bestellungen ohne Hersteller → Vorbestellung** — seit PodOS am 06.12.2026 getrennt ist, steht hinter einer
-  Bestellung kein Hersteller. **Labi am 06.12.2026: nur noch bezahlte Vorbestellung in Runden** (längstens 8 Wochen,
-  Auftrag ab 50 Vorbestellungen, darunter volle Erstattung, Lieferung spätestens 8 Wochen nach Rundenende; zuerst
-  nur Albanien, alles andere gesperrt mit Warteliste). **Die Runde steht an einer Stelle — im Shop** (Snippet
-  „OneFam Vorbestellung“, Quelle `docs/shop-snippets/onefam-vorbestellung.php`); onefam.ch liest sie nur
-  (`lib/shop/vorbestellung.ts`). **Ohne Antwort des Shops ist nichts bestellbar — Absicht.** Die Bedingungen stehen
-  sinngleich an drei Stellen: `VorbestellHinweis.tsx` (Produktseite, Warenkorb, Kasse), Bestellbestätigung
-  (Snippet), AGB Ziffer 4 — wer eine ändert, ändert alle. **Am 06.12.2026 nur lokal gebaut: nicht gepusht, das
-  Snippet nicht im Shop, die AGB des Shops unverändert.** Stand der Auslieferung und offene Fragen (Starttag,
-  Versandweg, Rechtstexte des Shops): `docs/stand.md`, oberster Abschnitt.
+- **⚠️ Vorbestellung in Runden — seit 06.12.2026 im Shop, erste Runde ab 04.01.2027.** Hinter einer Bestellung steht
+  kein Hersteller mehr von selbst (PodOS getrennt). **Labi am 06.12.2026:** nur noch bezahlte Vorbestellung; Runde
+  längstens 8 Wochen; **Mindestmenge 25 Stück je Gruppe — Hoodie für sich (Siebdruck), Shirt und Sweater zusammen**;
+  darunter Erstattung dieser Teile; Lieferung spätestens 8 Wochen nach Rundenende; zuerst nur Albanien, alles andere
+  gesperrt mit Warteliste. **Die Runde steht an einer Stelle — im Shop** (Snippet 119 „OneFam Vorbestellung“, Quelle
+  `docs/shop-snippets/onefam-vorbestellung.php`); onefam.ch liest sie nur (`lib/shop/vorbestellung.ts`). **Ohne
+  Antwort des Shops ist nichts bestellbar — Absicht.** **Die Runde öffnet am 04.01.2027 von selbst;** soll sie das
+  nicht (Konstanz, Muster von Druckstoff): im Snippet `start` leeren. Die Bedingungen stehen sinngleich an **vier**
+  Stellen: `VorbestellHinweis.tsx` (Produktseite, Warenkorb, Kasse), Bestellbestätigung (Snippet 119), AGB Ziffer 4
+  und Rückgaberichtlinie Ziffer 2 des Shops — wer eine ändert, ändert alle. Die Rechtstexte des Shops entstehen aus
+  `docs/privat/shop-snippets/paket_agb_bauen-06122026.py` (vier Sprachen; Snippet 11 englische Quelle, Snippet 42
+  Übersetzungen) und werden per Prüfsumme eingespielt.
+- **Versand seit 06.12.2026:** EU aus Deutschland, Schweiz und Liechtenstein aus der Schweiz — **für Kunden kein
+  Zoll**. Pauschale je Bestellung: **Deutschland 7,00 €, übrige EU 15,00 €, Schweiz und Liechtenstein CHF 9.00.**
+  Im Shop stehen dafür **CHF 6.36 und 13.64** (krumm mit Absicht: CURCY rechnet Versand mit Kurs 1,10 um und kennt
+  keinen Versand-Festbetrag) und CHF 9. Die Beträge stehen auch als Text in Snippet 69 (Produktklappe) und in der
+  Versandrichtlinie (Snippet 11) — **wer eine Versandzone ändert, zieht beide nach.** Noch nie an der Kasse gesehen,
+  weil bis zum Start nichts in den Warenkorb geht. Herleitung und Paketpreise: `docs/stand.md`, oberster Abschnitt.
 - **Datenschutzerklärung für Website und Shop** — am 06.12.2026 neu geschrieben (DSG und DSGVO, 17 Ziffern,
   vier Sprachen), auf Labis Wunsch **ohne Anwalt**; AGB Ziffer 1 und 7 und Impressum berichtigt, die Kasse
   verlinkt `onefam.ch/datenschutz`, die alte Datenschutzseite im Shop leitet dorthin (Snippet 118).
