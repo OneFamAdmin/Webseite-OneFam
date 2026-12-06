@@ -225,7 +225,7 @@
             "art": "liste",
             "punkte": [
               "<b>Payment:</b> To pay, we forward you to the payment page of zahls.ch, a service of siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Switzerland. We send your name, billing address, email address and phone number (if given), the order number, the items ordered and the amount there. You enter your payment details there; we neither see nor store them. Depending on the means of payment, further parties are involved, such as TWINT, your bank or your card issuer.",
-              "<b>Production and shipping:</b> Our goods are made in Germany, by Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburg, and by Heldenwerbung GmbH (Shirt-King), Oderstr. 63, 14513 Teltow. Shirt-King produces to order and ships directly to you; for this it receives the order details listed above through its platform PodOS. Druckstoff receives your name, the delivery address and the items ordered only if it ships your order directly to you; if we ship ourselves, it receives no information about you. The carrier (for example DHL) receives your name and the delivery address so that it can deliver the parcel.",
+              "<b>Production and shipping:</b> Our goods are made by Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburg, Germany. If Druckstoff ships your order directly to you, it receives your name, the delivery address and the items ordered for that purpose; if we ship ourselves, it receives no information about you. The carrier (for example DHL) receives your name and the delivery address so that it can deliver the parcel.",
               "<b>Emails about your order:</b> Order confirmation and shipping notice are sent by the shop system via the mail server of Infomaniak in Switzerland. A copy of every email sent stays stored in the shop system for 14 days so that we can resolve delivery problems."
             ]
           },
@@ -292,6 +292,7 @@
             "art": "liste",
             "punkte": [
               "<b>Germany:</b> production and shipping of your order (section 6).",
+              "<b>Payment</b> (section 6): zahls.ch processes your data in Switzerland and in the EU; some of its service providers have servers in the USA and in other countries. zahls.ch secures such transfers by contract, with the standard contractual clauses of the European Commission or equivalent safeguards.",
               "<b>USA:</b> hosting of this website by Vercel Inc. (section 4), whose server network also delivers requests via locations in other countries, and sending of the emails from onefam.ch by Resend (section 8).",
               "<b>Messengers and social media</b> (section 10): depending on the provider, the USA and other countries – only if you use these services."
             ]
