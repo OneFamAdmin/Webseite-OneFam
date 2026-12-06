@@ -4,7 +4,17 @@ import es from '@/messages/es.json';
 import fr from '@/messages/fr.json';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 import { FIRMA } from '@/lib/schema';
-import { DEFAULT_LOCALE, LOCALES, homePath, joinPath, legalPath, shopUrl, type Locale } from '@/i18n/routing';
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  SHOP_AUF_ONEFAM,
+  homePath,
+  joinPath,
+  legalPath,
+  shopByCountryPfad,
+  shopEinstieg,
+  type Locale,
+} from '@/i18n/routing';
 
 // /llms.txt und /llms-full.txt — eingeführt am 19.11.2026.
 //
@@ -40,6 +50,12 @@ function adresse(pfad: string): string {
   return pfad === '/' ? SITE_URL : `${SITE_URL}${pfad}`;
 }
 
+/** "Shop" als vollständige Adresse — auf onefam.ch, solange der Shop dort läuft (shopEinstieg). */
+function shopLink(locale: Locale): string {
+  const ziel = shopEinstieg(locale);
+  return ziel.extern ? ziel.href : adresse(ziel.href);
+}
+
 /** Kurzfassung nach llmstxt.org: Titel, Zusammenfassung, Linklisten. Englisch, weil Standardsprache. */
 export function llmsTxt(): string {
   const t = TEXTE[DEFAULT_LOCALE];
@@ -52,7 +68,14 @@ export function llmsTxt(): string {
     '',
     'Key facts:',
     `- Sole proprietorship based in ${FIRMA.ort}, Switzerland. Contact: ${FIRMA.email}`,
-    '- Sells clothing (logo line and country lines) in a separate shop.',
+    // Bis 06.12.2026 stand hier "in a separate shop" mit einem Link auf shop.onefam.ch.
+    // Der Shop läuft seit 22.11.2026 auf onefam.ch selbst, die Kundenseiten des alten
+    // Shops leiten nur noch um — die Datei schickte KI-Dienste also auf eine Umleitung.
+    // Keine Preise und kein "kaufen": bestellt wird nur in einer offenen Vorbestellrunde
+    // (lib/shop/vorbestellung.ts), und der Preis hängt an der Währung des Geräts.
+    SHOP_AUF_ONEFAM
+      ? '- Sells hoodies, sweatshirts and T-shirts in organic cotton: a logo line and one line per country, each with the OneFam face in the colours of that country’s flag.'
+      : '- Sells clothing (logo line and country lines) in a separate shop.',
     '- The site is available in English, German, French and Spanish.',
     // Bewusst kein eigener Satz zur Reise oder zur Auswahl: Hier steht wörtlich die
     // Antwort aus der FAQ der Seite. Eigene Formulierungen in diese Richtung verbieten
@@ -69,7 +92,15 @@ export function llmsTxt(): string {
   for (const l of LOCALES) {
     zeilen.push(`- [${SPRACHNAME[l]}: join the waiting list](${adresse(joinPath(l))})`);
   }
-  zeilen.push(`- [Shop](${shopUrl(DEFAULT_LOCALE)}): clothing, separate WooCommerce shop`);
+  if (SHOP_AUF_ONEFAM) {
+    // Die Übersicht verlinkt alle Länder und Linien; einzelne Länderseiten stehen in der Sitemap.
+    for (const l of LOCALES) {
+      zeilen.push(`- [${SPRACHNAME[l]}: shop by country](${adresse(shopByCountryPfad(l))})`);
+    }
+    zeilen.push(`- [Sitemap](${SITE_URL}/sitemap.xml): every country page and product page`);
+  } else {
+    zeilen.push(`- [Shop](${shopEinstieg(DEFAULT_LOCALE).href}): clothing, separate WooCommerce shop`);
+  }
 
   zeilen.push('', '## Legal', '');
   zeilen.push(`- [Imprint](${adresse(legalPath(DEFAULT_LOCALE, 'impressum'))})`);
@@ -137,7 +168,7 @@ export function llmsFullTxt(): string {
     zeilen.push(`## ${SPRACHNAME[l]} — ${adresse(homePath(l))}`, '', `**${t.seo.title}**`, '');
     zeilen.push(...abschnitte(t));
     zeilen.push(
-      `Links: [${t.final_cta.cta_primary}](${adresse(joinPath(l))}) · [Shop](${shopUrl(l)}) · ` +
+      `Links: [${t.final_cta.cta_primary}](${adresse(joinPath(l))}) · [Shop](${shopLink(l)}) · ` +
         `[Impressum](${adresse(legalPath(l, 'impressum'))}) · ` +
         `[Datenschutz](${adresse(legalPath(l, 'datenschutz'))}) · [AGB](${adresse(legalPath(l, 'agb'))})`,
       '',

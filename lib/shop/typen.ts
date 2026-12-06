@@ -76,6 +76,17 @@ export type Produkt = {
   varianten: Variante[];
   /** Vorauswahl der Farbe — die Farbe des ersten Bildes in WooCommerce. */
   startFarbe: string;
+  /**
+   * Das erste Produktbild als JPEG für Link-Vorschauen (seit 06.12.2026), 825 x 1024.
+   * Die Produktbilder sind WebP, und WhatsApp zeigt WebP-Vorschauen unzuverlässig
+   * (lib/seo.ts). Der Shop hält dafür je Hauptbild ein JPEG vor (Snippet 65:
+   * wp-content/uploads/og-jpg/<Bild-ID>-825-f1.jpg; am 06.12.2026 für alle 18 Produkte
+   * mit 200 gemessen). null: Das Produkt hat kein Bild.
+   * ACHTUNG: Das JPEG entstand beim Aufruf der ALTEN Produktseite, und die ist seit
+   * 24.11.2026 abgeschaltet (Snippet 118). Für ein neues Produkt gibt es es also nicht
+   * von selbst — deshalb prüft die Produktseite die Adresse, bevor sie sie nennt.
+   */
+  vorschauJpg: string | null;
 };
 
 /** Ein Produkt als Kachel auf einer Länder- oder Kollektionsseite. */
@@ -93,6 +104,8 @@ export type KachelProdukt = {
   bild: string;
   /** Produktbild aus WooCommerce (das freihängende Teil) — für den Einstieg der Länderseite. */
   produktbild: string | null;
+  /** Dasselbe Bild als JPEG für Link-Vorschauen — siehe Produkt.vorschauJpg. */
+  vorschauJpg: string | null;
 };
 
 /**

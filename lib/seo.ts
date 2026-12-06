@@ -61,6 +61,12 @@ type PageMetaInput = {
   locale?: Locale;
   /** hreflang-Angaben, am einfachsten über sprachAlternativen() erzeugt. */
   languages?: Record<string, string>;
+  /**
+   * Eigenes Vorschaubild statt des Markenbildes der Sprache — für Länder- und
+   * Produktseiten (seit 06.12.2026). Wer einen Albanien-Hoodie teilt, soll den Hoodie
+   * sehen und nicht den Claim der Startseite. Absolute Adresse.
+   */
+  bild?: { url: string; alt: string; width?: number; height?: number };
 };
 
 /**
@@ -73,12 +79,19 @@ type PageMetaInput = {
  *
  * x-default zeigt auf die englische Fassung, wie auf der Startseite auch.
  */
-export function sprachAlternativen(pfad: (locale: Locale) => string): Record<string, string> {
+export function sprachAlternativen(
+  pfad: (locale: Locale) => string,
+  // Seit 06.12.2026: Eine Länderseite ohne Produkte gibt es nur in den Sprachen, in denen ihr
+  // Text vorliegt (lib/shop/laendertexte.ts). Ein Verweis auf eine Sprache, deren Seite mit 404
+  // antwortet, wäre für Google ein Fehler — deshalb lässt sich die Liste einschränken.
+  sprachen: readonly Locale[] = LOCALES,
+): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const l of LOCALES) {
+  for (const l of sprachen) {
     languages[l] = `${SITE_URL}${pfad(l)}`;
   }
-  languages['x-default'] = `${SITE_URL}${pfad(DEFAULT_LOCALE)}`;
+  const standard = sprachen.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : sprachen[0];
+  if (standard) languages['x-default'] = `${SITE_URL}${pfad(standard)}`;
   return languages;
 }
 
@@ -95,9 +108,10 @@ export function pageMetadata({
   noindex,
   locale,
   languages,
+  bild: eigenesBild,
 }: PageMetaInput): Metadata {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
-  const bild = ogBild(locale ?? 'de');
+  const bild = eigenesBild ?? ogBild(locale ?? 'de');
 
   return {
     title,

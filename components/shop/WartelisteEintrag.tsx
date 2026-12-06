@@ -7,7 +7,8 @@ import Button from '@/components/Button';
 // Eintrag in die Länder-Warteliste des Shops, als Formular in der Seite (06.12.2026).
 //
 // Steht auf der Produktseite an der Stelle des Kaufknopfs, wenn das Teil gerade nicht
-// vorbestellt werden kann (lib/shop/vorbestellung.ts). Labis Entscheid vom 06.12.2026:
+// vorbestellt werden kann (lib/shop/vorbestellung.ts), und seit 06.12.2026 auf der Seite
+// jedes Landes, das es noch nicht gibt (components/shop/WunschLand.tsx). Labis Entscheid vom 06.12.2026:
 // "Kauf sperren" — die Seiten bleiben sichtbar, statt "In den Warenkorb" steht der
 // Eintrag in die Warteliste.
 //
@@ -21,9 +22,12 @@ export const WARTELISTE = 'https://shop.onefam.ch/wp-json/onefam/v1/waitlist';
 
 export default function WartelisteEintrag({
   schluessel,
+  knopf,
 }: {
   /** Unter diesem Namen führt der Shop die Liste (lib/shop/laender.ts, wartelistenSchluessel). */
   schluessel: string;
+  /** Eigener Knopftext — die Seite eines Landes ohne Produkte sagt "Ich will die Schweiz" wie die Wunschwand. */
+  knopf?: string;
 }) {
   const t = useTranslations('shop_laender');
   const tSeiten = useTranslations('shop_seiten');
@@ -71,7 +75,7 @@ export default function WartelisteEintrag({
         />
       </label>
       <Button type="submit" disabled={zustand === 'sendet'} className="w-full disabled:cursor-wait disabled:opacity-60">
-        {tSeiten('bescheid_knopf')}
+        {knopf ?? tSeiten('bescheid_knopf')}
       </Button>
       {/* Derselbe Hinweis wie an der Warteliste der Startseite und im Fenster der Wunschwand. */}
       <p className="font-body text-xs text-faint">{tWarte('hinweis')}</p>

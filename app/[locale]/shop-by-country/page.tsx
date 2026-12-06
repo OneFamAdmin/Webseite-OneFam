@@ -7,12 +7,15 @@ import SiteFooter from '@/components/SiteFooter';
 import LaenderWand, { type Linie } from '@/components/shop/LaenderWand';
 import { holeKategorie, holeKategorieSlugs } from '@/lib/shop/katalog';
 import { LAENDER, LOGO_BALD } from '@/lib/shop/laender';
+import { kennungenMitText } from '@/lib/shop/laendertexte';
 import { ZEICHENBILD } from '@/lib/shop/zeichenbilder';
 import { SITE_URL } from '@/lib/seo';
+import { uebersichtMetadata } from '@/lib/shop/seoTexte';
 import { SHOP_AUF_ONEFAM, LOCALES, isLocale, shopByCountryPfad } from '@/i18n/routing';
 
 // "Nach Land shoppen" — /shop-by-country, /de/shop-by-country …
-// Probeaufbau vom 21.11.2026, nur lokal. Plan: docs/plan-zusammenfuehrung-onefam.md.
+// Als Probeaufbau am 21.11.2026 entstanden, seit 22.11.2026 live.
+// Plan: docs/plan-zusammenfuehrung-onefam.md.
 //
 // Die Übersicht des Shops: was es schon gibt (Länder und die beiden
 // Logo-Linien) und die Wunschwand mit allen übrigen Ländern samt Warteliste.
@@ -33,16 +36,14 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
+// Bis 06.12.2026 stand hier "noindex, nofollow" aus der Zeit des Probeaufbaus — der Shop
+// lief da schon zwei Wochen auf onefam.ch (seit 22.11.2026), und Google durfte keine
+// seiner Seiten aufnehmen. Jetzt: eigener Titel mit den Suchbegriffen, kanonische
+// Adresse, Sprachverweise (lib/shop/seoTexte.ts). Die Seite steht auch in der Sitemap.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = await getTranslations({ locale, namespace: 'shop_laender' });
-  return {
-    title: `${t('titel')} | OneFam`,
-    description: t('intro'),
-    // Probeaufbau: nicht in den Index, auch nicht bei einem versehentlichen Push.
-    robots: { index: false, follow: false },
-  };
+  return uebersichtMetadata(locale, shopByCountryPfad);
 }
 
 export default async function ShopByCountry({ params }: Props) {
@@ -83,10 +84,13 @@ export default async function ShopByCountry({ params }: Props) {
     .sort((a, b) => vergleich.compare(a.name, b.name));
   const linien = kategorien.filter((k) => !land.has(k.slug)).map(alsLinie);
 
+  // Länder, für die es in dieser Sprache eine eigene Seite gibt (lib/shop/laendertexte.ts).
+  const mitSeite = new Set(kennungenMitText(locale));
   const wand = LAENDER.filter((l) => !kaufbar.has(l.id))
     .map((l) => ({
       id: l.id,
       en: l.en,
+      seite: mitSeite.has(l.id),
       name: l[locale],
       // Form im Satz ("Ich will die Schweiz"); Spanisch und Länder ohne Artikel: der Name.
       satz: (locale !== 'es' && l.satz?.[locale]) || l[locale],

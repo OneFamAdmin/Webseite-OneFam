@@ -1,7 +1,9 @@
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 import { DEFAULT_LOCALE, homePath, type Locale } from '@/i18n/routing';
 
-// Strukturierte Daten nach schema.org, ausgegeben als JSON-LD auf der Startseite.
+// Strukturierte Daten nach schema.org, ausgegeben als JSON-LD auf der Startseite
+// und seit 06.12.2026 auch auf den Shop-Seiten (Product, BreadcrumbList,
+// CollectionPage — unten in dieser Datei, mit den Regeln zu Preis und Kaufstand).
 //
 // Bis zum 10.08.2026 hatte die Seite davon nichts. Suchmaschinen mussten aus dem
 // Fliesstext erraten, wer OneFam ist, wo die Firma sitzt und was die FAQ-Abschnitte
@@ -125,5 +127,145 @@ export function faqSchema(eintraege: FaqEintrag[]) {
       name: eintrag.question,
       acceptedAnswer: { '@type': 'Answer', text: eintrag.answer },
     })),
+  };
+}
+
+/**
+ * Das script-Element für strukturierte Daten. Das Ersetzen von < verhindert, dass ein
+ * Text mit spitzer Klammer das Element vorzeitig schliesst; JSON-LD erlaubt die
+ * Escape-Schreibweise. (Die Startseite hat dieselbe Funktion noch lokal.)
+ */
+export function jsonLd(daten: object) {
+  return { __html: JSON.stringify(daten).replace(/</g, '\\u003c') };
+}
+
+/** Der Weg zur Seite (Start › Nach Land shoppen › Albanien › Albanien Hoodie). Adressen absolut. */
+export function brotkrumenSchema(stufen: { name: string; url: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: stufen.map((stufe, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: stufe.name,
+      item: stufe.url,
+    })),
+  };
+}
+
+/**
+ * Wie Google den Kaufstand lesen soll (06.12.2026).
+ *   vorbestellbar  PreOrder   — bezahlte Vorbestellung in einer offenen Runde
+ *   gesperrt       OutOfStock — gerade nicht bestellbar (keine Runde, Runde geplant,
+ *                               in Herstellung, beendet)
+ * Bewusst nie InStock: Es liegt keine Ware am Lager, hergestellt wird nach der Runde.
+ * Eine Angabe "auf Lager" wäre ein Versprechen, das die AGB (Ziffer 4) verneinen.
+ */
+export type SchemaVerfuegbarkeit = 'PreOrder' | 'OutOfStock';
+
+/**
+ * Produktdaten für Suchmaschinen (Plan docs/plan-zusammenfuehrung-onefam.md, Schritt 4).
+ *
+ * PREISE: nur, was der Katalog liefert — CHF aus WooCommerce, EUR als Festpreis.
+ * Fehlt der EUR-Festpreis (eur === null), gibt es KEIN EUR-Angebot; umgerechnet wird
+ * nie (82,50 / 71,50 / 44,00 ist ein Fehlerbild, kein Preis — CLAUDE.md, Preise).
+ * Kosten die Varianten verschieden viel, steht der niedrigste Preis als "ab"-Preis
+ * (AggregateOffer).
+ */
+export function produktSchema({
+  name,
+  beschreibung,
+  url,
+  bilder,
+  slug,
+  kategorie,
+  farben,
+  groessen,
+  chf,
+  eur,
+  verfuegbarkeit,
+  lieferlaenderEur,
+}: {
+  name: string;
+  beschreibung: string;
+  url: string;
+  bilder: string[];
+  slug: string;
+  kategorie: string | null;
+  farben: string[];
+  groessen: string[];
+  /** Niedrigster und höchster Preis über alle Varianten. */
+  chf: { von: number; bis: number };
+  /** null: auf mindestens einer Variante fehlt der Festpreis — dann kein EUR-Angebot. */
+  eur: { von: number; bis: number } | null;
+  verfuegbarkeit: SchemaVerfuegbarkeit;
+  /** Lieferländer ausser Schweiz und Liechtenstein (ISO-Kürzel) — dorthin gilt der EUR-Preis. */
+  lieferlaenderEur: string[];
+}) {
+  const angebot = (waehrung: 'CHF' | 'EUR', preis: { von: number; bis: number }, laender: string[]) => ({
+    ...(preis.von === preis.bis
+      ? { '@type': 'Offer', price: preis.von.toFixed(2) }
+      : { '@type': 'AggregateOffer', lowPrice: preis.von.toFixed(2), highPrice: preis.bis.toFixed(2) }),
+    priceCurrency: waehrung,
+    url,
+    availability: `https://schema.org/${verfuegbarkeit}`,
+    itemCondition: 'https://schema.org/NewCondition',
+    // Ausgeschrieben statt als Verweis auf die Kennung der Startseite: Verweise gelten nur
+    // innerhalb EINER Seite, und die Organisation steht nur auf der Startseite.
+    seller: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    // ISO-Kürzel der Länder, in die zu diesem Preis geliefert wird.
+    ...(laender.length > 0 ? { eligibleRegion: laender } : {}),
+  });
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description: beschreibung,
+    url,
+    sku: slug,
+    image: bilder,
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    ...(kategorie ? { category: kategorie } : {}),
+    ...(farben.length > 0 ? { color: farben.join(', ') } : {}),
+    ...(groessen.length > 0 ? { size: groessen.join(', ') } : {}),
+    audience: { '@type': 'PeopleAudience', suggestedGender: 'unisex' },
+    offers: [
+      angebot('CHF', chf, ['CH', 'LI']),
+      ...(eur ? [angebot('EUR', eur, lieferlaenderEur)] : []),
+    ],
+  };
+}
+
+/** Eine Länderseite oder Kollektion als Liste ihrer Produkte. */
+export function kollektionSchema({
+  name,
+  beschreibung,
+  url,
+  produkte,
+}: {
+  name: string;
+  beschreibung: string;
+  url: string;
+  produkte: { name: string; url: string; bild: string | null }[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description: beschreibung,
+    url,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: produkte.length,
+      itemListElement: produkte.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: p.name,
+        url: p.url,
+        ...(p.bild ? { image: p.bild } : {}),
+      })),
+    },
   };
 }

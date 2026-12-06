@@ -198,7 +198,23 @@ export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt
     groessen: [...p.groessen].sort((a, b) => GROESSEN_REIHENFOLGE.indexOf(a) - GROESSEN_REIHENFOLGE.indexOf(b)),
     varianten,
     startFarbe,
+    vorschauJpg: p.bilder[0] ? `${SHOP}/wp-content/uploads/og-jpg/${p.bilder[0].id}-825-f1.jpg` : null,
   };
+}
+
+/**
+ * Gibt es das JPEG-Vorschaubild wirklich? (06.12.2026) Der Shop legt es nur für Bilder an,
+ * die einmal über die alte Produktseite aufgerufen wurden (lib/shop/typen.ts, vorschauJpg).
+ * Eine Vorschau, die auf ein fehlendes Bild zeigt, ist schlechter als das Markenbild —
+ * deshalb einmal am Tag nachsehen. Antwortet der Shop nicht: kein eigenes Bild.
+ */
+export async function vorschauBildVorhanden(adresse: string): Promise<boolean> {
+  try {
+    const antwort = await fetch(adresse, { method: 'HEAD', next: { revalidate: 86400 } });
+    return antwort.ok && (antwort.headers.get('content-type') ?? '').startsWith('image/jpeg');
+  } catch {
+    return false;
+  }
 }
 
 async function holeUebersicht(): Promise<KatalogUebersicht> {
@@ -278,6 +294,7 @@ export async function holeKategorie(slug: string, locale: Locale): Promise<Kateg
       farben: p.farben,
       bild: schwebeBild(KACHELBILD[p.slug] ? `${SHOP}${KACHELBILD[p.slug]}` : (p.bild?.gross ?? '')),
       produktbild: p.bild?.gross ? schwebeBild(p.bild.gross) : null,
+      vorschauJpg: p.bild ? `${SHOP}/wp-content/uploads/og-jpg/${p.bild.id}-825-f1.jpg` : null,
     })),
   };
 }

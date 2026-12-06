@@ -8,12 +8,27 @@ import MaxWidth from '@/components/MaxWidth';
 import SiteFooter from '@/components/SiteFooter';
 import KategorieKacheln from '@/components/shop/KategorieKacheln';
 import PreisZeile from '@/components/shop/PreisZeile';
+import WunschLand from '@/components/shop/WunschLand';
 import { BRAND_GRADIENT_CTA } from '@/lib/brand';
-import { holeKategorie, holeKategorieSlugs } from '@/lib/shop/katalog';
-import { SHOP_AUF_ONEFAM, LOCALES, isLocale, type Locale } from '@/i18n/routing';
+import { holeKategorie, holeKategorieSlugs, vorschauBildVorhanden } from '@/lib/shop/katalog';
+import { LAENDER } from '@/lib/shop/laender';
+import { alsMotivText, laendertext, sprachenMitText } from '@/lib/shop/laendertexte';
+import { kategorieMetadata, wunschMetadata } from '@/lib/shop/seoTexte';
+import { brotkrumenSchema, jsonLd, kollektionSchema } from '@/lib/schema';
+import { SITE_URL } from '@/lib/seo';
+import {
+  SHOP_AUF_ONEFAM,
+  LOCALES,
+  homePath,
+  isLocale,
+  kategoriePfad,
+  produktPfad,
+  shopByCountryPfad,
+  type Locale,
+} from '@/i18n/routing';
 
 // Länderseiten und Kollektionen auf onefam.ch — /de/albania, /logo-black …
-// Probeaufbau, nur lokal. Plan: docs/plan-zusammenfuehrung-onefam.md.
+// Als Probeaufbau entstanden, seit 22.11.2026 live. Plan: docs/plan-zusammenfuehrung-onefam.md.
 //
 // AUFBAU seit 21.11.2026 nach dem Entwurf "OneFam – Premium One-Page: Albanien"
 // (Labi: "bau die Länderseite nach dem Entwurf um, aber nur wenn sie zur Landing
@@ -48,18 +63,31 @@ import { SHOP_AUF_ONEFAM, LOCALES, isLocale, type Locale } from '@/i18n/routing'
 //   - Zahlarten (TWINT, Apple Pay …): erst nennen, wenn an der Kasse geprüft.
 //   - Kaufbereich auf der Länderseite: siehe components/shop/KategorieKacheln.tsx.
 //
-// WOHER DIE TEXTE KOMMEN — nichts davon ist neu geschrieben:
-//   Name, die beiden Sätze des Einstiegs   messages/<sprache>.json, "shop_kategorien"
-//                                          (aus dem Router-Snippet übernommen)
-//   Erzählung, Das Zeichen, Für wen,       Shop-Snippet 68, über den Katalog-Endpunkt
-//   Schlusszeile
+// WOHER DIE TEXTE KOMMEN (Stand 06.12.2026):
+//   Name                                   messages/<sprache>.json, "shop_kategorien"
+//   die beiden Sätze des Einstiegs,        content/laendertexte/<sprache>.json
+//   Erzählung, Das Zeichen, Für wen,       (lib/shop/laendertexte.ts — dort steht, warum
+//   Schlusszeile                           die Ländertexte seit 06.12.2026 im Repo liegen)
 //   Sachangaben                            Shop-Snippet 70
 //   Versand und Rückgabe                   Shop-Snippet 69
+// Bis 06.12.2026 kamen Einstieg und Erzählung aus "shop_kategorien" und aus Shop-Snippet
+// 68 (über den Katalog-Endpunkt). Beides bleibt als RÜCKFALL für alles, was im Repo
+// (noch) keinen Text hat — eine Sprache, ein neues Motiv.
 //
 // DIESE ROUTE FÄNGT JEDE ADRESSE DIREKT UNTER DER SPRACHE, für die es keine
 // eigene Seite gibt (/de/irgendwas). Deshalb wird der Slug zuerst gegen die
 // Liste der Kategorien geprüft — sonst löste jede Tippfehler-Adresse und jeder
 // Bot eine Abfrage beim Shop aus. Alles Unbekannte bleibt ein 404.
+//
+// ZWEI GESTALTEN SEIT 06.12.2026:
+//   Kollektion   ein Land oder eine Linie mit Produkten — der Aufbau oben.
+//   Wunschland   ein Land der Wunschwand OHNE Produkte, für das es in dieser Sprache
+//                einen Ländertext gibt: Text, Zeichen und der Eintrag in die Warteliste
+//                (components/shop/WunschLand.tsx — dort steht, was die Seite nicht
+//                verspricht). Bekommt das Land Produkte, wird aus derselben Adresse
+//                von selbst die Kollektion.
+// Die Wunschland-Seiten werden NICHT beim Bauen erzeugt (239 Länder mal vier Sprachen),
+// sondern beim ersten Aufruf, und dann wie alle anderen alle fünf Minuten erneuert.
 
 type Props = { params: Promise<{ locale: string; kategorie: string }> };
 
@@ -81,22 +109,46 @@ export async function generateStaticParams() {
 }
 
 async function lade(locale: Locale, slug: string) {
+  const land = LAENDER.find((l) => l.id === slug);
   // Ist der Shop nicht erreichbar, gilt eine unbekannte Adresse als nicht
   // gefunden statt als Serverfehler. Bekannte Seiten liefert ohnehin der
   // Zwischenspeicher.
-  const bekannt = await holeKategorieSlugs().catch(() => [] as string[]);
-  if (!bekannt.includes(slug)) return null;
-  const daten = await holeKategorie(slug, locale);
-  if (!daten || daten.produkte.length === 0) return null;
+  const bekannt = await holeKategorieSlugs().catch(() => null);
+  if (bekannt === null) {
+    if (!land) return null;
+    // Ein Land der Liste, aber der Katalog antwortet nicht: Dann ist nicht zu wissen, ob es
+    // schon Produkte hat. Lieber ein Fehler als die falsche Gestalt — beim Erneuern bleibt
+    // so die bisherige Seite stehen, statt dass Albanien als "noch nicht bestellbar" erscheint.
+    throw new Error(`Katalog nicht erreichbar, Gestalt von /${slug} unbekannt`);
+  }
+  const daten = bekannt.includes(slug) ? await holeKategorie(slug, locale) : null;
+  if (!daten || daten.produkte.length === 0) {
+    // Kein Produkt: ein Land der Wunschwand mit Text in dieser Sprache?
+    const text = laendertext(slug, locale);
+    if (!land || !text) return null;
+    return {
+      art: 'wunsch' as const,
+      land,
+      text,
+      name: land[locale],
+      // Form im Satz ("Ich will die Schweiz"); Spanisch und Länder ohne Artikel: der Name.
+      // Dieselbe Regel wie auf der Wunschwand (app/[locale]/shop-by-country/page.tsx).
+      satz: (locale !== 'es' && land.satz?.[locale]) || land[locale],
+    };
+  }
 
   const t = await getTranslations({ locale, namespace: 'shop_kategorien' });
   const hat = (feld: string) => t.has(`${slug}.${feld}`);
+  // Der Ländertext aus dem Repo geht vor; fehlt er in dieser Sprache, gilt wie bisher
+  // der Text aus dem Shop (lib/shop/laendertexte.ts).
+  const text = laendertext(slug, locale);
   return {
-    daten,
+    art: 'kollektion' as const,
+    daten: text ? { ...daten, motiv: alsMotivText(text, locale) } : daten,
     // Für eine Kategorie, die noch keine eigenen Texte hat, gilt der Name aus WooCommerce.
     name: hat('name') ? t(`${slug}.name`) : daten.name,
-    fuer: hat('fuer') ? t(`${slug}.fuer`) : null,
-    motivSatz: hat('motiv') ? t(`${slug}.motiv`) : null,
+    fuer: text?.fuer ?? (hat('fuer') ? t(`${slug}.fuer`) : null),
+    motivSatz: text?.motiv ?? (hat('motiv') ? t(`${slug}.motiv`) : null),
   };
 }
 
@@ -105,12 +157,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const seite = await lade(locale, kategorie).catch(() => null);
   if (!seite) return {};
-  return {
-    title: `${seite.name} | OneFam`,
-    description: seite.daten.text ?? seite.motivSatz ?? undefined,
-    // Probeaufbau: nicht in den Index, auch nicht bei einem versehentlichen Push.
-    robots: { index: false, follow: false },
-  };
+  if (seite.art === 'wunsch') {
+    return wunschMetadata({
+      locale,
+      name: seite.name,
+      fuer: seite.text.fuer,
+      motiv: seite.text.motiv,
+      pfad: (l) => kategoriePfad(l, kategorie),
+      sprachen: sprachenMitText(kategorie),
+    });
+  }
+  // Bis 06.12.2026 stand hier "noindex, nofollow" aus der Zeit des Probeaufbaus, der Titel
+  // hiess "Albanien | OneFam", und die kanonische Adresse war die Startseite. Jetzt steht
+  // im Titel, wonach gesucht wird ("Albanien Hoodie, Pullover & T-Shirt"), samt kanonischer
+  // Adresse und Sprachverweisen (lib/shop/seoTexte.ts).
+  const jpg = seite.daten.produkte[0]?.vorschauJpg;
+  return kategorieMetadata({
+    locale,
+    name: seite.name,
+    fuer: seite.fuer,
+    motiv: seite.motivSatz,
+    pfad: (l) => kategoriePfad(l, kategorie),
+    // Wer die Länderseite teilt, soll das Teil sehen — als JPEG, siehe Produkt.vorschauJpg.
+    bild:
+      jpg && (await vorschauBildVorhanden(jpg))
+        ? { url: jpg, alt: seite.daten.produkte[0].name, width: 825, height: 1024 }
+        : null,
+  });
 }
 
 // Derselbe helle Ton wie der Claim im Hero der Startseite (components/Hero.tsx).
@@ -132,13 +205,56 @@ export default async function KategorieSeite({ params }: Props) {
   const seite = await lade(locale, kategorie);
   if (!seite) notFound();
 
+  // Strukturierte Daten (06.12.2026): der Weg zur Seite — für beide Gestalten.
+  const tLaender = await getTranslations({ locale, namespace: 'shop_laender' });
+  const adresse = `${SITE_URL}${kategoriePfad(locale, kategorie)}`;
+  const start = homePath(locale) === '/' ? SITE_URL : `${SITE_URL}${homePath(locale)}`;
+  const pfadDaten = brotkrumenSchema([
+    { name: 'OneFam', url: start },
+    { name: tLaender('titel'), url: `${SITE_URL}${shopByCountryPfad(locale)}` },
+    { name: seite.name, url: adresse },
+  ]);
+
+  if (seite.art === 'wunsch') {
+    return (
+      <div className="flex min-h-screen flex-col bg-bg pt-14 md:pt-16">
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(pfadDaten)} />
+        <Nav shop />
+        <WunschLand
+          locale={locale}
+          id={seite.land.id}
+          name={seite.name}
+          satz={seite.satz}
+          schluessel={seite.land.en}
+          text={seite.text}
+        />
+        <SiteFooter />
+      </div>
+    );
+  }
+
   const t = await getTranslations({ locale, namespace: 'shop_seiten' });
   const { daten, name, fuer, motivSatz } = seite;
   const { motiv, versand, produkte } = daten;
   const einstiegsBild = produkte[0].produktbild ?? produkte[0].bild;
 
+  // Dazu die Liste der Teile. Die Preise stehen bei den Produkten selbst
+  // (Produktseite, lib/schema.ts).
+  const listenDaten = kollektionSchema({
+    name,
+    beschreibung: [motivSatz, fuer].filter(Boolean).join(' ') || name,
+    url: adresse,
+    produkte: produkte.map((p) => ({
+      name: p.name,
+      url: `${SITE_URL}${produktPfad(locale, p.slug)}`,
+      bild: p.produktbild,
+    })),
+  });
+
   return (
     <div className="flex min-h-screen flex-col bg-bg pt-14 md:pt-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(pfadDaten)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(listenDaten)} />
       <Nav shop />
       <main className="flex-1">
         {/* 1. Einstieg */}

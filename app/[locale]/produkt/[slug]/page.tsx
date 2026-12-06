@@ -5,19 +5,36 @@ import Nav from '@/components/Nav';
 import MaxWidth from '@/components/MaxWidth';
 import SiteFooter from '@/components/SiteFooter';
 import ProduktAnsicht from '@/components/shop/ProduktAnsicht';
-import { holeProdukt, holeProduktSlugs } from '@/lib/shop/katalog';
+import { holeLieferlaender, holeProdukt, holeProduktSlugs, vorschauBildVorhanden } from '@/lib/shop/katalog';
 import { wartelistenSchluessel } from '@/lib/shop/laender';
+import { alsGeschichteHtml, laendertext } from '@/lib/shop/laendertexte';
+import { produktMetadata } from '@/lib/shop/seoTexte';
 import { heuteImShop, holeRunde, kaufstand } from '@/lib/shop/vorbestellung';
-import { SHOP_AUF_ONEFAM, LOCALES, isLocale, kategoriePfad, warenkorbPfad } from '@/i18n/routing';
+import { brotkrumenSchema, jsonLd, produktSchema } from '@/lib/schema';
+import { SITE_URL } from '@/lib/seo';
+import {
+  SHOP_AUF_ONEFAM,
+  LOCALES,
+  homePath,
+  isLocale,
+  kategoriePfad,
+  produktPfad,
+  shopByCountryPfad,
+  warenkorbPfad,
+  type Locale,
+} from '@/i18n/routing';
 
-// Produktseite auf onefam.ch — Probeaufbau vom 20.11.2026, nur lokal.
+// Produktseite auf onefam.ch — als Probeaufbau am 20.11.2026 entstanden, seit 22.11.2026 live.
 //
 // Plan: docs/plan-zusammenfuehrung-onefam.md, Schritt 0. Daten aus WooCommerce
 // (lib/shop/katalog.ts), Warenkorb über /api/shop/warenkorb.
 //
-// noindex, solange es ein Probeaufbau ist: Die Seite soll auch dann nicht in
-// den Index, wenn sie versehentlich mit einem Push live geht. Die echte Seite
-// bekommt Canonical, hreflang und Produktdaten (Plan Schritt 4).
+// SUCHMASCHINEN (Plan Schritt 4, umgesetzt am 06.12.2026): Bis dahin trug die Seite
+// "noindex, nofollow" aus der Zeit des Probeaufbaus — zwei Wochen nach dem Livegang
+// noch immer, mit der Startseite als kanonischer Adresse und deren Beschreibung.
+// Jetzt: Titel und Beschreibung mit dem, wonach gesucht wird (lib/shop/seoTexte.ts),
+// kanonische Adresse, Sprachverweise, Vorschaubild des Teils und Produktdaten
+// (lib/schema.ts: Preis in CHF und EUR-Festpreis, Kaufstand, Marke).
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -49,10 +66,42 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const produkt = await holeProdukt(slug, locale).catch(() => null);
+  if (!produkt) return {};
+  const { fuer, motiv } = await einstieg(locale, produkt.kategorie?.slug);
+  const jpg = produkt.vorschauJpg;
+  return produktMetadata({
+    locale,
+    slug: produkt.slug,
+    name: produkt.name,
+    groessen: produkt.groessen,
+    farben: produkt.farben.length,
+    fuer,
+    motiv,
+    pfad: (l) => produktPfad(l, slug),
+    bild: jpg && (await vorschauBildVorhanden(jpg)) ? { url: jpg, alt: produkt.name, width: 825, height: 1024 } : null,
+  });
+}
+
+/**
+ * Die beiden Sätze des Einstiegs der Länderseite ("Der Doppeladler liegt mitten im
+ * Lachen." / "Für alle, die Besa nicht erklären müssen."). Sie machen die Beschreibung
+ * jedes Produkts eigen. Quelle wie auf der Länderseite: der Ländertext aus dem Repo,
+ * sonst messages "shop_kategorien".
+ */
+async function einstieg(locale: Locale, katSlug: string | undefined) {
+  if (!katSlug) return { fuer: null, motiv: null };
+  const text = laendertext(katSlug, locale);
+  if (text) return { fuer: text.fuer, motiv: text.motiv };
+  const t = await getTranslations({ locale, namespace: 'shop_kategorien' });
   return {
-    title: produkt ? `${produkt.name} | OneFam` : 'OneFam',
-    robots: { index: false, follow: false },
+    fuer: t.has(`${katSlug}.fuer`) ? t(`${katSlug}.fuer`) : null,
+    motiv: t.has(`${katSlug}.motiv`) ? t(`${katSlug}.motiv`) : null,
   };
+}
+
+/** Niedrigster und höchster Wert einer Preisliste. */
+function spanne(werte: number[]) {
+  return { von: Math.min(...werte), bis: Math.max(...werte) };
 }
 
 export default async function ProduktSeite({ params }: Props) {
@@ -66,8 +115,15 @@ export default async function ProduktSeite({ params }: Props) {
   // das ein Serverfehler (gemessen am 21.11.2026: 500 statt 404, DYNAMIC_SERVER_USAGE).
   if (!SHOP_AUF_ONEFAM) notFound();
 
-  const produkt = await holeProdukt(slug, locale);
-  if (!produkt) notFound();
+  const geholt = await holeProdukt(slug, locale);
+  if (!geholt) notFound();
+
+  // Die Erzählung im Reiter "Geschichte": der Ländertext aus dem Repo, wenn es ihn in
+  // dieser Sprache gibt, sonst wie bisher der Text aus dem Shop (lib/shop/laendertexte.ts).
+  const text = laendertext(geholt.kategorie?.slug, locale);
+  const produkt = text
+    ? { ...geholt, abschnitte: { ...geholt.abschnitte, erzaehlung: alsGeschichteHtml(text) } }
+    : geholt;
 
   // Vorbestellbar oder gesperrt (06.12.2026): Bestellt werden kann nur, was zu einer
   // offenen Vorbestellrunde gehört; die Runde hält der Shop (lib/shop/vorbestellung.ts).
@@ -85,8 +141,43 @@ export default async function ProduktSeite({ params }: Props) {
   const kategorieName =
     katSlug && tKat.has(`${katSlug}.name`) ? tKat(`${katSlug}.name`) : (produkt.kategorie?.name ?? null);
 
+  // Strukturierte Daten (06.12.2026). Preise nur, wie der Katalog sie liefert: fehlt auf
+  // einer Variante der EUR-Festpreis, gibt es kein EUR-Angebot — umgerechnet wird nie.
+  const adresse = `${SITE_URL}${produktPfad(locale, slug)}`;
+  const start = homePath(locale) === '/' ? SITE_URL : `${SITE_URL}${homePath(locale)}`;
+  const tLaender = await getTranslations({ locale, namespace: 'shop_laender' });
+  const { fuer, motiv } = await einstieg(locale, katSlug);
+  const eurPreise = produkt.varianten.map((v) => v.eur);
+  const lieferlaender = await holeLieferlaender().catch(() => [] as string[]);
+  const produktDaten =
+    produkt.varianten.length > 0
+      ? produktSchema({
+          name: produkt.name,
+          beschreibung: [motiv, fuer].filter(Boolean).join(' ') || produkt.name,
+          url: adresse,
+          // Je Farbe das erste Bild — das freihängende Teil in dieser Farbe.
+          bilder: [...new Set(produkt.farben.map((f) => f.bilder[0]?.src).filter((b): b is string => !!b))],
+          slug: produkt.slug,
+          kategorie: kategorieName,
+          farben: produkt.farben.map((f) => f.name),
+          groessen: produkt.groessen,
+          chf: spanne(produkt.varianten.map((v) => v.chf)),
+          eur: eurPreise.every((p): p is number => p !== null) ? spanne(eurPreise) : null,
+          verfuegbarkeit: kauf.art === 'vorbestellung' ? 'PreOrder' : 'OutOfStock',
+          lieferlaenderEur: lieferlaender.filter((land) => land !== 'CH' && land !== 'LI'),
+        })
+      : null;
+  const pfadDaten = brotkrumenSchema([
+    { name: 'OneFam', url: start },
+    { name: tLaender('titel'), url: `${SITE_URL}${shopByCountryPfad(locale)}` },
+    ...(katSlug && kategorieName ? [{ name: kategorieName, url: `${SITE_URL}${kategoriePfad(locale, katSlug)}` }] : []),
+    { name: produkt.name, url: adresse },
+  ]);
+
   return (
     <div className="flex min-h-screen flex-col bg-bg pt-14 md:pt-16">
+      {produktDaten && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(produktDaten)} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(pfadDaten)} />
       <Nav shop />
       <main className="flex-1 py-10 md:py-16">
         <MaxWidth>

@@ -9,6 +9,7 @@ import type { KachelProdukt } from '@/lib/shop/typen';
 import { kategoriePfad, type Locale } from '@/i18n/routing';
 import { preisText } from '@/lib/shop/waehrung';
 import { useWaehrung } from './useWaehrung';
+import { WARTELISTE_ZIEL } from '@/lib/shop/warteliste';
 import { WARTELISTE } from './WartelisteEintrag';
 
 // "Nach Land shoppen" auf onefam.ch (21.11.2026): Suche, die Länder und Linien,
@@ -62,6 +63,18 @@ import { WARTELISTE } from './WartelisteEintrag';
 //   - Das Wort "Mitentscheiden" und der Pfeil je Zeile sind mit der Liste entfallen; der
 //     Satz über der Wand sagt es einmal, das Fenster der Warteliste trägt das Wort weiter.
 //
+// SEIT 06.12.2026 HAT JEDES LAND DER WAND EINE EIGENE SEITE (components/shop/WunschLand.tsx) mit
+// dem Text, "was dieses Land ausmacht", und derselben Warteliste. Für die Wand heisst das:
+//   - Die Kachel ist ein LINK auf diese Seite (<a href>), kein Knopf mehr. Ein gewöhnlicher Klick
+//     öffnet weiter das Fenster der Warteliste — der eine Klick bis zum Eintrag bleibt. Der Link
+//     ist für alles andere da: Suchmaschinen (sie finden die 239 Seiten nur über Links), neuer
+//     Tab, Lesegeräte, abgeschaltetes JavaScript. Im Fenster führt "Mehr über …" auf die Seite.
+//   - ALLE Länder stehen im ausgelieferten HTML; was eingeklappt nicht zu sehen ist, ist nur
+//     ausgeblendet (hidden). Vorher standen dort die ersten 24, und Links auf die übrigen 215
+//     gab es für eine Suchmaschine nicht. Die Bilder laden weiter erst beim Hinscrollen
+//     (loading="lazy" — ein ausgeblendetes Bild wird nicht geholt).
+//   - Fehlt der Text eines Landes in dieser Sprache, bleibt die Kachel ein Knopf wie bisher.
+//
 // SEIT 06.12.2026 heisst die Überschrift über den Ländern mit Produkten "Die Kollektionen"
 // statt "Jetzt verfügbar" (messages, shop_laender.jetzt): Bestellt werden kann nur noch, was
 // gerade zur Vorbestellung offen ist (lib/shop/vorbestellung.ts) — "verfügbar" stimmte für
@@ -95,7 +108,7 @@ import { WARTELISTE } from './WartelisteEintrag';
 const ZEICHEN_KLEIN = '/shop/zeichen/klein';
 
 /** Ab so vielen Einträgen plant OneFam die Auflage — derselbe Wert wie im Shop (WZIEL). */
-const ZIEL = 100;
+const ZIEL = WARTELISTE_ZIEL;
 /** Erst ab so vielen bestätigten Einträgen wird der Stand gezeigt — wie im Shop. */
 const STAND_AB = 10;
 /**
@@ -114,7 +127,17 @@ export type Linie = {
   zeichen?: string | null;
   produkte: KachelProdukt[];
 };
-export type WandLand = { id: string; en: string; name: string; satz: string };
+export type WandLand = {
+  id: string;
+  en: string;
+  name: string;
+  satz: string;
+  /**
+   * Gibt es für dieses Land in dieser Sprache eine eigene Seite (seit 06.12.2026,
+   * components/shop/WunschLand.tsx)? Dann ist die Kachel ein Link dorthin.
+   */
+  seite?: boolean;
+};
 export type BaldKarte = { en: string; bild: string };
 
 /** "Türkei" → "turkei": Akzente weg, damit die Suche auch ohne sie trifft. */
@@ -267,7 +290,8 @@ export default function LaenderWand({
     [verfuegbar, suche],
   );
   const sucht = suche.trim() !== '';
-  const gezeigt = sucht || offen ? treffer : treffer.slice(0, ZEIGEN);
+  // Eingeklappt sind nur die ersten ZEIGEN zu sehen; im HTML stehen alle (Kopfkommentar, 06.12.2026).
+  const eingeklappt = !sucht && !offen;
   // Die Nummer eines Landes ist sein Platz in der ganzen Liste — sie bleibt beim Suchen dieselbe.
   const nummer = useMemo(() => new Map(wand.map((l, i) => [l.id, String(i + 1).padStart(2, '0')])), [wand]);
 
@@ -397,12 +421,20 @@ export default function LaenderWand({
           // Raster aus Stick-Kacheln (Umbau vom 05.12.2026, Kopfkommentar). Kein Kasten: Das Bild läuft
           // oval aus und steht direkt auf der Seite, wie unter "Jetzt verfügbar".
           <ol className="mt-6 grid grid-cols-3 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-5 lg:grid-cols-6">
-            {gezeigt.map((l) => (
-              <li key={l.id}>
-                <button
-                  type="button"
+            {treffer.map((l, i) => {
+              const Kachel = l.seite ? 'a' : 'button';
+              return (
+              <li key={l.id} className={eingeklappt && i >= ZEIGEN ? 'hidden' : undefined}>
+                <Kachel
+                  {...(l.seite ? { href: kategoriePfad(locale, l.id) } : { type: 'button' as const })}
                   aria-haspopup="dialog"
-                  onClick={() => oeffnen(l)}
+                  onClick={(e: React.MouseEvent) => {
+                    // Mit Zusatztaste oder mittlerer Taste will jemand die Seite des Landes in einem
+                    // neuen Tab — das bleibt dem Browser überlassen. Sonst öffnet das Fenster.
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    oeffnen(l);
+                  }}
                   className="group block w-full text-left"
                 >
                   <span className="relative block aspect-[4/5] w-full">
@@ -426,9 +458,10 @@ export default function LaenderWand({
                       {l.name}
                     </span>
                   </span>
-                </button>
+                </Kachel>
               </li>
-            ))}
+              );
+            })}
           </ol>
         )}
 
@@ -468,6 +501,16 @@ export default function LaenderWand({
             </div>
             <h2 className="mt-3 font-serif text-3xl font-normal text-primary">{wunsch.name}</h2>
             <p className="mt-4 font-body leading-[1.7] text-secondary">{t('dialog_intro', { land: wunsch.satz })}</p>
+            {wunsch.seite && (
+              <p className="mt-3 font-body text-sm">
+                <Link
+                  href={kategoriePfad(locale, wunsch.id)}
+                  className="text-gold underline-offset-4 hover:underline"
+                >
+                  {t('mehr_land', { land: wunsch.satz })} →
+                </Link>
+              </p>
+            )}
             <p className="mt-3 font-body text-sm text-faint" aria-live="polite">
               {bestaetigt != null && bestaetigt >= STAND_AB
                 ? t('stand', { n: bestaetigt, ziel: ZIEL })
