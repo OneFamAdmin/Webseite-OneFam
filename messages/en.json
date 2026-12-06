@@ -369,7 +369,7 @@
   },
   "shop_laender": {
     "titel": "Shop by Country",
-    "intro": "Find the country that feels like home.",
+    "intro": "Hoodies, sweatshirts and T-shirts with your country’s laugh on the chest. Find the country that feels like home.",
     "suche": "Search for your country…",
     "jetzt": "The collections",
     "signature_titel": "Signature — the mark itself",
@@ -396,7 +396,10 @@
     "teilen": "Share",
     "teilen_text": "I want a OneFam shirt for {land}. Sign up too – the more of us, the sooner it comes:",
     "schliessen": "Close",
-    "bis_dahin": "In the meantime: the OneFam mark is there for everyone"
+    "bis_dahin": "In the meantime: the OneFam mark is there for everyone",
+    "wunsch_stand": "Not available to order yet",
+    "wunsch_bild_alt": "{name}: the laughing face in the colours of the flag",
+    "mehr_land": "More about {land}"
   },
   "shop_kasse": {
     "titel": "Checkout",
@@ -469,5 +472,19 @@
     "eingegangen_ohne_mail": "Received on {zeit}. The acknowledgement email could not be sent just now. Please keep this notice (screenshot) and, to be safe, write to info@onefam.ch.",
     "zurueck": "Back to the home page",
     "sendet": "Sending your statement …"
+  },
+  "shop_seo": {
+    "uebersicht_titel": "Country Hoodies, Sweatshirts & T-Shirts: 250 Flags",
+    "uebersicht_beschreibung": "Hoodies, sweatshirts and T-shirts with your country’s flag inside a laughing face. 250 countries: see what is available and put your name down for yours.",
+    "kategorie_titel": "{name} Hoodie, Sweatshirt & T-Shirt",
+    "kategorie_beschreibung": "{name} hoodie, sweatshirt and T-shirt in organic cotton, unisex. {motiv} {fuer}",
+    "produkt_titel_hoodie": "{name} – Unisex Hooded Sweatshirt",
+    "produkt_titel_sweater": "{name} – Unisex Crew-Neck Sweatshirt",
+    "produkt_titel_shirt": "{name} – Unisex T-Shirt",
+    "produkt_beschreibung": "{name} in organic cotton, unisex, sizes {von} to {bis}, {n} colours. {motiv} {fuer}",
+    "bild_alt": "{name} in {farbe}",
+    "wunsch_titel": "{name} Hoodie, Sweatshirt & T-Shirt – Waitlist",
+    "wunsch_beschreibung": "{name} as a hoodie, sweatshirt and T-shirt: not available to order yet. Sign up and be the first to know.",
+    "wunsch_beschreibung_kurz": "{name} as a hoodie, sweatshirt and T-shirt: not available yet, waitlist open."
   }
 }
