@@ -121,9 +121,16 @@ export const WIDERRUF_EMPFANG = `${SHOP}/wp-json/onefam/v1/widerruf`;
  *
  * Labi am 21.11.2026: ohne Rücksprache mit einem Anwalt durchschalten. Seither
  * stehen in den Rechtstexten des Shops die Widerrufsbelehrung (amtliches Muster,
- * Anhang I Teil A RL 2011/83/EU) und das Muster-Formular; Rücksendungen gehen an
- * OneFam in Basel (Shirt-King nimmt keine an, Antwort vom 15.09.2026 im
- * PodOS-Chat, docs/podos-chat-vollstaendig-21092026.md).
+ * Anhang I Teil A RL 2011/83/EU) und das Muster-Formular; Rücksendungen gingen
+ * bis 06.12.2026 allein an OneFam in Basel (Shirt-King nimmt keine an, Antwort
+ * vom 15.09.2026 im PodOS-Chat, docs/podos-chat-vollstaendig-21092026.md).
+ *
+ * Seit 06.12.2026 nennt die Belehrung zwei Adressen (Labi: Rücksendungen aus der
+ * EU gehen an die deutsche Adresse): Basel und die Rücksendeadresse in
+ * Rheinfelden (Baden). Aus der EU bleibt das Paket so in der EU und braucht keine
+ * Zollinhaltserklärung; Liechtenstein liegt im Schweizer Zollgebiet und schickt
+ * nach Basel. Der Satz steht im Shop an drei Stellen (Rückgaberichtlinie,
+ * Wörterbuch, Bestellmail) — auf onefam.ch steht keine Rücksendeadresse.
  *
  * Der Schalter hält drei Dinge zusammen: den Satz an der Kasse je Lieferland,
  * den Link "Vertrag widerrufen" in der Fusszeile und — nur als Merker — die
