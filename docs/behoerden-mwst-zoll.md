@@ -384,6 +384,14 @@ und einen Vertrag mit einem dualen System schliessen. Für die Fragebogen-Felder
 (Umsatzschätzung, Zahllast) und die Entscheidung Soll/Ist ist ein **Steuerberater**
 sinnvoll.
 
+**Entscheid 07.12.2026: Empfangsbevollmächtigter werden Labis Angehörige** (Adresse in
+Baden-Württemberg, dieselbe wie das Warenlager in Ziffer 1.8). Im Fragebogen unter Ziffer 1.6
+eine dieser Personen mit Name und Anschrift eintragen. Ein reines Postfach wurde verworfen:
+§ 123 AO verlangt einen *Bevollmächtigten* (Person oder Firma), ausdrücklich geregelt ist das
+Postfach nirgends. Fristen laufen ab Eingang bei den Angehörigen, darum Briefe sofort als Foto
+an Labi. Das Schreiben mit der Steuernummer wird auch für die TikTok-Unternehmensverifizierung
+gebraucht (`~/Projekte/onefam-material/whatsapp-business/README.md`).
+
 ## Die deutsche Rechtslage, soweit ohne Behördenauskunft absehbar
 
 - **Keine Kleinunternehmerregelung.** § 19 UStG gilt nur für im Inland Ansässige,
