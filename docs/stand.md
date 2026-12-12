@@ -70,6 +70,25 @@ Anker weg, kein Referrer; Wechsel auf `/login?next=…` sendete nichts; `__va_at
 live in DE/FR/ES 200, EN unter `/datenschutz`. Die Abfrage über den Vercel-MCP antwortete direkt danach noch
 „Web Analytics not found“ — später erneut versuchen.
 
+**Datenbank-Sicherung seit 12.12.2026** (Labi: „richte die regelmässige Sicherung der Datenbank ein“). Supabase
+sichert im kostenlosen Plan nichts. `tools/datenbank-sichern.mjs` holt über den Service-Schlüssel aus `.env.local`
+**jede Tabelle, die PostgREST kennt** (Liste je Lauf frisch, neue Tabellen sind automatisch dabei) und **alle Konten**
+(`/auth/v1/admin/users`), schreibt `docs/privat/sicherungen/datenbank-<Datum>_<Zeit>.json.gz` (Rechte 600, Ordner 700),
+liest die Datei zur Gegenprobe wieder ein und löscht danach Sicherungen **älter als 30 Tage** (nie die neueste) —
+die Frist steht so in Ziffer 13 der Datenschutzerklärung. Bei 526 und Netzfehlern vier Versuche mit 30 s Pause.
+Läuft über launchd `~/Library/LaunchAgents/ch.onefam.datenbank-sicherung.plist`: **täglich 03:30** (schläft der Mac,
+beim Aufwachen) **und bei jeder Anmeldung**; war der Mac aus, fällt die Nachtsicherung aus. Fehler: Zeile `FEHLER` in
+`docs/privat/sicherungen/protokoll.log` und eine macOS-Mitteilung (der Fehlerweg ist nicht ausgelöst worden).
+Erster Lauf von Hand und erster Lauf über launchd am 12.12.2026: **18 Tabellen, 107 Zeilen, 5 Konten, 3,9 KB**,
+Zählung deckt sich mit `Content-Range` der Schnittstelle (u. a. product_costs 42, shipping_costs 44, waitlist 2).
+Nicht gesichert: der Aufbau (steht in `supabase/migrations/`) und die Länder-Warteliste (liegt im Shop, WordPress).
+- Prüfen: `node tools/datenbank-sichern.mjs --pruefen <datei>` · Abschalten: `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/ch.onefam.datenbank-sicherung.plist`
+- **Zurückspielen — nie geübt, nur im Notfall:** (1) Aufbau: Migrationen `0001`–`0018` der Reihe nach im SQL-Editor.
+  (2) Konten zuerst, mit **derselben `id`** über `POST /auth/v1/admin/users` (`email_confirm: true`) — sonst passen
+  `profiles`, `entries` usw. nicht mehr. (3) Tabellen über `POST /rest/v1/<tabelle>` mit dem Service-Schlüssel.
+  **Achtung `pool_ledger`:** ein Trigger bucht jede Zeile auf `pool_state.amount_chf` — `pool_state` danach mit dem
+  gesicherten Wert überschreiben, sonst steht der Pool doppelt da. (4) Zählung gegen `--pruefen` halten.
+
 **Bing Webmaster Tools, eingerichtet am 12.12.2026** (Labi mit Google angemeldet, Konto der Search Console;
 Bing hat nur Lesezugriff auf die Search Console): `https://onefam.ch/` aus der Search Console übernommen, damit
 ohne eigene Bestätigung; Rolle Administrator. Sitemaps kamen beim Übernehmen keine mit (0), deshalb

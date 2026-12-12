@@ -321,7 +321,8 @@
               "<b>Warteliste und Länder-Warteliste:</b> bis du dich abmeldest; unbestätigte Eintragungen 30 Tage.",
               "<b>Mitgliederkonto:</b> bis du die Löschung verlangst.",
               "<b>Anfragen:</b> bis dein Anliegen erledigt ist; betrifft es eine Bestellung, so lange wie die Bestelldaten.",
-              "<b>Kopien versandter E-Mails:</b> 14 Tage im Shop-System, 30 Tage bei Resend."
+              "<b>Kopien versandter E-Mails:</b> 14 Tage im Shop-System, 30 Tage bei Resend.",
+              "<b>Sicherungskopien der Datenbank von onefam.ch</b> (unter anderem Warteliste und Mitgliederkonten): täglich erstellt, auf einem verschlüsselten Rechner in der Schweiz aufbewahrt und nach 30 Tagen gelöscht. Was wir löschen, ist damit spätestens 30 Tage später auch aus den Sicherungen verschwunden."
             ]
           }
         ]

@@ -321,7 +321,8 @@
               "<b>Lista de espera y lista de espera por países:</b> hasta que te des de baja; inscripciones no confirmadas, 30 días.",
               "<b>Cuenta de miembro:</b> hasta que solicites su eliminación.",
               "<b>Consultas:</b> hasta que tu solicitud esté resuelta; si se refiere a un pedido, tanto tiempo como los datos del pedido.",
-              "<b>Copias de los correos enviados:</b> 14 días en el sistema de tienda, 30 días en Resend."
+              "<b>Copias de los correos enviados:</b> 14 días en el sistema de tienda, 30 días en Resend.",
+              "<b>Copias de seguridad de la base de datos de onefam.ch</b> (entre otras, la lista de espera y las cuentas de miembro): se crean a diario, se guardan en un ordenador cifrado en Suiza y se eliminan a los 30 días. Lo que eliminamos desaparece así también de las copias de seguridad, a más tardar 30 días después."
             ]
           }
         ]

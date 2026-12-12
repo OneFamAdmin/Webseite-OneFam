@@ -321,7 +321,8 @@
               "<b>Liste d'attente et liste d'attente par pays :</b> jusqu'à ta désinscription ; inscriptions non confirmées : 30 jours.",
               "<b>Compte membre :</b> jusqu'à ce que tu en demandes la suppression.",
               "<b>Demandes :</b> jusqu'à ce que ta demande soit traitée ; si elle concerne une commande, aussi longtemps que les données de commande.",
-              "<b>Copies des e-mails envoyés :</b> 14 jours dans le système de boutique, 30 jours chez Resend."
+              "<b>Copies des e-mails envoyés :</b> 14 jours dans le système de boutique, 30 jours chez Resend.",
+              "<b>Copies de sauvegarde de la base de données de onefam.ch</b> (notamment liste d'attente et comptes membres) : créées chaque jour, conservées sur un ordinateur chiffré en Suisse et supprimées après 30 jours. Ce que nous supprimons disparaît donc aussi des sauvegardes au plus tard 30 jours plus tard."
             ]
           }
         ]

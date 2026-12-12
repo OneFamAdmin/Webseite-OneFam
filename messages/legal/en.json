@@ -321,7 +321,8 @@
               "<b>Waiting list and country waiting list:</b> until you unsubscribe; unconfirmed sign-ups for 30 days.",
               "<b>Member account:</b> until you ask for deletion.",
               "<b>Enquiries:</b> until your request has been dealt with; if it concerns an order, as long as the order data.",
-              "<b>Copies of emails sent:</b> 14 days in the shop system, 30 days at Resend."
+              "<b>Copies of emails sent:</b> 14 days in the shop system, 30 days at Resend.",
+              "<b>Backup copies of the onefam.ch database</b> (including the waiting list and member accounts): created daily, kept on an encrypted computer in Switzerland and deleted after 30 days. Anything we delete is therefore also gone from the backups no later than 30 days afterwards."
             ]
           }
         ]
