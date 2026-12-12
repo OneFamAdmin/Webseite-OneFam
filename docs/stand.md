@@ -89,6 +89,12 @@ Nicht gesichert: der Aufbau (steht in `supabase/migrations/`) und die Länder-Wa
   **Achtung `pool_ledger`:** ein Trigger bucht jede Zeile auf `pool_state.amount_chf` — `pool_state` danach mit dem
   gesicherten Wert überschreiben, sonst steht der Pool doppelt da. (4) Zählung gegen `--pruefen` halten.
 
+**EU-Vertreterin (12.12.2026):** Labi erkannte den Begriff nicht wieder — gemeint ist die Angehörige, die er am
+06.12.2026 selbst bestimmt hat (siehe weiter unten). Er bringt die Unterlagen selbst vorbei: Druckmappe
+`docs/privat/vertraege/Mappe_EU-Vertreterin_zum_Drucken_2026-12-12.pdf` (9 Seiten: Begleitzettel, Bestellung
+zweifach, Verzeichnis Stand 12.12.2026). **Offen: beide Exemplare der Bestellung von beiden unterschrieben, eines
+zurück zu Labi.** In Meldungen an Labi die Person mit ihrer Beziehung zu ihm nennen, nicht nur „die Vertreterin“.
+
 **Bing Webmaster Tools, eingerichtet am 12.12.2026** (Labi mit Google angemeldet, Konto der Search Console;
 Bing hat nur Lesezugriff auf die Search Console): `https://onefam.ch/` aus der Search Console übernommen, damit
 ohne eigene Bestätigung; Rolle Administrator. Sitemaps kamen beim Übernehmen keine mit (0), deshalb
