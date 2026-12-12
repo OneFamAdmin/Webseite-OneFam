@@ -807,7 +807,7 @@ Railway, Vercel).
 **Vertreter in der EU (Art. 27 DSGVO):** Darf eine natürliche Person sein (Art. 4 Nr. 17 DSGVO: „natürliche
 oder juristische Person“), muss in einem EU-Staat niedergelassen sein, in dem Kunden wohnen, und schriftlich
 bestellt werden. Name und Anschrift gehören in die Datenschutzerklärung (Art. 13 Abs. 1 lit. a). Labi fragt, ob
-seine Mutter es sein kann — ja, wenn sie in der EU wohnt. **Labi am 06.12.2026: Sie wohnt in Deutschland.**
+eine Angehörige es sein kann — ja, wenn sie in der EU wohnt. **Labi am 06.12.2026: Sie wohnt in Deutschland.**
 **Labi am 06.12.2026 (später):** Angaben geliefert, sie ist einverstanden; eine eigene E-Mail-Adresse hat
 sie nicht, es gilt Labis t-online-Adresse.
 
