@@ -1,4 +1,5 @@
 import { defineRouting } from 'next-intl/routing';
+import { INDEXNOW_PFAD } from '@/lib/indexnow';
 
 // i18n/routing.ts
 //
@@ -266,6 +267,9 @@ export const DATEIEN_OHNE_SPRACHE = [
   // Seit 19.11.2026 (app/manifest.ts). Vorher leitete /manifest.webmanifest auf
   // /de/manifest.webmanifest um und endete mit 404.
   '/manifest.webmanifest',
+  // Seit 12.12.2026: der IndexNow-Schlüssel, eine Datei in public/ (lib/indexnow.ts).
+  // Ohne diesen Eintrag antwortet sie mit 404, und Bing lehnt jede Meldung ab.
+  INDEXNOW_PFAD,
 ];
 
 /** Liegt dieser Pfad ausserhalb der Sprachstruktur? */

@@ -1,6 +1,6 @@
 # Stand — 12.12.2026
 
-## 📦 12.12.2026: Versand und Rückgabe in den Produktdaten (noch nicht gepusht)
+## 📦 12.12.2026: Versand und Rückgabe in den Produktdaten (live seit Push `b314cf3..a4e9af3`)
 
 **Labi am 12.12.2026:** „ja, bau Versand und Rückgabe in die Produktdaten ein“. Anlass: eine Spam-Mail (SV Firm,
 07.12.) bot „besser bei Google und ChatGPT gefunden werden“ an; das Offene davon war genau dieser Punkt (Search
@@ -25,8 +25,34 @@ Angaben, Länder von Versand und Rückgabe je deckungsgleich mit `eligibleRegion
 ohne Schalter: `/de` 200 · `/de/irgendwas` 404 · `/de/produkt/albania-hoodie` 404 · `/de/shop-by-country` 404 ·
 `/de/widerruf` 200 · `/de/datenschutz` 200.
 
-**Offen:** Push (Labi fragen). Danach in der Search Console die Händlereinträge erneut prüfen lassen; Bing
-Webmaster Tools anmelden (nur mit Labis Anmeldung).
+**Live gemessen** (ausgeloggt, ohne Query-Parameter, 90 s nach dem Push, von Labi freigegeben: „ja“): **72 von 72**
+Produktseiten mit beiden Angaben, 0 Fehler; Stichprobe `/fr/produkt/albania-sweater` wie oben in der Tabelle.
+Mitgepusht wurde der ältere Commit `d14a08c` (nur diese Datei).
+
+**Bing Webmaster Tools, eingerichtet am 12.12.2026** (Labi mit Google angemeldet, Konto der Search Console;
+Bing hat nur Lesezugriff auf die Search Console): `https://onefam.ch/` aus der Search Console übernommen, damit
+ohne eigene Bestätigung; Rolle Administrator. Sitemaps kamen beim Übernehmen keine mit (0), deshalb
+`https://onefam.ch/sitemap.xml` von Hand eingereicht — Meldung „successfully submitted“, Status „Processing“.
+**Nicht** eingereicht: `shop.onefam.ch/onefam-sitemap.xml` — die Kundenseiten des alten Shops leiten seit 24.11.2026
+auf onefam.ch um (Snippet 118). Möglich als Nächstes: IndexNow (braucht eine Schlüsseldatei auf onefam.ch, also
+einen Push).
+
+**Search Console, 12.12.2026** (Händlereinträge, Stand der Daten 11.12.26): **17 gültig, 0 ungültig**. Hinweise:
+„hasMerchantReturnPolicy fehlt“ 17, „shippingDetails fehlt“ 17, „validFrom fehlt“ 8, „Keine globale Kennzeichnung
+(GTIN oder Marke)“ 8. Für die ersten beiden **„Fehlerbehebung überprüfen“ gestartet** (Startdatum 12.12.26,
+Google meldet das Ergebnis per Mail, meist nach einigen Tagen). Die anderen zwei bewusst nicht: `validFrom`
+ist freiwillig, und eine GTIN haben eigene Produkte nicht (die Marke steht seit 19.11. drin).
+
+**IndexNow, eingerichtet am 12.12.2026** (Labi: „mach IndexNow auch gleich“): Schlüssel in `lib/indexnow.ts`,
+Datei `public/<schluessel>.txt`, Pfad in `DATEIEN_OHNE_SPRACHE` (`i18n/routing.ts`) — ohne den Eintrag leitete die
+Middleware die Datei live mit **307** auf eine Sprachfassung um (gemessen vor dem Push). Melden mit
+`tools/indexnow-melden.mjs`; das Skript prüft vorher, dass die Datei live stimmt. Lokal gemessen: Schlüsseldatei
+200 mit genau dem Schlüssel (auch mit deutscher Browsersprache), `robots.txt`, `llms.txt`, Sitemap, `/de`,
+`/fr/produkt/albania-hoodie` 200, `/de/irgendwas` 404; ohne Schalter dieselben 404/200 wie oben, Schlüsseldatei 200.
+`tsc` 0, Lint 0. Probelauf vor dem Push: Abbruch „Schlüssel ist nicht live“ — richtig.
+
+**Offen:** Ergebnis der zwei Prüfungen abwarten; bei Bing in ein paar Tagen nachsehen, ob die Sitemap gelesen
+ist (Spalte „URLs discovered“).
 
 ## 🌍 06.12.2026 (20:25, live seit 20:34): Ländertexte für 250 Länder in vier Sprachen, Shop-Seiten für Suchmaschinen geöffnet
 

@@ -181,6 +181,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Motive gegen Druckgrenzen messen | `python3 tools/sieb-messen.py --ziel <csv>` |
 | Auf Lieferantenantwort warten | `bash tools/postfach-waechter.sh` |
 | Shop vor und nach einem Eingriff vergleichen | `python3 tools/shop-vergleich-messen.py <datei.json>` |
+| Neue oder geänderte Seiten an Bing melden (IndexNow, nach dem Push) | `node tools/indexnow-melden.mjs <adresse> …` oder `--alle`; `--probe` sendet nichts |
 | Währungs- und Lieferland-Tests | `node --experimental-strip-types lib/shop/waehrung.test.ts` |
 | Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
 | Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
