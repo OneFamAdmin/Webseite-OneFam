@@ -4,6 +4,7 @@ import './globals.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getLocale } from 'next-intl/server';
 import MainLayout from '@/layout';
+import Reichweite from '@/components/Reichweite';
 import { SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, pageMetadata } from '@/lib/seo';
 import { headers } from 'next/headers';
 import {
@@ -124,6 +125,8 @@ export default async function RootLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MainLayout>{children}</MainLayout>
         </NextIntlClientProvider>
+        {/* Reichweitenmessung ohne Cookies, Begründung in components/Reichweite.tsx */}
+        <Reichweite />
       </body>
     </html>
   );

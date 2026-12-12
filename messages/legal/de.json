@@ -178,7 +178,7 @@
             ]
           },
           { "art": "absatz", "text": "Diese Daten dienen ausschliesslich dem technischen Betrieb, der Sicherheit und der Stabilität der Website und werden nicht mit anderen Datenquellen zusammengeführt." },
-          { "art": "absatz", "text": "Aus der IP-Adresse ermittelt der Hosting-Provider ausserdem das Land, aus dem der Aufruf kommt. Dieses Land verwenden wir, um die Sprache der Seite, die Währung und das vorgewählte Lieferland passend einzustellen (Ziffern 5 und 6). Einen genaueren Standort ermitteln wir nicht." },
+          { "art": "absatz", "text": "Aus der IP-Adresse ermittelt der Hosting-Provider ausserdem das Land, aus dem der Aufruf kommt. Dieses Land verwenden wir, um die Sprache der Seite, die Währung und das vorgewählte Lieferland passend einzustellen (Ziffern 5 und 6). Einen genaueren Standort verwenden wir dafür nicht." },
           { "art": "absatz", "text": "Hosting-Provider ist Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Die Bearbeitung erfolgt teilweise auf Servern ausserhalb der Schweiz (siehe Ziffer 12)." }
         ]
       },
@@ -186,8 +186,9 @@
         "nr": "5",
         "titel": "Cookies und Tracking",
         "bloecke": [
-          { "art": "absatz", "text": "Diese Website setzt <b>keine Analyse-, Tracking- oder Werbe-Tools</b> ein (z. B. Google Analytics, Meta-Pixel o. Ä.). Es werden keine Nutzungsprofile erstellt und keine Daten zu Werbezwecken an Dritte weitergegeben." },
-          { "art": "absatz", "text": "Verwendet werden ausschliesslich <b>technisch notwendige Cookies</b> und Einträge im lokalen Speicher deines Browsers. Sie dienen nicht dazu, dein Verhalten auszuwerten, und werden nicht für Werbung genutzt. Auf onefam.ch sind das:" },
+          { "art": "absatz", "text": "Diese Website setzt <b>keine Werbe- oder Tracking-Tools</b> ein (z. B. Google Analytics, Meta-Pixel o. Ä.). Es werden keine Nutzungsprofile erstellt und keine Daten zu Werbezwecken an Dritte weitergegeben." },
+          { "art": "absatz", "text": "<b>Reichweitenmessung:</b> Um zu sehen, wie oft onefam.ch besucht wird, welche Seiten gelesen werden und aus welchen Ländern die Besuche kommen, nutzen wir Vercel Web Analytics, einen Dienst unseres Hosting-Providers (Ziffer 4). Je Seitenaufruf werden erfasst: die Seite ohne Adresszusätze, die zuvor besuchte Seite, der ungefähre Ort (Land, Region, Stadt), den Vercel aus der IP-Adresse ableitet, Gerätetyp, Betriebssystem und Browser samt Version sowie der Zeitpunkt. Dafür werden <b>keine Cookies</b> gesetzt und nichts auf deinem Gerät gespeichert; das Messskript prüft nur, ob im lokalen Speicher deines Browsers ein Eintrag namens __va_attribution liegt – wir legen ihn nie an. Um die Aufrufe eines Besuchs zusammenzuzählen, bildet Vercel aus der Anfrage einen Hashwert, der nach 24 Stunden verworfen wird. Wir sehen nur zusammengefasste Zahlen und können daraus nicht erkennen, wer du bist. Anmeldung, Mitgliederbereich und Verwaltung messen wir nicht. Sendet dein Browser das Signal «Global Privacy Control» oder «Do Not Track», unterbleibt die Messung." },
+          { "art": "absatz", "text": "Darüber hinaus verwendet onefam.ch ausschliesslich <b>technisch notwendige Cookies</b> und Einträge im lokalen Speicher deines Browsers. Sie dienen nicht dazu, dein Verhalten auszuwerten, und werden nicht für Werbung genutzt. Auf onefam.ch sind das:" },
           {
             "art": "liste",
             "punkte": [
@@ -281,7 +282,7 @@
               "<b>Vertrag und vorvertragliche Massnahmen</b> (Art. 6 Abs. 1 lit. b DSGVO): Warenkorb, Bestellung, Zahlung, Herstellung und Versand, Mitgliederkonto sowie Anfragen zu einer Bestellung.",
               "<b>Einwilligung</b> (Art. 6 Abs. 1 lit. a DSGVO): Warteliste und Länder-Warteliste. Du kannst die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.",
               "<b>Rechtliche Verpflichtung</b> (Art. 6 Abs. 1 lit. c DSGVO): Bearbeitung eines Widerrufs und Aufbewahrung von Bestell- und Rechnungsdaten, soweit das Recht der EU oder eines Mitgliedstaats uns dazu verpflichtet.",
-              "<b>Berechtigte Interessen</b> (Art. 6 Abs. 1 lit. f DSGVO): sicherer und stabiler Betrieb der Website (Server-Logfiles), Anzeige in der passenden Sprache und Währung, Schutz unserer Formulare und der Kasse vor Missbrauch, Aufbewahrung nach schweizerischem Recht, Durchsetzung und Abwehr von Rechtsansprüchen sowie die Beantwortung allgemeiner Anfragen."
+              "<b>Berechtigte Interessen</b> (Art. 6 Abs. 1 lit. f DSGVO): sicherer und stabiler Betrieb der Website (Server-Logfiles), Anzeige in der passenden Sprache und Währung, Reichweitenmessung, um unser Angebot nach der Nachfrage auszurichten (Ziffer 5), Schutz unserer Formulare und der Kasse vor Missbrauch, Aufbewahrung nach schweizerischem Recht, Durchsetzung und Abwehr von Rechtsansprüchen sowie die Beantwortung allgemeiner Anfragen."
             ]
           },
           { "art": "absatz", "text": "Die für eine Bestellung nötigen Angaben (Name, Adresse, E-Mail-Adresse) brauchen wir für den Vertrag; ohne sie können wir nicht liefern. Alle anderen Angaben sind freiwillig. Automatisierte Entscheidungen im Einzelfall und Profiling finden nicht statt." }
@@ -297,7 +298,7 @@
             "punkte": [
               "<b>Deutschland:</b> Herstellung und Versand deiner Bestellung und Rücksendungen aus der EU (Ziffer 6).",
               "<b>Zahlung</b> (Ziffer 6): zahls.ch bearbeitet deine Daten in der Schweiz und in der EU; einzelne ihrer Dienstleister haben Server in den USA und in weiteren Ländern. zahls.ch sichert solche Übermittlungen vertraglich ab, mit den Standardvertragsklauseln der EU-Kommission oder gleichwertigen Garantien.",
-              "<b>USA:</b> Hosting dieser Website durch Vercel Inc. (Ziffer 4), dessen Servernetz Anfragen auch über Standorte in anderen Ländern ausliefert, und Versand der E-Mails von onefam.ch durch Resend (Ziffer 8).",
+              "<b>USA:</b> Hosting dieser Website und Reichweitenmessung durch Vercel Inc. (Ziffern 4 und 5), dessen Servernetz Anfragen auch über Standorte in anderen Ländern ausliefert, und Versand der E-Mails von onefam.ch durch Resend (Ziffer 8).",
               "<b>Messenger und Social Media</b> (Ziffer 10): je nach Anbieter USA und weitere Länder – nur wenn du diese Dienste nutzt."
             ]
           },
@@ -313,6 +314,7 @@
             "art": "liste",
             "punkte": [
               "<b>Server-Logfiles:</b> je nach Einstellung des Hosting-Providers zwischen einer Stunde und 30 Tagen.",
+              "<b>Reichweitenmessung:</b> Den Hashwert verwirft Vercel nach 24 Stunden. Die zusammengefassten Zahlen sind für uns einen Monat lang abrufbar; Vercel kann sie länger speichern.",
               "<b>Warenkorb:</b> 48 Stunden.",
               "<b>Bestell- und Rechnungsdaten:</b> bis zum Ablauf der gesetzlichen Aufbewahrungsfrist. Das schweizerische Recht verlangt zehn Jahre ab dem Ende des Geschäftsjahrs (Art. 958f OR); wir anonymisieren Bestellungen deshalb elf Jahre nach dem Bestelldatum. Nicht bezahlte und abgebrochene Bestellungen löschen wir nach spätestens 60 Tagen.",
               "<b>Widerrufserklärungen:</b> zusammen mit der Bestellung.",

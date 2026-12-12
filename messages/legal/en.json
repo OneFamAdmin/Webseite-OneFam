@@ -178,7 +178,7 @@
             ]
           },
           { "art": "absatz", "text": "This data serves solely the technical operation, the security and the stability of the website and is not combined with other data sources." },
-          { "art": "absatz", "text": "From the IP address the hosting provider also determines the country the request comes from. We use this country to set the language of the site, the currency and the preselected delivery country (sections 5 and 6). We do not determine a more precise location." },
+          { "art": "absatz", "text": "From the IP address the hosting provider also determines the country the request comes from. We use this country to set the language of the site, the currency and the preselected delivery country (sections 5 and 6). We do not use a more precise location for this." },
           { "art": "absatz", "text": "The hosting provider is Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Processing takes place partly on servers outside Switzerland (see section 12)." }
         ]
       },
@@ -186,8 +186,9 @@
         "nr": "5",
         "titel": "Cookies and tracking",
         "bloecke": [
-          { "art": "absatz", "text": "This website uses <b>no analytics, tracking or advertising tools</b> (e.g. Google Analytics, Meta Pixel or similar). No usage profiles are created and no data is passed on to third parties for advertising purposes." },
-          { "art": "absatz", "text": "We use <b>strictly necessary cookies</b> and entries in your browser's local storage only. They are not used to analyse your behaviour or for advertising. On onefam.ch these are:" },
+          { "art": "absatz", "text": "This website uses <b>no advertising or tracking tools</b> (e.g. Google Analytics, Meta Pixel or similar). No usage profiles are created and no data is passed on to third parties for advertising purposes." },
+          { "art": "absatz", "text": "<b>Audience measurement:</b> To see how often onefam.ch is visited, which pages are read and which countries visits come from, we use Vercel Web Analytics, a service of our hosting provider (section 4). For each page view the following is recorded: the page without URL parameters, the previously visited page, the approximate location (country, region, city) that Vercel derives from the IP address, device type, operating system and browser including version, and the time. <b>No cookies</b> are set for this and nothing is stored on your device; the measuring script only checks whether your browser's local storage contains an entry named __va_attribution – we never create it. To count the page views of one visit together, Vercel forms a hash value from the request, which is discarded after 24 hours. We only see aggregated figures and cannot tell from them who you are. We do not measure sign-in, the member area or administration. If your browser sends the «Global Privacy Control» or «Do Not Track» signal, no measurement takes place." },
+          { "art": "absatz", "text": "Beyond that, onefam.ch uses only <b>strictly necessary cookies</b> and entries in your browser's local storage. They are not used to analyse your behaviour or for advertising. On onefam.ch these are:" },
           {
             "art": "liste",
             "punkte": [
@@ -281,7 +282,7 @@
               "<b>Contract and pre-contractual steps</b> (Art. 6(1)(b) GDPR): cart, order, payment, production and shipping, member account and queries about an order.",
               "<b>Consent</b> (Art. 6(1)(a) GDPR): waiting list and country waiting list. You can withdraw your consent at any time with effect for the future.",
               "<b>Legal obligation</b> (Art. 6(1)(c) GDPR): handling a withdrawal from the contract and keeping order and invoice data, where the law of the EU or of a member state obliges us to do so.",
-              "<b>Legitimate interests</b> (Art. 6(1)(f) GDPR): secure and stable operation of the website (server log files), display in the right language and currency, protecting our forms and the checkout against abuse, retention under Swiss law, asserting and defending legal claims, and answering general enquiries."
+              "<b>Legitimate interests</b> (Art. 6(1)(f) GDPR): secure and stable operation of the website (server log files), display in the right language and currency, audience measurement to align our offer with demand (section 5), protecting our forms and the checkout against abuse, retention under Swiss law, asserting and defending legal claims, and answering general enquiries."
             ]
           },
           { "art": "absatz", "text": "We need the information required for an order (name, address, email address) for the contract; without it we cannot deliver. All other information is optional. Automated individual decisions and profiling do not take place." }
@@ -297,7 +298,7 @@
             "punkte": [
               "<b>Germany:</b> production and shipping of your order, and returns from the EU (section 6).",
               "<b>Payment</b> (section 6): zahls.ch processes your data in Switzerland and in the EU; some of its service providers have servers in the USA and in other countries. zahls.ch secures such transfers by contract, with the standard contractual clauses of the European Commission or equivalent safeguards.",
-              "<b>USA:</b> hosting of this website by Vercel Inc. (section 4), whose server network also delivers requests via locations in other countries, and sending of the emails from onefam.ch by Resend (section 8).",
+              "<b>USA:</b> hosting of this website and audience measurement by Vercel Inc. (sections 4 and 5), whose server network also delivers requests via locations in other countries, and sending of the emails from onefam.ch by Resend (section 8).",
               "<b>Messengers and social media</b> (section 10): depending on the provider, the USA and other countries – only if you use these services."
             ]
           },
@@ -313,6 +314,7 @@
             "art": "liste",
             "punkte": [
               "<b>Server log files:</b> between one hour and 30 days, depending on the hosting provider's settings.",
+              "<b>Audience measurement:</b> Vercel discards the hash value after 24 hours. The aggregated figures are available to us for one month; Vercel may store them for longer.",
               "<b>Cart:</b> 48 hours.",
               "<b>Order and invoice data:</b> until the statutory retention period ends. Swiss law requires ten years from the end of the financial year (Art. 958f CO); we therefore anonymise orders eleven years after the order date. Unpaid and abandoned orders are deleted after 60 days at the latest.",
               "<b>Declarations of withdrawal:</b> together with the order.",

@@ -178,7 +178,7 @@
             ]
           },
           { "art": "absatz", "text": "Ces données servent exclusivement au fonctionnement technique, à la sécurité et à la stabilité du site et ne sont pas regroupées avec d'autres sources de données." },
-          { "art": "absatz", "text": "À partir de l'adresse IP, l'hébergeur détermine en outre le pays d'où provient la requête. Nous utilisons ce pays pour régler la langue du site, la devise et le pays de livraison présélectionné (points 5 et 6). Nous ne déterminons pas de localisation plus précise." },
+          { "art": "absatz", "text": "À partir de l'adresse IP, l'hébergeur détermine en outre le pays d'où provient la requête. Nous utilisons ce pays pour régler la langue du site, la devise et le pays de livraison présélectionné (points 5 et 6). Nous n'utilisons pas de localisation plus précise à cette fin." },
           { "art": "absatz", "text": "L'hébergeur est Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Le traitement a lieu en partie sur des serveurs situés hors de Suisse (voir point 12)." }
         ]
       },
@@ -186,8 +186,9 @@
         "nr": "5",
         "titel": "Cookies et suivi",
         "bloecke": [
-          { "art": "absatz", "text": "Ce site n'utilise <b>aucun outil d'analyse, de suivi ou de publicité</b> (p. ex. Google Analytics, pixel Meta ou similaire). Aucun profil d'utilisation n'est créé et aucune donnée n'est transmise à des tiers à des fins publicitaires." },
-          { "art": "absatz", "text": "Nous utilisons uniquement des <b>cookies techniquement nécessaires</b> et des entrées dans le stockage local de ton navigateur. Ils ne servent ni à analyser ton comportement ni à la publicité. Sur onefam.ch, ce sont :" },
+          { "art": "absatz", "text": "Ce site n'utilise <b>aucun outil de suivi ou de publicité</b> (p. ex. Google Analytics, pixel Meta ou similaire). Aucun profil d'utilisation n'est créé et aucune donnée n'est transmise à des tiers à des fins publicitaires." },
+          { "art": "absatz", "text": "<b>Mesure d'audience :</b> pour savoir combien de fois onefam.ch est consulté, quelles pages sont lues et de quels pays proviennent les visites, nous utilisons Vercel Web Analytics, un service de notre hébergeur (point 4). Pour chaque page consultée sont enregistrés : la page sans paramètres d'adresse, la page visitée auparavant, la localisation approximative (pays, région, ville) que Vercel déduit de l'adresse IP, le type d'appareil, le système d'exploitation et le navigateur avec leur version, ainsi que l'heure. <b>Aucun cookie</b> n'est déposé à cet effet et rien n'est enregistré sur ton appareil ; le script de mesure vérifie seulement si le stockage local de ton navigateur contient une entrée nommée __va_attribution – nous ne la créons jamais. Pour regrouper les pages consultées au cours d'une même visite, Vercel calcule à partir de la requête une valeur de hachage, supprimée au bout de 24 heures. Nous ne voyons que des chiffres agrégés et ne pouvons pas en déduire qui tu es. Nous ne mesurons ni la connexion, ni l'espace membre, ni l'administration. Si ton navigateur envoie le signal « Global Privacy Control » ou « Do Not Track », aucune mesure n'a lieu." },
+          { "art": "absatz", "text": "Pour le reste, nous utilisons uniquement des <b>cookies techniquement nécessaires</b> et des entrées dans le stockage local de ton navigateur. Ils ne servent ni à analyser ton comportement ni à la publicité. Sur onefam.ch, ce sont :" },
           {
             "art": "liste",
             "punkte": [
@@ -281,7 +282,7 @@
               "<b>Contrat et mesures précontractuelles</b> (art. 6, par. 1, let. b RGPD) : panier, commande, paiement, fabrication et expédition, compte membre ainsi que questions relatives à une commande.",
               "<b>Consentement</b> (art. 6, par. 1, let. a RGPD) : liste d'attente et liste d'attente par pays. Tu peux retirer ton consentement à tout moment, avec effet pour l'avenir.",
               "<b>Obligation légale</b> (art. 6, par. 1, let. c RGPD) : traitement d'une rétractation et conservation des données de commande et de facturation, dans la mesure où le droit de l'UE ou d'un État membre nous y oblige.",
-              "<b>Intérêts légitimes</b> (art. 6, par. 1, let. f RGPD) : exploitation sûre et stable du site (fichiers journaux du serveur), affichage dans la bonne langue et la bonne devise, protection de nos formulaires et de la caisse contre les abus, conservation selon le droit suisse, exercice et défense de droits en justice ainsi que réponse aux demandes générales."
+              "<b>Intérêts légitimes</b> (art. 6, par. 1, let. f RGPD) : exploitation sûre et stable du site (fichiers journaux du serveur), affichage dans la bonne langue et la bonne devise, mesure d'audience pour adapter notre offre à la demande (point 5), protection de nos formulaires et de la caisse contre les abus, conservation selon le droit suisse, exercice et défense de droits en justice ainsi que réponse aux demandes générales."
             ]
           },
           { "art": "absatz", "text": "Les indications nécessaires à une commande (nom, adresse, adresse e-mail) nous sont indispensables pour le contrat ; sans elles, nous ne pouvons pas livrer. Toutes les autres indications sont facultatives. Il n'y a ni décision individuelle automatisée ni profilage." }
@@ -297,7 +298,7 @@
             "punkte": [
               "<b>Allemagne :</b> fabrication et expédition de ta commande, ainsi que retours depuis l'UE (point 6).",
               "<b>Paiement</b> (point 6) : zahls.ch traite tes données en Suisse et dans l'UE ; certains de ses prestataires ont des serveurs aux États-Unis et dans d'autres pays. zahls.ch encadre ces transferts par contrat, au moyen des clauses contractuelles types de la Commission européenne ou de garanties équivalentes.",
-              "<b>États-Unis :</b> hébergement de ce site par Vercel Inc. (point 4), dont le réseau de serveurs achemine aussi les requêtes par des sites situés dans d'autres pays, et envoi des e-mails de onefam.ch par Resend (point 8).",
+              "<b>États-Unis :</b> hébergement de ce site et mesure d'audience par Vercel Inc. (points 4 et 5), dont le réseau de serveurs achemine aussi les requêtes par des sites situés dans d'autres pays, et envoi des e-mails de onefam.ch par Resend (point 8).",
               "<b>Messageries et réseaux sociaux</b> (point 10) : selon le prestataire, les États-Unis et d'autres pays – uniquement si tu utilises ces services."
             ]
           },
@@ -313,6 +314,7 @@
             "art": "liste",
             "punkte": [
               "<b>Fichiers journaux du serveur :</b> entre une heure et 30 jours, selon les réglages de l'hébergeur.",
+              "<b>Mesure d'audience :</b> Vercel supprime la valeur de hachage au bout de 24 heures. Les chiffres agrégés nous restent accessibles pendant un mois ; Vercel peut les conserver plus longtemps.",
               "<b>Panier :</b> 48 heures.",
               "<b>Données de commande et de facturation :</b> jusqu'à l'expiration du délai légal de conservation. Le droit suisse exige dix ans à compter de la fin de l'exercice (art. 958f CO) ; nous anonymisons donc les commandes onze ans après la date de commande. Les commandes non payées ou abandonnées sont supprimées au plus tard après 60 jours.",
               "<b>Déclarations de rétractation :</b> avec la commande.",

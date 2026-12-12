@@ -38,6 +38,31 @@ beide Umstellungstage, 365/367 Tage, Vergangenheit, kaputtes Datum, OutOfStock o
 Lokal 72 von 72 Produktseiten fehlerfrei, `availabilityStarts` heute auf keiner (alles OutOfStock bis 04.01.2027).
 **Merchant Center:** weder unter josefgnther@gmail.com noch unter dem zweiten Google-Konto ein Konto (12.12.2026).
 
+**Nachfrage nach Land, gemessen 12.12.2026** (Frage: weltweit versenden?): Warteliste `/join` (Supabase) **2 Einträge**,
+beide Status `alt` (August und September 2026), ohne Länderwunsch, ohne Sprache, 0 bestätigt. Länder-Warteliste im
+Shop (Snippet 18, `/waitlist/count` für alle 250 Länder): **0 bestätigte Einträge**. Vercel Web Analytics ist nicht
+eingeschaltet — Besucherländer gibt es nicht. Ergebnis: keine Grundlage, um Länder über EU, CH, LI hinaus zu wählen.
+**Supabase** antwortete um ~19:30 auf jede Abfrage mit Schlüssel mit **526** (ohne Schlüssel 401); nach Labis
+Anmeldung im Dashboard: Status „Unhealthy“, aber nur **Realtime** gestört (nutzt nur das geparkte
+`ReisezielVoting`), Datenbank, PostgREST, Auth gesund — danach Abfrage 200. Ursache nicht geklärt. Angekündigte
+Wartung bei Supabase: **15.12.2026, 15:15–16:15**. Das Projekt hat **keine Sicherungen** (kostenloser Plan).
+
+**Vercel Web Analytics seit 12.12.2026** (Labi: „schalte Web Analytics ein und push“): im Vercel-Projekt
+eingeschaltet (Stufe Hobby, kostenlos, 50 000 Ereignisse im Monat, **30 Tage Verlauf**), Baustein
+`components/Reichweite.tsx` im Wurzel-Layout. Schneidet jeden Adresszusatz ab (Tokens in `/join/bestaetigen`,
+`/auth/callback`, Bestellnummer auf `/danke`), misst `/admin`, `/mein-bereich`, `/auth`, `/login`,
+`/join/bestaetigen` nicht und **gar nichts bei «Global Privacy Control» oder «Do Not Track»**. `middleware.ts`
+lässt `/_vercel/…` und den zufälligen Messpfad (`NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH`) an next-intl vorbei —
+sonst würden sie zu `/de/_vercel/…` und antworteten 404. Am ausgelieferten Skript nachgelesen: **kein Cookie,
+schreibt nichts**, liest aber bei jedem gemessenen Aufruf den leeren localStorage-Eintrag `__va_attribution`
+(nicht, wenn `beforeSend` null liefert). **Rechtlich offen, von Labi bewusst so entschieden (12.12.2026):** nach
+§ 25 TDDDG kann schon dieses Lesen einwilligungspflichtig sein; Alternative wäre eine eigene Zählung auf dem
+Server ohne Skript. **Nie `identify()` einbauen** — dann schriebe das Skript eine Kennung aufs Gerät.
+Datenschutzerklärung in vier Sprachen nachgezogen: Ziffer 4 (Standort), 5 (neuer Absatz Reichweitenmessung,
+„keine Analyse-Tools“ gestrichen), 11 (lit. f), 12 (USA), 13 (Hashwert 24 h, Zahlen einen Monat). Verzeichnis der
+Verarbeitungstätigkeiten Nr. 10 ergänzt, PDF neu erzeugt (nur lokal, `docs/privat/vertraege/`) — **die
+EU-Vertreterin braucht die neue Fassung.** Abfragen: Vercel-MCP `aggregate_pageviews` mit `by: ["country"]`.
+
 **Bing Webmaster Tools, eingerichtet am 12.12.2026** (Labi mit Google angemeldet, Konto der Search Console;
 Bing hat nur Lesezugriff auf die Search Console): `https://onefam.ch/` aus der Search Console übernommen, damit
 ohne eigene Bestätigung; Rolle Administrator. Sitemaps kamen beim Übernehmen keine mit (0), deshalb

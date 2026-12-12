@@ -99,7 +99,23 @@ function ipSignalSetzen(request: NextRequest, antwort: NextResponse) {
   antwort.cookies.set(IP_COOKIE, wert, { path: '/', sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 });
 }
 
+// Pfade der Reichweitenmessung (Vercel Web Analytics, seit 12.12.2026,
+// components/Reichweite.tsx). Skript und Annahmestelle liegen auf onefam.ch
+// selbst: /_vercel/insights/... oder, wenn Vercel beim Bau einen zufaelligen
+// Pfad vergibt, unter NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH. Liefe so ein
+// Aufruf durch next-intl, bekaeme er ein Sprachpraefix (/de/_vercel/...) und
+// antwortete mit 404 — gemessen wird dann still nichts. Darum hier vorbei, ohne
+// Sprache, ohne Supabase, ohne Waehrungs-Cookie.
+const MESSPFAD = process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH;
+
+function istMesspfad(pfad: string): boolean {
+  if (pfad.startsWith('/_vercel/')) return true;
+  return !!MESSPFAD && MESSPFAD !== '/' && pfad.startsWith(`${MESSPFAD.replace(/\/$/, '')}/`);
+}
+
 export async function middleware(request: NextRequest) {
+  if (istMesspfad(request.nextUrl.pathname)) return NextResponse.next();
+
   const umleitung = spracheUmleiten(request);
   if (umleitung) return umleitung;
 
@@ -170,6 +186,8 @@ export const config = {
     // obwohl die Datei in public/ liegt. Der Browser fiel still auf hero.mp4
     // zurueck (18,75 MB statt 10,6 MB), sichtbar nur als 404 in der Konsole.
     // Wer hier ein neues Dateiformat nach public/ legt, traegt es hier ein.
-    '/((?!_next/static|_next/image|favicon.ico|assets/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|webm|ico)$).*)',
+    // `_vercel/` seit 12.12.2026: Skript und Annahmestelle der Reichweitenmessung
+    // (siehe istMesspfad oben, das auch den zufaelligen Pfad abdeckt).
+    '/((?!_next/static|_next/image|_vercel/|favicon.ico|assets/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|webm|ico)$).*)',
   ],
 };
