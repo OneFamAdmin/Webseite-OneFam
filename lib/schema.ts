@@ -283,6 +283,40 @@ function rueckgabeAngaben(laender: string[]) {
 }
 
 /**
+ * Lieferdatum einer Vorbestellung für Google (seit 12.12.2026), als `availabilityStarts`
+ * im Angebot — so liest das Merchant Center sein Pflichtfeld `availability_date`:
+ * „Für Vorbestellungen … muss das Datum angegeben werden, ab dem geliefert wird“, sonst
+ * erscheint das Produkt weder in Anzeigen noch in kostenlosen Einträgen
+ * (support.google.com/merchants/answer/6324470 und 6386198).
+ *
+ * Genommen wird der Liefertermin der Runde (AGB Ziffer 4: „spätestens“). Er steht auf
+ * der Produktseite sichtbar unter dem Knopf („Lieferung spätestens am …“,
+ * VorbestellHinweis) — Google verlangt, dass das Datum dort steht. Ein früheres Datum
+ * wäre ein Versprechen, das die AGB nicht machen.
+ *
+ * Mit Uhrzeit und Zeitzone, weil Google ohne sie Mitternacht UTC annimmt — in Basel
+ * wäre das schon 01:00 oder 02:00 des Tages. Mitternacht in Zürich, Versatz aus der
+ * Zeitzonen-Datenbank, damit Sommer- und Winterzeit stimmen.
+ *
+ * Google nimmt höchstens ein Jahr im Voraus. Liegt der Termin weiter weg, fehlt die
+ * Angabe lieber, als dass Google das ganze Produkt ablehnt; dann gehört die Runde
+ * angesehen, nicht diese Funktion.
+ */
+export function lieferdatumFuerGoogle(liefertermin: string, heute: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(liefertermin) || !/^\d{4}-\d{2}-\d{2}$/.test(heute)) return null;
+  const tage = (Date.parse(`${liefertermin}T00:00:00Z`) - Date.parse(`${heute}T00:00:00Z`)) / 86_400_000;
+  if (tage < 0 || tage > 365) return null;
+  // 00:00 UTC ist in Zürich 01:00 oder 02:00 desselben Tages — beide vor der
+  // Umstellung um 02:00 bzw. 03:00, also derselbe Versatz wie um Mitternacht.
+  const versatz =
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Zurich', timeZoneName: 'longOffset' })
+      .formatToParts(new Date(`${liefertermin}T00:00:00Z`))
+      .find((teil) => teil.type === 'timeZoneName')
+      ?.value.replace('GMT', '') || '+00:00';
+  return `${liefertermin}T00:00:00${versatz}`;
+}
+
+/**
  * Produktdaten für Suchmaschinen (Plan docs/plan-zusammenfuehrung-onefam.md, Schritt 4).
  *
  * PREISE: nur, was der Katalog liefert — CHF aus WooCommerce, EUR als Festpreis.
@@ -304,6 +338,7 @@ export function produktSchema({
   eur,
   verfuegbarkeit,
   lieferlaenderEur,
+  lieferdatum = null,
 }: {
   name: string;
   beschreibung: string;
@@ -320,6 +355,11 @@ export function produktSchema({
   verfuegbarkeit: SchemaVerfuegbarkeit;
   /** Lieferländer ausser Schweiz und Liechtenstein (ISO-Kürzel) — dorthin gilt der EUR-Preis. */
   lieferlaenderEur: string[];
+  /**
+   * Nur bei PreOrder: lieferdatumFuerGoogle(...) — ohne Datum lehnt das Merchant Center
+   * eine Vorbestellung ab. Bei OutOfStock bewusst nichts.
+   */
+  lieferdatum?: string | null;
 }) {
   const angebot = (waehrung: 'CHF' | 'EUR', preis: { von: number; bis: number }, laender: string[]) => {
     const versand = versandAngaben(laender);
@@ -331,6 +371,7 @@ export function produktSchema({
       priceCurrency: waehrung,
       url,
       availability: `https://schema.org/${verfuegbarkeit}`,
+      ...(verfuegbarkeit === 'PreOrder' && lieferdatum ? { availabilityStarts: lieferdatum } : {}),
       itemCondition: 'https://schema.org/NewCondition',
       // Ausgeschrieben statt als Verweis auf die Kennung der Startseite: Verweise gelten nur
       // innerhalb EINER Seite, und die Organisation steht nur auf der Startseite.

@@ -29,6 +29,15 @@ ohne Schalter: `/de` 200 · `/de/irgendwas` 404 · `/de/produkt/albania-hoodie` 
 Produktseiten mit beiden Angaben, 0 Fehler; Stichprobe `/fr/produkt/albania-sweater` wie oben in der Tabelle.
 Mitgepusht wurde der ältere Commit `d14a08c` (nur diese Datei).
 
+**Lieferdatum für Vorbestellungen (12.12.2026, Labi: „bau das Lieferdatum für Vorbestellungen schon mal ein“):**
+Bei `PreOrder` trägt jedes Angebot `availabilityStarts` = Liefertermin der Runde, Mitternacht Zürich mit Versatz
+(Runde 1: `2027-04-25T00:00:00+02:00`). Das Merchant Center liest daraus sein Pflichtfeld `availability_date`; ohne
+es erscheint eine Vorbestellung dort nicht. Weiter als ein Jahr voraus: keine Angabe. `lib/schema.ts`
+(`lieferdatumFuerGoogle`), `app/[locale]/produkt/[slug]/page.tsx`. Geprüft mit 14 Fällen (Sommer-/Winterzeit,
+beide Umstellungstage, 365/367 Tage, Vergangenheit, kaputtes Datum, OutOfStock ohne Datum): alle bestanden.
+Lokal 72 von 72 Produktseiten fehlerfrei, `availabilityStarts` heute auf keiner (alles OutOfStock bis 04.01.2027).
+**Merchant Center:** weder unter josefgnther@gmail.com noch unter dem zweiten Google-Konto ein Konto (12.12.2026).
+
 **Bing Webmaster Tools, eingerichtet am 12.12.2026** (Labi mit Google angemeldet, Konto der Search Console;
 Bing hat nur Lesezugriff auf die Search Console): `https://onefam.ch/` aus der Search Console übernommen, damit
 ohne eigene Bestätigung; Rolle Administrator. Sitemaps kamen beim Übernehmen keine mit (0), deshalb

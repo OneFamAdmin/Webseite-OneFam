@@ -10,7 +10,7 @@ import { wartelistenSchluessel } from '@/lib/shop/laender';
 import { alsGeschichteHtml, laendertext } from '@/lib/shop/laendertexte';
 import { produktMetadata } from '@/lib/shop/seoTexte';
 import { heuteImShop, holeRunde, kaufstand } from '@/lib/shop/vorbestellung';
-import { brotkrumenSchema, jsonLd, produktSchema } from '@/lib/schema';
+import { brotkrumenSchema, jsonLd, lieferdatumFuerGoogle, produktSchema } from '@/lib/schema';
 import { SITE_URL } from '@/lib/seo';
 import {
   SHOP_AUF_ONEFAM,
@@ -130,7 +130,8 @@ export default async function ProduktSeite({ params }: Props) {
   // Antwortet er nicht, ist das Teil gesperrt — die Seite steht trotzdem.
   // Die Seite wird alle fünf Minuten neu gerechnet (revalidate oben); so alt kann die
   // Auskunft höchstens sein. Der Server prüft beim Hineinlegen und an der Kasse noch einmal.
-  const kauf = kaufstand(produkt.slug, await holeRunde(), heuteImShop());
+  const heute = heuteImShop();
+  const kauf = kaufstand(produkt.slug, await holeRunde(), heute);
 
   // Die Zeile über dem Produktnamen führt zur Länderseite und heisst wie sie
   // ("Albanien", nicht der englische WooCommerce-Name "Albania"). Die Linie "Logo Black"
@@ -165,6 +166,8 @@ export default async function ProduktSeite({ params }: Props) {
           eur: eurPreise.every((p): p is number => p !== null) ? spanne(eurPreise) : null,
           verfuegbarkeit: kauf.art === 'vorbestellung' ? 'PreOrder' : 'OutOfStock',
           lieferlaenderEur: lieferlaender.filter((land) => land !== 'CH' && land !== 'LI'),
+          // Liefertermin der Runde, derselbe, der unter dem Knopf steht (12.12.2026).
+          lieferdatum: kauf.art === 'vorbestellung' ? lieferdatumFuerGoogle(kauf.liefertermin, heute) : null,
         })
       : null;
   const pfadDaten = brotkrumenSchema([
