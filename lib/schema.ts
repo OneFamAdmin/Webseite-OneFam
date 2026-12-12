@@ -164,6 +164,125 @@ export function brotkrumenSchema(stufen: { name: string; url: string }[]) {
 export type SchemaVerfuegbarkeit = 'PreOrder' | 'OutOfStock';
 
 /**
+ * Versand und Rückgabe in den Produktdaten (seit 12.12.2026).
+ *
+ * Bis dahin meldete die Search Console auf allen Händlereinträgen „shippingDetails
+ * fehlt“ und „hasMerchantReturnPolicy fehlt“ (gemessen 19.11.2026, 21 Einträge).
+ * Zurückgestellt war das, solange das Widerrufsrecht offen war; seit 21.11.2026 gilt
+ * es für EU und EWR, und am 12.12.2026 hat Labi den Einbau freigegeben.
+ *
+ * NICHTS HIER IST EINE EIGENE REGEL. Jede Angabe steht schon in den Rechtstexten des
+ * Shops, und dort gilt sie — hier wird sie nur für Suchmaschinen abgeschrieben:
+ *
+ *   Versand     Versandzonen in WooCommerce (Zone 2 Deutschland, 3 Schweiz &
+ *               Liechtenstein, 4–6 übrige EU), Versandrichtlinie (Snippet 11) und die
+ *               Klappe „Versand und Rückgabe“ der Produktseite (Snippet 69).
+ *               Deutschland 7,00 €, übrige EU-Länder 15,00 €, Schweiz und
+ *               Liechtenstein CHF 9.00 — Pauschale je Bestellung (docs/stand.md).
+ *   Rückgabe    Rückgabe- und Widerrufsrichtlinie (Snippet 11, 42, 117), AGB Ziffer 5:
+ *               EU und EWR 14 Tage ab Erhalt, ohne Angabe von Gründen; die Kundschaft
+ *               trägt die unmittelbaren Kosten der Rücksendung; erstattet wird alles,
+ *               auch der Versand. Zurück an Basel oder an die Adresse in Rheinfelden
+ *               (Baden) — aus der EU nach Deutschland (kein Zoll), aus Liechtenstein
+ *               nach Basel. Schweiz: kein Widerruf und keine Rückgabe bei
+ *               Meinungsänderung oder falscher Grösse oder Farbe.
+ *
+ * WER EINE DIESER STELLEN ÄNDERT, ÄNDERT DIESE DATEI MIT — und umgekehrt. Sonst
+ * verspricht Google etwas, das die AGB nicht halten (CLAUDE.md, Arbeitsregel 7).
+ *
+ * Bewusst NICHT angegeben: die Lieferzeit (deliveryTime). Hergestellt wird in
+ * Vorbestellrunden; wann geliefert wird, hängt am Ende der Runde (spätestens acht
+ * Wochen danach, AGB Ziffer 4) und nicht am Tag der Bestellung. Eine feste Zahl von
+ * Tagen wäre ein Versprechen, das es so nicht gibt. Google führt die Angabe nur als
+ * empfohlen, nicht als Pflicht.
+ */
+
+/** Die 27 Mitgliedstaaten der EU (ISO 3166-1). Nur in sie geht der Versand aus Deutschland. */
+const EU = new Set([
+  'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU',
+  'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK',
+]);
+
+/** Versandpauschalen je Bestellung, wie in den Versandzonen des Shops. */
+const VERSAND = {
+  schweizLiechtenstein: { betrag: 9, waehrung: 'CHF' },
+  deutschland: { betrag: 7, waehrung: 'EUR' },
+  uebrigeEu: { betrag: 15, waehrung: 'EUR' },
+} as const;
+
+/** Frist für Widerruf und Rückgabe in Tagen ab Erhalt der Ware (EU und EWR). */
+const WIDERRUF_TAGE = 14;
+
+/**
+ * Versandkosten eines Angebots, je Gruppe von Lieferländern. Ein Land, das hier in
+ * keine Gruppe fällt (etwa ein Nicht-EU-Land, das der Shop eines Tages dazunimmt),
+ * bekommt KEINE Angabe — lieber keine als eine erfundene. Dann hier eine Gruppe
+ * ergänzen, mit dem Betrag aus der neuen Versandzone.
+ */
+function versandAngaben(laender: string[]) {
+  const gruppe = (codes: string[], satz: { betrag: number; waehrung: string }) =>
+    codes.length === 0
+      ? []
+      : [
+          {
+            '@type': 'OfferShippingDetails',
+            shippingRate: { '@type': 'MonetaryAmount', value: satz.betrag, currency: satz.waehrung },
+            shippingDestination: codes.map((land) => ({ '@type': 'DefinedRegion', addressCountry: land })),
+          },
+        ];
+  return [
+    ...gruppe(laender.filter((l) => l === 'CH' || l === 'LI'), VERSAND.schweizLiechtenstein),
+    ...gruppe(laender.filter((l) => l === 'DE'), VERSAND.deutschland),
+    ...gruppe(laender.filter((l) => l !== 'DE' && EU.has(l)), VERSAND.uebrigeEu),
+  ];
+}
+
+/**
+ * Rückgaberegeln eines Angebots, je Gruppe von Lieferländern (gleicher Grundsatz wie
+ * beim Versand: ein Land ohne Gruppe bekommt keine Angabe).
+ *
+ * Schweiz als MerchantReturnNotPermitted: Das trifft den Fall, den Google meint —
+ * Rückgabe, weil das Teil nicht gefällt. Die gesetzlichen Rechte bei mangelhafter
+ * Ware (Rückgaberichtlinie Ziffer 3) berührt das nicht; dafür hat schema.org hier
+ * keine eigene Angabe, und eine Einschränkung verspricht nichts, was die AGB verneinen.
+ */
+function rueckgabeAngaben(laender: string[]) {
+  const frist = (codes: string[], zurueckNach: string) =>
+    codes.length === 0
+      ? []
+      : [
+          {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: codes,
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: WIDERRUF_TAGE,
+            returnMethod: 'https://schema.org/ReturnByMail',
+            // "Sie tragen die unmittelbaren Kosten der Rücksendung der Waren."
+            returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+            // Erstattet werden alle Zahlungen einschliesslich der Lieferkosten.
+            refundType: 'https://schema.org/FullRefund',
+            // Wohin die Ware zurückgeht: aus der EU nach Rheinfelden (DE), aus
+            // Liechtenstein nach Basel (CH).
+            returnPolicyCountry: zurueckNach,
+          },
+        ];
+  return [
+    ...(laender.includes('CH')
+      ? [
+          {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'CH',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+          },
+        ]
+      : []),
+    // Liechtenstein gehört zum EWR: gleiches Widerrufsrecht wie in der EU.
+    ...frist(laender.filter((l) => l === 'LI'), 'CH'),
+    ...frist(laender.filter((l) => EU.has(l)), 'DE'),
+  ];
+}
+
+/**
  * Produktdaten für Suchmaschinen (Plan docs/plan-zusammenfuehrung-onefam.md, Schritt 4).
  *
  * PREISE: nur, was der Katalog liefert — CHF aus WooCommerce, EUR als Festpreis.
@@ -202,20 +321,27 @@ export function produktSchema({
   /** Lieferländer ausser Schweiz und Liechtenstein (ISO-Kürzel) — dorthin gilt der EUR-Preis. */
   lieferlaenderEur: string[];
 }) {
-  const angebot = (waehrung: 'CHF' | 'EUR', preis: { von: number; bis: number }, laender: string[]) => ({
-    ...(preis.von === preis.bis
-      ? { '@type': 'Offer', price: preis.von.toFixed(2) }
-      : { '@type': 'AggregateOffer', lowPrice: preis.von.toFixed(2), highPrice: preis.bis.toFixed(2) }),
-    priceCurrency: waehrung,
-    url,
-    availability: `https://schema.org/${verfuegbarkeit}`,
-    itemCondition: 'https://schema.org/NewCondition',
-    // Ausgeschrieben statt als Verweis auf die Kennung der Startseite: Verweise gelten nur
-    // innerhalb EINER Seite, und die Organisation steht nur auf der Startseite.
-    seller: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    // ISO-Kürzel der Länder, in die zu diesem Preis geliefert wird.
-    ...(laender.length > 0 ? { eligibleRegion: laender } : {}),
-  });
+  const angebot = (waehrung: 'CHF' | 'EUR', preis: { von: number; bis: number }, laender: string[]) => {
+    const versand = versandAngaben(laender);
+    const rueckgabe = rueckgabeAngaben(laender);
+    return {
+      ...(preis.von === preis.bis
+        ? { '@type': 'Offer', price: preis.von.toFixed(2) }
+        : { '@type': 'AggregateOffer', lowPrice: preis.von.toFixed(2), highPrice: preis.bis.toFixed(2) }),
+      priceCurrency: waehrung,
+      url,
+      availability: `https://schema.org/${verfuegbarkeit}`,
+      itemCondition: 'https://schema.org/NewCondition',
+      // Ausgeschrieben statt als Verweis auf die Kennung der Startseite: Verweise gelten nur
+      // innerhalb EINER Seite, und die Organisation steht nur auf der Startseite.
+      seller: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      // ISO-Kürzel der Länder, in die zu diesem Preis geliefert wird.
+      ...(laender.length > 0 ? { eligibleRegion: laender } : {}),
+      // Versand und Rückgabe für genau diese Länder (seit 12.12.2026, Begründung oben).
+      ...(versand.length > 0 ? { shippingDetails: versand } : {}),
+      ...(rueckgabe.length > 0 ? { hasMerchantReturnPolicy: rueckgabe } : {}),
+    };
+  };
 
   return {
     '@context': 'https://schema.org',

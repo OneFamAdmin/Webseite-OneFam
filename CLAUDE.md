@@ -448,8 +448,9 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
 - **Versand seit 06.12.2026:** EU aus Deutschland, Schweiz und Liechtenstein aus der Schweiz — **für Kunden kein
   Zoll**. Pauschale je Bestellung: **Deutschland 7,00 €, übrige EU 15,00 €, Schweiz und Liechtenstein CHF 9.00.**
   Im Shop stehen dafür **CHF 6.36 und 13.64** (krumm mit Absicht: CURCY rechnet Versand mit Kurs 1,10 um und kennt
-  keinen Versand-Festbetrag) und CHF 9. Die Beträge stehen auch als Text in Snippet 69 (Produktklappe) und in der
-  Versandrichtlinie (Snippet 11) — **wer eine Versandzone ändert, zieht beide nach.** Noch nie an der Kasse gesehen,
+  keinen Versand-Festbetrag) und CHF 9. Die Beträge stehen auch als Text in Snippet 69 (Produktklappe), in der
+  Versandrichtlinie (Snippet 11) und seit 12.12.2026 in den Produktdaten für Google (`lib/schema.ts`, `VERSAND`) —
+  **wer eine Versandzone ändert, zieht alle drei nach.** Noch nie an der Kasse gesehen,
   weil bis zum Start nichts in den Warenkorb geht. Herleitung und Paketpreise: `docs/stand.md`, oberster Abschnitt.
 - **Datenschutzerklärung für Website und Shop** — am 06.12.2026 neu geschrieben (DSG und DSGVO, 17 Ziffern,
   vier Sprachen), auf Labis Wunsch **ohne Anwalt**; AGB Ziffer 1 und 7 und Impressum berichtigt, die Kasse
@@ -474,6 +475,7 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   **Seit 06.12.2026 nennt die Belehrung zwei Rücksendeadressen:** Basel und die Adresse in Rheinfelden
   (Baden) — aus der EU dorthin (kein Zoll), aus Liechtenstein nach Basel. Der Satz steht wortgleich in
   Snippet 11, 42 und 117; die Datenschutzerklärung nennt die Adresse in Ziffer 6 und 12.
+  Frist, Rücksendekosten und Rücksendeland stehen seit 12.12.2026 auch in den Produktdaten (`lib/schema.ts`).
 - **Rohware seit 06.12.2026: Stanley/Stella über Druckstoff** — Hoodie Cruiser 2.0 (STSU177), Sweater
   Changer 2.0 (STSU178), **Shirt Sparker 2.0 (STTU171, 215 g/m², nur XXS–3XL)** statt Creator 2.0.
   Stoff, Passform, Masse und Verarbeitung stehen in Snippet 61, 62 und 68 und kommen aus den

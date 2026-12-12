@@ -1,4 +1,32 @@
-# Stand — 06.12.2026
+# Stand — 12.12.2026
+
+## 📦 12.12.2026: Versand und Rückgabe in den Produktdaten (noch nicht gepusht)
+
+**Labi am 12.12.2026:** „ja, bau Versand und Rückgabe in die Produktdaten ein“. Anlass: eine Spam-Mail (SV Firm,
+07.12.) bot „besser bei Google und ChatGPT gefunden werden“ an; das Offene davon war genau dieser Punkt (Search
+Console 19.11.: Hinweis „shippingDetails“ und „hasMerchantReturnPolicy fehlen“ auf allen 21 Händlereinträgen).
+
+**Geändert:** nur `lib/schema.ts` — jedes Angebot (`offers`) trägt jetzt `shippingDetails` und
+`hasMerchantReturnPolicy`, je für genau seine Lieferländer (`eligibleRegion`):
+
+| Angebot | Versand | Rückgabe |
+|---|---|---|
+| CHF (CH, LI) | CHF 9 → CH, LI | CH: `MerchantReturnNotPermitted` · LI: 14 Tage, Kunde zahlt Rücksendung, volle Erstattung, zurück nach CH (Basel) |
+| EUR (17 EU-Länder) | 7 € → DE · 15 € → AT BE CZ DK EE ES FI FR HR IT LT LU LV NL PL PT | 14 Tage, Kunde zahlt Rücksendung, volle Erstattung, zurück nach DE (Rheinfelden) |
+
+Quelle jeder Angabe: Rückgabe- und Widerrufsrichtlinie des Shops (live gelesen am 12.12.2026: „14 Tage ab …
+Besitz“, „Sie tragen die unmittelbaren Kosten der Rücksendung“, Erstattung „einschliesslich der Lieferkosten“,
+Rücksendeadressen Basel und Rheinfelden, Schweiz ohne Widerruf), Versandzonen 2–6. **Bewusst ohne Lieferzeit**
+(`deliveryTime`): sie hängt am Ende der Vorbestellrunde, nicht am Bestelltag. Ein Land ausserhalb der EU, das
+der Shop dazunimmt, bekommt keine Angabe, bis in `lib/schema.ts` eine Gruppe dafür steht.
+
+**Lokal gemessen** (Produktionsbau, `next start`): **72 von 72 Produktseiten** (18 × 4 Sprachen) mit beiden
+Angaben, Länder von Versand und Rückgabe je deckungsgleich mit `eligibleRegion`, 0 Fehler. `tsc` 0, Lint 0. Bau
+ohne Schalter: `/de` 200 · `/de/irgendwas` 404 · `/de/produkt/albania-hoodie` 404 · `/de/shop-by-country` 404 ·
+`/de/widerruf` 200 · `/de/datenschutz` 200.
+
+**Offen:** Push (Labi fragen). Danach in der Search Console die Händlereinträge erneut prüfen lassen; Bing
+Webmaster Tools anmelden (nur mit Labis Anmeldung).
 
 ## 🌍 06.12.2026 (20:25, live seit 20:34): Ländertexte für 250 Länder in vier Sprachen, Shop-Seiten für Suchmaschinen geöffnet
 
@@ -2185,8 +2213,8 @@ technisches SEO“. Erst gemessen, dann umgesetzt; alles nachgemessen.
 - **KI-Crawler in robots.txt:** heute auf beiden Seiten alles erlaubt, auch Trainings-Crawler
   (GPTBot, Google-Extended, CCBot, ClaudeBot). Entscheid: so lassen oder Training sperren und
   nur KI-Suche erlauben.
-- **Produktdaten für Google-Shopping:** `shippingDetails` und `hasMerchantReturnPolicy`
-  fehlen. Die Rückgaberegel hängt am offenen Widerrufsthema (Anwalt) — nicht selbst eintragen.
+- ~~**Produktdaten für Google-Shopping:** `shippingDetails` und `hasMerchantReturnPolicy`
+  fehlen.~~ **Eingebaut am 12.12.2026** (`lib/schema.ts`, Abschnitt ganz oben).
 - **Google Search Console, nachgesehen 19.11.2026 (Labi angemeldet):** Domain-Eigenschaft
   `sc-domain:onefam.ch`, umfasst auch shop.onefam.ch. Drei Sitemaps eingereicht, alle
   „Erfolgreich“; `shop.onefam.ch/onefam-sitemap.xml` und `onefam.ch/sitemap.xml` am 19.11.
