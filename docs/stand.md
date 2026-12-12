@@ -50,6 +50,10 @@ Middleware die Datei live mit **307** auf eine Sprachfassung um (gemessen vor de
 200 mit genau dem Schlüssel (auch mit deutscher Browsersprache), `robots.txt`, `llms.txt`, Sitemap, `/de`,
 `/fr/produkt/albania-hoodie` 200, `/de/irgendwas` 404; ohne Schalter dieselben 404/200 wie oben, Schlüsseldatei 200.
 `tsc` 0, Lint 0. Probelauf vor dem Push: Abbruch „Schlüssel ist nicht live“ — richtig.
+**Live** (Push `a4e9af3..3ccd265`): Schlüsseldatei nach 160 s 200 und richtig; `robots.txt`, `llms.txt`, Sitemap, `/de`,
+`/fr/produkt/albania-hoodie` 200, `/de/irgendwas` 404, Produktdaten 72 von 72. **Erste Meldung** aller 1104 Adressen
+der Sitemap: **403 `SiteVerificationNotCompleted`** (Bing prüft den Schlüssel beim ersten Mal selbst) — kein Fehler,
+warten. Zwei Minuten später, 19:02: **200 angenommen**, 1104 Adressen. Ab jetzt nur geänderte Adressen melden.
 
 **Offen:** Ergebnis der zwei Prüfungen abwarten; bei Bing in ein paar Tagen nachsehen, ob die Sitemap gelesen
 ist (Spalte „URLs discovered“).
