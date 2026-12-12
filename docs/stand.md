@@ -62,6 +62,13 @@ Datenschutzerklärung in vier Sprachen nachgezogen: Ziffer 4 (Standort), 5 (neue
 „keine Analyse-Tools“ gestrichen), 11 (lit. f), 12 (USA), 13 (Hashwert 24 h, Zahlen einen Monat). Verzeichnis der
 Verarbeitungstätigkeiten Nr. 10 ergänzt, PDF neu erzeugt (nur lokal, `docs/privat/vertraege/`) — **die
 EU-Vertreterin braucht die neue Fassung.** Abfragen: Vercel-MCP `aggregate_pageviews` mit `by: ["country"]`.
+**Live gemessen 12.12.2026 nach Push `2d07397..15eac08`** (90 s bis live): Vercel vergibt den zufälligen Messpfad
+`/cb8c2fcefad1a16a/` (Skript 200, `…/view` 200) — `/_vercel/insights/script.js` antwortet ebenfalls 200. Labis
+Chrome sendet **Do Not Track** → kein Messaufruf (richtig). Mit im Tab abgeschaltetem Signal: Wechsel auf
+`/de/agb?probe=geheim123#abschnitt` sendete `{"o":"https://onefam.ch/de/agb","dp":"/[locale]/agb"}` — Zusatz und
+Anker weg, kein Referrer; Wechsel auf `/login?next=…` sendete nichts; `__va_attribution` blieb leer. Datenschutz
+live in DE/FR/ES 200, EN unter `/datenschutz`. Die Abfrage über den Vercel-MCP antwortete direkt danach noch
+„Web Analytics not found“ — später erneut versuchen.
 
 **Bing Webmaster Tools, eingerichtet am 12.12.2026** (Labi mit Google angemeldet, Konto der Search Console;
 Bing hat nur Lesezugriff auf die Search Console): `https://onefam.ch/` aus der Search Console übernommen, damit
