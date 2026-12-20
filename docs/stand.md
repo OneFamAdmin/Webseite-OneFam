@@ -331,6 +331,29 @@ passt zur Vermutung (vorab erzeugte Seiten tragen den Katalog des vorigen Baus),
 beim ersten Push nur Englisch betroffen war. **Zu erwarten ist es also nach einem Push, vor dem am Shop Bilder
 oder Texte geändert wurden.**
 
+**Nachkorrektur Stoffflecken (20.12., 22 Uhr) — Labi: „wir lassen sie korrigieren“. Liegt beim Material-Chat.**
+Am Argentinien-Sweater der Frau nachgemessen (nur gelesen; `…/schlusspruefung-korrektur/flecken-nachkorrektur/`,
+`flecken_messen.py`, `stellen_pruefen.py`, `karte_zehn.jpg`):
+
+- Die Flecken sitzen in Aqua Blue, Mindful Blue, Red und Black **an denselben Stellen** (gemeinsames Grundbild):
+  Gleichlauf der Helligkeitsabweichung am Rumpf Red/Black 0,86, Mindful Blue/Black 0,75, Mindful Blue/Red 0,72,
+  Aqua Blue gegen die drei 0,43 bis 0,50; Cotton Pink, Heather Grey, White laufen nicht mit (−0,20 bis 0,17).
+- Zehn feste Stellen, 35 bis 55 cm unter der Kragennaht, 1,2 bis 3,3 cm gross. Heute über 6 % dunkler als die
+  Umgebung: 23 von 40 Werten (Aqua Blue 2 von 10, höchstens 10,4 %; Mindful Blue 7 von 10, bis 26,5 %; Red 4 von
+  10, bis 16,1 %; Black 10 von 10, bis 29,4 %). Am freien Rumpf des Mannes: 4 bis 8 %.
+- Die Stoffglättung hat Aqua Blue gut erreicht (vorher 9,8 bis 16,7 %), Mindful Blue und Black kaum; Stelle 9 ist
+  dort unverändert. Vermutung, nicht geprüft: der Schutz für tiefe Schatten in `stoff_glaetten.py`.
+- Treffer am ganzen Rumpf (über 4 % dunkler, 0,9 bis 5 cm, nicht länglich, höchstens 20 % tief), Frau vor der
+  Glättung → jetzt | Mann: Aqua Blue 17 → 4 | 4 · Mindful Blue 24 → 6 | 11 · Red 22 → 8 | 6 · Black 16 → 13 | 13 ·
+  Cotton Pink 2 → 0 | 5 · Heather Grey 27 → 3 | 14 · White 7 → 1 | 5. Beim Mann sitzen die tiefen Treffer an
+  Ärmeln und Bündchen (Arme vor dem Bauch) — **die Trefferzahl allein taugt deshalb nicht als Abnahme**, die zehn
+  Stellen schon.
+
+Der Auftrag an den Material-Chat steht in `…/flecken-nachkorrektur/PROMPT-material-chat.md`: Mindful Blue und Aqua
+Blue, Red und Black gleich mit; Ziel höchstens 6 % an den zehn Stellen; je Bild wieder 3 Dateien mit gleichen
+Namen. **Kommen die Bilder zurück: md5 prüfen, selbst ansehen, `stellen_pruefen.py`, dann derselbe Weg wie oben
+(doppelter Tausch im Shop, 2 Dateien je Bild ins Repo, Push nach Frage, `live-pruefung.mjs` und `alle-seiten.py`).**
+
 Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schlusspruefung-korrektur/` (`ersetzt.json` = Zuordnung
 alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `katalog-nachher/`). In
 `hochgeladen-sieben-produkte.json` stehen die neuen IDs, die alte je Bild im Feld `ersetzt_20122026_alte_id`.
@@ -346,7 +369,8 @@ alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `ka
 
 ### Als Nächstes (nichts davon ist beauftragt)
 
-1. Diesen Stand pushen (fragen) — und danach `alle-seiten.py` laufen lassen (siehe Warnung oben).
+1. Auf die nachkorrigierten Bilder der Frau aus dem Material-Chat warten und einbauen (Absatz „Nachkorrektur
+   Stoffflecken“ oben). Mit jedem Push danach `alle-seiten.py` laufen lassen (siehe Warnung oben).
    Offen: klären, warum englische Produktseiten nach einem Deploy zuerst einen alten Katalogstand zeigen.
 2. Kann, muss nicht: die acht Einträge für Shirt und Sweater in `kachelbilder.ts` wirken nicht mehr (das
    Stick-Produktbild geht vor), ebenso die 14 alten Albanien-Namen in `schwebebilder.ts` (28 Dateien). **Stehen
