@@ -290,15 +290,24 @@ Schultermitte und Rumpflänge aus den Posen-Landmarken. Die Gegenprobe
 | Red | C004 | `#BF2936` |
 | Cotton Pink | C005 | `#EDB7C3` |
 | Viva Yellow | — | `#F3D693` |
-| Green Bay | C144 | `#9CABA0` |
+| Green Bay | C144 | `#66827C` (Packshot, Entscheid 20.12.2026; Technikbild `#9CABA0`) |
 | Glazed Green | C036 | `#28403C` |
 | Aloe | C089 | `#AFC7AE` |
 | French Navy | C727 | `#283241` |
 | Worker Blue | C088 | `#253477` |
 | Bright Blue | C053 | `#6078A6` |
 | Stargazer | C702 | `#324B52` |
-| Mindful Blue | C729 | `#496DA0` |
-| Aqua Blue | C145 | `#77BBE2` (nur `SFM0`/`SFD0`, kein `SFC0`) |
+| Mindful Blue | C729 | `#2E6EA3` (Packshot, Entscheid 20.12.2026; Technikbild `#496DA0`) |
+| Aqua Blue | C145 | `#47BDE5` (Packshot, Entscheid 20.12.2026; Technikbild `#77BBE2`, nur `SFM0`/`SFD0`, kein `SFC0`) |
+
+**Ausnahme von der Quellenregel (Labi, 20.12.2026): Green Bay, Aqua Blue und Mindful Blue folgen dem Ton des
+echten Teils** — dem freihängenden Stanley/Stella-Packshot, so wie ihn alle Shopbilder zeigen —, nicht dem
+Technikbild. Anlass: Beim Einbau der Stick-Bilder lagen Tabelle und Packshot bei diesen drei Farben sichtbar
+auseinander (ΔE2000 15 bei Green Bay, vor allem Helligkeit; 5,3 bei Aqua Blue und 4,7 bei Mindful Blue, fast nur
+Rotanteil). Herleitung und Messwerte: `~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/KORREKTUR-20122026.md`.
+**Alle anderen Farben bleiben bei der Quellenregel.** Glazed Green, Aloe und Cotton Pink weichen zwischen Packshot
+und Tabelle ebenfalls um rund 5 ab — dazu ist nichts entschieden. Snippet 23 ist am 20.12.2026 nachgezogen und
+auf der alten Produktseite nachgemessen (`#66827C`, `#47BDE5`, `#2E6EA3`).
 
 > ⚠ **Die Farbkreise auf der Produktseite sind eine ZWEITE Kopie dieser Tabelle.** Sie
 > stehen in **Snippet 23** („OneFam Produktseite – Farbkreise & Grössen-Buttons") als

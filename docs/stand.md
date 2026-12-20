@@ -8,9 +8,10 @@ Argentinien) in Shop und Seite einbauen, schwebend auf Schwarz; zuerst nur den A
 `~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/` (`UEBERGABE-web.md`, `shop_reihenfolge.json`),
 schwebende Fassungen: `…/schwebend-stick-17122026/`.
 
-**⚠️ Wo es steht (20.12., 13:45):** Drei Commits liegen **lokal, nicht gepusht** (`1e420d5`, `c99b58f`, `f78991d`).
-Die 40 Bilder des Albanien-Sweaters liegen in der Mediathek, hängen aber **an keinem Produkt**. Im Shop und auf
-onefam.ch ist für Besucher **nichts** anders als vorher.
+**⚠️ Wo es steht (20.12., abends):** Die Commits ab `1e420d5` liegen **lokal, nicht gepusht** (`git log origin/main..main`).
+Die 40 Bilder des Albanien-Sweaters liegen in der Mediathek, hängen aber **an keinem Produkt**. Auf onefam.ch ist
+für Besucher **nichts** anders als vorher. Im Shop ist nur Snippet 23 geändert (drei Farbkreise, siehe Nachtrag);
+die sieht nur, wer die alte Produktseite mit `?of_alt=1` öffnet.
 
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
@@ -69,7 +70,8 @@ Es gibt keine Synchronisierung mehr: **kein PodOS-Plugin** (13 aktive, dieselben
 - **Vorher:** 70 Galeriebilder (erstes `…_Sweater_schwarz_Freihaengend_4k-1`, ID 7095), 94 Varianten, alle
   veröffentlicht, alle CHF 65; Variantenbild je Farbe das freihängende 4k-Bild. Vollständig abgelegt:
   `docs/privat/shop-snippets/stick-bilder-20122026/katalog-vorher/` (alle acht Produkte, Katalog vom 20.12.).
-- **Hochgeladen:** 40 Bilder, **IDs 8250–8289** (8285–8289 = Eco Heather ×4 und Aloe Mann), Ordner `2026/12`,
+- **Hochgeladen:** 40 Bilder, **IDs 8250–8289** (8285–8289 = Eco Heather ×4 und Aloe Mann; **neun davon am Abend
+  ersetzt, jetzt 8290–8298, siehe Nachtrag**), Ordner `2026/12`,
   Namen unverändert (kein Zähler, kein `-scaled`), Modell und freihängend 3712 × 4608, Nahbild 1600 × 2000;
   gross `-825x1024` (Nahbild `-819x1024`), klein `-300x300`. **Alle 40 Originale md5-gleich mit dem Material**,
   Titel = Dateiname, Alt-Texte wie oben. In der Mediathek vorher 0 Treffer für `_Stick`, jetzt 40.
@@ -87,6 +89,52 @@ in allen zehn Farben: Hauptbild, Leiste und Farbwahl wie Soll, kein kaputtes Bil
 Bildschirm (auch 360 und 430 px). Bilder: `…/stick-bilder-20122026/vorschau-lokal-albania-sweater/`
 (`bogen_1–5.jpg` = alle 40 Galeriebilder, `desk_*`, `mob_*`, `land_*`).
 
+### Nachtrag 20.12. abends: Stofffarbe an 54 Modellbildern korrigiert, drei Farbfelder geändert
+
+**Anlass:** In der Galerie stehen Model und freihängendes Teil nebeneinander, dieselbe Farbe sah verschieden aus.
+Meine Messung (schwebende Fassung, Kasten 45–55 % Breite, 58–66 % Höhe, Median der deckenden Pixel) über alle
+50 Farben: freihängend im Mittel 9,5 Punkte heller als die Models (Licht, in Ordnung), deutlich darüber z. B.
+Albanien Sweater Anthracite (Models 63 / 61, freihängend 83) und Mindful Blue. Der Material-Chat hat daraufhin
+**54 Modellbilder umgefärbt** (nur Stoff; Massstab ist das freihängende Teil, Ziel 0,86 × dessen Helligkeit) und
+die schwebenden Fassungen neu gebaut. Alles dazu: `~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/KORREKTUR-20122026.md`.
+
+**Hier gemacht:**
+
+- **Seite:** 108 schwebende Dateien ersetzt (Commit `826e3d7`). Gegen die Prüfliste: 108 von 108 md5 gleich; alle
+  300 Stick-Dateien im Repo gleich dem Material; Ordner weiter 344 Dateien, Namen und Grössen gleich.
+- **Selbst nachgesehen** (alt gegen neu, alle 54): Deckkraft fast gleich (höchstens 824 von 1,79 Mio. Pixeln anders,
+  Andorra Sweater Heather Grey Mann — die Kante ist dort glatter), im Kopfbereich höchstens 445 Pixel über der
+  Rauschschwelle. Stoff danach z. B. Albanien Sweater Anthracite Mann 63, 63, 63 → 75, 77, 79; Green Bay Mann
+  92, 112, 107 → 96, 123, 116; Andorra Mindful Blue Mann 53, 96, 133 → 44, 107, 158. Vorher-nachher-Blätter:
+  `docs/privat/shop-snippets/stick-bilder-20122026/alb_1.jpg`, `alb_2.jpg`, `haupt.jpg`.
+  **Black liest sich an den Models jetzt kühler** (31, 37, 40 statt neutral 33, 33, 35) — so wie das freihängende Teil.
+- **Mediathek:** Neun Modellbilder des Albanien-Sweaters lagen noch in der alten Farbe. Mit Labis Ja endgültig
+  gelöscht (8253, 8254, 8257, 8258, 8265, 8266, 8269, 8270, 8289; vorher geprüft: heute hochgeladen, an kein
+  Produkt und keine der 94 Varianten gehängt) und neu hochgeladen: **8290 Aloe Mann, 8291 Anthracite Frau,
+  8292 Anthracite Mann, 8293 Black Frau, 8294 Black Mann, 8295 French Navy Frau, 8296 French Navy Mann,
+  8297 Green Bay Frau, 8298 Green Bay Mann.** Namen gleich (kein Zähler), 3712 × 4608, Titel und Alt-Texte wie
+  vorher; von aussen gemessen: Original md5 gleich der Prüfliste (9 von 9), `-825x1024` und `-300x300` je 200,
+  Stoff in der 825er-Fassung in der neuen Farbe. In der Mediathek wieder 40 Treffer für `_Stick`. Snippet 94 an
+  und wieder aus. Umhängeplan und Zuordnung sind nachgeführt (`verdrahten-…` und `hochgeladen-albania-sweater.json`).
+- **Die lokale Vorschau von mittags** (`vorschau-lokal-albania-sweater/`) zeigt bei Anthracite, Green Bay, Black,
+  French Navy und Aloe (Mann) noch die alte Stofffarbe.
+
+**Farbfelder (Labi, 20.12.2026):** Green Bay `#9CABA0` → `#66827C`, Aqua Blue `#77BBE2` → `#47BDE5`, Mindful Blue
+`#496DA0` → `#2E6EA3` — der Ton des echten Teils (Packshot) statt des Technikbilds. Geändert an beiden Stellen:
+
+- `docs/RUNBOOK-laenderlauf.md`, 3a (Tabelle und Absatz „Ausnahme von der Quellenregel“).
+- **Snippet 23** über REST: vorher Länge 12 385 und Zeichen für Zeichen gleich dem Abzug vom 05.12.
+  (`alle-05122026/snippet-023.php` = Sicherung); jeder alte Wert stand genau einmal; nachher Länge 12 385,
+  13 Zeichen anders, aktiv, kein Fehler. Abzug nachher: `stick-bilder-20122026/snippet-023-nach-20122026.php`.
+  Auf der alten Produktseite gemessen (`/produkt/albania-sweater/?of_alt=1`, `/produkt/andorra-sweater/?of_alt=1`):
+  Green Bay `#66827C`, Mindful Blue `#2E6EA3`, Aqua Blue `#47BDE5`, alle anderen Kreise unverändert.
+- **onefam.ch hat keine Farbkreise** — die Farbwahl zeigt dort das freihängende Teil. Die Werte stehen im Repo
+  nur im Runbook.
+
+**Für die sieben anderen Produkte** liegen die korrigierten Modellbilder schon im Material — beim Hochladen der
+160 Bilder kommt also gleich die richtige Fassung. Vier Hauptbilder sind unter den geänderten (Andorra Sweater
+Mindful Blue Mann, Afghanistan und Argentinien Sweater Red Mann, Argentinien Shirt Black Frau).
+
 ### Als Nächstes
 
 1. **Push** der lokalen Commits (Labi muss ihn im Dialog bestätigen), Deploy abwarten, live nachmessen, dass sich
@@ -102,12 +150,13 @@ Bildschirm (auch 360 und 430 px). Bilder: `…/stick-bilder-20122026/vorschau-lo
    `kachelbilder.ts` und die 14 alten Albanien-Namen (Sweater und Shirt schwarz, 28 Dateien) aus
    `schwebebilder.ts` nehmen.
 
-### Was ich am Material gesehen habe (nicht hier repariert, gehört nach onefam-material)
+### Was ich am Material gesehen habe — erledigt am 20.12. abends (Nachtrag unten)
 
-- **Anthracite:** Das freihängende Teil ist ein mittleres Grau, an Mann und Frau ist dieselbe Farbe deutlich
-  dunkler. **Black:** freihängend eher dunkles Schiefergrau, an den Models tiefschwarz.
-- **Red:** Vom Stick sieht man nur das schwarze Garn, das rote geht im Stoff auf. Black, French Navy, Anthracite:
-  umgekehrt (steht für die dunklen Farben schon in der Übergabe).
+- Anthracite und Black: Model und freihängendes Teil lagen sichtbar auseinander. Nachgemessen traf das
+  freihängende Teil die Sollfarbe, die Models waren zu dunkel. Im Material-Chat korrigiert.
+- Red (Albanien): Vom Stick sieht man fast nur das schwarze Garn. **Das Bild zeigt das echte Stickergebnis richtig**
+  (rotes Garn nur ΔE 11,3 vom roten Stoff). Labi, 20.12.: so lassen; über ein anderes Garn entscheidet er am
+  gestickten Sweater von Druckstoff.
 
 ### Fallen von heute
 
