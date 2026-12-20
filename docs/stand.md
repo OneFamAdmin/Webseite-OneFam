@@ -15,8 +15,8 @@ sind im Shop umgehängt und auf onefam.ch in vier Sprachen live**, jede der 50 F
 
 **Nachtrag 20.12., 21 Uhr — Schlussprüfung:** Der Material-Chat hat 11 Bilder korrigiert (Stoff, Form, Weiss).
 **Im Shop und auf der Seite sind sie ersetzt, live und nachgemessen** (Push `0846855..d46f451` nach Labis Ja).
-Alles dazu im Abschnitt „Schlussprüfung: 11 Bilder ersetzt“ unten. Lokal und noch nicht gepusht: nur der Nachtrag
-zur Live-Kontrolle in diesem Stand.
+Alles dazu im Abschnitt „Schlussprüfung: 11 Bilder ersetzt“ unten. Lokal und noch nicht gepusht: nur der Absatz
+„Zweiter Push“ dort.
 
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
@@ -321,6 +321,15 @@ Abruf war bei allen richtig, und `de`, `fr`, `es` waren schon beim ersten richti
 vorab erzeugt (`generateStaticParams`, alle Sprachen × alle Produkte) — offenbar aus zwischengespeicherten
 Katalogantworten eines älteren Baus; warum nur Englisch, ist **nicht geklärt** und nicht behoben. **Bis dahin: nach
 jedem Push `alle-seiten.py` laufen lassen** — der erste Abruf stösst das Neurechnen an, der zweite prüft.
+
+**Zweiter Push (20.12., 21:24, `d46f451..12d06fd`, nur dieser Stand; Labi: „ja, pushen und danach alle Seiten
+abrufen“):** neuer Bau nach 53 s live. `alle-seiten.py` gleich danach: **72 von 72 Produktseiten schon beim ersten
+Abruf wie der Katalog**, 24 von 24 Kollektionsseiten, vier Übersichten mit den acht Stick-Hauptbildern, nie
+`InStock`; 344 von 344 schwebenden Dateien gleich dem Repo; `/de` 200, `/de/irgendwas` 404, `/de/widerruf` 200.
+**Der alte Stand kam diesmal nicht zurück** — zwischen den beiden Bauten hatte sich am Shop nichts geändert. Das
+passt zur Vermutung (vorab erzeugte Seiten tragen den Katalog des vorigen Baus), erklärt aber weiter nicht, warum
+beim ersten Push nur Englisch betroffen war. **Zu erwarten ist es also nach einem Push, vor dem am Shop Bilder
+oder Texte geändert wurden.**
 
 Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schlusspruefung-korrektur/` (`ersetzt.json` = Zuordnung
 alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `katalog-nachher/`). In
