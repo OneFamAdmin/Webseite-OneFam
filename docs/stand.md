@@ -14,8 +14,9 @@ sind im Shop umgehängt und auf onefam.ch in vier Sprachen live**, jede der 50 F
 (Abschnitt „Die übrigen sieben Produkte live“ unten).
 
 **Nachtrag 20.12., 21 Uhr — Schlussprüfung:** Der Material-Chat hat 11 Bilder korrigiert (Stoff, Form, Weiss).
-**Im Shop sind sie ersetzt und nachgemessen; auf der Seite sind die 22 schwebenden Dateien ersetzt, aber erst
-lokal — der Push ist offen (fragen).** Alles dazu im Abschnitt „Schlussprüfung: 11 Bilder ersetzt“ unten.
+**Im Shop und auf der Seite sind sie ersetzt, live und nachgemessen** (Push `0846855..d46f451` nach Labis Ja).
+Alles dazu im Abschnitt „Schlussprüfung: 11 Bilder ersetzt“ unten. Lokal und noch nicht gepusht: nur der Nachtrag
+zur Live-Kontrolle in diesem Stand.
 
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
@@ -245,7 +246,7 @@ gleich. Was geändert ist und die Messwerte dazu:
 neu auf `#0A0A0A` (`…/schlusspruefung-korrektur/paar_1–6.jpg`): Gesicht, Hände, Haare, Hose und Stick gleich, nur
 Stoff, Form und Weiss anders. Grössen und Durchsichtigkeit der 22 schwebenden Dateien wie vorher.
 
-**Seite (lokal, Push offen):** 22 Dateien in `public/shop/schwebend/` ersetzt. Alle 300 Stick-Dateien im Repo gleich
+**Seite (live seit 20.12., 21:13):** 22 Dateien in `public/shop/schwebend/` ersetzt (Commit `76422fd`). Alle 300 Stick-Dateien im Repo gleich
 dem Material, Ordner weiter 344 Dateien, beide Bild-Tests bestanden. Die alten 22 liegen in
 `…/schlusspruefung-korrektur/schwebend-vorher/`. **Cache:** Die Seite liefert diese Dateien ohne Umweg über die
 Bildverkleinerung aus (`unoptimized`), mit `cache-control: public, max-age=0, must-revalidate` und der md5 als
@@ -292,13 +293,34 @@ nicht nötig.
   (50 von 50), keines gleich `ausschnitt_alt`; im Repo liegt kein Nahbild.
 - **Keine KI-Kennzeichnung** hinzugefügt — weder im Bild noch in Titel, Alt-Text oder Beschriftung.
 
-**Live-Kontrolle nach dem Push:** `node …/schlusspruefung-korrektur/live-pruefung.mjs <ausgabeordner>` (eigenes
-Chrome ohne Fenster, frisches Profil, Zeitzone Zürich; Profilordner über `PROFIL_ORT` in einen beschreibbaren
-Ordner legen). Es wählt am Computer (1440) und am Handy (390) jede Farbe des Argentinien-Sweaters und Mindful Blue
-bei Afghanistan und Andorra, klickt jedes Galeriebild an, vergleicht den Inhalt jeder gezeigten schwebenden Datei
-mit dem Repo und macht Aufnahmen. **Probelauf vor dem Push:** 54 Dateien geholt, genau die 22 ersetzten anders als
-im Repo, alle übrigen gleich; Hauptbild, Leiste und Farbwahl bei allen 18 Farbansichten an der richtigen Stelle,
-kein kaputtes Bild, Überbreite 0.
+**Live-Kontrolle nach dem Push** (Push 21:12, neue Fassung nach 75 s):
+
+- **Dateien:** alle 344 Dateien aus `public/shop/schwebend/` von onefam.ch geholt, ohne Cache-Umgehung: 344 von 344
+  gleich dem Repo; die 22 ersetzten gleich dem Material, `etag` = md5, `max-age=0, must-revalidate`.
+- **Im Browser** (`…/schlusspruefung-korrektur/live-pruefung.mjs`, eigenes Chrome ohne Fenster, frisches Profil,
+  Zeitzone Zürich; Profilordner über `PROFIL_ORT` in einen beschreibbaren Ordner legen): Argentinien-Sweater in
+  allen sieben Farben und Mindful Blue bei Afghanistan und Andorra, am Computer (1440) und am Handy (390), jedes
+  der vier Galeriebilder angeklickt. **18 von 18 Farbansichten wie Soll** (Hauptbild, Leiste, Farbwahl), 54
+  gezeigte schwebende Dateien vom Browser geholt: 54 von 54 gleich dem Repo, kein kaputtes Bild, Überbreite 0,
+  Preis CHF 65.00. Probelauf vor dem Push zum Vergleich: genau die 22 ersetzten Dateien anders, alles übrige gleich.
+- **Selbst angesehen** (`…/live-nach-push/blatt_frau_1–2.jpg`, `blatt_mindful.jpg`, `blatt_handy_1–2.jpg`,
+  `stoff_MindfulBlue.jpg`, `stoff_AquaBlue.jpg`): Frau in allen sieben Farben mit dem glatteren Stoff, Mann in
+  Weiss heller, Mindful Blue freihängend bei allen drei Ländern in der Form der übrigen Farben, auch in der
+  Farbwahl; am Handy dasselbe. **Was man noch sieht:** Am Mindful-Blue-Sweater der Frau bleiben am unteren Bauch
+  einige kleine dunklere Punkte, bei Aqua Blue zwei, drei schwache — deutlich weniger als vorher, aber nicht so
+  glatt wie am Mann. Labi gemeldet.
+- **Alle Shop-Seiten in vier Sprachen** (`…/schlusspruefung-korrektur/alle-seiten.py`): 18 Produkte × 4 Sprachen
+  gegen den Katalog des Shops, dazu 6 Kollektionen × 4 und die Übersicht × 4. Beim zweiten Abruf: **72 von 72
+  Produktseiten zeigen genau die Bilder des Katalogs**, nie `InStock`; 24 von 24 Kollektionsseiten und alle vier
+  Übersichten mit den acht Stick-Hauptbildern.
+
+**⚠️ Dabei gefunden — gilt für jeden Push:** Beim **ersten** Abruf nach dem Deploy zeigten **sieben englische
+Produktseiten noch die Galerie von vor dem Stick-Umbau** (alte `_4k`-Bilder im hellen Kasten): afghanistan-sweater,
+andorra-sweater, afghanistan-shirt, albania-shirt, albania-sweater, andorra-shirt, argentina-shirt. Der zweite
+Abruf war bei allen richtig, und `de`, `fr`, `es` waren schon beim ersten richtig. Die Seiten werden beim Bauen
+vorab erzeugt (`generateStaticParams`, alle Sprachen × alle Produkte) — offenbar aus zwischengespeicherten
+Katalogantworten eines älteren Baus; warum nur Englisch, ist **nicht geklärt** und nicht behoben. **Bis dahin: nach
+jedem Push `alle-seiten.py` laufen lassen** — der erste Abruf stösst das Neurechnen an, der zweite prüft.
 
 Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schlusspruefung-korrektur/` (`ersetzt.json` = Zuordnung
 alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `katalog-nachher/`). In
@@ -315,7 +337,8 @@ alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `ka
 
 ### Als Nächstes (nichts davon ist beauftragt)
 
-1. Die 22 ersetzten Dateien und diesen Stand pushen (fragen), danach die Live-Kontrolle laufen lassen.
+1. Diesen Stand pushen (fragen) — und danach `alle-seiten.py` laufen lassen (siehe Warnung oben).
+   Offen: klären, warum englische Produktseiten nach einem Deploy zuerst einen alten Katalogstand zeigen.
 2. Kann, muss nicht: die acht Einträge für Shirt und Sweater in `kachelbilder.ts` wirken nicht mehr (das
    Stick-Produktbild geht vor), ebenso die 14 alten Albanien-Namen in `schwebebilder.ts` (28 Dateien). **Stehen
    lassen, solange ein Zurückstellen auf die alten Bilder denkbar ist** (`vorher-sieben-produkte.json`).
