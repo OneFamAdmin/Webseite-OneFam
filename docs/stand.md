@@ -11,7 +11,11 @@ schwebende Fassungen: `…/schwebend-stick-17122026/`.
 **✅ Wo es steht (20.12., nachts): fertig.** Labi hat am 20.12. Ja gesagt („ja, die übrigen sieben auch und
 pushen“). Die Seite ist gepusht (`8cb993b..0846855`, darin die Bildadressen der Produktdaten), **alle acht Produkte
 sind im Shop umgehängt und auf onefam.ch in vier Sprachen live**, jede der 50 Farben ist gemessen und angesehen
-(Abschnitt „Die übrigen sieben Produkte live“ unten). Lokal und noch nicht gepusht: nur dieser Stand.
+(Abschnitt „Die übrigen sieben Produkte live“ unten).
+
+**Nachtrag 20.12., 21 Uhr — Schlussprüfung:** Der Material-Chat hat 11 Bilder korrigiert (Stoff, Form, Weiss).
+**Im Shop sind sie ersetzt und nachgemessen; auf der Seite sind die 22 schwebenden Dateien ersetzt, aber erst
+lokal — der Push ist offen (fragen).** Alles dazu im Abschnitt „Schlussprüfung: 11 Bilder ersetzt“ unten.
 
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
@@ -212,7 +216,7 @@ Mindful Blue Mann, Afghanistan und Argentinien Sweater Red Mann, Argentinien Shi
   `handy_<produkt>_<n>.jpg`, `laender_computer.jpg`, `laender_handy.jpg`, `befund.json`).
 - **Aufgeräumt:** Chrome ohne Fenster beendet, wp-admin-Tab geschlossen, Snippet 94 aus.
 
-### Am Material gesehen, Labi gemeldet (20.12., nachts) — nichts davon hier repariert
+### Am Material gesehen, Labi gemeldet (20.12., nachts) — im Material-Chat korrigiert, siehe „Schlussprüfung“ unten
 
 - **Argentinien Sweater, Frau:** Der Stoff wirkt wolkig, deutlich in Aqua Blue und Mindful Blue, schwächer in Red
   und Black; am Mann ist er glatt.
@@ -223,9 +227,95 @@ Mindful Blue Mann, Afghanistan und Argentinien Sweater Red Mann, Argentinien Shi
 - **Weiss an den Models** liegt bei 224–239 (Stoffmitte), das freihängende Teil bei 238–239: am dunkelsten der
   Argentinien-Sweater (225 / 224) und der Andorra-Sweater (228 / 226).
 
+### Schlussprüfung: 11 Bilder ersetzt (20.12., 21 Uhr)
+
+**Auftrag (Labi über den Material-Chat: „umsetzen und einbauen“):** 11 korrigierte Bilder in Shop und Seite
+ersetzen, je Bild drei Dateien (Original 3712 × 4608, schwebend 1200 × 1490 und 240 × 298), Namen und Grössen
+gleich. Was geändert ist und die Messwerte dazu:
+`~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/KORREKTUR-SCHLUSSPRUEFUNG-20122026.md`.
+
+- **Stoff geglättet:** Argentinien Sweater, Frau, alle sieben Farben (Aqua Blue, Mindful Blue, Red, Black,
+  Cotton Pink, Heather Grey, White).
+- **Form:** Mindful Blue freihängend bei Afghanistan, Andorra, Argentinien — Umriss jetzt wie Aqua Blue.
+- **Weiss:** Argentinien Sweater White, Mann, aufgehellt (im Messkasten 225 → 235).
+- **Bewusst nicht geändert:** Andorra Sweater White (Mann, Frau), Argentinien Sweater White Frau im Ton, Weiss auf
+  Weiss bei Afghanistan, Rot auf Rot bei Albanien.
+
+**Vor dem Einbau geprüft:** 33 von 33 md5 gleich der Liste des Material-Chats. Alle 11 selbst angesehen, alt neben
+neu auf `#0A0A0A` (`…/schlusspruefung-korrektur/paar_1–6.jpg`): Gesicht, Hände, Haare, Hose und Stick gleich, nur
+Stoff, Form und Weiss anders. Grössen und Durchsichtigkeit der 22 schwebenden Dateien wie vorher.
+
+**Seite (lokal, Push offen):** 22 Dateien in `public/shop/schwebend/` ersetzt. Alle 300 Stick-Dateien im Repo gleich
+dem Material, Ordner weiter 344 Dateien, beide Bild-Tests bestanden. Die alten 22 liegen in
+`…/schlusspruefung-korrektur/schwebend-vorher/`. **Cache:** Die Seite liefert diese Dateien ohne Umweg über die
+Bildverkleinerung aus (`unoptimized`), mit `cache-control: public, max-age=0, must-revalidate` und der md5 als
+`etag` — jeder Browser fragt bei jedem Aufruf nach und bekommt nach dem Push die neue Datei. Ein neuer Name ist
+nicht nötig.
+
+**Shop (fertig):** Die 11 Originale sind ersetzt, **Namen ohne Zähler, neue IDs 8470–8480.**
+
+| Bild | ID alt | ID neu |
+|---|---|---|
+| Argentinien Sweater Black Frau | 8440 | 8470 |
+| Argentinien Sweater Aqua Blue Frau | 8436 | 8471 |
+| Argentinien Sweater Cotton Pink Frau | 8444 | 8472 |
+| Argentinien Sweater Heather Grey Frau | 8448 | 8473 |
+| Argentinien Sweater Mindful Blue Frau | 8453 | 8474 |
+| Argentinien Sweater Red Frau | 8432 | 8475 |
+| Argentinien Sweater White Frau | 8456 | 8476 |
+| Argentinien Sweater White Mann | 8455 | 8477 |
+| Afghanistan Sweater Mindful Blue freihängend | 8375 | 8478 |
+| Andorra Sweater Mindful Blue freihängend | 8398 | 8479 |
+| Argentinien Sweater Mindful Blue freihängend | 8454 | 8480 |
+
+- **Weg, ohne Lücke für Besucher:** neu hochladen (WordPress hängt `-1` an, weil der Name belegt ist; IDs
+  8459–8469) → Galerie und Varianten darauf umhängen → die 11 alten endgültig löschen → nochmals hochladen (Name
+  jetzt frei, IDs 8470–8480) → umhängen → die 11 Zwischenkopien löschen. `stamm()` trifft auch Namen mit Zähler
+  (33 von 33 Adressen nachgerechnet), die Seite zeigte also in jedem Zwischenschritt ein Bild.
+- **Vor dem Löschen geprüft:** Jedes der 11 alten Originale liegt md5-gleich im Material
+  (`vor_stoffglaettung_20122026/`, `vor_weiss_20122026/`, `vor_form_20122026/`); alle 42 Produkte und 3 124
+  Varianten durchsucht: 0 hängen noch an einer alten ID.
+- **Umgehängt:** argentina-sweater 1963 (9 Galeriebilder, 10 Varianten Mindful Blue), afghanistan-sweater 2668
+  (1, 10), andorra-sweater 3888 (1, 10). Hauptbilder unverändert (8431, 8347, 8395).
+- **Nachher, eingeloggt gemessen:** Galerien in derselben Reihenfolge wie vorher (28 / 36 / 28), 0 alte und 0
+  Zwischen-IDs in Galerie und Varianten, Variantenbild wie Soll 66 / 86 / 76, **Preis (CHF 65), EUR-Festpreis
+  (59,99), Status und Attribute an allen 228 Varianten gleich wie vorher** (Andorra: 10 private bleiben privat und
+  ohne eigenes Bild). Mediathek: 200 Treffer für `_Stick`, kein Name mit Zähler, keiner doppelt, kein `-scaled`.
+  Titel und Alt-Texte wie vorher. Snippet 94 an und wieder aus (nachgelesen: aus, Code, Name, Beschreibung,
+  `global`, Priorität 10 gleich).
+- **Von aussen gemessen:** Original md5 gleich der Liste bei 11 von 11, `-825x1024` und `-300x300` je 200; die
+  Adressen mit `-1` antworten nicht mehr mit einem Bild. Katalog ausgeloggt (Cookie `ofl`), drei Produkte × vier
+  Sprachen: Bildadressen und Alt-Texte Zeichen für Zeichen wie vorher, nur die 11 IDs neu; jede aktive Variante
+  am richtigen Bild (66 / 86 / 66), `chf` 65 und `eur` 59.99, alle übrigen Felder gleich.
+- **Das alte fünfte Bild** (`nahbilder-stick-10122026/ausschnitt_alt/`, 50 Bilder, gleiche Namen wie die
+  heutigen Nahbilder) **wird nirgends benutzt:** Die 50 Nahbilder im Shop sind md5-gleich der heutigen Fassung
+  (50 von 50), keines gleich `ausschnitt_alt`; im Repo liegt kein Nahbild.
+- **Keine KI-Kennzeichnung** hinzugefügt — weder im Bild noch in Titel, Alt-Text oder Beschriftung.
+
+**Live-Kontrolle nach dem Push:** `node …/schlusspruefung-korrektur/live-pruefung.mjs <ausgabeordner>` (eigenes
+Chrome ohne Fenster, frisches Profil, Zeitzone Zürich; Profilordner über `PROFIL_ORT` in einen beschreibbaren
+Ordner legen). Es wählt am Computer (1440) und am Handy (390) jede Farbe des Argentinien-Sweaters und Mindful Blue
+bei Afghanistan und Andorra, klickt jedes Galeriebild an, vergleicht den Inhalt jeder gezeigten schwebenden Datei
+mit dem Repo und macht Aufnahmen. **Probelauf vor dem Push:** 54 Dateien geholt, genau die 22 ersetzten anders als
+im Repo, alle übrigen gleich; Hauptbild, Leiste und Farbwahl bei allen 18 Farbansichten an der richtigen Stelle,
+kein kaputtes Bild, Überbreite 0.
+
+Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schlusspruefung-korrektur/` (`ersetzt.json` = Zuordnung
+alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `katalog-nachher/`). In
+`hochgeladen-sieben-produkte.json` stehen die neuen IDs, die alte je Bild im Feld `ersetzt_20122026_alte_id`.
+
+**Fallen:**
+
+- Eine gelöschte Bildadresse im Shop antwortet nicht mit 404, sondern mit 302 (Snippet 118 leitet auf onefam.ch).
+- `javascript_tool` gibt eine Zeile nicht zurück, wenn sie nach Cookie oder Abfrage aussieht (Snippet-Code mit
+  `=`): Dann nur Länge und Merkmale zurückgeben.
+- Chrome ohne Fenster startet aus der Sitzung nicht, wenn das Profil im System-Zwischenordner liegt — Profil in
+  den Zwischenordner der Sitzung legen.
+- Klicks vor dem Fertigladen der Seite verpuffen: klicken, prüfen, nötigenfalls nochmals klicken.
+
 ### Als Nächstes (nichts davon ist beauftragt)
 
-1. Diesen Stand pushen (fragen).
+1. Die 22 ersetzten Dateien und diesen Stand pushen (fragen), danach die Live-Kontrolle laufen lassen.
 2. Kann, muss nicht: die acht Einträge für Shirt und Sweater in `kachelbilder.ts` wirken nicht mehr (das
    Stick-Produktbild geht vor), ebenso die 14 alten Albanien-Namen in `schwebebilder.ts` (28 Dateien). **Stehen
    lassen, solange ein Zurückstellen auf die alten Bilder denkbar ist** (`vorher-sieben-produkte.json`).
