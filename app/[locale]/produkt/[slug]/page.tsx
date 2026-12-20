@@ -156,8 +156,9 @@ export default async function ProduktSeite({ params }: Props) {
           name: produkt.name,
           beschreibung: [motiv, fuer].filter(Boolean).join(' ') || produkt.name,
           url: adresse,
-          // Je Farbe das erste Bild — das freihängende Teil in dieser Farbe.
-          bilder: [...new Set(produkt.farben.map((f) => f.bilder[0]?.src).filter((b): b is string => !!b))],
+          // Je Farbe das Musterbild — das freihängende Teil in dieser Farbe (seit 20.12.2026 nicht
+          // mehr zwingend das erste der Galerie, lib/shop/farbbilder.ts).
+          bilder: [...new Set(produkt.farben.map((f) => f.muster?.src).filter((b): b is string => !!b))],
           slug: produkt.slug,
           kategorie: kategorieName,
           farben: produkt.farben.map((f) => f.name),

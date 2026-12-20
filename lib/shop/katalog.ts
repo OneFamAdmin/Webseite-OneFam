@@ -1,3 +1,4 @@
+import { bilderJeFarbe } from './farbbilder';
 import { KACHELBILD } from './kachelbilder';
 import { schwebeBild } from './schwebebilder';
 import type { Farbe, Kategorie, Produkt, Variante } from './typen';
@@ -31,29 +32,6 @@ const SHOP = 'https://shop.onefam.ch';
 
 /** Grössen in Tragereihenfolge. */
 const GROESSEN_REIHENFOLGE = ['XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
-
-/**
- * Welche Bilder gehören zu welcher Farbe? Zwei Quellen, in dieser Reihenfolge:
- *
- * 1. Das Bild, das WooCommerce an der Variante hinterlegt hat. Am 20.11.2026 für
- *    alle 18 Produkte gemessen: jede Farbe hat genau eines, alle liegen in der
- *    Galerie. Es steht in der Galerie der Farbe immer vorn.
- * 2. Bei den Länder-Produkten tragen die übrigen Bilder die Farbe im Dateinamen
- *    (OneFam_Albanien_Hoodie_HeatherGrey_Frau_frontal_4k.webp; Schwarz heisst
- *    dort "schwarz"). Sie folgen danach.
- *
- * Nur nach dem Dateinamen zu gehen, wie im ersten Wurf, liess die Galerie der
- * sechs Logo-Produkte leer: deren Dateien heissen logo-black-hoodie-red.webp
- * oder hf_2026…webp. Bilder, die so zu KEINER Farbe gehören (dort zwei
- * Modellbilder je Produkt), hängen an jeder Farbe hinten an — wie im Shop, wo
- * die Galerie ohnehin alle Bilder zeigt.
- */
-const FARB_ALIAS: Record<string, string> = { black: 'schwarz' };
-
-function farbSchluessel(farbe: string) {
-  const k = farbe.replace(/\s+/g, '').toLowerCase();
-  return FARB_ALIAS[k] ?? k;
-}
 
 type KatalogBild = { id: number; voll: string; gross: string; klein: string; alt: string };
 type KatalogAntwort = {
@@ -148,28 +126,24 @@ export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt
   if (!antwort.ok) throw new Error(`Katalog ${slug}: ${antwort.status}`);
   const p = (await antwort.json()) as KatalogAntwort;
 
-  const jeFarbe = new Map<string, KatalogBild[]>();
-  for (const name of p.farben) {
-    const variantenBild = p.varianten.find((v) => v.farbe === name && v.bild)?.bild;
-    const schluessel = farbSchluessel(name);
-    const vorn = p.bilder.filter((b) => b.id === variantenBild);
-    const weitere = p.bilder.filter(
-      (b) => b.id !== variantenBild && b.voll.toLowerCase().includes(`_${schluessel}_`),
-    );
-    jeFarbe.set(name, [...vorn, ...weitere]);
-  }
-  const vergeben = new Set([...jeFarbe.values()].flat().map((b) => b.id));
-  const ohneFarbe = p.bilder.filter((b) => !vergeben.has(b.id));
+  // Welche Bilder zu welcher Farbe gehören, in welcher Reihenfolge, und welches das
+  // Musterbild ist: lib/shop/farbbilder.ts (dort steht auch, warum).
+  const jeFarbe = bilderJeFarbe(p.farben, p.bilder, p.varianten);
+  // Freistehende Fassung, wo es sie gibt (lib/shop/schwebebilder.ts) — sonst das Shop-Bild.
+  const alsBild = (b: KatalogBild, name: string) => ({
+    src: schwebeBild(b.gross),
+    klein: schwebeBild(b.klein, true),
+    alt: b.alt || `${p.name} – ${name}`,
+  });
 
-  const farben: Farbe[] = p.farben.map((name) => ({
-    name,
-    bilder: [...(jeFarbe.get(name) ?? []), ...ohneFarbe].map((b) => ({
-      // Freistehende Fassung, wo es sie gibt (lib/shop/schwebebilder.ts) — sonst das Shop-Bild.
-      src: schwebeBild(b.gross),
-      klein: schwebeBild(b.klein, true),
-      alt: b.alt || `${p.name} – ${name}`,
-    })),
-  }));
+  const farben: Farbe[] = p.farben.map((name) => {
+    const f = jeFarbe.get(name);
+    return {
+      name,
+      bilder: (f?.bilder ?? []).map((b) => alsBild(b, name)),
+      muster: f?.muster ? alsBild(f.muster, name) : null,
+    };
+  });
 
   const varianten: Variante[] = p.varianten.map((v) => ({
     id: v.id,
@@ -184,7 +158,7 @@ export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt
   // Shop zuerst zeigt. Gehört es zu keiner (Logo-Linien), die erste Farbe.
   const erstesId = p.bilder[0]?.id;
   const startFarbe =
-    p.farben.find((name) => jeFarbe.get(name)?.some((b) => b.id === erstesId)) ?? p.farben[0] ?? '';
+    p.farben.find((name) => jeFarbe.get(name)?.eigene.some((b) => b.id === erstesId)) ?? p.farben[0] ?? '';
 
   return {
     id: p.id,

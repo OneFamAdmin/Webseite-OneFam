@@ -305,7 +305,9 @@ export default function ProduktAnsicht({
                     f.name === farbe ? 'ring-1 ring-gold ring-offset-2 ring-offset-bg' : 'opacity-80 hover:opacity-100',
                   )}
                 >
-                  {f.bilder[0] && <Image src={f.bilder[0].klein} alt="" fill unoptimized className="object-cover" />}
+                  {/* Das Musterbild, nicht das erste der Galerie: Bei den Stick-Bildern beginnt die
+                      Galerie mit dem Modell, das Bildchen soll aber das Teil allein zeigen (20.12.2026). */}
+                  {f.muster && <Image src={f.muster.klein} alt="" fill unoptimized className="object-cover" />}
                 </button>
               ))}
             </div>

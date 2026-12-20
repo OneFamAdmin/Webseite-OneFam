@@ -24,8 +24,17 @@ export type Bild = {
 export type Farbe = {
   /** So heisst die Farbe in WooCommerce und in der Bestellung, z. B. "Heather Grey". */
   name: string;
-  /** Galerie dieser Farbe, in der Reihenfolge aus WooCommerce. Das erste Bild ist das freihängende Teil. */
+  /**
+   * Galerie dieser Farbe, in der Reihenfolge aus WooCommerce. Bei den Drucken (Hoodie, Logo-Linien)
+   * beginnt sie mit dem freihängenden Teil, bei den Stick-Bildern von Shirt und Sweater (seit
+   * 20.12.2026) mit dem Modell — das freihängende Teil steht dort zuletzt.
+   */
   bilder: Bild[];
+  /**
+   * Das freihängende Teil in genau dieser Farbe (das Variantenbild aus WooCommerce) — für die
+   * Farbwahl. null nur, wenn die Farbe gar kein Bild hat. Regel: lib/shop/farbbilder.ts.
+   */
+  muster: Bild | null;
 };
 
 export type Variante = {
