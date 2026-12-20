@@ -1,6 +1,6 @@
 # Stand — 20.12.2026
 
-## 🧵 20.12.2026: Stick-Bilder für Shirt und Sweater — Albanien-Sweater ist live, die übrigen sieben warten auf Labis Ja
+## 🧵 20.12.2026: Stick-Bilder für Shirt und Sweater — alle acht Produkte sind live und in jeder Farbe geprüft
 
 **Auftrag (Labi, 20.12.2026):** die 200 neuen Stick-Bilder (Shirt und Sweater für Albanien, Afghanistan, Andorra,
 Argentinien) in Shop und Seite einbauen, schwebend auf Schwarz; zuerst nur den Albanien-Sweater, Bilder zeigen,
@@ -8,17 +8,17 @@ Argentinien) in Shop und Seite einbauen, schwebend auf Schwarz; zuerst nur den A
 `~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/` (`UEBERGABE-web.md`, `shop_reihenfolge.json`),
 schwebende Fassungen: `…/schwebend-stick-17122026/`.
 
-**⚠️ Wo es steht (20.12., spät):** Die Seite ist gepusht (`8cb993b..c422d56`), **der Albanien-Sweater ist im Shop
-umgehängt und auf onefam.ch live** (Abschnitt „Albanien-Sweater live“ unten). **Jetzt gilt der Halt aus dem Auftrag:
-erst nach Labis Ja die übrigen sieben Produkte.** Lokal und noch nicht gepusht: die Bildadressen in den
-Produktdaten (`lib/schema.ts`) und dieser Stand (`git log origin/main..main`).
+**✅ Wo es steht (20.12., nachts): fertig.** Labi hat am 20.12. Ja gesagt („ja, die übrigen sieben auch und
+pushen“). Die Seite ist gepusht (`8cb993b..0846855`, darin die Bildadressen der Produktdaten), **alle acht Produkte
+sind im Shop umgehängt und auf onefam.ch in vier Sprachen live**, jede der 50 Farben ist gemessen und angesehen
+(Abschnitt „Die übrigen sieben Produkte live“ unten). Lokal und noch nicht gepusht: nur dieser Stand.
 
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
-1. **Seite zuerst pushen** (kennt die neuen Namen, bevor der Shop sie liefert). ← hier steht es
-2. Bilder in die Mediathek laden (unsichtbar). ← für den Albanien-Sweater erledigt
-3. Echte Adressen gegen `stamm()` prüfen. ← für den Albanien-Sweater erledigt: 30 von 30
-4. Erst dann Galerie, Produktbild und Variantenbilder umhängen.
+1. **Seite zuerst pushen** (kennt die neuen Namen, bevor der Shop sie liefert). ← erledigt
+2. Bilder in die Mediathek laden (unsichtbar). ← erledigt: 200 von 200
+3. Echte Adressen gegen `stamm()` prüfen. ← erledigt: 150 von 150 freistehenden Namen an 3 000 Adressen
+4. Erst dann Galerie, Produktbild und Variantenbilder umhängen. ← erledigt für alle acht
 
 **Nie Schritt 4 vor Schritt 1:** Die Live-Seite von heute erkennt `_Stick` nicht (heller Kasten), findet Schwarz
 nicht (`_Black_` statt `_schwarz_`, die vier Bilder hingen dann an jeder Farbe) und stellt das freihängende Teil
@@ -166,16 +166,73 @@ Mindful Blue Mann, Afghanistan und Argentinien Sweater Red Mann, Argentinien Shi
   `lib/schema.ts` (`bildAdresse`) setzt jetzt die Domain davor; lokal gemessen: Albanien-Sweater 10 von 10,
   Hoodie 9 von 9, Länderseite 3 von 3 mit Domain. Bau ohne Schalter: `/de/irgendwas` 404.
 
-### Als Nächstes
+### Die übrigen sieben Produkte live (20.12., nachts)
 
-1. **HALT: auf Labis Ja zum Albanien-Sweater warten.**
-2. Danach die sieben anderen Produkte (160 Bilder, die korrigierten Fassungen liegen im Material) nach demselben
-   Muster — hochladen mit Snippet 94 an und aus, `stamm()` an den 120 weiteren freistehenden Namen nachzählen,
-   umhängen, Preise nachmessen, alte Produktseite je einmal aufrufen (Vorschaubild). Dafür ist kein Push nötig.
-3. Den lokalen Commit zu den Bildadressen pushen (fragen).
-4. Am Schluss: alle acht Seiten in jeder Farbe prüfen; die acht Einträge für Shirt und Sweater aus
-   `kachelbilder.ts` und die 14 alten Albanien-Namen (Sweater und Shirt schwarz, 28 Dateien) aus
-   `schwebebilder.ts` nehmen.
+- **Push** `c422d56..0846855` nach Labis Ja (Bildadressen der Produktdaten, Stand). Live gemessen: Albanien-Sweater
+  10 Bilder in den Produktdaten, alle mit Domain; `/de` 200, `/de/irgendwas` 404.
+- **Hochgeladen:** 160 Bilder in 25 Paketen (212,3 MB, grösstes Bild 3,13 MB), Snippet 94 an und wieder aus
+  (nachgeprüft: aus, Code, Name, Beschreibung, `global`, Priorität 10 gleich). Dauer 513 s, 0 Fehler. **IDs 8299–8458**,
+  120 × 3712 × 4608 und 40 × 1600 × 2000, Ordner `2026/12`, kein Name mit Zähler. Von aussen: Mediathek `_Stick` =
+  200, keine doppelten Namen, **md5 des Originals gleich der Quelle bei 160 von 160**, Titel und Alt-Text 160 von 160
+  (`hochgeladen-sieben-produkte.json`). Alle 54 farbkorrigierten Modellbilder kamen aus der korrigierten Fassung.
+- **`stamm()` nachgezählt** (Auftrag Punkt 3) an den echten Adressen aller 200 Bilder, Original und jede
+  Zwischengrösse: **150 von 150 freistehenden Namen treffen an 3 000 Adressen**, gross und klein, jede Zieldatei
+  liegt im Repo; die 50 Nahbilder (950 Adressen) bleiben unverändert; 0 Fehler, kein Name trifft nicht.
+- **Vorher gesichert:** Galerie und Variantenbild je Farbe der sieben Produkte (`vorher-sieben-produkte.json`),
+  Katalog vorher (`katalog-vorher/`).
+- **Umgehängt** (wp-admin, `wp.apiFetch`), je Produkt Galerie, sofort die alte Produktseite (Vorschaubild), dann die
+  Varianten: albania-shirt 3168 (24 Bilder, 56 Varianten), afghanistan-shirt 3786 (24, 58), afghanistan-sweater 2668
+  (36, 86), andorra-shirt 3108 (12, 30), andorra-sweater 3888 (28, 66), argentina-shirt 2985 (8, 20),
+  argentina-sweater 1963 (28, 66). Hauptbilder: Albanien Shirt White Frau, Afghanistan Shirt Green Bay Frau,
+  Afghanistan Sweater Red Mann, Andorra Shirt Anthracite Frau, Andorra Sweater Mindful Blue Mann, Argentinien Shirt
+  Black Frau, Argentinien Sweater Red Mann. **Auch die abgeschalteten Grössen (4XL, 5XL) der aktiven Farben haben
+  das neue Bild; die Varianten abgeschalteter Farben (154 im Ganzen) sind unberührt** — für sie gibt es kein neues
+  Bild, wer eine solche Farbe einschaltet, braucht erst Bilder.
+- **Nachher, eingeloggt gemessen:** bei allen sieben Galerie in Planreihenfolge, 0 alte Bilder in der Galerie,
+  0 aktive Varianten mit altem Bild; Varianten am freihängenden Bild ihrer Farbe 56/58/86/30/66/20/66 von
+  ebenso vielen; **Preis, EUR-Festpreis, Status und Attribute an allen 536 Varianten gleich wie vorher**
+  (Shirts 308 × CHF 40 und 34,95; Sweater 228 × CHF 65 und 59,99; private bleiben privat).
+- **Katalog ausgeloggt** (mit Cookie `ofl`): je Produkt Bilder in Planreihenfolge, Alt-Texte gleich, jede aktive
+  Variante am richtigen Bild (48/48/86/24/66/16/66), `chf` 40 bzw. 65 und `eur` 34.95 bzw. 59.99, alle übrigen
+  Felder gleich wie vorher; `en`, `fr`, `es` dieselbe Reihenfolge (`katalog-nachher/`). Katalog im Ganzen:
+  18 Produkte, 128 Farben, 1 152 Varianten, 428 Bilder, davon 200 Stick-Bilder; acht Produkte nur mit Stick-Bildern.
+- **Vorschaubilder:** `og-jpg/8300, 8323, 8347, 8383, 8395, 8423, 8431-825-f1.jpg` antworten 200 als JPEG, erzeugt
+  vor dem ersten Neuaufbau der Seite.
+- **onefam.ch live** (rund 5 Minuten nach dem Umhängen; die erste Anfrage nach Ablauf bekommt noch die alte
+  Fassung): **32 von 32 Produktseiten** (8 Produkte × 4 Sprachen) zeigen jedes Planbild, freistehende lokal,
+  Nahbild vom Shop, kein altes Bild, nie `InStock`, kein Bild ohne Domain; **16 von 16 Länderseiten** mit den
+  neuen Kacheln für Shirt und Sweater; die Übersicht zeigt die acht Hauptbilder.
+- **Schlussprüfung (Auftrag Punkt 6), Chrome ohne Fenster, Zeitzone Zürich:** 8 Produkte, 50 Farben, je Farbe am
+  Computer (1440) und am Handy (390) Hauptbild, Vorschauleiste und Farbwahl gegen den Plan: **100 von 100 wie
+  Soll**; alle 200 Galeriebilder einzeln angeklickt: 150 schweben, 50 Nahbilder rechteckig vom Shop; Überbreite 0
+  bei 360, 390 und 430 px an allen acht; kein kaputtes Bild; kein Bild ohne `_Stick` in Hauptbild, Leiste oder
+  Farbwahl; Preis CHF 40.00 bzw. 65.00; Länderkacheln 8 von 8. **Jede Farbe selbst angesehen** (Galerie und
+  Handy): kein heller Kasten ausser dem Nahbild, Stofffarbe passt zur gewählten Farbe, überall der kleine Stick.
+  Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schluss-alle-acht/` (`galerie_<produkt>_<n>.jpg`,
+  `handy_<produkt>_<n>.jpg`, `laender_computer.jpg`, `laender_handy.jpg`, `befund.json`).
+- **Aufgeräumt:** Chrome ohne Fenster beendet, wp-admin-Tab geschlossen, Snippet 94 aus.
+
+### Am Material gesehen, Labi gemeldet (20.12., nachts) — nichts davon hier repariert
+
+- **Argentinien Sweater, Frau:** Der Stoff wirkt wolkig, deutlich in Aqua Blue und Mindful Blue, schwächer in Red
+  und Black; am Mann ist er glatt.
+- **Weiss auf Weiss:** Am weissen Afghanistan-Shirt und -Sweater sieht man vom Stick fast nur das schwarze Garn
+  (wie Rot auf Rot bei Albanien — echtes Stickergebnis).
+- **Mindful Blue freihängend** (Afghanistan, Andorra, Argentinien Sweater) hat eine andere Form als die übrigen
+  Farben: Ärmel hängen gerade herab statt schräg.
+- **Weiss an den Models** liegt bei 224–239 (Stoffmitte), das freihängende Teil bei 238–239: am dunkelsten der
+  Argentinien-Sweater (225 / 224) und der Andorra-Sweater (228 / 226).
+
+### Als Nächstes (nichts davon ist beauftragt)
+
+1. Diesen Stand pushen (fragen).
+2. Kann, muss nicht: die acht Einträge für Shirt und Sweater in `kachelbilder.ts` wirken nicht mehr (das
+   Stick-Produktbild geht vor), ebenso die 14 alten Albanien-Namen in `schwebebilder.ts` (28 Dateien). **Stehen
+   lassen, solange ein Zurückstellen auf die alten Bilder denkbar ist** (`vorher-sieben-produkte.json`).
+3. Die Hoodie-Kacheln von Afghanistan, Andorra und Argentinien stehen weiter im hellen Kasten (alte Bilder, nicht
+   Teil dieses Auftrags) — neben den schwebenden Kacheln fällt das jetzt auf.
+4. Modelgrössen und Stickmasse aus `UEBERGABE-web.md` stehen noch nicht in den Produkttexten.
+5. Die alten Bilder liegen weiter in der Mediathek (nicht gelöscht; einige hängen noch an abgeschalteten Farben).
 
 ### Was ich am Material gesehen habe — erledigt am 20.12. abends (Nachtrag unten)
 
@@ -197,6 +254,14 @@ Mindful Blue Mann, Afghanistan und Argentinien Sweater Red Mann, Argentinien Shi
   herleiten: Variantenbild → kleine freistehende Fassung des freihängenden Teils.
 - Der Push wurde von der Sicherheitsprüfung der Sitzung angehalten, obwohl der Auftrag ihn freigibt — er braucht
   Labis Bestätigung im Dialog.
+- **Genau 200 Treffer in der Mediathek:** `per_page=100` und „weiter, solange 100 kommen“ fragt Seite 3 ab und
+  bekommt 400 `rest_post_invalid_page_number`. Nach `X-WP-TotalPages` blättern.
+- **Eine Variante ohne eigenes Bild zeigt in `wc/v3` (Liste) das Produktbild.** Die zehn privaten
+  Anthracite-Varianten des Andorra-Sweaters „wechselten“ so von 7665 auf 8395, ohne berührt zu sein
+  (`context=edit` zeigt `image: null`).
+- 160 Bilder laden: zwei Uploads nebeneinander, Pakete nach und nach anhängen, während schon geladen wird —
+  513 s statt rund 19 Minuten. Die Schlussprüfung mit Aufnahmen aller 50 Farben braucht über 20 Minuten
+  (im Hintergrund laufen lassen).
 
 ## 📦 12.12.2026: Versand und Rückgabe in den Produktdaten (live seit Push `b314cf3..a4e9af3`)
 

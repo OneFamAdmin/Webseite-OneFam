@@ -468,12 +468,13 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   `docs/privat/vertraege/`; **das Verzeichnis bei jeder Änderung der Datenverarbeitung nachführen**). Der
   Vertrag mit zahls.ch ist seit 06.12.2026 unterschrieben, der mit Infomaniak gilt ohne Unterschrift.
   → `docs/stand.md`
-- **Stick-Bilder für Shirt und Sweater (seit 20.12.2026, in Arbeit):** 200 neue Bilder für die vier Länder, je Farbe
+- **Stick-Bilder für Shirt und Sweater (seit 20.12.2026 live):** 200 Bilder für die vier Länder, je Farbe
   Modell, Modell, Nahbild, freihängend; 150 davon schweben (`public/shop/schwebend/`, `lib/shop/schwebebilder.ts`),
-  die 50 Nahbilder bleiben rechteckig. **Reihenfolge einhalten: erst die Seite live, dann im Shop umhängen** — sonst
-  stehen neue Bilder im hellen Kasten. Das Variantenbild bleibt das freihängende Teil (Farbwahl, Warenkorb), die
-  Galerie folgt der Reihenfolge im Shop (`lib/shop/farbbilder.ts`). **Nach dem Albanien-Sweater auf Labis Ja warten**,
-  erst dann die übrigen sieben. Wo es steht und was als Nächstes kommt: `docs/stand.md`, oberster Abschnitt.
+  die 50 Nahbilder bleiben rechteckig. Alle acht Produkte sind im Shop umgehängt und in jeder Farbe geprüft.
+  **Für neue Bilder gilt die Reihenfolge: erst die Seite live, dann im Shop umhängen** — sonst stehen neue Bilder
+  im hellen Kasten. Das Variantenbild bleibt das freihängende Teil (Farbwahl, Warenkorb), die Galerie folgt der
+  Reihenfolge im Shop (`lib/shop/farbbilder.ts`). Die Hoodies haben weiter die alten Bilder. Messwerte, Sicherung
+  des Vorher-Stands und was am Material aufgefallen ist: `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
   nur im Zustand `buyer` sichtbar) ist am 08.09.2026 behoben. → `docs/stand.md`
