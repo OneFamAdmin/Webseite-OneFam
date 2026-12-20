@@ -18,6 +18,12 @@ sind im Shop umgehängt und auf onefam.ch in vier Sprachen live**, jede der 50 F
 Alles dazu im Abschnitt „Schlussprüfung: 11 Bilder ersetzt“ unten. Lokal und noch nicht gepusht: nur der Absatz
 „Zweiter Push“ dort.
 
+**Nachtrag 20.12., 23 Uhr — Fleckenkorrektur:** Der Material-Chat hat die Stoffflecken am Argentinien-Sweater der
+Frau herausgenommen (Aqua Blue, Mindful Blue, Red, Black). **Im Shop sind die vier Originale ersetzt und
+nachgemessen (neue IDs 8485–8488). Auf der Seite sind die acht schwebenden Dateien lokal ersetzt (Commit
+`c15c086`), aber noch nicht gepusht** — Push nur nach Labis Ja. Alles dazu im Absatz „Fleckenkorrektur eingebaut“
+unten.
+
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
 1. **Seite zuerst pushen** (kennt die neuen Namen, bevor der Shop sie liefert). ← erledigt
@@ -354,6 +360,65 @@ Blue, Red und Black gleich mit; Ziel höchstens 6 % an den zehn Stellen; je Bild
 Namen. **Kommen die Bilder zurück: md5 prüfen, selbst ansehen, `stellen_pruefen.py`, dann derselbe Weg wie oben
 (doppelter Tausch im Shop, 2 Dateien je Bild ins Repo, Push nach Frage, `live-pruefung.mjs` und `alle-seiten.py`).**
 
+**Fleckenkorrektur eingebaut (20.12., 23 Uhr) — Labi: „Die korrigierten Bilder sind zurück, bitte einbauen“.**
+Vier Bilder, je drei Dateien, Namen und Grössen gleich. Bericht des Material-Chats:
+`~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/KORREKTUR-FLECKEN-20122026.md`.
+
+- **Vor dem Einbau geprüft:** 12 von 12 md5 gleich der Liste; die Sicherungen (`vor_fleckenkorrektur_20122026/`)
+  sind md5-gleich dem Stand, der live war (12 von 12).
+- **Zehn Stellen nachgemessen** (`stellen_pruefen.py`, unverändert): **0 von 40 über 6 %** (vorher 23). Höchstwert
+  je Farbe: Aqua Blue 2,1 · Mindful Blue 3,4 · Red 2,6 · Black 5,4. Je Stelle 1 bis 10, in % dunkler als die
+  Umgebung: Aqua Blue 1,5 · 1,2 · 1,2 · 1,4 · 1,3 · 1,8 · −1,4 · 1,9 · 2,1 · 2,0 — Mindful Blue 2,2 · 1,8 · 1,1 ·
+  0,8 · 1,8 · 2,0 · −5,9 · 3,4 · 2,8 · −1,5 — Red 1,9 · 1,9 · 1,2 · 1,7 · 1,3 · 1,4 · 1,6 · 2,1 · 2,6 · 0,7 —
+  Black 2,9 · 2,2 · 1,7 · 3,1 · 3,3 · 2,8 · 4,0 · 4,1 · 5,4 · 2,4. (Negativ = heller als das Umfeld; bei Mindful
+  Blue Stelle 7 liegt der echte Armschatten im Umfeld, am Bild ist dort kein heller Hof.)
+- **Alt gegen Neu am Original gemessen** (`vor_fleckenkorrektur_20122026/` gegen `fertig/`): Änderungen über 12
+  von 255 nur am Bauch (Kasten Aqua Blue x 1102–2263 y 2627–4490, Mindful Blue x 1226–2245 y 2593–4388, Red
+  x 1115–2347 y 2700–4353, Black x 1194–2331 y 3419–4343), fast nur Aufhellung (Aqua Blue 24 602 heller / 98
+  dunkler, Mindful Blue 65 352 / 2, Red 51 488 / 23, Black 2 997 / 1). Oberhalb y 2400 (Gesicht, Haare, Stick):
+  Aqua Blue, Red und Black bitgleich (Abweichung 0), Mindful Blue höchstens 11 (Kodierrauschen, P99,9 = 3).
+- **Schwebende Fassungen:** Deckkraft in beiden Grössen ohne Abweichung (0 bei 8 von 8), Farbe nur am Bauch anders.
+- **Selbst angesehen bei 100 %**, alt über neu und mit angehobenem Kontrast (`…/flecken-nachkorrektur/einbau/`,
+  `bauch_<Farbe>_1–2_…jpg`, `kontrast_…jpg`, `schwebend_…jpg`): Flecken in allen vier Farben weg, kein Hof, keine
+  Kante, Fasern und Maschen wie vorher. **Was bleibt:** direkt über der Bündchennaht ein schmaler dunklerer
+  Schatten, bei Red links und rechts etwas fleckig, bei Aqua Blue am Ansatz der Zugfalte
+  (`saum_Red_AquaBlue_alt-neu.jpg`). Der Material-Chat hat ihn bewusst als echten Schatten stehen lassen; in
+  Shop-Grösse fällt er nicht auf.
+
+**Shop (fertig):** derselbe doppelte Tausch wie bei der Schlussprüfung, nur Produkt 1963 (argentina-sweater).
+
+| Bild | Platz | ID alt | Zwischenkopie | ID neu | md5 live |
+|---|---|---|---|---|---|
+| Argentinien Sweater Red Frau | 1 | 8475 | 8484 | 8487 | `796bb6993506fd0ddf3403c66aad537f` |
+| Argentinien Sweater Aqua Blue Frau | 5 | 8471 | 8482 | 8486 | `539f7fac65471d291f2eb072f624ab48` |
+| Argentinien Sweater Black Frau | 9 | 8470 | 8483 | 8488 | `c9ca09cd8d5b06715faa0cac972478c8` |
+| Argentinien Sweater Mindful Blue Frau | 21 | 8474 | 8481 | 8485 | `ec913d85fe5bdf5953bf6b3ddcac8c8c` |
+
+- **Vorher festgehalten:** `…/einbau/vorher-wp-admin.txt`, `katalog-vorher/` (vier Sprachen), `schwebend-vorher/`.
+  Keine Variante hing an einem der vier Bilder; vor jedem Löschen alle 42 Produkte und 3 124 Varianten durchsucht:
+  0 Treffer.
+- **Nachher, eingeloggt gemessen:** Galerie in derselben Reihenfolge (28 Bilder, Hauptbild 8431), Alt-Texte 28 von
+  28 gleich, 66 von 66 Varianten mit Bild, Preis (CHF 65), EUR-Festpreis (59,99), Status und Attributen wie vorher.
+  Die vier Anhänge: 3712 × 4608, Titel und Alt-Text wie vorher, 20 Zwischengrössen. Mediathek: 200 Treffer für
+  `_Stick`, kein Name mit Zähler, keiner doppelt. Die acht alten und Zwischen-IDs gibt es nicht mehr. Snippet 94 an
+  und wieder aus (nachgelesen: aus, Name, Beschreibung, Code, `global`, Priorität 10 gleich).
+- **Von aussen gemessen:** Original md5 gleich der Liste bei 4 von 4; `-825x1024` und `-300x300` antworten mit 200
+  und sind bei 8 von 8 neu (kein Cache mit altem Bild); die Adressen mit `-1` antworten mit 302 statt eines Bildes.
+  Katalog ausgeloggt in vier Sprachen: gleich bis auf die vier IDs und den Zeitstempel, Adressen und Alt-Texte
+  aller 28 Bilder gleich, 66 Varianten, `chf` 65, `eur` 59.99.
+- **Gelöscht:** die vier alten Originale und die vier Zwischenkopien, endgültig. Jedes alte Original liegt
+  md5-gleich in `…/argentinien/vor_fleckenkorrektur_20122026/`.
+- Die Produktseite auf onefam.ch nennt für diese vier Bilder nur die schwebenden Dateien, keine Shop-Adresse.
+
+**Seite (lokal, noch nicht gepusht):** 8 Dateien in `public/shop/schwebend/` ersetzt (Commit `c15c086`), md5 gleich
+der Liste bei 8 von 8. Alle 300 Stick-Dateien im Repo gleich dem Material, Ordner weiter 344 Dateien, beide
+Bild-Tests bestanden.
+
+Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schlusspruefung-korrektur/flecken-nachkorrektur/einbau/`
+(`ersetzt.json` = Zuordnung alt → neu mit md5 vorher und nachher, auch der Zwischengrössen). In
+`hochgeladen-sieben-produkte.json` stehen die neuen IDs, die vorige je Bild im Feld
+`ersetzt_fleckenkorrektur_20122026_alte_id`. Keine KI-Kennzeichnung hinzugefügt.
+
 Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schlusspruefung-korrektur/` (`ersetzt.json` = Zuordnung
 alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `katalog-nachher/`). In
 `hochgeladen-sieben-produkte.json` stehen die neuen IDs, die alte je Bild im Feld `ersetzt_20122026_alte_id`.
@@ -369,8 +434,9 @@ alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `ka
 
 ### Als Nächstes (nichts davon ist beauftragt)
 
-1. Auf die nachkorrigierten Bilder der Frau aus dem Material-Chat warten und einbauen (Absatz „Nachkorrektur
-   Stoffflecken“ oben). Mit jedem Push danach `alle-seiten.py` laufen lassen (siehe Warnung oben).
+1. **Fleckenkorrektur pushen (nach Labis Ja)** und live kontrollieren: `live-pruefung.mjs` (Argentinien-Sweater,
+   alle Farben, Computer und Handy) und `alle-seiten.py` (alle Shop-Seiten in vier Sprachen, siehe Warnung oben —
+   vor diesem Push wurden am Shop Bilder geändert).
    Offen: klären, warum englische Produktseiten nach einem Deploy zuerst einen alten Katalogstand zeigen.
 2. Kann, muss nicht: die acht Einträge für Shirt und Sweater in `kachelbilder.ts` wirken nicht mehr (das
    Stick-Produktbild geht vor), ebenso die 14 alten Albanien-Namen in `schwebebilder.ts` (28 Dateien). **Stehen
