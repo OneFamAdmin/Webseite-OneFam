@@ -1,6 +1,6 @@
 import { bilderJeFarbe } from './farbbilder';
 import { KACHELBILD } from './kachelbilder';
-import { schwebeBild } from './schwebebilder';
+import { istStickBild, schwebeBild } from './schwebebilder';
 import type { Farbe, Kategorie, Produkt, Variante } from './typen';
 import type { Locale } from '@/i18n/routing';
 
@@ -266,7 +266,18 @@ export async function holeKategorie(slug: string, locale: Locale): Promise<Kateg
       eur: p.eur,
       einheitlich: p.einheitlich,
       farben: p.farben,
-      bild: schwebeBild(KACHELBILD[p.slug] ? `${SHOP}${KACHELBILD[p.slug]}` : (p.bild?.gross ?? '')),
+      // Kachelbild. Bei den Stick-Produkten (Shirt und Sweater, seit 20.12.2026) ist das Produktbild
+      // des Shops selbst das gewählte Bild: das Modell in der Farbe, auf der man den Stick am besten
+      // sieht. Es geht dem Eintrag in lib/shop/kachelbilder.ts vor — der zeigt dort noch den alten
+      // Druck mit grossem Motiv. So schaltet die Kachel in dem Augenblick um, in dem der Shop das
+      // neue Produktbild liefert, ohne dass hier etwas nachgezogen werden muss.
+      bild: schwebeBild(
+        p.bild?.gross && istStickBild(p.bild.gross)
+          ? p.bild.gross
+          : KACHELBILD[p.slug]
+            ? `${SHOP}${KACHELBILD[p.slug]}`
+            : (p.bild?.gross ?? ''),
+      ),
       produktbild: p.bild?.gross ? schwebeBild(p.bild.gross) : null,
       vorschauJpg: p.bild ? `${SHOP}/wp-content/uploads/og-jpg/${p.bild.id}-825-f1.jpg` : null,
     })),

@@ -10,6 +10,11 @@
 // dem Router übernommen (18 Einträge, alle erreichbar gemessen).
 //
 // Für ein Produkt ohne Eintrag nimmt die Seite das Produktbild aus WooCommerce.
+//
+// SEIT 20.12.2026 GEHT EIN STICK-PRODUKTBILD VOR (lib/shop/katalog.ts, holeKategorie): Shirt und
+// Sweater der vier Länder bekommen im Shop Stick-Bilder; die Einträge hier zeigen für sie noch
+// den alten Druck mit grossem Motiv und gelten nur, bis der Shop das neue Produktbild liefert.
+// Sind alle acht umgestellt, können diese acht Einträge heraus.
 // Pfade ohne Domain; die Adresse des Shops setzt lib/shop/katalog.ts davor.
 
 export const KACHELBILD: Record<string, string> = {

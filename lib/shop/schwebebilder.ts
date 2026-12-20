@@ -238,6 +238,14 @@ function stamm(adresse: string): string | null {
 }
 
 /**
+ * Ist das ein Stick-Bild (Shirt und Sweater seit 20.12.2026)? Am Dateinamen erkannt, mit allem,
+ * was WordPress anhängt. Gebraucht für das Kachelbild der Länderseite (lib/shop/katalog.ts).
+ */
+export function istStickBild(adresse: string): boolean {
+  return stamm(adresse)?.endsWith('_Stick') ?? false;
+}
+
+/**
  * Die freistehende Fassung eines Shop-Bildes, wenn es eine gibt — sonst die Adresse unverändert.
  * `klein` für Vorschauleiste, Farbwahl und Warenkorb.
  */

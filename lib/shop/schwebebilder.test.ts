@@ -6,7 +6,7 @@
 //   1. Der Shop hängt an den Dateinamen an (Grösse, Zähler, "-scaled") — trifft stamm() dann noch?
 //   2. Die Liste nennt einen Namen, zu dem die Datei in public/shop/schwebend/ fehlt (oder umgekehrt).
 import { existsSync, readdirSync } from 'node:fs';
-import { FREISTEHENDE_NAMEN, schwebeBild } from './schwebebilder.ts';
+import { FREISTEHENDE_NAMEN, istStickBild, schwebeBild } from './schwebebilder.ts';
 
 let fehler = 0;
 function pruefe(ist: unknown, soll: unknown, text: string) {
@@ -50,6 +50,13 @@ pruefe(schwebeBild(`${SHOP}/2026/12/${stick}-600x745.webp?ver=3`), gross, 'Stick
 const nah = `${SHOP}/2026/12/OneFam_Albanien_Sweater_EcoHeather_Nah_Stick-819x1024.webp`;
 pruefe(schwebeBild(nah), nah, 'Nahbild bleibt Shop-Bild');
 pruefe(FREISTEHENDE_NAMEN.filter((n) => n.includes('_Nah_')).length, 0, 'kein Nahbild in der Liste');
+
+// Stick-Bild erkennen (Kachelbild der Länderseite): auch das Nahbild ist eines, ein 4k-Bild nicht.
+pruefe(istStickBild(`${SHOP}/2026/12/${stick}-825x1024.webp`), true, 'istStickBild: Modellbild');
+pruefe(istStickBild(nah), true, 'istStickBild: Nahbild');
+pruefe(istStickBild(andereFarbe), false, 'istStickBild: 4k-Bild nicht');
+pruefe(istStickBild(`${SHOP}/2026/07/logo-black-hoodie-red.webp`), false, 'istStickBild: Logo-Bild nicht');
+pruefe(istStickBild(''), false, 'istStickBild: leere Adresse nicht');
 
 // ── 3. Liste gegen Dateien ──────────────────────────────────────────────────
 const ordner = new URL('../../public/shop/schwebend/', import.meta.url);

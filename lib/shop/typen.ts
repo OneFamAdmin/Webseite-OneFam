@@ -109,9 +109,15 @@ export type KachelProdukt = {
   einheitlich: boolean;
   /** Anzahl Farben, in denen es das Teil gibt. */
   farben: number;
-  /** Von Hand gewähltes Kachelbild (lib/shop/kachelbilder.ts), sonst das Produktbild. */
+  /**
+   * Kachelbild: ein Stick-Produktbild des Shops, sonst das von Hand gewählte Bild
+   * (lib/shop/kachelbilder.ts), sonst das Produktbild.
+   */
   bild: string;
-  /** Produktbild aus WooCommerce (das freihängende Teil) — für den Einstieg der Länderseite. */
+  /**
+   * Produktbild aus WooCommerce — für den Einstieg der Länderseite. Bei den Drucken das freihängende
+   * Teil, bei den Stick-Produkten (Shirt, Sweater seit 20.12.2026) ein Modellbild.
+   */
   produktbild: string | null;
   /** Dasselbe Bild als JPEG für Link-Vorschauen — siehe Produkt.vorschauJpg. */
   vorschauJpg: string | null;
