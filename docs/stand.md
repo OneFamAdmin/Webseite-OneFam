@@ -18,11 +18,11 @@ sind im Shop umgehängt und auf onefam.ch in vier Sprachen live**, jede der 50 F
 Alles dazu im Abschnitt „Schlussprüfung: 11 Bilder ersetzt“ unten. Lokal und noch nicht gepusht: nur der Absatz
 „Zweiter Push“ dort.
 
-**Nachtrag 20.12., 23 Uhr — Fleckenkorrektur:** Der Material-Chat hat die Stoffflecken am Argentinien-Sweater der
-Frau herausgenommen (Aqua Blue, Mindful Blue, Red, Black). **Im Shop sind die vier Originale ersetzt und
-nachgemessen (neue IDs 8485–8488). Auf der Seite sind die acht schwebenden Dateien lokal ersetzt (Commit
-`c15c086`), aber noch nicht gepusht** — Push nur nach Labis Ja. Alles dazu im Absatz „Fleckenkorrektur eingebaut“
-unten.
+**Nachtrag 20.12., 23:30 Uhr — Fleckenkorrektur:** Der Material-Chat hat die Stoffflecken am Argentinien-Sweater
+der Frau herausgenommen (Aqua Blue, Mindful Blue, Red, Black). **Im Shop und auf der Seite sind die vier Bilder
+ersetzt, live und nachgemessen** (Shop: neue IDs 8485–8488; Seite: Push `12d06fd..8eee267` nach Labis Ja). Alles
+dazu im Absatz „Fleckenkorrektur eingebaut“ unten. Lokal und noch nicht gepusht: nur der Absatz „Live-Kontrolle
+nach dem Push“ dort.
 
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
@@ -410,9 +410,32 @@ Vier Bilder, je drei Dateien, Namen und Grössen gleich. Bericht des Material-Ch
   md5-gleich in `…/argentinien/vor_fleckenkorrektur_20122026/`.
 - Die Produktseite auf onefam.ch nennt für diese vier Bilder nur die schwebenden Dateien, keine Shop-Adresse.
 
-**Seite (lokal, noch nicht gepusht):** 8 Dateien in `public/shop/schwebend/` ersetzt (Commit `c15c086`), md5 gleich
+**Seite (live seit 20.12., 23:28):** 8 Dateien in `public/shop/schwebend/` ersetzt (Commit `c15c086`), md5 gleich
 der Liste bei 8 von 8. Alle 300 Stick-Dateien im Repo gleich dem Material, Ordner weiter 344 Dateien, beide
-Bild-Tests bestanden.
+Bild-Tests bestanden. Probelauf vor dem Push: live genau diese 8 Dateien anders, 46 übrige gleich; 72 von 72
+Produktseiten wie der Katalog.
+
+**Live-Kontrolle nach dem Push** (Labi: „ja, pushen und danach live kontrollieren“; Push 23:27,
+`12d06fd..8eee267`, neue Fassung nach 59 s):
+
+- **Alle Shop-Seiten** (`alle-seiten.py`, gleich nach dem Bau): **72 von 72 Produktseiten schon beim ersten Abruf
+  wie der Katalog**, beim zweiten ebenso, nie `InStock`; 24 von 24 Kollektionsseiten, vier Übersichten mit den acht
+  Stick-Hauptbildern. Der alte Stand auf den englischen Seiten kam nicht — obwohl vor diesem Push am Shop Bilder
+  getauscht wurden (nur IDs, Adressen gleich). Die Vermutung von oben ist damit weder bestätigt noch widerlegt.
+- **Dateien:** 344 von 344 aus `public/shop/schwebend/` live gleich dem Repo (ohne Cache-Umgehung); die 8
+  ersetzten gleich dem Material, `etag` = md5, `max-age=0, must-revalidate`. `/de` 200, `/de/irgendwas` 404,
+  `/de/widerruf` 200.
+- **Im Browser, Deutsch** (`live-pruefung.mjs`, Ausgabe `…/einbau/live-nach-push/`): Argentinien-Sweater in allen
+  sieben Farben und Mindful Blue bei Afghanistan und Andorra, Computer (1440) und Handy (390), jedes der vier
+  Galeriebilder angeklickt: **18 von 18 Farbansichten wie Soll**, 54 von 54 gezeigte schwebende Dateien gleich dem
+  Repo, kein kaputtes Bild, Überbreite 0, Preis CHF 65.00.
+- **Im Browser, Englisch, Französisch, Spanisch** (neu: `--sprache <de|en|fr|es>` und `--nur <slug>`; Englisch
+  ohne Präfix mit Cookie `NEXT_LOCALE=en`; Ausgabe `…/einbau/live-nach-push-en|fr|es/`): Argentinien-Sweater, alle
+  sieben Farben, Computer und Handy: je **14 von 14 Farbansichten wie Soll**, je 42 von 42 Dateien gleich dem Repo,
+  Preis CHF 65.00, Seitensprache `en` / `fr` / `es`.
+- **Selbst angesehen** (`…/live-nach-push/blatt_computer_frau.jpg`, `blatt_handy_frau.jpg`): Frau in Red, Aqua
+  Blue, Black und Mindful Blue ohne Flecken am Bauch, Gesicht, Stick, Hände und Hose wie vorher, Leiste in der
+  Reihenfolge Mann, Frau, Nahbild, freihängend, Farbwahl vollständig.
 
 Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/schlusspruefung-korrektur/flecken-nachkorrektur/einbau/`
 (`ersetzt.json` = Zuordnung alt → neu mit md5 vorher und nachher, auch der Zwischengrössen). In
@@ -434,9 +457,9 @@ alt → neu mit md5 und Sicherung, `vorher-wp-admin.txt`, `katalog-vorher/`, `ka
 
 ### Als Nächstes (nichts davon ist beauftragt)
 
-1. **Fleckenkorrektur pushen (nach Labis Ja)** und live kontrollieren: `live-pruefung.mjs` (Argentinien-Sweater,
-   alle Farben, Computer und Handy) und `alle-seiten.py` (alle Shop-Seiten in vier Sprachen, siehe Warnung oben —
-   vor diesem Push wurden am Shop Bilder geändert).
+1. Mit jedem Push `alle-seiten.py` laufen lassen (siehe Warnung oben). Die Fleckenkorrektur ist live und
+   kontrolliert; am Material bleibt nur der schmale Schatten direkt über der Bündchennaht (Red, Aqua Blue), Labi
+   gemeldet.
    Offen: klären, warum englische Produktseiten nach einem Deploy zuerst einen alten Katalogstand zeigen.
 2. Kann, muss nicht: die acht Einträge für Shirt und Sweater in `kachelbilder.ts` wirken nicht mehr (das
    Stick-Produktbild geht vor), ebenso die 14 alten Albanien-Namen in `schwebebilder.ts` (28 Dateien). **Stehen
