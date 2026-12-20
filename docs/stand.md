@@ -1,4 +1,126 @@
-# Stand — 12.12.2026
+# Stand — 20.12.2026
+
+## 🧵 20.12.2026: Stick-Bilder für Shirt und Sweater — Seite vorbereitet, Albanien-Sweater hochgeladen, noch NICHT umgehängt
+
+**Auftrag (Labi, 20.12.2026):** die 200 neuen Stick-Bilder (Shirt und Sweater für Albanien, Afghanistan, Andorra,
+Argentinien) in Shop und Seite einbauen, schwebend auf Schwarz; zuerst nur den Albanien-Sweater, Bilder zeigen,
+**auf Labis Ja warten**, dann die übrigen sieben. Hochladen und Livestellen freigegeben. Material und Reihenfolge:
+`~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/` (`UEBERGABE-web.md`, `shop_reihenfolge.json`),
+schwebende Fassungen: `…/schwebend-stick-17122026/`.
+
+**⚠️ Wo es steht (20.12., 13:45):** Drei Commits liegen **lokal, nicht gepusht** (`1e420d5`, `c99b58f`, `f78991d`).
+Die 40 Bilder des Albanien-Sweaters liegen in der Mediathek, hängen aber **an keinem Produkt**. Im Shop und auf
+onefam.ch ist für Besucher **nichts** anders als vorher.
+
+### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
+
+1. **Seite zuerst pushen** (kennt die neuen Namen, bevor der Shop sie liefert). ← hier steht es
+2. Bilder in die Mediathek laden (unsichtbar). ← für den Albanien-Sweater erledigt
+3. Echte Adressen gegen `stamm()` prüfen. ← für den Albanien-Sweater erledigt: 30 von 30
+4. Erst dann Galerie, Produktbild und Variantenbilder umhängen.
+
+**Nie Schritt 4 vor Schritt 1:** Die Live-Seite von heute erkennt `_Stick` nicht (heller Kasten), findet Schwarz
+nicht (`_Black_` statt `_schwarz_`, die vier Bilder hingen dann an jeder Farbe) und stellt das freihängende Teil
+nach vorn.
+
+### Was an der Seite geändert ist (lokal)
+
+| Datei | was |
+|---|---|
+| `public/shop/schwebend/` | 300 neue Dateien (150 × gross 1200 × 1490, 150 × klein 240 × 298, alle mit Durchsichtigkeit; md5 gleich dem Material), zusammen 15,8 MB; Ordner jetzt 344 Dateien |
+| `lib/shop/schwebebilder.ts` | 150 Namen dazu (172 im Ganzen); `stamm()` erkennt `_Stick` samt Zähler, `-scaled`, Grösse; `istStickBild()`; die 50 Nahbilder stehen bewusst nicht in der Liste |
+| `lib/shop/farbbilder.ts` (neu) | Regel „welches Bild gehört zu welcher Farbe“ aus `katalog.ts` herausgezogen und geändert: **Reihenfolge der Galerie im Shop** statt „Variantenbild vorn“; Schwarz als `schwarz` **und** `Black`; neu das **Musterbild** je Farbe (= Variantenbild, das freihängende Teil) |
+| `lib/shop/katalog.ts`, `typen.ts` | benutzt die Regel; `Farbe.muster`; **Kachelbild der Länderseite: ein Stick-Produktbild des Shops geht dem Eintrag in `kachelbilder.ts` vor** |
+| `components/shop/ProduktAnsicht.tsx`, Produktseite (Schema) | Farbwahl und Produktdaten nehmen das Musterbild statt des ersten Galeriebildes |
+| `lib/shop/schwebebilder.test.ts`, `farbbilder.test.ts` (neu) | 23 und 15 Prüfungen, in `CLAUDE.md` unter Befehle |
+
+**Entscheidungen dabei (die Übergabe überliess sie mir; Labi sieht sie an den Bildern):**
+
+- **Variantenbild bleibt das freihängende Teil** der Farbe (wie im Runbook). Daran hängen Farbwahl, Warenkorb und
+  Bestellmail. Die Galerie je Farbe beginnt trotzdem mit dem Modell (Modell, Modell, Nahbild, freihängend), weil
+  jetzt die Galerie-Reihenfolge des Shops gilt.
+- **Alte Bilder werden nur aus den Galerien genommen, nicht gelöscht** (wie am 06.12. bei den Shirts).
+- **Alt-Texte** nach dem bisherigen Muster, deutsch: „Albanien Sweater Eco Heather – Mann frontal / Frau frontal /
+  Stick Nahaufnahme / freihängend“.
+- **Kachel der Länderseite** zeigt bei Shirt und Sweater künftig das Hauptbild des Produkts (laut Übergabe das
+  Modell in der Farbe mit dem am besten sichtbaren Stick). Dank der Regel in `katalog.ts` schaltet jedes Produkt
+  mit dem Umhängen im Shop um — **für die übrigen sieben Produkte ist kein weiterer Push nötig.**
+
+### Gemessen
+
+- **Neue Regel gegen die alte, am Katalog von heute:** 18 Produkte, 128 Farben — bei allen steht das Variantenbild
+  ohnehin vorn, **0 Abweichungen**.
+- **Lokaler Bau gegen live** (`/de/produkt/…`, Galerien aus den Seitendaten gelesen): 18 von 18 gleich,
+  128 Farben, 586 Bilder; Musterbild = erstes Bild bei allen (heutiger Stand). 6 Kollektionsseiten und
+  `/de/shop-by-country` (257 Bilder) gleich.
+- **Bau ohne Schalter:** `/de/irgendwas` 404, `/de/produkt/albania-sweater` 404, `/de` 200, `/de/widerruf` 200.
+  `tsc` sauber, Lint ohne Fehler.
+- **Abgleich Material:** `shop_reihenfolge.json` 200 Bilder, 0 fehlen, keine doppelten Namen; 50 Farben, je Produkt
+  dieselben wie im Shop (Albanien Shirt 6 / Sweater 10, Afghanistan 6 / 9, Andorra 3 / 7, Argentinien 2 / 7);
+  150 freistehende Namen, jeder mit grosser und kleiner Datei.
+
+### PodOS und Variantenbilder (vor dem Hochladen geprüft)
+
+Es gibt keine Synchronisierung mehr: **kein PodOS-Plugin** (13 aktive, dieselben wie am 08.11.), **ein Webhook**
+(Nr. 4, an onefam.ch), **ein REST-Schlüssel** (nur Lesen, „Claude Code lokal“). Nichts überschreibt Variantenbilder.
+
+### Albanien-Sweater (2722): hochgeladen
+
+- **Vorher:** 70 Galeriebilder (erstes `…_Sweater_schwarz_Freihaengend_4k-1`, ID 7095), 94 Varianten, alle
+  veröffentlicht, alle CHF 65; Variantenbild je Farbe das freihängende 4k-Bild. Vollständig abgelegt:
+  `docs/privat/shop-snippets/stick-bilder-20122026/katalog-vorher/` (alle acht Produkte, Katalog vom 20.12.).
+- **Hochgeladen:** 40 Bilder, **IDs 8250–8289** (8285–8289 = Eco Heather ×4 und Aloe Mann), Ordner `2026/12`,
+  Namen unverändert (kein Zähler, kein `-scaled`), Modell und freihängend 3712 × 4608, Nahbild 1600 × 2000;
+  gross `-825x1024` (Nahbild `-819x1024`), klein `-300x300`. **Alle 40 Originale md5-gleich mit dem Material**,
+  Titel = Dateiname, Alt-Texte wie oben. In der Mediathek vorher 0 Treffer für `_Stick`, jetzt 40.
+- **Snippet 94** (volle Auflösung) war dafür an und ist **wieder aus** — beides per REST nachgelesen.
+- **`stamm()` an den echten Adressen:** 30 von 30 freistehenden treffen (gross, klein, Original), die 10 Nahbilder
+  bleiben Shop-Bild.
+- **Zuordnung und Umhängeplan:** `…/stick-bilder-20122026/hochgeladen-albania-sweater.json` und
+  `verdrahten-albania-sweater.json` (Galerie neu 40 IDs in Reihenfolge, Variantenbild je Farbe, alte Galerie).
+
+### Lokale Vorschau (Katalogantwort des Sweaters durch den künftigen Stand ersetzt)
+
+Start mit Eco Heather; je Farbe Mann, Frau, Nahbild, freihängend; Farbwahl zeigt zehnmal das freihängende Teil;
+Kachel auf `/de/albania` zeigt Eco Heather, Mann; die anderen 17 Produkte unverändert. Gemessen bei 1440 und 390 px
+in allen zehn Farben: Hauptbild, Leiste und Farbwahl wie Soll, kein kaputtes Bild, Seite nicht breiter als der
+Bildschirm (auch 360 und 430 px). Bilder: `…/stick-bilder-20122026/vorschau-lokal-albania-sweater/`
+(`bogen_1–5.jpg` = alle 40 Galeriebilder, `desk_*`, `mob_*`, `land_*`).
+
+### Als Nächstes
+
+1. **Push** der lokalen Commits (Labi muss ihn im Dialog bestätigen), Deploy abwarten, live nachmessen, dass sich
+   nichts geändert hat (`farbvergleich`: 18 Produkte gleich).
+2. **Albanien-Sweater umhängen** (im eingeloggten wp-admin, `wp.apiFetch`): `PUT /wc/v3/products/2722` mit den 40
+   Bildern in Reihenfolge, `POST …/variations/batch` mit dem freihängenden Bild je Farbe (94 Varianten). Danach
+   Preise (65 / 59,99) an allen 94 nachmessen, Katalog ausgeloggt lesen, WP Super Cache leeren.
+3. Vorschaubild für Links (`og-jpg/<ID>-825-f1.jpg`) entsteht erst beim Aufruf der alten Produktseite
+   (`?of_alt=1`, eingeloggt) — einmal aufrufen.
+4. **Live-Bilder aller zehn Farben an Labi, dann HALT** bis zu seinem Ja. Danach die sieben anderen Produkte
+   (160 Bilder) nach demselben Muster — ohne Push.
+5. Am Schluss: alle acht Seiten in jeder Farbe prüfen; die acht Einträge für Shirt und Sweater aus
+   `kachelbilder.ts` und die 14 alten Albanien-Namen (Sweater und Shirt schwarz, 28 Dateien) aus
+   `schwebebilder.ts` nehmen.
+
+### Was ich am Material gesehen habe (nicht hier repariert, gehört nach onefam-material)
+
+- **Anthracite:** Das freihängende Teil ist ein mittleres Grau, an Mann und Frau ist dieselbe Farbe deutlich
+  dunkler. **Black:** freihängend eher dunkles Schiefergrau, an den Models tiefschwarz.
+- **Red:** Vom Stick sieht man nur das schwarze Garn, das rote geht im Stoff auf. Black, French Navy, Anthracite:
+  umgekehrt (steht für die dunklen Farben schon in der Übergabe).
+
+### Fallen von heute
+
+- **`file_upload` (Claude in Chrome) nimmt nur Dateien aus Ordnern der Sitzung** — nicht aus `onefam-material`.
+  Aus dem Zwischenordner der Sitzung geht es. **Höchstens 10,4 MB je Aufruf, und mehrere Aufrufe in einem
+  `browser_batch` zählen zusammen** (dann kommt gar nichts an, auch das erste Paket nicht). Also: Pakete unter
+  9,3 MB, jedes als eigener Aufruf, danach `input.files` zählen.
+- `javascript_tool` schneidet Zeichenketten bei 1 000 Zeichen ab — Listen als Feld kurzer Zeilen zurückgeben.
+- Tempo: 40 Bilder in rund 4 Minuten 40 (WordPress rechnet je Bild 19 Grössen).
+- **Der Warenkorb lässt sich bis 04.01.2027 nicht füllen** (Runde „geplant“) — das Warenkorbbild kann man nur
+  herleiten: Variantenbild → kleine freistehende Fassung des freihängenden Teils.
+- Der Push wurde von der Sicherheitsprüfung der Sitzung angehalten, obwohl der Auftrag ihn freigibt — er braucht
+  Labis Bestätigung im Dialog.
 
 ## 📦 12.12.2026: Versand und Rückgabe in den Produktdaten (live seit Push `b314cf3..a4e9af3`)
 

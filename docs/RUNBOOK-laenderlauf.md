@@ -477,6 +477,13 @@ und per REST prüfen, dass die Route 404 liefert.
 
 Grenzen: `file_upload` **10 MB je Aufruf**; `device_bash` bricht nach **45 s** ab.
 
+**Mit Claude Code auf dem Mac (erprobt am 20.12.2026, 40 Bilder):** Die Dateien zuerst in den Zwischenordner der
+Sitzung kopieren — `file_upload` nimmt nichts aus `~/Projekte/onefam-material`. Im wp-admin mehrere eigene
+`<input type=file multiple>` anlegen, je Paket **unter 9,3 MB** ein **einzelner** `file_upload`-Aufruf (mehrere in
+einem `browser_batch` zählen zusammen, dann kommt nichts an), danach `input.files` zählen. Hochladen wie oben mit
+`wp.apiFetch` als Lauf ohne `await`, Zähler auf `window`. Snippet 94 vorher an, nachher aus, beides per REST
+nachlesen. Am Schluss jede Datei per md5 gegen das Original prüfen (öffentliche Adresse des Originals).
+
 > ⚠ **Rückgabewerte von `javascript_tool` werden blockiert, wenn sie wie
 > Cookies oder Query-Strings aussehen.** Nonces, `?…=…`-URLs und ganze HTML-Blöcke
 > lösen das aus. Lösung: nur kurze, gefilterte Werte zurückgeben.
