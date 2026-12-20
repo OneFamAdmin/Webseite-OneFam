@@ -391,7 +391,7 @@ export function produktSchema({
     description: beschreibung,
     url,
     sku: slug,
-    image: bilder,
+    image: bilder.map(bildAdresse),
     brand: { '@type': 'Brand', name: SITE_NAME },
     ...(kategorie ? { category: kategorie } : {}),
     ...(farben.length > 0 ? { color: farben.join(', ') } : {}),
@@ -402,6 +402,19 @@ export function produktSchema({
       ...(eur ? [angebot('EUR', eur, lieferlaenderEur)] : []),
     ],
   };
+}
+
+/**
+ * Bildadresse mit Domain (20.12.2026). Die freistehenden Fassungen liegen auf onefam.ch und kommen
+ * aus lib/shop/schwebebilder.ts als Pfad (`/shop/schwebend/…`); Bilder des Shops kommen mit Domain.
+ * In den strukturierten Daten stand deshalb bei jedem schwebenden Bild ein blosser Pfad — live
+ * gemessen am 20.12.: Produktseite des Hoodies ein Bild mit Domain und eins ohne, Albanien-Sweater
+ * nach dem Umhängen alle zehn ohne, Länderseite Albanien alle drei ohne. Alle anderen Adressen hier
+ * sind absolut; darauf, dass ein Leser den Pfad gegen die Seite auflöst, soll sich das Bild nicht
+ * verlassen.
+ */
+function bildAdresse(adresse: string): string {
+  return adresse.startsWith('/') ? `${SITE_URL}${adresse}` : adresse;
 }
 
 /** Eine Länderseite oder Kollektion als Liste ihrer Produkte. */
@@ -431,7 +444,7 @@ export function kollektionSchema({
         position: i + 1,
         name: p.name,
         url: p.url,
-        ...(p.bild ? { image: p.bild } : {}),
+        ...(p.bild ? { image: bildAdresse(p.bild) } : {}),
       })),
     },
   };
