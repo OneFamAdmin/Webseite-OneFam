@@ -1,6 +1,6 @@
 # Stand — 20.12.2026
 
-## 🧵 20.12.2026: Stick-Bilder für Shirt und Sweater — Seite vorbereitet, Albanien-Sweater hochgeladen, noch NICHT umgehängt
+## 🧵 20.12.2026: Stick-Bilder für Shirt und Sweater — Albanien-Sweater ist live, die übrigen sieben warten auf Labis Ja
 
 **Auftrag (Labi, 20.12.2026):** die 200 neuen Stick-Bilder (Shirt und Sweater für Albanien, Afghanistan, Andorra,
 Argentinien) in Shop und Seite einbauen, schwebend auf Schwarz; zuerst nur den Albanien-Sweater, Bilder zeigen,
@@ -8,10 +8,10 @@ Argentinien) in Shop und Seite einbauen, schwebend auf Schwarz; zuerst nur den A
 `~/Projekte/onefam-material/mockups/modellbilder-stick-09122026/` (`UEBERGABE-web.md`, `shop_reihenfolge.json`),
 schwebende Fassungen: `…/schwebend-stick-17122026/`.
 
-**⚠️ Wo es steht (20.12., abends):** Die Commits ab `1e420d5` liegen **lokal, nicht gepusht** (`git log origin/main..main`).
-Die 40 Bilder des Albanien-Sweaters liegen in der Mediathek, hängen aber **an keinem Produkt**. Auf onefam.ch ist
-für Besucher **nichts** anders als vorher. Im Shop ist nur Snippet 23 geändert (drei Farbkreise, siehe Nachtrag);
-die sieht nur, wer die alte Produktseite mit `?of_alt=1` öffnet.
+**⚠️ Wo es steht (20.12., spät):** Die Seite ist gepusht (`8cb993b..c422d56`), **der Albanien-Sweater ist im Shop
+umgehängt und auf onefam.ch live** (Abschnitt „Albanien-Sweater live“ unten). **Jetzt gilt der Halt aus dem Auftrag:
+erst nach Labis Ja die übrigen sieben Produkte.** Lokal und noch nicht gepusht: die Bildadressen in den
+Produktdaten (`lib/schema.ts`) und dieser Stand (`git log origin/main..main`).
 
 ### Reihenfolge — damit live nie ein neues Bild im hellen Kasten steht
 
@@ -135,18 +135,45 @@ die schwebenden Fassungen neu gebaut. Alles dazu: `~/Projekte/onefam-material/mo
 160 Bilder kommt also gleich die richtige Fassung. Vier Hauptbilder sind unter den geänderten (Andorra Sweater
 Mindful Blue Mann, Afghanistan und Argentinien Sweater Red Mann, Argentinien Shirt Black Frau).
 
+### Albanien-Sweater live (20.12., spät)
+
+- **Push** `8cb993b..c422d56` nach Labis Ja; nach 80 s live. Alle 300 Stick-Dateien von onefam.ch geholt: md5 gleich
+  dem Repo (300 von 300). Vor dem Umhängen live: 18 Produkte, 128 Farben, 586 Bilder, kein Stick-Bild — wie vorher.
+- **Umgehängt** (wp-admin, `wp.apiFetch`): `PUT /wc/v3/products/2722` mit 40 Bildern, `POST …/variations/batch`
+  mit 94 Varianten. Vor dem Schreiben geprüft: alle 40 IDs sind Anhänge mit dem erwarteten Namen. **Nachher,
+  eingeloggt gemessen:** Galerie 40 in Planreihenfolge, erstes Bild 8285, 0 alte Bilder in Galerie und Varianten,
+  94 von 94 Varianten am freihängenden Bild ihrer Farbe, **94 × CHF 65 und 94 × EUR-Festpreis 59,99 unverändert**,
+  alle veröffentlicht. Die 70 alten Bilder liegen weiter in der Mediathek.
+- **Katalog ausgeloggt** (`…/katalog/albania-sweater?lang=de` **mit Cookie `ofl=de`** — ohne antwortet er 409):
+  40 Bilder in Planreihenfolge, 94 Varianten mit richtigem Bild, `chf` 65 und `eur` 59.99 an allen, Farben, Grössen,
+  Text und alles an den Varianten ausser dem Bild gleich wie vorher (`katalog-nachher-albania-sweater.json`).
+- **Vorschaubild:** alte Produktseite einmal aufgerufen, `og-jpg/8285-825-f1.jpg` antwortet 200 als JPEG — **vor**
+  dem ersten Neuaufbau der Seite auf onefam.ch (die Prüfung dort gilt einen Tag).
+- **onefam.ch:** nach 220 s neu. `de` und `en` sofort, `fr`, `es` und `/fr/albania` erst beim zweiten Aufruf (die
+  erste Anfrage nach Ablauf bekommt noch die alte Fassung). In allen vier Sprachen: 10 von 10 Farben mit Mann, Frau,
+  Nahbild, freihängend; 30 Bilder schweben, 10 Nahbilder kommen vom Shop; Start Eco Heather; Musterbild das
+  freihängende Teil; kein `_4k` mehr. 220 Bildadressen, alle 200. Länderseite: Kachel „Eco Heather, Mann“ in vier
+  Sprachen. Alle Produkte zusammen: 18, 128 Farben, 556 Bilder (586 − 70 + 40), nur dieser eine mit Stick-Bildern.
+  Produktdaten: 10 Bilder, zehnmal das freihängende Teil, `OutOfStock` (Runde noch nicht offen), nie `InStock`.
+- **Aufnahmen live** (Chrome ohne Fenster, Zeitzone Zürich): zehn Farben bei 1440 und 390 px, dazu 360 und 430 px
+  — Hauptbild, Leiste und Farbwahl 20 von 20 wie Soll, Überbreite überall 0, kein kaputtes Bild. Jede Farbe selbst
+  angesehen. Ablage: `docs/privat/shop-snippets/stick-bilder-20122026/live-albania-sweater/` (`bogen_1–5.jpg` Galerie,
+  `handy_1–2.jpg` Handy, `desk_*`, `mob_*`, `land_*`).
+- **Nicht zeigbar:** der Warenkorb (bis 04.01.2027 gesperrt) und die EUR-Ansicht (das IP-Land lässt sich live nicht
+  vorspielen; der Katalog liefert 59.99 an allen 94).
+- **Dabei gefunden, lokal behoben, noch nicht gepusht:** In den strukturierten Daten stand bei jedem schwebenden Bild
+  nur der Pfad (`/shop/schwebend/…`) statt der vollen Adresse — schon seit 22.11., bei Produkt- und Länderseiten.
+  `lib/schema.ts` (`bildAdresse`) setzt jetzt die Domain davor; lokal gemessen: Albanien-Sweater 10 von 10,
+  Hoodie 9 von 9, Länderseite 3 von 3 mit Domain. Bau ohne Schalter: `/de/irgendwas` 404.
+
 ### Als Nächstes
 
-1. **Push** der lokalen Commits (Labi muss ihn im Dialog bestätigen), Deploy abwarten, live nachmessen, dass sich
-   nichts geändert hat (`farbvergleich`: 18 Produkte gleich).
-2. **Albanien-Sweater umhängen** (im eingeloggten wp-admin, `wp.apiFetch`): `PUT /wc/v3/products/2722` mit den 40
-   Bildern in Reihenfolge, `POST …/variations/batch` mit dem freihängenden Bild je Farbe (94 Varianten). Danach
-   Preise (65 / 59,99) an allen 94 nachmessen, Katalog ausgeloggt lesen, WP Super Cache leeren.
-3. Vorschaubild für Links (`og-jpg/<ID>-825-f1.jpg`) entsteht erst beim Aufruf der alten Produktseite
-   (`?of_alt=1`, eingeloggt) — einmal aufrufen.
-4. **Live-Bilder aller zehn Farben an Labi, dann HALT** bis zu seinem Ja. Danach die sieben anderen Produkte
-   (160 Bilder) nach demselben Muster — ohne Push.
-5. Am Schluss: alle acht Seiten in jeder Farbe prüfen; die acht Einträge für Shirt und Sweater aus
+1. **HALT: auf Labis Ja zum Albanien-Sweater warten.**
+2. Danach die sieben anderen Produkte (160 Bilder, die korrigierten Fassungen liegen im Material) nach demselben
+   Muster — hochladen mit Snippet 94 an und aus, `stamm()` an den 120 weiteren freistehenden Namen nachzählen,
+   umhängen, Preise nachmessen, alte Produktseite je einmal aufrufen (Vorschaubild). Dafür ist kein Push nötig.
+3. Den lokalen Commit zu den Bildadressen pushen (fragen).
+4. Am Schluss: alle acht Seiten in jeder Farbe prüfen; die acht Einträge für Shirt und Sweater aus
    `kachelbilder.ts` und die 14 alten Albanien-Namen (Sweater und Shirt schwarz, 28 Dateien) aus
    `schwebebilder.ts` nehmen.
 
