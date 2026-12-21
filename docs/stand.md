@@ -104,6 +104,28 @@ main logo motiv etc“. Verstanden als: dasselbe auch für die Karten der Signat
 - **Alle 250 Länder haben ihre grosse und ihre kleine Kachel** (Kennungen aus `lib/shop/laender.ts` gegen die
   Dateien geprüft: 0 fehlen, 0 überzählig; gross 144 176–247 232 Bytes, im Mittel 193 371).
 
+### Live-Kontrolle nach dem Push
+
+`git push origin main` um 18:50:55, `0b11c00..6b13910` (drei Commits: `0006303` Stand der Vormittagsarbeit,
+`1205c57` Fenster, `6b13910` Stand). Neuer Bau live um 18:52:05 (64 s).
+
+- **Vor dem Push, Bau ohne Schalter:** `/de` 200 · `/de/irgendwas` 404 · `/de/shop-by-country` 404 ·
+  `/de/switzerland` 404 · `/de/albania` 404 · `/de/produkt/albania-hoodie` 404 · `/de/warenkorb` 404 ·
+  `/de/kasse` 404 · `/api/shop/warenkorb` 404 · `/de/widerruf` 200 · `/de/datenschutz` 200 · `/fr` 200 · `/es` 200.
+- **Live:** `/de` 200 · `/de/irgendwas` 404 · `/de/shop-by-country` 200 · `/de/switzerland` 200 · `/de/albania` 200 ·
+  `/de/widerruf` 200 · `/fr` 200 · `/es` 200 · `/` 307.
+- **`alle-seiten.py`:** 72 von 72 Produktseiten beim 1. und 2. Abruf wie der Katalog, 0 `InStock`; 24 von 24
+  Kollektionsseiten; vier Übersichten mit 8 von 8 Stick-Hauptbildern.
+- **Bilder aller Länder live:** 500 Adressen abgefragt (250 grosse, 250 kleine Kacheln), 500 mit 200, Grösse und
+  Typ bei allen wie die Datei im Repo.
+- **WebKit, live:** dieselben Werte wie lokal in allen 13 Fällen (Tabelle oben), keine Skriptfehler; Ablauf mit
+  Berührung auf iPhone SE, iPhone 14 de und fr bis „eingetragen“ ohne Scrollen; Logo White und Logo Pink zeigen
+  ihr Kartenbild (192 × 240 am iPhone 14, 360 × 416 bei 1440 px); **Umriss des Fensters `none`** auf iPhone 14 und
+  in Safari am Mac (vorher `auto 3px`).
+- **Chrome, live:** 390 × 664 de Bild 192 × 240, Knopf 603 / Fenster 656; fr Bild 176 × 220; 1440 × 900 Fenster
+  864 × 474, Bild 360 × 416; Tab läuft Schliessen → Link → E-Mail → Knopf → Schliessen, Escape und Klick auf
+  den Rand schliessen.
+
 **Offen:** Nicht geprüft ist die Bildschirmtastatur auf einem echten iPhone. Handy quer bleibt eng. Die Seite des Landes (`WunschLand.tsx`) ist nicht angefasst — dort steht
 das Zeichen schon gross, das E-Mail-Feld aber ganz unten ohne Bild daneben.
 
