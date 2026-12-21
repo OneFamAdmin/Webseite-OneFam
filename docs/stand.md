@@ -1,5 +1,116 @@
 # Stand — 21.12.2026
 
+## 🖼️ 21.12.2026: Fenster der Warteliste zeigt das Zeichen gross
+
+**Anlass:** Labi am 21.12.2026: Wer auf der Übersicht ein Land antippt, bekommt das Fenster mit dem E-Mail-Feld,
+„aber sieht nicht nochmal das Motiv in der richtigen Grösse … Es geht irgendwie so unter. Und auf dem Handy ist
+es sowieso dann schwierig zu sehen.“ Im Fenster stand bisher nur Text, kein Bild.
+
+**Geändert:** nur `components/shop/LaenderWand.tsx` (Begründung im Kopfkommentar). Keine neuen Texte, keine
+neuen Bilder — das Fenster nimmt die grosse Kachel `public/shop/zeichen/<id>.webp`, die auch die Seite des
+Landes zeigt, und den vorhandenen Bildtext `shop_laender.wunsch_bild_alt`.
+
+| | vorher (live) | neu (lokal) |
+|---|---|---|
+| Handy 390 × 664 | Fenster 352 × 489, kein Bild | Fenster 352 × 648, Bild oben: Ausschnitt 192 × 240, um 1,3 vergrössert |
+| Bildschirm 1440 × 900 | Fenster 480 × 462, kein Bild | Fenster 864 × 474, Bild links 360 × 416 (ganz, ohne Vergrösserung) |
+
+- **Am Handy gibt nur das Bild nach.** Es nimmt, was an Höhe übrig bleibt (höchstens 19rem, mindestens 9.5rem).
+  E-Mail-Feld und Knopf sind in allen gemessenen Fällen ohne Scrollen zu sehen.
+- **Warum 1,3 am Handy geht:** Das Gesicht sitzt in allen 250 Kacheln zwischen 19,5 und 78 % der Breite und
+  zwischen 20,4 und 79,2 % der Höhe (am Garn jeder Datei gemessen). Bei 1,3 bleiben 11,5–88,5 % sichtbar.
+- **Die grosse Kachel lädt erst beim Öffnen** (144–247 KB); bis dahin steht die kleine aus der Wand dahinter.
+- **Nach dem Eintrag entfällt der Satz „Trag dich ein …“.** Mit ihm scrollte das Fenster am Handy um 63 px,
+  der letzte Link war abgeschnitten. Das ist die einzige Änderung am Inhalt.
+- **„Bald verfügbar“ (Logo White, Logo Pink)** zeigt im Fenster das Kartenbild aus dem Shop.
+
+**Gemessen (lokal, Chrome ohne Fenster, 30 Fälle):**
+
+| Fall | Bildausschnitt | scrollt | Knopf unten / Fenster unten |
+|---|---|---|---|
+| de 390 × 664 Schweiz | 192 × 240 | 0 | 603 / 656 |
+| de 375 × 553 Schweiz | 122 × 152 | 23 px | 515 / 545 |
+| de 360 × 640 Schweiz | 154 × 192 | 0 | 579 / 632 |
+| de 430 × 750 Schweiz | 243 × 304 | 0 | 678 / 731 |
+| fr 390 × 664 Suisse | 176 × 220 | 0 | 603 / 656 |
+| es 390 × 664 Suiza | 163 × 204 | 0 | 587 / 656 |
+| en 390 × 664 Switzerland | 192 × 240 | 0 | 603 / 656 |
+| de 390 × 664 Südgeorgien und die Südlichen Sandwichinseln | 122 × 152 | 16 px | 619 / 656 |
+| fr 390 × 664 Géorgie du Sud-et-les Îles Sandwich du Sud | 122 × 152 | 36 px | 639 / 656 |
+| es 390 × 664 República Democrática del Congo | 122 × 152 | 8 px | 595 / 656 |
+| en 390 × 664 Saint Helena and Ascension and Tristan da Cunha | 122 × 152 | 52 px | 655 / 656 |
+| de 768 × 1024 Schweiz | 289 × 416 | 0 | 680 / 749 |
+| de 1024 × 768 und 1440 × 900 Schweiz | 360 × 416 | 0 | 552 / 621 und 618 / 687 |
+| de 1440 × 900 Südgeorgien … | 360 × 468 | 0 | 648 / 713 |
+| de 844 × 390 (Handy quer) | 314 × 416 | 100 px | 413 / 382 — Knopf erst nach Scrollen |
+| nach dem Eintrag, 390 × 664: de / fr / es / en | 138 × 173 / 142 × 177 / 142 × 177 / 191 × 239 | 0 | — |
+| nach dem Eintrag, de 375 × 553 | 122 × 152 | 90 px | — |
+| nach dem Eintrag, de 1440 × 900 | 360 × 416 | 0 | — |
+
+- **Tastatur (1440 und 390 px):** Tab läuft Schliessen → „Mehr über die Schweiz“ → E-Mail → Knopf → Schliessen;
+  Escape schliesst; Klick auf den dunklen Rand schliesst. Beim Öffnen liegt der Fokus auf dem Fenster selbst.
+- **Seite nie breiter als der Bildschirm** (alle Fälle). `npx tsc --noEmit` sauber, `npm run lint` ohne Fehler
+  (sechs bekannte `<img>`-Hinweise), `npm run build` ok.
+- **Der Zustand „eingetragen“ ist ohne echten Eintrag gemessen:** `fetch` war in der Seite ersetzt, die Adresse
+  der Warteliste zusätzlich im Netz gesperrt. An den Shop ging nichts.
+
+**Fallen:**
+- **Eine ovale Maske blendet die Enden der Brauen aus.** Erste Fassung: `radial-gradient(ellipse closest-side …)`
+  — die äusseren Brauen wurden blasser. Jetzt zwei Masken ineinander, eine je Richtung, je 8 % Auslauf.
+- **Ohne Sprachpräfix entscheidet im Test die Browsersprache des Rechners.** `/shop-by-country` kam zweimal auf
+  Deutsch bzw. Spanisch statt Englisch; das Messskript setzt jetzt das Cookie `NEXT_LOCALE`.
+
+- **Bau ohne Schalter** (`NEXT_PUBLIC_SHOP_AUF_ONEFAM=0`, Port 3018): `/de` 200 · `/de/irgendwas` 404 ·
+  `/de/shop-by-country` 404 · `/de/switzerland` 404 · `/de/albania` 404 · `/de/widerruf` 200 · `/fr` 200.
+  Der Bau ohne Zwischenspeicher meldet „Compiled with warnings“ — das ist der Hinweis von
+  `@supabase/supabase-js` zur Edge-Laufzeit, er kommt auch ohne diese Änderung. `.next` steht danach ohne Schalter.
+
+**In WebKit geprüft (Labi: „teste doch mal selber mit dem iPhone“):** Auf dem Mac ist kein Xcode, also kein
+iPhone-Simulator (`xcrun simctl` fehlt). Genommen ist WebKit 27.2 über Playwright — die Browser-Maschine von
+Safari — mit den Gerätewerten des iPhones (Bildschirm, Pixeldichte, Kennung, Berührung statt Maus).
+
+| Gerät | Bildschirm | Kachel in der Wand | Bild im Fenster | scrollt | Feld oben–unten / Knopf unten / Fenster unten |
+|---|---|---|---|---|---|
+| iPhone SE (3. Gen.) | 375 × 667 | 106 × 133 | 194 × 243 | 0 | 492–542 / 606 / 659 |
+| iPhone 13 mini | 375 × 629 | 106 × 133 | 164 × 205 | 0 | 454–504 / 568 / 621 |
+| iPhone 14 | 390 × 664 | 111 × 139 | 192 × 240 | 0 | 489–539 / 603 / 656 |
+| iPhone 15 Pro | 393 × 659 | 112 × 140 | 188 × 235 | 0 | 484–534 / 598 / 651 |
+| iPhone 15 Pro Max | 430 × 739 | 125 × 156 | 243 × 304 | 0 | 559–609 / 673 / 726 |
+| iPhone 14 quer | 750 × 340 | 226 × 283 | 122 × 152 | 212 px | 377–427 / 491 / 332 — Feld erst nach Scrollen |
+| iPad mini | 768 × 1024 | 165 × 206 | 289 × 416 (zwei Spalten) | 0 | 566–616 / 680 / 749 |
+| iPhone 14, fr / es / en | 390 × 664 | 111 × 139 | 176 × 220 / 163 × 204 / 192 × 240 | 0 | Knopf 603 / 587 / 603, Fenster 656 |
+| iPhone 14, Südgeorgien … | 390 × 664 | 111 × 139 | 122 × 152 | 16 px | 481–531 / 619 / 656 |
+| iPhone 14, Belgien · Logo White | 390 × 664 | 111 × 139 · 169 × 211 | 192 × 240 | 0 | 489–539 / 603 / 656 |
+
+- **Ablauf mit Berührung (iPhone SE, iPhone 14 de und fr):** Kachel antippen → Fenster offen; Feld antippen →
+  Fokus im Feld, Zoom bleibt 1; tippen, absenden → „eingetragen“ ohne Scrollen (Bild 141 × 176 / 138 × 173 /
+  142 × 177, letzter Link unten 633 / 630 / 630 bei Fenster 659 / 656 / 656); Kreuz schliesst; neu geöffnet ist
+  das Feld leer; Tipp auf den dunklen Rand schliesst. Keine Skriptfehler. An den Shop ging nichts.
+- **Schrift im E-Mail-Feld 16 px** — darunter zoomt Safari auf dem iPhone beim Antippen in die Seite.
+- **⚠️ Fund in WebKit, den Chrome nicht zeigt: ein blauer Fokusrahmen um das ganze Fenster.** Beim Öffnen liegt
+  der Fokus auf `<dialog>` selbst, WebKit zeichnet `outline: auto 3px`. **Das ist heute schon live so**
+  (onefam.ch, iPhone 14 und Safari am Mac: `:focus-visible` wahr, Umriss `auto 3px`). Behoben mit `outline-none`
+  am Fenster; danach Umriss `none`, Knöpfe und Feld behalten ihren Rahmen.
+- **Was diese Umgebung nicht hat:** die Bildschirmtastatur und die Leisten von Safari. Beides braucht ein echtes
+  iPhone oder Xcode (App Store, Labis Anmeldung).
+
+**Freigabe:** Labi am 21.12.2026: „ok alles klar alles umsetzen und puschen life pushen auch bei pink motiv
+main logo motiv etc“. Verstanden als: dasselbe auch für die Karten der Signature-Reihe.
+- **Logo White und Logo Pink** („Bald verfügbar“) öffnen das Fenster und zeigen darin ihr Kartenbild gross
+  (in WebKit gemessen: iPhone 14 Ausschnitt 192 × 240, Bildschirm 1440 px 360 × 416, kein Scrollen, kein Umriss).
+  Logo Pink zeigt das pinke Zeichen, Logo White das Foto des Paars — so wie die Karte selbst.
+- **Logo Black und OneFam Logo** haben Produkte; ihre Karten sind Links auf `/de/logo-black` und
+  `/de/onefam-logo`, dort gibt es kein Fenster. Nicht angefasst.
+- **Alle 250 Länder haben ihre grosse und ihre kleine Kachel** (Kennungen aus `lib/shop/laender.ts` gegen die
+  Dateien geprüft: 0 fehlen, 0 überzählig; gross 144 176–247 232 Bytes, im Mittel 193 371).
+
+**Offen:** Nicht geprüft ist die Bildschirmtastatur auf einem echten iPhone. Handy quer bleibt eng. Die Seite des Landes (`WunschLand.tsx`) ist nicht angefasst — dort steht
+das Zeichen schon gross, das E-Mail-Feld aber ganz unten ohne Bild daneben.
+
+Skript, Messwerte und alle Bilder nur lokal: `docs/privat/fenster-zeichen-21122026/`
+(`vergleich-vorher-nachher.png` zeigt heute und neu nebeneinander; `webkit/iphone.mjs` ist die iPhone-Prüfung,
+`webkit/iphone-webkit-vergleich.png` ihr Bild). WebKit liegt in `~/Library/Caches/ms-playwright` (312 MB).
+
 ## ♿ 21.12.2026: Vier Fehler aus der Designkritik behoben — Fusslinks, Handymenü, Ländersuche, Sprung zum Versand
 
 **Anlass:** Labi legte eine Designkritik vor (`OneFam-Designcheck.md`, 20 Befunde F1–F20, nur Deutsch geprüft; Kopie
