@@ -158,9 +158,26 @@ export default function ProduktAnsicht({
   const groesseRef = useRef<HTMLDivElement>(null);
   const knopfRef = useRef<HTMLDivElement>(null);
 
+  // Der Sprung von "zzgl. Versand" (am Preis) und "Grössentabelle" (an der Grössenwahl) zum
+  // passenden Reiter. Bis 21.12.2026 scrollte er nur: Der Fokus blieb auf dem Auslöser, der dann
+  // nicht mehr im Bild war — wer mit der Tastatur weiterging, landete wieder oben bei den Farben
+  // statt im Abschnitt, zu dem er gerade gesprungen war. Jetzt geht der Fokus auf den Reiter
+  // selbst; von dort führt Tab in den Text darunter und Umschalt+Tab zurück nach oben.
+  // preventScroll, weil das Scrollen die Zeile darüber übernimmt (weich, mit scroll-mt-24).
+  // Die Reiter stehen immer im HTML, auch der nicht gewählte — deshalb ohne Warten.
   function zeigeReiter(id: string) {
     setAktiv(id);
     reiterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reiterKnopf = document.getElementById(`reiter-${id}`);
+    reiterKnopf?.focus({ preventScroll: true });
+    // Am schmalen Handy laufen die Reiter seitlich über: den gewählten in die Leiste holen,
+    // sonst sässe der Fokus auf einem Knopf ausserhalb des Bildes.
+    const leiste = reiterKnopf?.parentElement;
+    if (reiterKnopf && leiste) {
+      const k = reiterKnopf.getBoundingClientRect();
+      const l = leiste.getBoundingClientRect();
+      if (k.left < l.left || k.right > l.right) leiste.scrollLeft += k.left - l.left;
+    }
   }
 
   // Die Kaufleiste am Handy erscheint, solange der eigentliche Kaufknopf nicht im
