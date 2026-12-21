@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { SHOP_AUF_ONEFAM, legalPath, shopEinstieg, widerrufPfad, type Locale } from '@/i18n/routing';
+import { SHOP_AUF_ONEFAM, homePath, legalPath, shopEinstieg, widerrufPfad, type Locale } from '@/i18n/routing';
 import { WIDERRUF_EU_AKTIV, rechtsAdresse } from '@/lib/shop/kasse';
 import MaxWidth from './MaxWidth';
 
@@ -33,6 +33,14 @@ const SiteFooter = () => {
   const tKasse = useTranslations('shop_kasse');
   const locale = useLocale() as Locale;
   const pages = t.raw('pages') as { label: string; href: string }[];
+  // Die Sprungmarken der Spalte "Seiten" (#hero, #about, #werte, #philosophie, #faq) gibt es nur
+  // auf der Startseite. Bis 21.12.2026 standen sie nackt im Link: Auf Shop-Übersicht, Länderseite,
+  // Produktseite, Warenkorb, Kasse, Danke und Widerruf führten alle fünf ins Leere (die Adresse
+  // bekam ein "#faq", die Seite blieb stehen). Deshalb hängen sie jetzt an der Startseite DER
+  // AKTUELLEN SPRACHE — dieselbe Regel wie im Kopf (components/Nav.tsx). Auf der Startseite selbst
+  // bleibt es ein Sprung ohne Neuladen, weil die Adresse bis auf die Marke dieselbe ist.
+  const home = homePath(locale);
+  const seitenLink = (href: string) => (href.startsWith('#') ? `${home}${href}` : href);
   const legal = t.raw('legal') as { label: string; href?: string }[];
 
   return (
@@ -68,7 +76,7 @@ const SiteFooter = () => {
                   {pages.map((p) => (
                     <li key={p.label}>
                       <a
-                        href={p.href}
+                        href={seitenLink(p.href)}
                         className={FUSSLINK}
                       >
                         {p.label}
