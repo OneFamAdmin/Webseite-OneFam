@@ -44,7 +44,30 @@ nur lokal in `docs/privat/designkritik-21122026/`). Vier Befunde sind Fehler ohn
   200; Fusslinks dort ebenfalls mit Startseite davor.
 
 Skripte und Ausgaben nur lokal: `docs/privat/designkritik-21122026/` (`fuss.py <basis>` = Fusslinks im HTML,
-`probe.mjs <basis>` = alle vier im Browser, `probe-fusslinks.mjs` = Fusslinks geklickt bei 390 px).
+`probe.mjs <basis>` = alle vier im Browser, `probe-fusslinks.mjs` = Fusslinks geklickt bei 390 px,
+`probe-menuepunkte-fusslinks.mjs` = Menüpunkte und Fusslinks mit langer Wartezeit).
+
+### Live-Kontrolle nach dem Push (21.12., 16:53, `2546b24..0b11c00`; neuer Bau live um 16:54:56, nach 73 s)
+
+- **`alle-seiten.py`:** 72 von 72 Produktseiten **schon beim ersten Abruf** wie der Katalog, beim zweiten ebenso;
+  nie `InStock`; 24 von 24 Kollektionsseiten, vier Übersichten mit den acht Stick-Hauptbildern. Am Shop war seit
+  dem letzten Bau nichts geändert — der alte Katalogstand kam nicht zurück.
+- **F2:** 40 Seiten abgerufen, alle 200; **32 von 32 mit Fusszeile tragen die fünf Links mit Startseite davor, 0
+  nackte.** Geklickt bei 1440 und 390 px je 3 von 3 am Ziel (64 / 56 px; nach 1 s noch 265 bis 6 150 px, nach 3 s da).
+- **F16 (390 und 360 px, `/de` und Übersicht):** `inert`, 0 von 62 und 0 von 104 Tab-Schritten im Menü;
+  Eingabetaste öffnet, Fokus auf „Menü schliessen“; Escape und Kreuz schliessen, Fokus auf „Menü öffnen“.
+  Menüpunkt „Häufige Fragen“ → `/de#faq` bei 56 px. **Menüpunkt „Shop“ von der Startseite: Die Adresse wechselte
+  erst zwischen 6 und 9 s** (von `/de/albania` aus zwischen 1 und 3 s; lokal 2,5 bis 4 s). Einen Vorher-Wert über
+  3 s hinaus gibt es nicht (dort stand vorher wie nachher noch `/de`) — **nicht untersucht**, ob das am Chrome
+  ohne Fenster liegt oder ob die Übersicht von der Startseite aus wirklich so lange braucht.
+- **F12:** dieselben Treffer wie lokal (Suisse, Suiza → Schweiz usw., „Svizzera“ nichts); `/de/shop-by-country`
+  340 925 Bytes (vorher 332 720).
+- **F18:** 1440 / 390 / 360 px Fokus auf `reiter-versand`, Reiter 96 px unter dem Rand, nächstes Tab
+  „Versandübersicht“.
+- `/de` 200 · `/de/irgendwas` 404 · `/de/widerruf` 200.
+
+Ausgaben: `live-vorher.txt`, `live-nachher.txt`, `live-nachher-fuss.txt`, `live-nachher-menuepunkte-fusslinks.txt`,
+`alle-seiten-nach-push.txt` im selben Ordner. **Dieser Absatz ist lokal und noch nicht gepusht.**
 
 **Fallen dabei:**
 
