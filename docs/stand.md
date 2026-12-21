@@ -1,4 +1,71 @@
-# Stand — 20.12.2026
+# Stand — 21.12.2026
+
+## ♿ 21.12.2026: Vier Fehler aus der Designkritik behoben — Fusslinks, Handymenü, Ländersuche, Sprung zum Versand
+
+**Anlass:** Labi legte eine Designkritik vor (`OneFam-Designcheck.md`, 20 Befunde F1–F20, nur Deutsch geprüft; Kopie
+nur lokal in `docs/privat/designkritik-21122026/`). Vier Befunde sind Fehler ohne Gestaltungsentscheid; Labi am
+21.12.2026: „ja, behebe die vier fehler und pushe sie gleich“. **Die übrigen 16 sind nicht angefasst** (Liste unten).
+
+| Befund | Datei | was |
+|---|---|---|
+| F2 Fusslinks | `components/SiteFooter.tsx` | Die fünf Links der Spalte „Seiten“ (`#hero`, `#about`, `#werte`, `#philosophie`, `#faq`) hängen jetzt an `homePath(locale)` — wie im Kopf (`Nav.tsx`). Die Texte in `messages/` sind unverändert. |
+| F16 Handymenü | `components/Nav.tsx` | Geschlossen ist der Überzug `inert`. Öffnen setzt den Fokus auf „Schliessen“, Kreuz und Escape (neu) bringen ihn zum Menüknopf zurück; der Menüknopf trägt `aria-expanded`. Ein Klick auf einen Menüpunkt holt den Fokus bewusst **nicht** zurück. |
+| F12 Ländersuche | `components/shop/LaenderWand.tsx`, `app/[locale]/shop-by-country/page.tsx` | Neues Feld `auch` (Namen der übrigen Sprachen, ohne Doppelte); `trifft` vergleicht sie mit. Gezeigt wird weiter nur der Name der Seitensprache. |
+| F18 Sprung | `components/shop/ProduktAnsicht.tsx` | `zeigeReiter` setzt den Fokus auf den gewählten Reiter (gilt für „zzgl. Versand“ und „Grössentabelle“) und holt ihn am schmalen Handy in die Leiste. |
+
+### Gemessen — vorher an der Live-Seite, nachher am lokalen Bau (Chrome ohne Fenster, Zeitzone Zürich)
+
+- **F2, HTML, 4 Sprachen × 8 Seiten mit Fusszeile** (Start, Übersicht, Albanien, Schweiz, Albanien-Hoodie, Warenkorb,
+  Widerruf, Kasse): vorher **32 von 32 Seiten mit fünf nackten Sprungmarken**, nachher **0 von 32** (`/de#faq`,
+  `/fr#faq`, `/es#faq`, englisch `/#faq`). `/join` hat keine Fusszeile, die Rechtstexte haben eine ohne diese Links.
+- **F2, geklickt:** vorher `/de/shop-by-country#faq`, Ziel nicht auf der Seite (5 von 5). Nachher bei 1440 px 6 von 6
+  am Ziel (Ziel 64 px unter dem Rand, `#hero` bei 0), bei 390 px 7 von 7 (56 px): de 2, fr 1, es 1, en 3. Auf der
+  Startseite selbst bleibt es ein Sprung ohne Neuladen. **Die Seite scrollt weich: Das Ziel steht erst nach 2 bis
+  6 s** — wer früher misst, sieht 4 000 bis 8 000 px und hält es für einen Fehler.
+- **F16, 390 und 360 px, `/de` und `/de/shop-by-country`:** vorher nicht `inert`, **14 von 76 Tab-Schritten** im
+  unsichtbaren Menü (die sieben Einträge, im Lauf zweimal). Nachher `inert`, **0 von 62** (Start) und **0 von 104**
+  (Übersicht). Eingabetaste auf dem Menüknopf: Menü offen, Fokus auf „Menü schliessen“, sechsmal Tab erreicht die
+  übrigen sechs Einträge; Escape und Kreuz: Menü zu, Fokus auf „Menü öffnen“. Menüpunkte „Shop“ und „Häufige
+  Fragen“ führen weiter wie vorher (`/de/shop-by-country`, `/de#faq` bei 56 px). Seite nie breiter als der Bildschirm.
+- **F12:** deutsche Seite vorher „Suisse“, „Suiza“, „Alemania“, „Allemagne“, „Espagne“, „États-Unis“ je kein
+  Treffer; nachher Schweiz, Schweiz, Deutschland, Deutschland, Spanien, Vereinigte Staaten (+ Amerikanische
+  Jungferninseln). „Albanie“ → Albanien (unter „Jetzt verfügbar“). Französische Seite „Schweiz“ → Suisse, spanische
+  „Schweiz“ → Suiza, englische „Schweiz“/„Suisse“/„Suiza“ → Switzerland (vorher je kein Treffer). **„Svizzera“
+  findet weiter nichts — Italienisch gibt es auf der Seite nicht.** Mehr Beifang bei kurzen Eingaben: „al“ 29 → 35
+  Länder, „land“ 34 → 35. Leere Suche unverändert (24 sichtbar, vier verfügbar).
+  `/de/shop-by-country`: 332 720 → 341 552 Bytes (+8 832).
+- **F18, Albanien-Hoodie, 1440 / 390 / 360 px:** vorher blieb der Fokus auf „zzgl. Versand“, das nächste Tab ging
+  auf „Bild 1 von 7“ (oben). Nachher Fokus auf `reiter-versand`, gewählt, Feld sichtbar, Reiter 96 px unter dem
+  Rand und ganz in der Leiste; das nächste Tab geht auf „Versandübersicht“ im Text. **„Grössentabelle“ nicht
+  gemessen:** Der Knopf steht bei der Grössenwahl, und die gibt es vor dem Start der Runde nicht (dieselbe Funktion).
+- **Bau:** `tsc` sauber, Lint ohne Fehler (die bekannten sechs Hinweise zu `<img>`). Bau **ohne** Schalter:
+  `/de` 200 · `/de/irgendwas` 404 · `/de/produkt/albania-hoodie` 404 · `/de/shop-by-country` 404 · `/de/albania`
+  404 · `/de/warenkorb` 404 · `/de/kasse` 404 · `/api/shop/warenkorb` 404 · `/de/widerruf` 200 · `/de/datenschutz`
+  200; Fusslinks dort ebenfalls mit Startseite davor.
+
+Skripte und Ausgaben nur lokal: `docs/privat/designkritik-21122026/` (`fuss.py <basis>` = Fusslinks im HTML,
+`probe.mjs <basis>` = alle vier im Browser, `probe-fusslinks.mjs` = Fusslinks geklickt bei 390 px).
+
+**Fallen dabei:**
+
+- Die Eingabetaste über das Fernsteuer-Protokoll löst nur mit `text: '\r'` einen Klick aus; ohne das „geht“ kein
+  Knopf, und die Prüfung meldet einen Fehler, den es nicht gibt.
+- Vor dem Klick mit Koordinaten sofort scrollen (`behavior: 'instant'`) — sonst trifft der Klick daneben.
+- Hydration abwarten (am Menüknopf hängt `__reactProps…`), nicht eine feste Pause.
+- Der Lauf blieb zweimal stehen, während der Mac schlief. `sende` braucht eine Zeitgrenze, der Lauf auch.
+
+### Nicht angefasst — Entscheide bei Labi
+
+- **Schon bekannt:** F8 (Signature-Bilder im hellen Kasten, offen seit 22.11.).
+- **Gegen frühere Entscheide:** F9 (Tragebild statt Zeichen; Labi wählte am 22.11. das Zeichen gross), F15 (Gold
+  statt Markenverlauf; der Verlauf ist die eine Quelle für „Join the Fam“), F3 (55 % Abdunkelung des Videos ist
+  Absicht), F17 (Video läuft mit Absicht auch bei reduzierter Bewegung — eine Pausentaste wäre trotzdem richtig).
+- **Vor dem 04.01.2027 sinnvoll:** F1 (Starttermin beim Preis und auf der Kachel; nur das Datum aus dem Shop
+  zeigen, keinen fünften Ort für die Bedingungen schaffen), F4 (Preiszeile der Kollektion steht neben dem Hoodie-Bild).
+- **Hauptidee Porträt:** gut, aber kein „Zürich, Tirana“ unter einem KI-Modell — das wäre eine erfundene Biografie.
+- **Nicht nachgemessen:** die Pixelwerte der Kritik (989 px bis zum Vorbestellhinweis, über 10 000 px Startseite,
+  Kontrast 4,4 zu 1, Grössentabelle bis XL), F5–F7, F10, F11, F13, F14, F19, F20.
+- F18 „Rückweg anbieten“ ist nicht gebaut (bräuchte einen neuen Text in vier Sprachen); Umschalt+Tab führt zurück.
 
 ## 🧵 20.12.2026: Stick-Bilder für Shirt und Sweater — alle acht Produkte sind live und in jeder Farbe geprüft
 
