@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -108,6 +108,36 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
     return () => {
       document.body.style.overflow = '';
     };
+  }, [open]);
+
+  // Tastatur und Vorleseprogramme (21.12.2026). Das geschlossene Handymenü war nur aus dem Bild
+  // geschoben (translate-x-full) — seine Knöpfe und Links blieben in der Tab-Reihenfolge: Wer am
+  // Telefon oder im schmalen Fenster mit der Tastatur durch die Seite ging, lief nach dem
+  // Menüknopf durch lauter unsichtbare Einträge. Deshalb dreierlei:
+  //   1. Geschlossen ist das Menü `inert` (siehe unten am Überzug): nicht fokussierbar, nicht
+  //      vorgelesen, nicht klickbar.
+  //   2. Beim Öffnen geht der Fokus auf "Schliessen" — sonst bliebe er auf dem Menüknopf, der
+  //      jetzt unter dem Überzug liegt. Das geht erst NACH dem Rendern, vorher ist das Menü inert.
+  //   3. Schliessen über das Kreuz oder Escape bringt den Fokus zurück zum Menüknopf. Bewusst
+  //      NICHT beim Klick auf einen Menüpunkt: Dort wechselt die Seite oder springt zu einem
+  //      Abschnitt, und der Fokus soll dem Ziel folgen, nicht in den Kopf zurück.
+  // preventScroll, weil der Überzug beim Öffnen noch 300 ms von rechts hereinfährt.
+  const menueKnopf = useRef<HTMLButtonElement>(null);
+  const schliessKnopf = useRef<HTMLButtonElement>(null);
+  const schliessen = () => {
+    setOpen(false);
+    menueKnopf.current?.focus({ preventScroll: true });
+  };
+  useEffect(() => {
+    if (!open) return;
+    schliessKnopf.current?.focus({ preventScroll: true });
+    const beiTaste = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      menueKnopf.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener('keydown', beiTaste);
+    return () => window.removeEventListener('keydown', beiTaste);
   }, [open]);
 
   // Absolute (/#…) so the nav works from EVERY page, not just the homepage: from a sub-route a
@@ -247,8 +277,10 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
                 26 x 26 — so gross wie das Zeichen selbst. Der negative Rand hält das Zeichen
                 dort, wo es vorher stand. */}
             <button
+              ref={menueKnopf}
               className="-mr-2 flex h-11 w-11 items-center justify-center text-primary md-1:hidden"
               aria-label={t('menu_open')}
+              aria-expanded={open}
               onClick={() => setOpen(true)}
             >
               <Menu size={26} strokeWidth={1.5} />
@@ -262,6 +294,8 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
           it the containing block for fixed children and would shrink this inset-0 overlay to the
           header height (→ menu floats over a see-through area). As a sibling it covers the viewport. */}
       <div
+        // Geschlossen inert — Begründung oben bei menueKnopf (21.12.2026).
+        inert={!open}
         className={`fixed inset-0 z-[60] flex flex-col bg-bg transition-transform duration-300 md-1:hidden ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
@@ -272,9 +306,10 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
             <Image src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="h-5 w-auto" />
           </div>
           <button
+            ref={schliessKnopf}
             aria-label={t('menu_close')}
             className="-mr-2 flex h-11 w-11 items-center justify-center text-primary"
-            onClick={() => setOpen(false)}
+            onClick={schliessen}
           >
             <X size={26} strokeWidth={1.5} />
           </button>
