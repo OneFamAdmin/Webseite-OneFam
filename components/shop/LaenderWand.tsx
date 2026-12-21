@@ -83,6 +83,26 @@ import { WARTELISTE } from './WartelisteEintrag';
 //   - Gemessen am 05.12.2026: bei 1440 px Kachel 210 x 262,5 px, bei 390 px 111,3 x 139,2 px;
 //     die 24 eingeklappten Kacheln wiegen 1 080 696 Bytes und laden erst beim Hinscrollen
 //     (vorher 24 runde Kacheln zu je rund 8 KB).
+//
+// SEIT 21.12.2026 ZEIGT DAS FENSTER DER WARTELISTE DAS ZEICHEN GROSS (Labi: "sieht nicht nochmal das
+// Motiv in der richtigen Grösse oder gross nochmal vor sich. Es geht irgendwie so unter. Und auf dem
+// Handy ist es sowieso dann schwierig zu sehen"). Vorher stand im Fenster nur Text: Wer ein Land
+// antippte, sah das Gesicht, für das er sich eintrug, gar nicht mehr — am Telefon ist die Kachel
+// 111 px breit, das Gesicht darin rund 65 px.
+//   - Ab 768 px steht das Zeichen links neben dem Text, ganz und mit seinem ovalen Auslauf wie auf
+//     der Seite des Landes. Das Fenster ist dafür breiter (bis 54rem statt 30rem).
+//   - Am Telefon steht es über dem Text und ist um 1,3 vergrössert: Das Gesicht sitzt in allen 250
+//     Kacheln zwischen 19,5 und 78 % der Breite und zwischen 20,4 und 79,2 % der Höhe (gemessen am
+//     21.12.2026 am Garn jeder Datei). Bei 1,3 bleiben 11,5–88,5 % zu sehen — kein Gesicht wird
+//     angeschnitten, und der leere Stoff darum kostet keine Höhe. Der Rand des Ausschnitts läuft
+//     über eine Maske weich aus, damit kein Kasten entsteht.
+//   - Das Bild nimmt am Telefon, was an Höhe übrig bleibt (höchstens 19rem, mindestens 9.5rem):
+//     E-Mail-Feld und Knopf sollen ohne Scrollen zu sehen sein. Deshalb ist das Fenster dort eine
+//     Spalte, in der nur das Bild nachgibt, und darf fast den ganzen Bildschirm hoch werden.
+//   - Geladen wird die grosse Kachel (public/shop/zeichen/<id>.webp, 144–247 KB) erst beim Öffnen.
+//     Bis sie da ist, steht die kleine aus der Wand dahinter — die hat der Browser schon.
+//   - Die Karten "Bald verfügbar" (Logo White, Logo Pink) haben kein Stick-Bild; sie zeigen im
+//     Fenster ihr Kartenbild (WandLand.bild).
 
 /**
  * Die kleinen Fassungen der Stick-Kacheln für die Wunschwand: public/shop/zeichen/klein/<id>.webp,
@@ -139,6 +159,11 @@ export type WandLand = {
    * components/shop/WunschLand.tsx)? Dann ist die Kachel ein Link dorthin.
    */
   seite?: boolean;
+  /**
+   * Eigenes Bild für das Fenster der Warteliste statt der Stick-Kachel — nur die Karten
+   * "Bald verfügbar" setzen es (seit 21.12.2026, Kopfkommentar).
+   */
+  bild?: string;
 };
 export type BaldKarte = { en: string; bild: string };
 
@@ -292,6 +317,8 @@ export default function LaenderWand({
   const [zustand, setZustand] = useState<'frei' | 'sendet' | 'ok' | 'fehler'>('frei');
   const [bestaetigt, setBestaetigt] = useState<number | null>(null);
   const [kopiert, setKopiert] = useState(false);
+  // Ist die grosse Kachel im Fenster geladen? Bis dahin steht die kleine dahinter (Kopfkommentar, 21.12.2026).
+  const [grossDa, setGrossDa] = useState(false);
 
   const treffer = useMemo(
     () => wand.filter((l) => trifft(suche, l.name, l.en, ...(l.auch ?? []))),
@@ -313,6 +340,7 @@ export default function LaenderWand({
     setZustand('frei');
     setBestaetigt(null);
     setKopiert(false);
+    setGrossDa(false);
     fenster.current?.showModal();
   }
 
@@ -401,7 +429,7 @@ export default function LaenderWand({
                 <button
                   type="button"
                   aria-haspopup="dialog"
-                  onClick={() => oeffnen({ id: b.en, en: b.en, name: b.en, satz: b.en })}
+                  onClick={() => oeffnen({ id: b.en, en: b.en, name: b.en, satz: b.en, bild: b.bild })}
                   className="group block w-full text-left"
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg">
@@ -486,7 +514,13 @@ export default function LaenderWand({
         )}
       </section>
 
-      {/* Fenster der Warteliste */}
+      {/* Fenster der Warteliste — seit 21.12.2026 mit dem Zeichen gross (Kopfkommentar).
+          Am Telefon eine Spalte: Bild oben, Text darunter; nur das Bild gibt nach, wenn die Höhe nicht reicht.
+          Ab 768 px zwei Spalten: Bild links, Text rechts.
+          outline-none: Safari zeichnete beim Öffnen einen blauen Fokusrahmen um das ganze Fenster — der Fokus liegt
+          dann auf dem Fenster selbst, und WebKit zeigt das an (am 21.12.2026 in WebKit gemessen, auf dem iPhone und
+          am Mac, auch auf der Live-Seite; Chrome zeigt ihn nicht). Die Knöpfe und das Feld im Fenster behalten
+          ihren Fokusrahmen. */}
       <dialog
         ref={fenster}
         onClose={() => setWunsch(null)}
@@ -494,116 +528,156 @@ export default function LaenderWand({
           // Klick auf den abgedunkelten Rand schliesst — der Rand ist das dialog-Element selbst.
           if (e.target === fenster.current) fenster.current?.close();
         }}
-        className="m-auto w-[min(92vw,30rem)] rounded-[4px] border border-white/15 bg-bg p-0 text-primary backdrop:bg-black/75"
+        className="m-auto max-h-[calc(100dvh-1rem)] w-[min(92vw,30rem)] rounded-[4px] border border-white/15 bg-bg p-0 text-primary outline-none backdrop:bg-black/75 md:w-[min(92vw,54rem)]"
       >
         {wunsch && (
-          <div className="p-7">
-            <div className="flex items-start justify-between gap-4">
+          <div className="relative flex max-h-[calc(100dvh-1rem-2px)] flex-col overflow-y-auto md:grid md:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)]">
+            {/* Beim Öffnen liegt der Fokus auf dem Fenster selbst (es ist in dem Augenblick noch leer), nicht
+                auf dem E-Mail-Feld. Das soll so bleiben: Sonst führe am Telefon sofort die Tastatur über das Bild.
+                Der Schliessknopf steht als Erstes, damit die Tabulatortaste zuerst bei ihm ankommt. */}
+            <button
+              type="button"
+              onClick={() => fenster.current?.close()}
+              aria-label={t('schliessen')}
+              className="absolute right-2 top-2 z-10 px-3 py-2 font-body text-lg text-secondary hover:text-primary"
+            >
+              ✕
+            </button>
+
+            {/* Das Zeichen. flex-[0_1_19rem]: so hoch wie 19rem, wenn Platz ist, sonst kleiner bis 9.5rem. */}
+            <div className="relative min-h-[9.5rem] flex-[0_1_19rem] md:my-7 md:ml-7 md:min-h-[26rem] md:flex-none">
+              {wunsch.bild ? (
+                <div className="absolute inset-y-4 left-1/2 aspect-[4/5] -translate-x-1/2 overflow-hidden rounded-[4px] md:inset-0 md:left-0 md:aspect-auto md:translate-x-0">
+                  <Image src={wunsch.bild} alt={wunsch.name} fill unoptimized className="object-cover" />
+                </div>
+              ) : (
+                // Zwei Masken ineinander, eine je Richtung: Der Ausschnitt läuft an allen vier Seiten über 8 % weich
+                // aus. Jedes Gesicht bleibt mindestens 10,4 % vom Rand des Ausschnitts weg (Kopfkommentar), wird
+                // also nirgends blasser. Eine einzelne ovale Maske ginge nicht: Sie blendete die äusseren Enden
+                // der Brauen aus (am 21.12.2026 so gesehen). Ab 768 px ohne Vergrösserung und ohne Maske.
+                <div className="absolute inset-y-0 left-1/2 aspect-[4/5] -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent,#000_8%,#000_92%,transparent)] md:inset-0 md:left-0 md:aspect-auto md:translate-x-0 md:[mask-image:none]">
+                  <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] md:overflow-visible md:[mask-image:none]">
+                    <Image
+                      key={wunsch.id}
+                      src={`/shop/zeichen/${wunsch.id}.webp`}
+                      alt={t('wunsch_bild_alt', { name: wunsch.name })}
+                      fill
+                      unoptimized
+                      onLoad={() => setGrossDa(true)}
+                      className="scale-[1.3] bg-contain bg-center bg-no-repeat object-contain md:scale-100"
+                      style={grossDa ? undefined : { backgroundImage: `url(${ZEICHEN_KLEIN}/${wunsch.id}.webp)` }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex-none px-5 pb-6 pt-3 md:self-center md:px-9 md:py-9">
               <p className="font-body text-xs font-medium uppercase tracking-[0.22em] text-gold">
                 {t('mitentscheiden')}
               </p>
-              <button
-                type="button"
-                onClick={() => fenster.current?.close()}
-                aria-label={t('schliessen')}
-                className="-mr-2 -mt-2 px-2 py-1 font-body text-lg text-secondary hover:text-primary"
-              >
-                ✕
-              </button>
-            </div>
-            <h2 className="mt-3 font-serif text-3xl font-normal text-primary">{wunsch.name}</h2>
-            <p className="mt-4 font-body leading-[1.7] text-secondary">{t('dialog_intro', { land: wunsch.satz })}</p>
-            {wunsch.seite && (
-              <p className="mt-3 font-body text-sm">
-                <Link
-                  href={kategoriePfad(locale, wunsch.id)}
-                  className="text-gold underline-offset-4 hover:underline"
-                >
-                  {t('mehr_land', { land: wunsch.satz })} →
-                </Link>
-              </p>
-            )}
-            <p className="mt-3 font-body text-sm text-faint" aria-live="polite">
-              {bestaetigt != null && bestaetigt >= STAND_AB
-                ? t('stand', { n: bestaetigt, ziel: ZIEL })
-                : t('ziel', { ziel: ZIEL })}
-            </p>
-
-            {zustand !== 'ok' ? (
-              <form onSubmit={eintragen} className="mt-6 flex flex-col gap-3">
-                <label>
-                  <span className="sr-only">{t('email')}</span>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={t('email')}
-                    autoComplete="email"
-                    className="w-full rounded-[4px] border border-white/20 bg-transparent px-4 py-3 font-body text-primary placeholder:text-faint focus:border-gold focus:outline-none"
-                  />
-                </label>
-                <Button type="submit" disabled={zustand === 'sendet'} className="w-full disabled:cursor-wait disabled:opacity-60">
-                  {t('knopf', { land: wunsch.satz })}
-                </Button>
-                {/* Derselbe Hinweis wie an der Warteliste der Startseite. */}
-                <p className="font-body text-xs text-faint">{tWarte('hinweis')}</p>
-                {zustand === 'fehler' && (
-                  <p className="font-body text-sm text-secondary" role="alert">
-                    {t('fehler')}
-                  </p>
-                )}
-              </form>
-            ) : (
-              <div className="mt-6">
-                <p className="font-body text-primary" role="status">
-                  {t('ok')}
+              <h2 className="mt-2 font-serif text-3xl font-normal text-primary md:mt-3">{wunsch.name}</h2>
+              {/* Am Telefon 15 px und engere Abstände: Jede Zeile, die der Text spart, bekommt das Bild darüber.
+                  Nach dem Eintrag entfällt der Satz ("Trag dich ein …" ist dann erledigt, darunter steht, was als
+                  Nächstes zu tun ist). Mit ihm scrollte das Fenster am Telefon um 63 px, und der letzte Link war
+                  abgeschnitten (gemessen am 21.12.2026 bei 390 x 664 px). */}
+              {zustand !== 'ok' && (
+                <p className="mt-3 font-body text-[15px] leading-[1.6] text-secondary md:mt-4 md:text-base md:leading-[1.7]">
+                  {t('dialog_intro', { land: wunsch.satz })}
                 </p>
-                <p className="mt-6 font-body text-sm text-secondary">{t('teilen_titel', { land: wunsch.satz })}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <a
-                    className={teilKnopf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={`https://wa.me/?text=${encodeURIComponent(teilenText)}`}
+              )}
+              {wunsch.seite && (
+                <p className="mt-3 font-body text-sm">
+                  <Link
+                    href={kategoriePfad(locale, wunsch.id)}
+                    className="text-gold underline-offset-4 hover:underline"
                   >
-                    {t('whatsapp')}
-                  </a>
-                  {kannTeilen && (
+                    {t('mehr_land', { land: wunsch.satz })} →
+                  </Link>
+                </p>
+              )}
+              <p className="mt-3 font-body text-sm text-faint" aria-live="polite">
+                {bestaetigt != null && bestaetigt >= STAND_AB
+                  ? t('stand', { n: bestaetigt, ziel: ZIEL })
+                  : t('ziel', { ziel: ZIEL })}
+              </p>
+
+              {zustand !== 'ok' ? (
+                <form onSubmit={eintragen} className="mt-5 flex flex-col gap-3 md:mt-6">
+                  <label>
+                    <span className="sr-only">{t('email')}</span>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={t('email')}
+                      autoComplete="email"
+                      className="w-full rounded-[4px] border border-white/20 bg-transparent px-4 py-3 font-body text-primary placeholder:text-faint focus:border-gold focus:outline-none"
+                    />
+                  </label>
+                  <Button type="submit" disabled={zustand === 'sendet'} className="w-full disabled:cursor-wait disabled:opacity-60">
+                    {t('knopf', { land: wunsch.satz })}
+                  </Button>
+                  {/* Derselbe Hinweis wie an der Warteliste der Startseite. */}
+                  <p className="font-body text-xs text-faint">{tWarte('hinweis')}</p>
+                  {zustand === 'fehler' && (
+                    <p className="font-body text-sm text-secondary" role="alert">
+                      {t('fehler')}
+                    </p>
+                  )}
+                </form>
+              ) : (
+                <div className="mt-6">
+                  <p className="font-body text-primary" role="status">
+                    {t('ok')}
+                  </p>
+                  <p className="mt-6 font-body text-sm text-secondary">{t('teilen_titel', { land: wunsch.satz })}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      className={teilKnopf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={`https://wa.me/?text=${encodeURIComponent(teilenText)}`}
+                    >
+                      {t('whatsapp')}
+                    </a>
+                    {kannTeilen && (
+                      <button
+                        type="button"
+                        className={teilKnopf}
+                        onClick={() => navigator.share({ text: teilenText, url: teilenUrl }).catch(() => {})}
+                      >
+                        {t('teilen')}
+                      </button>
+                    )}
                     <button
                       type="button"
                       className={teilKnopf}
-                      onClick={() => navigator.share({ text: teilenText, url: teilenUrl }).catch(() => {})}
+                      onClick={() =>
+                        navigator.clipboard
+                          .writeText(teilenUrl)
+                          .then(() => setKopiert(true))
+                          .catch(() => {})
+                      }
                     >
-                      {t('teilen')}
+                      {kopiert ? t('kopiert') : t('kopieren')}
                     </button>
+                  </div>
+                  {linien.length > 0 && (
+                    <p className="mt-6 border-t border-white/10 pt-5 font-body text-sm text-secondary">
+                      <a
+                        href="#signature"
+                        onClick={() => fenster.current?.close()}
+                        className="text-gold underline-offset-4 hover:underline"
+                      >
+                        {t('bis_dahin')} →
+                      </a>
+                    </p>
                   )}
-                  <button
-                    type="button"
-                    className={teilKnopf}
-                    onClick={() =>
-                      navigator.clipboard
-                        .writeText(teilenUrl)
-                        .then(() => setKopiert(true))
-                        .catch(() => {})
-                    }
-                  >
-                    {kopiert ? t('kopiert') : t('kopieren')}
-                  </button>
                 </div>
-                {linien.length > 0 && (
-                  <p className="mt-6 border-t border-white/10 pt-5 font-body text-sm text-secondary">
-                    <a
-                      href="#signature"
-                      onClick={() => fenster.current?.close()}
-                      className="text-gold underline-offset-4 hover:underline"
-                    >
-                      {t('bis_dahin')} →
-                    </a>
-                  </p>
-                )}
-              </div>
-            )}
+              )}
+            </div>
           </div>
         )}
       </dialog>
