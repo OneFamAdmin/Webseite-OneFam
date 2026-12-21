@@ -78,9 +78,17 @@ export default async function ShopByCountry({ params }: Props) {
   const land = new Map(LAENDER.map((l) => [l.id, l]));
   const kaufbar = new Set(kategorien.map((k) => k.slug));
 
+  // Die Namen eines Landes in den übrigen Sprachen der Seite, nur für die Suche (seit 21.12.2026,
+  // Begründung in components/shop/LaenderWand.tsx bei `trifft`). Nur was sich vom Namen der
+  // Seitensprache und vom englischen unterscheidet — "Argentina" steht nicht zweimal in der Seite.
+  const auchNamen = (l: (typeof LAENDER)[number]) => {
+    const schon = new Set([l[locale].toLowerCase(), l.en.toLowerCase()]);
+    return [...new Set([l.de, l.fr, l.es])].filter((n) => !schon.has(n.toLowerCase()));
+  };
+
   const verfuegbar = kategorien
     .filter((k) => land.has(k.slug))
-    .map((k) => ({ ...alsLinie(k), en: land.get(k.slug)!.en }))
+    .map((k) => ({ ...alsLinie(k), en: land.get(k.slug)!.en, auch: auchNamen(land.get(k.slug)!) }))
     .sort((a, b) => vergleich.compare(a.name, b.name));
   const linien = kategorien.filter((k) => !land.has(k.slug)).map(alsLinie);
 
@@ -90,6 +98,7 @@ export default async function ShopByCountry({ params }: Props) {
     .map((l) => ({
       id: l.id,
       en: l.en,
+      auch: auchNamen(l),
       seite: mitSeite.has(l.id),
       name: l[locale],
       // Form im Satz ("Ich will die Schweiz"); Spanisch und Länder ohne Artikel: der Name.

@@ -132,6 +132,8 @@ export type WandLand = {
   en: string;
   name: string;
   satz: string;
+  /** Der Name in den übrigen Sprachen der Seite, nur für die Suche — siehe `trifft`. */
+  auch?: string[];
   /**
    * Gibt es für dieses Land in dieser Sprache eine eigene Seite (seit 06.12.2026,
    * components/shop/WunschLand.tsx)? Dann ist die Kachel ein Link dorthin.
@@ -148,6 +150,13 @@ function ohneAkzente(s: string) {
 function umlauteAus(s: string) {
   return s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/å/g, 'aa').trim();
 }
+/**
+ * Gesucht wird im Namen der Seitensprache, im englischen UND (seit 21.12.2026) in den Namen der
+ * übrigen Sprachen der Seite (`auch`). Vorher fand "Suisse" auf der deutschen Seite nichts, "Suiza"
+ * auch nicht — wer aus der Romandie kommt und die deutsche Seite offen hat, tippt sein Land trotzdem
+ * so, wie er es nennt. Gezeigt wird weiter nur der Name der Seitensprache. Italienisch gibt es auf
+ * der Seite nicht, also auch hier nicht ("Svizzera" findet nichts).
+ */
 function trifft(suche: string, ...namen: string[]) {
   if (!suche.trim()) return true;
   const a = ohneAkzente(suche);
@@ -263,7 +272,7 @@ export default function LaenderWand({
   wand,
   teilenUrl,
 }: {
-  verfuegbar: (Linie & { en: string })[];
+  verfuegbar: (Linie & { en: string; auch?: string[] })[];
   linien: Linie[];
   bald: BaldKarte[];
   wand: WandLand[];
@@ -284,9 +293,12 @@ export default function LaenderWand({
   const [bestaetigt, setBestaetigt] = useState<number | null>(null);
   const [kopiert, setKopiert] = useState(false);
 
-  const treffer = useMemo(() => wand.filter((l) => trifft(suche, l.name, l.en)), [wand, suche]);
+  const treffer = useMemo(
+    () => wand.filter((l) => trifft(suche, l.name, l.en, ...(l.auch ?? []))),
+    [wand, suche],
+  );
   const trefferVerfuegbar = useMemo(
-    () => verfuegbar.filter((l) => trifft(suche, l.name, l.en)),
+    () => verfuegbar.filter((l) => trifft(suche, l.name, l.en, ...(l.auch ?? []))),
     [verfuegbar, suche],
   );
   const sucht = suche.trim() !== '';
