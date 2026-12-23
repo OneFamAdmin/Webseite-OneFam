@@ -281,14 +281,21 @@ brauchte deshalb nur die sechs neuen Dateien in `public/shop/schwebend/` (Regel,
   Länderseiten, Übersicht 12 von 12, InStock 0. Browser (de): Andorra 16 von 16 Farbansichten, Argentinien 12 von 12,
   Überbreite 0, CHF 75.00; iPhone-Umgebung (WebKit, iPhone 14) 14 von 14 Farben. Die drei Farben am Computer, in
   Handybreite und in der iPhone-Umgebung angesehen.
-- **⚠️ Im Shop noch offen:** wp-admin war abgemeldet. In den Galerien hängen noch die **alten Originale** der drei
-  Bilder (Mediathek 8588 Andorra Viva Yellow Mann, Platz 25; 8593 Andorra White Frau, Platz 30; 8597 Argentinien Black
-  Frau, Platz 2). **Besucher sehen sie nicht:** Die Seite zeigt nach dem Dateinamen die freistehende Fassung; im HTML
-  der Produktseite kommt die Shop-Adresse dieser Bilder nicht vor (gemessen, 0 Treffer), `og:image` ist das Hauptbild
-  (8564), die Produktdaten nennen die freihängenden Bilder. Nach Labis Anmeldung: drei Originale einzeln über die
-  Schnittstelle hochladen (Snippet 94 an, danach aus und nachlesen), in 3968 und 1787 an derselben Stelle umhängen,
-  alte nicht löschen, Preise und Varianten nachmessen. WordPress hängt `-1` an den Namen, das erkennt die Seite.
-  Plan mit Prüfsummen: `docs/privat/shop-snippets/hoodie-bilder-23122026/ersatz-plan-23122026.json` (nur lokal).
+- **Im Shop umgehängt (21:46, nach Labis Anmeldung):** Die drei Originale (3712 × 4608) einzeln über die Schnittstelle
+  hochgeladen, WordPress hat `-1` angehängt: **8620** `OneFam_Andorra_Hoodie_VivaYellow_Mann-1.webp` (2'204'270 Bytes),
+  **8621** `OneFam_Andorra_Hoodie_White_Frau-1.webp` (1'460'512), **8622** `OneFam_Argentinien_Hoodie_Black_Frau-1.webp`
+  (1'834'586) — alle drei von aussen abgerufen und per md5 gleich der Quelle. Titel und Alt-Text wie bei den alten.
+  Galerie andorra-hoodie (3968): Platz 25 8588 → 8620, Platz 30 8593 → 8621; argentina-hoodie (1787): Platz 2
+  8597 → 8622. Sonst jede Stelle gleich (32 und 24 Bilder, Hauptbilder 8564 und 8596).
+  **Nachgemessen, vorher gleich nachher:** 3968: 82 Varianten × CHF 75, 82 × EUR 69,99, kein Angebotspreis, 72 aktiv,
+  10 privat (Bild 4541); 1787: 56 × CHF 75, 56 × EUR 69,99, alle aktiv; Variantenbilder unverändert. Die alten Bilder
+  8588, 8593, 8597 liegen weiter in der Mediathek (nicht gelöscht). Snippet 94 war rund eine Minute an und ist wieder
+  aus (nachgelesen: inaktiv, 59 Zeichen, SHA-256-Anfang `f4cd57dd56db`).
+- **Kontrolle nach dem Umhängen:** Katalog des Shops nennt die drei Namen mit `-1`. `alle-seiten.py` um 21:47 und
+  21:52, je zwei Abrufe: 72 von 72, 24 von 24, 12 von 12. Browser (de) um 21:54: Andorra 16 von 16, Argentinien 12 von
+  12 Farbansichten, freistehende Dateien gleich dem Repo 48 von 48 und 36 von 36; iPhone-Umgebung 14 von 14. Die
+  Aufnahmen der drei Farben sind vor und nach dem Umhängen pixelgleich — die Seite zeigt weiter die freistehende
+  Fassung. Plan und Nummern: `docs/privat/shop-snippets/hoodie-bilder-23122026/ersatz-plan-23122026.json` (nur lokal).
 
 ### Dabei gefunden: woher der alte Katalogstand nach einem Bau kommt
 
