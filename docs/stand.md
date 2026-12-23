@@ -187,6 +187,13 @@ Status `private`. Vorschaubilder nach dem Aufruf der alten Produktseiten: `og-jp
 **Nicht geprüft:** Warenkorb und Kasse (vor dem 04.01.2027 ist nichts bestellbar) und ein echtes iPhone (nur
 WebKit, ohne Safari-Leisten).
 
+**Kontrolle nach dem zweiten Push** (`ed2e0ab..da8ebaf` um 13:18:11, nur `docs/stand.md` und `CLAUDE.md`; Vercel
+meldet den Bau um 13:19:20 fertig, 69 s): `/de` 200, `/de/irgendwas` 404, `/de/widerruf` 200; `alle-seiten.py`
+(13:24–13:26, `live-nach-push-2/`): **beim ersten und beim zweiten Abruf 72 von 72 Produktseiten und 24 von 24
+Länderseiten**, Übersicht 12 von 12 in allen vier Sprachen, nie `InStock`, neue Hoodie-Bilder je Produkt 36, 36,
+32, 24. Ob ein Bau live ist, liest man am Status des Commits bei GitHub ab (Eintrag „Vercel“) — die Namen der
+Skriptdateien ändern sich bei einem Push ohne Codeänderung nicht.
+
 **Nicht beauftragt, liegt noch da:** Die vier alten Hoodie-Einträge in `lib/shop/kachelbilder.ts` wirken nicht
 mehr (das neue Produktbild geht vor) und könnten beim nächsten Aufräumen weg. Die 170 alten Hoodie-Bilder und die
 alten Stick-Vorgänger bleiben in der Mediathek, bis Labi sie löschen lässt.
