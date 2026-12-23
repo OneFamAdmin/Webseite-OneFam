@@ -1,4 +1,206 @@
-# Stand — 21.12.2026
+# Stand — 23.12.2026
+
+## 🧥 23.12.2026: Neue Hoodie-Bilder für Albanien, Afghanistan, Andorra, Argentinien — Seite vorbereitet, Shop noch unberührt
+
+**Auftrag (Labi, 23.12.2026):** die 128 neuen Hoodie-Bilder der vier Länder in Shop und Seite einbauen, schwebend
+auf Schwarz, auf demselben Weg wie die Stick-Bilder vom 20.12. (Abschnitt weiter unten). Zuerst die Seite, **vor
+jedem Push fragen**; erst wenn sie live ist, im Shop hochladen und umhängen; **zuerst nur der Albanien-Hoodie,
+am Computer und am Handy zeigen, auf Labis Ja warten**, dann die übrigen drei. Geändert werden nur Bilder. Alte
+Hoodie-Bilder nur aus der Galerie nehmen, nicht löschen. Am Schluss jede der 32 Farben live prüfen.
+Material und verbindliche Liste: `~/Projekte/onefam-material/mockups/schwebend-hoodie-23122026/`
+(`UEBERGABE-web.md`, `shop_reihenfolge.json`).
+
+**Wo es steht:** Die Seite ist lokal geändert, gebaut und gemessen, **noch nicht gepusht**. Im Shop ist nichts
+hochgeladen und nichts umgehängt.
+
+### Reihenfolge (wie am 20.12.)
+
+1. Seite pushen (kennt die neuen Namen, bevor der Shop sie liefert). ← wartet auf Labis Ja
+2. Vorher-Stand der vier Hoodies im wp-admin sichern (Galerie, Variantenbilder, Preise).
+3. Nur `albania-hoodie`: 36 Bilder in die Mediathek, echte Adressen gegen `stamm()` prüfen, umhängen, live ansehen.
+4. **Halt: Labi zeigen, auf sein Ja warten.**
+5. Die übrigen drei (92 Bilder), danach jede der 32 Farben live, `CLAUDE.md` nachführen.
+
+### Was an der Seite geändert ist (lokal)
+
+| Datei | was |
+|---|---|
+| `public/shop/schwebend/` | 192 neue Dateien (96 × gross 1200 × 1490, 96 × klein 240 × 298, alle mit Durchsichtigkeit; md5 gleich der Liste), zusammen 10,82 MB; Ordner jetzt 536 Dateien |
+| `lib/shop/schwebebilder.ts` | 96 Namen dazu (268 im Ganzen); dritte Regel in `stamm()` für Namen, die auf `_Frau`, `_Mann`, `_Freihaengend` enden (ohne `_4k`, ohne `_Stick`), samt Zähler, `-scaled`, Grösse; neu `istHoodieBild()`; die 32 Nahbilder stehen bewusst nicht in der Liste |
+| `lib/shop/katalog.ts`, `kachelbilder.ts`, `typen.ts` | Kachel der Länderseite: ein neues Hoodie-Produktbild des Shops geht dem Eintrag in `kachelbilder.ts` vor, wie beim Stick. Die vier alten Hoodie-Einträge bleiben stehen |
+| `lib/shop/schwebebilder.test.ts`, `farbbilder.test.ts` | jetzt 52 und 21 Prüfungen (neu: Hoodie-Namen mit allem, was WordPress anhängt; Nahbild bleibt; alte Hoodie-Bilder bleiben bei der ersten Regel; Black, Mid Heather Grey gegen Heather Grey) |
+
+`lib/shop/farbbilder.ts` ist unverändert: Die Farbzuordnung passt auch für die neuen Namen (geprüft im Test).
+Jeder Hoodie schaltet einzeln um, sobald er im Shop umgehängt ist — **für die übrigen drei ist kein weiterer Push
+nötig.**
+
+### Gemessen (23.12.2026)
+
+- **Material:** `shop_reihenfolge.json` nennt 128 Bilder, 0 fehlen, keine doppelten Namen, md5 gleich bei allen
+  320 Dateien (128 Originale, 96 gross, 96 klein); Originale zusammen 244,6 MB, grösstes 3,73 MB. 32 Farben, je
+  Produkt dieselben wie im öffentlichen Katalog (Albanien 9, Afghanistan 9, Andorra 8, Argentinien 6).
+- **Vorher-Stand, öffentlicher Katalog** (vier Sprachen abgelegt): albania-hoodie 2681 — 63 Bilder, 84 Varianten,
+  erstes Bild 7085; afghanistan-hoodie 2566 — 38, 86, 7059; andorra-hoodie 3968 — 37, 72, 7649; argentina-hoodie
+  1787 — 32, 56, 7112. Alle 298 Varianten `chf` 75 und `eur` 69.99. Variantenbild je Farbe das alte freihängende
+  `_4k`-Bild.
+- **Tests und Bau:** beide Bild-Tests bestanden, `tsc` sauber, Lint ohne Fehler (nur die bekannten Warnungen).
+  **Bau ohne Schalter:** `/de` 200, `/de/widerruf` 200, `/de/irgendwas` 404, `/de/produkt/albania-hoodie` 404,
+  `/de/albania` 404, `/de/shop-by-country` 404, `/de/warenkorb` 404.
+- **Lokaler Bau gegen live** (`vergleich-lokal-live.py`, Galerie je Farbe aus den Seitendaten gelesen, zwei
+  Abrufe): **72 von 72 Produktseiten, 24 von 24 Länderseiten, 4 von 4 Übersichten gleich**; 128 Farben,
+  508 Galeriebilder (de); kein neues Hoodie-Bild sichtbar, nie `InStock`. Die Änderung allein ändert also nichts.
+- **Lokale Vorschau des Albanien-Hoodies** (Katalogantwort lokal durch den künftigen Stand ersetzt, der Shop bleibt
+  unberührt; `fetch-ersatz.cjs`, `nah-server.mjs`, `pruefung-hoodie.mjs`; Chrome ohne Fenster, Zeitzone Zürich):
+  **18 von 18 Farbansichten wie Soll** (9 Farben × Computer 1440 und Handy 390; je Farbe Frau, Mann, Nahbild,
+  freihängend; jedes der vier Bilder angeklickt), Start mit Aloe (Frau) 2 von 2, Länderkachel `/de/albania` neu
+  2 von 2, 54 von 54 gezeigte schwebende Dateien gleich dem Repo, Überbreite 0 bei 360, 390 und 430 px, kein
+  `_4k` mehr, Preis CHF 75.00. Jede Farbe selbst angesehen (Bögen): kein heller Kasten ausser dem Nahbild.
+
+Ablage: `docs/privat/shop-snippets/hoodie-bilder-23122026/` (`katalog-vorher/`, `vergleich-lokal-live-vor-umhaengen.json`,
+`vorschau-lokal-albania-hoodie/` mit `bogen_computer_…_1–3.jpg`, `bogen_handy_…_1–3.jpg`, `befund.json`).
+
+### Am Material gesehen (lokale Vorschau, Albanien)
+
+- Red: Vom Motiv sieht man fast nur das Schwarz, das Rot verschwindet im roten Stoff. Black: umgekehrt, das
+  Schwarz verschwindet. Beides nennt die Übergabe als bekannt („so käme es auch im Druck“).
+- Die Models laufen unten weich aus (angeschnitten), wie bei den Stick-Bildern.
+
+### Dabei gefunden: woher der alte Katalogstand nach einem Bau kommt
+
+Der offene Punkt vom 20.12. („englische Produktseiten zeigen nach einem Deploy zuerst einen alten Katalogstand“)
+liess sich **lokal nachstellen:** Der erste Abruf nach `npm run build` zeigte bei 8 Produktseiten (7 deutsche,
+1 französische) noch die Galerie von vor dem Stick-Umbau. In `.next/cache/fetch-cache` lagen Katalogantworten
+eines älteren Baus (Dateien vom 20. und 21.12.); der Bau nimmt sie für die vorab erzeugten Seiten, der erste
+Abruf holt sie neu, der zweite stimmt. Ohne diesen Ordner gebaut, stimmt schon der erste Abruf. **Nicht behoben**
+— auf Vercel liegt der Speicher nicht in diesem Ordner. Weiter gilt: nach jedem Push alle Seiten zweimal abrufen.
+
+### Fallen von heute
+
+- **Wer lokal mit vorgespielten Katalogantworten baut (`fetch-ersatz.cjs`), löscht danach
+  `.next/cache/fetch-cache`** — sonst trägt der nächste Bau die erfundenen Antworten weiter.
+- Der rohe Vergleich „Bildadressen im HTML, in Reihenfolge“ taugt nicht: Die Seitendaten kommen in wechselnder
+  Reihenfolge. Die Galerie je Farbe aus den Seitendaten lesen (`"farben":[…]`, erster Treffer mit `bilder`).
+
+## 📄 21.12.2026 (abends): Erklär-PDF „So fliesst das Geld“ — nur lokal
+
+**Anlass:** Labi am 21.12.2026: „eine PDF machen, so Visualisierung, wie der Cashflow, wie das Finanzielle bei
+OneFam funktioniert für jemanden, der es nicht checkt.“ Vorher zur Warteliste: Produkt, Farbe und Grösse werden
+dort **nicht** abgefragt („dann lassen wir so wie es ist“).
+
+**Wo:** `docs/privat/finanzen-erklaert-21122026/` (nicht im Repo, weil Einkaufspreise und Marge darin stehen):
+`OneFam-So-fliesst-das-Geld.pdf` (seit Fassung 4 elf Seiten A4), `bauen.mjs` (rechnet jede Zahl und druckt über Chrome),
+`zahlen.json` (Ergebnis der Rechnung), `farben-pruefen.mjs`. Ändert sich ein Preis, eine Staffel oder der Kurs:
+oben in `bauen.mjs` unter EINGABEN ändern, neu bauen, Seiten ansehen.
+
+**Inhalt:** Weg des Geldes an einem Hoodie in die Schweiz · Ablauf der Runde 1 · Aufteilung je Empfänger ·
+derselbe Hoodie nach Deutschland und die Wirkung der Stückzahl · Pool und laufende Kosten · was noch fehlt.
+
+**Dabei aufgefallen, vor dem 04.01.2027 zu klären:**
+
+1. **`product_costs` trägt noch die Kosten von Shirt-King** (Migration `0010`/`0011`). Der Pool würde in der
+   ersten Runde mit den alten Herstellkosten und der alten Versandstaffel rechnen, nicht mit Druckstoff und
+   eigenem Porto. Braucht eine neue Migration (steht schon weiter unten als Punkt, hier wieder sichtbar gemacht).
+2. **Deutschland bringt je Hoodie deutlich weniger Marge als die Schweiz**, weil im Euro-Preis 19 % Umsatzsteuer
+   stecken und der Euro-Preis tiefer liegt. Zahlen nur lokal in `zahlen.json`.
+3. **Das Angebot von Druckstoff gilt bis 27.12.2026.** Danach stimmen die Stückpreise nur, wenn es verlängert wird.
+4. **Nicht eingerechnet, weil ohne Preis:** Anlieferung nach Basel mit Verzollung, Verpackung, Rücksendungen.
+
+**Fassung 2 (21.12.2026, spät; Labi im Material-Chat: „alles besser berechnen … realistischer darstellen“):**
+jetzt sieben Seiten. Neu eingerechnet: Anlieferung vom Hersteller (Paketpreis aus dem Angebot, Zahl der Pakete
+geschätzt), Verpackung (Schätzung aus dem Bericht vom 11.12.), Sweater und Shirt, Italien als Beispiel für die übrige
+EU, die laufenden Kosten (Stand 01.09.2026) gegen eine ganze Runde samt der Stückzahl, ab der sie sich trägt, und die
+Vorkasse samt deutscher Steuer. Berichtigt: Die Ware kommt komplett nach Rheinfelden (Entscheid 17.11.2026), den
+Schweizer Teil führt OneFam selbst ein. Punkt 4 oben ist damit bis auf Rücksendungen erledigt. Die letzte Seite
+nennt, was unsicher bleibt: Nachfrage (Warteliste 12.12.), Angebot läuft am 27.12. ab, Anmeldung Konstanz,
+Verpackung nicht bestellt. Die erste Fassung des Skripts liegt in
+`docs/privat/sicherungen/finanzen-erklaert-21122026-fassung1/`. Kopien des PDF: `~/Downloads` und iCloud-Downloads.
+
+**Fassung 3 (21.12.2026, spät; Labi: auch Versand aus Deutschland, alle Teile, 25/50/100):** zehn Seiten. Hoodie, Sweater
+und Shirt je für Schweiz, Deutschland und Italien bei 25, 50 und 100 Stück, dazu Vorkasse und Ergebnis der Runde, auch
+für alle drei zusammen mit 10 % Rabatt (nur auf die Stückpreise). Fassung 2 liegt in
+`docs/privat/sicherungen/finanzen-erklaert-21122026-fassung2/`.
+
+**Fassung 4 (21.12.2026, nachts; Labi: „was hat es mit italien aufsich ich tue dort ja nichts hin schicken“, dann
+„tu alle länder in die berechung mit rein und auch in die pdf also die länder die ich beliefere“):** elf Seiten.
+„Beispiel Italien“ las sich, als ginge Ware nach Italien; gemeint war ein Kunde in einem anderen EU-Land. Jetzt sind
+**alle 19 Lieferländer** gerechnet und im PDF: Seite 3 eine Zeile je Land, Seiten 4 bis 6 je Teil in drei Wegen
+(Schweiz und Liechtenstein · Deutschland · übrige EU mit einer Zeile je Steuersatz), Seite 9 die Runde für die
+16 übrigen EU-Länder. Seite 8 sagt zuerst, woher das Minus kommt (Labi: „warum mach ich minus geschäft das macht ja
+garkeinen sinn“): Kein einzelner Verkauf macht Verlust, das Minus sind die laufenden Kosten von vier Monaten gegen
+eine kleine Runde, und fast alles davon sind die KI-Werkzeuge, die voll bei OneFam stehen. Fassung 3 (zehn Seiten)
+liegt in `docs/privat/sicherungen/finanzen-erklaert-21122026-fassung3/`. Kopien des PDF in `~/Downloads` und
+iCloud-Downloads sind ersetzt.
+
+- **Lieferländer, live am Katalog gemessen (21.12.2026):** AT BE CH CZ DE DK EE ES FI FR HR IT LI LT LU LV NL PL PT.
+- **Steuersätze der 16 übrigen EU-Länder, geprüft am 21.12.2026** an der EU-Seite „VAT rules and rates“ („last checked
+  13/07/2026“) und an PwC Tax Summaries (je Land geprüft zwischen 24.04. und 25.11.2026), beide gleich, keine Änderung
+  zum 01.01.2027 angekündigt: LU 17 · AT, FR 20 · BE, CZ, ES, LT, LV, NL 21 · IT 22 · PL, PT 23 · EE 24 · DK, HR 25 ·
+  FI 25,5. **Annahme, nicht je Land nachgeprüft:** Kleidung für Erwachsene fällt überall unter den Regelsatz.
+- **Warum der Satz des Kundenlandes gilt** (Labi: „warum musss ich die steuersätze der anderen länder beachten“):
+  Fernverkauf nach § 3c UStG, ohne die Grenze von 10'000 €, weil OneFam in keinem EU-Land sitzt; gemeldet über OSS.
+  Steht in `docs/behoerden-mwst-zoll.md` (Konstanz, 10.11.2026: „EU-Kunden über OSS“). Die OSS-Anmeldung ist offen.
+- **Liechtenstein ist wie die Schweiz gerechnet** (Schweizer Zollgebiet, gleiche Sätze, Inlandtarif der Post).
+- **Innerhalb der übrigen EU ändert nur der Steuersatz etwas:** Versand, Porto, Gebühr und Hersteller sind in allen
+  16 Ländern gleich. Das Skript prüft das und bricht ab, wenn es nicht mehr stimmt.
+- **Nicht geprüft:** ob einzelne EU-Länder für Verpackungen eine eigene Registrierung verlangen (wie LUCID in
+  Deutschland). Kosten dafür sind nirgends eingerechnet.
+
+**Vergleich Shirt-King gegen Druckstoff (22.12.2026; Labi: „warum mache ich überhaupt verlust das darf doch
+eigentlich nicht sein“ und „liegt es am teueren einfkauf … wäre es mit shirtking günstigerr und überall gewinn?“):**
+gerechnet für alle 19 Länder, nur lokal: `docs/privat/finanzen-erklaert-21122026/vergleich-shirt-king.mjs` und
+`vergleich-shirt-king.txt` (liest `zahlen.json`; Shirt-King aus Migration `0010` und `0012`). In Worten, Zahlen nur dort:
+
+- **An keinem Verkauf entsteht Verlust, bei keinem der beiden Hersteller.** Das Minus im PDF ist die ganze Runde gegen
+  die laufenden Kosten von vier Monaten.
+- **Shirt-King wäre je Teil deutlich günstiger**, in der EU bliebe das Zwei- bis Dreifache. Der Stückpreis selbst macht beim Hoodie
+  nur gut ein Drittel des Abstands aus und liegt bei 100 Stück nur noch wenig höher; der Rest sind die Siebe (einmalig,
+  auf wenige Teile verteilt), die eigene Verpackung, das eigene Porto und die Anlieferung (am Hoodie nach Deutschland
+  nachgerechnet, die fünf Posten ergeben den Abstand auf den Cent).
+- **Auch mit Shirt-King trägt sich eine Runde nicht von selbst:** Die laufenden Kosten brauchen weiter eine
+  Mindestzahl an Verkäufen, nur eine kleinere.
+- **Kein gleiches Produkt:** Shirt-King druckt DTG (Hoodie in DTG wollte Labi nicht; Bilder im Shop zeigen seit
+  20.12.2026 Stick), verschickt ohne eigene Verpackung, und Kunden in der Schweiz und in Liechtenstein zahlten die
+  Einfuhr an der Tür — der Shop verspricht seit 06.12.2026 „kein Zoll“. PodOS ist getrennt, das Konto wird geschlossen.
+- **Nebenbefund:** In keinem Land deckt die Versandpauschale des Kunden Porto und Verpackung ganz.
+
+**Preisrecherche (22.12.2026; Labi: „was könnte ich wirklich für die teile verlangen … mit versand port und dem
+produkt selbst“):** vier Recherchen plus ein zweiter Durchlauf für die Schweiz, zusammengefasst in
+`docs/privat/reports/Preise für Hoodie Sweater und Shirt.md` (Notizen mit allen Quellen in
+`docs/privat/research_notes/Preise für Hoodie Sweater und Shirt/`). Was bei welchem Preis bleibt, rechnet
+`docs/privat/finanzen-erklaert-21122026/preis-szenarien.mjs` (nimmt den Rechenteil von `bauen.mjs`, Ausgabe `.txt` daneben).
+**An den Preisen im Shop ist nichts geändert; die gültigen stehen weiter in CLAUDE.md.**
+
+- **Gelesene Regelpreise, Schweiz (nur sechs Marken geprüft):** Hoodie Edelvetica 84.90, Colorful Standard 89, Tarzan 98,
+  Armedangels 129, Pegador bei Breuninger 80 bis 90 · Sweater Alprausch 59.95, Tarzan 89 bis 98, Pegador 70 bis 80 ·
+  T-Shirt Tarzan 29 bis 59, Edelvetica 49.90, Pegador 40 bis 50. Versand: Tarzan 9.00, Edelvetica 6.90, Armedangels 5.45;
+  gratis ab 120 bis 150. NIKIN (79.90) nur aus Suchtreffern, nicht geprüft.
+- **Deutschland (zehn Marken geprüft):** Hoodie Päfjes 69,90, Pegador 69,95 bis 79,95, Hafendieb 79, Colorful Standard 80,
+  LFDY 85 bis 89, Armedangels 99,90 · Sweater 54,90 bis 89,90 · T-Shirt 29 bis 39,95. Versand meist 4,90 bis 5,90 €,
+  Österreich 7,95 bis 8,90 €.
+- **Herkunfts-Marken:** Illyrian Bloodline (Albanien) regulär Hoodie 69,90 bis 99,90 €, Sweater 69,90 bis 79,90 €, T-Shirt
+  44,90 bis 64,90 €, aber fast alles dauerhaft in Aktion; Daily Paper 119,95 / 99,95 / 59,95 €.
+- **Preisniveau Kleidung und Schuhe (Eurostat 2024, EU = 100):** Schweiz 138,7, Deutschland 101,2.
+- **Nicht belegt:** Marktplätze und Verbands-Shops (nicht abrufbar), Aufpreis für Stickerei, Wirkung von Vorbestellung und
+  Wartezeit, wie viele Kunden bei höherem Preis abspringen, eigene Preise für die übrige EU.
+- **Empfehlung an Labi (sein Entscheid, nichts umgesetzt):** eine Stufe höher — CHF 85 / 75 / 45 und 79,99 / 69,99 / 39,95 €;
+  Versand Schweiz CHF 9 und übrige EU 15 € lassen, Deutschland 5,90 € möglich. Der Bericht der Recherche schlug für die
+  übrige EU 12,90 € vor; nachgerechnet kippt damit die kleinste Runde im Land mit dem höchsten Steuersatz ins Minus,
+  deshalb im Bericht berichtigt. Ebenfalls berichtigt: Der Bericht hatte die Restbeträge für Deutschland und EU als Euro
+  bezeichnet, die Rechnung führt sie in Franken.
+- **Wer die Preise ändert, zieht nach:** EUR-Festpreise je Variation, Snippet 11 (feste Zeichenketten), CLAUDE.md,
+  `docs/REGEL-preise.md` und `bauen.mjs`.
+
+**⚠️ Fehler beim Sichern, behoben (21.12.2026, 23:33 bis 23:56):** Ich wollte die Zehn-Seiten-Fassung sichern und habe
+dafür `…-fassung2/` genommen. Den Ordner gab es schon: Die Material-Sitzung hatte dort um 22:48:44 die
+Sieben-Seiten-Fassung gesichert (`bauen.mjs`, `zahlen.json`). Mein `cp -p` hat beide überschrieben. Zurückgeholt aus
+den Bausteinen dieser Sitzung (Zwischenordner `072428563262`: `teil-a.mjs`, `teil-c.mjs`, `teil-e.mjs`, `flick.py`,
+`flick2.py`) und `…-fassung1/bauen.mjs`, zusammengesetzt mit demselben Befehl wie damals. **Nachweis:** dieselben
+Zeilennummern wie im Protokoll von damals (243, 251); der Bau gibt dieselben Zahlen aus und hat sieben Seiten; und
+wendet man auf den Nachbau die Änderungen der Fassung 3 an (`um.py`, `f3.py`), kommt Byte für Byte die echte Fassung 3
+heraus (md5 `a93ed7107e4e0b6b11367000ee2cb0fc`). Dieser letzte Vergleich deckt die Seiten 1 und 3 bis 5 der
+Sieben-Seiten-Fassung nicht ab, weil Fassung 3 sie ganz ersetzt; dort stützt sich der Nachbau auf die Bausteine.
+`…-fassung2/` enthält jetzt den Nachbau samt PDF (Zeitstempel 23:56 statt 22:48), `…-fassung3/` die Zehn-Seiten-Fassung.
+**Regel daraus:** vor dem Sichern nachsehen, ob der Zielordner schon existiert, und `cp -n` nehmen.
 
 ## 🖼️ 21.12.2026: Fenster der Warteliste zeigt das Zeichen gross
 
