@@ -330,6 +330,23 @@ gleichem Namen getauscht; keine Credits.
   (ohne dE 4,0, mit 0,5). Belege nur lokal: `docs/privat/shop-snippets/hoodie-bilder-23122026/ersatz-belege/`
   (`reihe_an_mann_nachts.jpg`, `andorra_black_mann_alt_neu.jpg`, `…_locken_alt_neu.jpg`, `…_locken_verworfen.jpg`).
 
+- **Push und Kontrolle (nachts):** `2b6e0b2..06a1a9c` um 22:15:29, Vercel meldete den Bau um 22:17:42 fertig. Die vier
+  Dateien live gleich dem Repo (md5). `alle-seiten.py` 22:17–22:19, beide Abrufe: 72 von 72 Produktseiten, 24 von 24
+  Länderseiten, Übersicht 12 von 12, InStock 0.
+- **Im Shop umgehängt (22:20, Labi war noch angemeldet):** Original von Andorra Black Mann (3712 × 4608, 2'093'064 Bytes)
+  über die Schnittstelle hochgeladen: **8623** `OneFam_Andorra_Hoodie_Black_Mann-1.webp`, von aussen abgerufen und per
+  md5 gleich der Quelle (`762b9f5d…831d`), Titel und Alt-Text wie beim alten. Galerie andorra-hoodie (3968): nur
+  Platz 9 geändert, 8572 → 8623 (32 Bilder, Hauptbild 8564). **Vorher gleich nachher:** 82 Varianten × CHF 75,
+  82 × EUR 69,99, kein Angebotspreis, 72 aktiv, 10 privat; Variantenbilder und jede Variante einzeln gleich. Das alte
+  Bild 8572 liegt weiter in der Mediathek. Snippet 94 war rund eine Minute an und ist wieder aus (inaktiv, 59 Zeichen,
+  SHA-256-Anfang `f4cd57dd56db`). An argentina-hoodie (1787) im Shop nichts geändert.
+- **Kontrolle nach dem Umhängen:** Katalog des Shops nennt den Namen mit `-1`. `alle-seiten.py` um 22:21 und 22:26, je
+  zwei Abrufe: 72 von 72, 24 von 24, 12 von 12. Browser (de) 22:22–22:25, Andorra und Argentinien: 28 von 28
+  Farbansichten wie Soll, Start 4 von 4, Länderkachel 4 von 4, freistehende Dateien gleich dem Repo 84 von 84,
+  Überbreite 0, CHF 75.00. iPhone-Umgebung (WebKit 27.2, iPhone 14): 14 von 14 Farben. Beide Farben am Computer, in
+  Handybreite und in der iPhone-Umgebung angesehen (`ersatz-belege/live_nachts_*.jpg`).
+- **Nicht geprüft:** Warenkorb und Kasse (vor dem 04.01.2027 nichts bestellbar), echtes iPhone.
+
 ### Dabei gefunden: woher der alte Katalogstand nach einem Bau kommt
 
 Der offene Punkt vom 20.12. („englische Produktseiten zeigen nach einem Deploy zuerst einen alten Katalogstand“)
