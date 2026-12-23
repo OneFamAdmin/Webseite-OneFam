@@ -265,9 +265,9 @@ brauchte deshalb nur die sechs neuen Dateien in `public/shop/schwebend/` (Regel,
   Strähnen durch, wie bei den anderen Bildern mit offenem Haar. An der Hüfte des weissen Hoodies ist die Kante auf rund
   1 Webpixel unruhig (weisser Stoff im Schatten vor heller Wand, 5 Helligkeitsstufen Abstand) — so schon in der alten
   Fassung.
-- **Aufgefallen, nicht geändert:** **Andorra Black, Mann steht ebenfalls kleiner** als die anderen sieben Männer
-  (3,05 px/mm, die anderen 3,70 bis 4,47; Breite des Rumpfs 0,458 statt 0,562 bis 0,694). Das liesse sich ohne Kosten
-  neu rahmen wie Andorra White Frau. Labi gemeldet.
+- **Aufgefallen:** **Andorra Black, Mann stand ebenfalls kleiner** als die anderen sieben Männer
+  (3,05 px/mm, die anderen 3,70 bis 4,47; Breite des Rumpfs 0,458 statt 0,562 bis 0,694). Labi gemeldet, in der Nacht
+  nachgeholt — siehe „Nachtrag nachts“ darunter.
 - **Material:** Der Stand davor liegt in beiden Ordnern unter `vor_ersatz_23122026/`. Neu ist
   `modellbilder-hoodie-22122026/werkzeuge/neu_rahmen.py` (gleiche Aufnahme grösser und mittig ausschneiden, Wand am
   Rand fortsetzen, Messpunkte umrechnen); beide `LIESMICH.md` haben einen Nachtrag.
@@ -296,6 +296,39 @@ brauchte deshalb nur die sechs neuen Dateien in `public/shop/schwebend/` (Regel,
   12 Farbansichten, freistehende Dateien gleich dem Repo 48 von 48 und 36 von 36; iPhone-Umgebung 14 von 14. Die
   Aufnahmen der drei Farben sind vor und nach dem Umhängen pixelgleich — die Seite zeigt weiter die freistehende
   Fassung. Plan und Nummern: `docs/privat/shop-snippets/hoodie-bilder-23122026/ersatz-plan-23122026.json` (nur lokal).
+
+### Nachtrag nachts (23.12.2026): Andorra Black Mann neu gerahmt, Haar bei Argentinien Black Frau
+
+Auftrag Labi auf die Frage nach Andorra Black Mann: „ja setz alles um damit alles stimmt“. Wieder nur Dateien unter
+gleichem Namen getauscht; keine Credits.
+
+| Bild | vorher | jetzt |
+|---|---|---|
+| Andorra Black, Mann | 3,049 px/mm, Rumpfbreite 0,458 des Bildes, Drehung −4,0°, Druck sichtbar 15,84 × 18,63 cm | **neu gerahmt** (gleiche Aufnahme, 1,275-fach, Ausschnitt x 400,5–3250,7 / y 78,0–3642,0, kein Rand ergänzt): 3,949 px/mm, Drehung −2,1°, Druck auf Stoff 15,95 × 19,43 cm, sichtbar 15,88 × 18,76 cm, Oberkante 8,0 cm, dE 0,5 |
+| Argentinien Black, Frau | rechte Locke: dunkle Löcher neben hellem Glanz | Modellbild gleich, **nur Freistellung**: die Stelle bleibt deckend, beide Locken haben Glanz ohne Löcher (750 Pixel geändert, Kasten x 2297–2328 / y 1122–1209) |
+
+- **Lage in der Reihe der acht Andorra-Männer** (oben / Mitte / Rumpfbreite): Black jetzt 0,046 / 0,497 / 0,616; die
+  anderen sieben 0,035–0,048 / 0,459–0,505 / 0,562–0,694.
+- **Andorra Black Mann, Freistellung:** gegen die umgerechnete alte Deckkraft 1'257 Pixel Unterschied über 0,5
+  (0,017 % der Figur), sieben Flecken bis 58 px. Danach zwei Haar-Vielecke (`M`) am Lockensaum beider Kopfseiten, rechts
+  bis ans Ohrläppchen: Zwischen den Locken stand Wand als weisse Flecken, durch die Vergrösserung deutlicher als vorher.
+  5'426 Pixel weniger deckend, keiner deckender; Ohren und Gesicht unverändert. `auslauf.tsv` 0,860 → 0,895.
+  `helle_reste.py`: 1 Fund (x 2318 / y 4020), angesehen: heller Saum der Hosentasche, keine Wand. „Wandreste im Band“ 0 px.
+- **Argentinien Black Frau, verworfen:** Zuerst zwei `M`-Vielecke über die Locken. Die Haar-Regel öffnete dann jede
+  Wandstelle, im Webbild standen dunkle Kratzer mitten im Haar — schlechter als der Glanz. Zurückgenommen, stattdessen
+  ein `G`-Vieleck (bleibt deckend) im Innern der rechten Locke. **`M` taugt für den Saum vor der Wand, nicht für das
+  Innere einer Locke.**
+- **Andorra White Frau, Kante:** im Webbild vierfach vergrössert angesehen, sauber. Nicht angefasst.
+- **Im Repo:** `OneFam_Andorra_Hoodie_Black_Mann.webp` md5 `0ace3a5b…a051` (114'772 Bytes), `_k` `39cbccd2…b4a5`;
+  `OneFam_Argentinien_Hoodie_Black_Frau.webp` `fa54705c…f56a` (103'388 Bytes), `_k` `364007e8…859d`. 192 von 192
+  Hoodie-Dateien gleich der Liste (dort fünf Prüfsummen geändert: Andorra Black Mann alle drei, Argentinien Black Frau
+  nur die zwei schwebenden). Tests `schwebebilder.test.ts` und `farbbilder.test.ts` bestanden.
+- **Für den Shop:** Nur Andorra Black Mann braucht ein neues Original (md5 `762b9f5d…831d`, 2'093'064 Bytes);
+  das Original von Argentinien Black Frau (8622) ist gleich geblieben.
+- **Material:** Stand davor in beiden Ordnern unter `vor_ersatz_23122026/`; beide `LIESMICH.md` haben einen „Nachtrag
+  nachts“. `messen.py eintragen` löscht `stoff_gain` — bei derselben Aufnahme den alten Faktor wieder eintragen
+  (ohne dE 4,0, mit 0,5). Belege nur lokal: `docs/privat/shop-snippets/hoodie-bilder-23122026/ersatz-belege/`
+  (`reihe_an_mann_nachts.jpg`, `andorra_black_mann_alt_neu.jpg`, `…_locken_alt_neu.jpg`, `…_locken_verworfen.jpg`).
 
 ### Dabei gefunden: woher der alte Katalogstand nach einem Bau kommt
 
