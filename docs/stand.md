@@ -202,9 +202,10 @@ alten Stick-Vorgänger bleiben in der Mediathek, bis Labi sie löschen lässt.
 
 **Entscheid Labi, 23.12.2026:** Der **Afghanistan-Hoodie in White bleibt eingeschaltet** — auf die Frage, ob die
 Farbe abgeschaltet werden soll (Varianten privat, Bilder aus der Galerie), sagte er Nein. Nicht noch einmal
-vorschlagen. Gelöscht wird nichts, auch nicht die 170 alten Bilder in der Mediathek. Meine Empfehlung, drei Bilder
-neu zu machen (Andorra White Frau, Argentinien Black Frau, Andorra Viva Yellow Mann), ist **nicht beauftragt** —
-das wäre Arbeit im Material-Ordner.
+vorschlagen. Gelöscht wird nichts, auch nicht die 170 alten Bilder in der Mediathek. Die drei Bilder, die ich zum
+Neumachen empfohlen hatte (Andorra White Frau, Argentinien Black Frau, Andorra Viva Yellow Mann), hat Labi danach
+beauftragt („mach zuerst die drei bilder und dann pushen und commit“) — siehe „Nachtrag abends“ weiter unten. Die
+Befunde zu diesen drei Bildern in der Liste hier beschreiben den Stand **davor**.
 
 
 - Red: Vom Motiv sieht man fast nur das Schwarz, das Rot verschwindet im roten Stoff. Black: umgekehrt, das
@@ -229,6 +230,51 @@ das wäre Arbeit im Material-Ordner.
   sieht jeweils gleich aus. Die Posen mit Hand in der Hüfte und gedrehtem Oberkörper widersprechen den Regeln zur
   Bildproduktion in `CLAUDE.md` („keine Standbein-Posen“, „Brustkorb frontal“) — hier nichts geändert, das ist
   Sache des Material-Chats.
+
+### Nachtrag abends (23.12.2026): drei Modellbilder ersetzt
+
+Auftrag Labi: „mach zuerst die drei bilder und dann pushen und commit“. Die Dateinamen sind gleich geblieben, die Seite
+brauchte deshalb nur die sechs neuen Dateien in `public/shop/schwebend/` (Regel, Liste und Tests unverändert).
+
+| Bild | vorher | jetzt |
+|---|---|---|
+| Andorra Viva Yellow, Mann | im Gehen, Oberkörper 13,4° gedreht, 3,91 px/mm | **neu erzeugt**: frontal, Arme hängen, Drehung −6,1°, 3,89 px/mm, Stofffarbe dE 0,2 (Faktor 1,005 / 1,013 / 0,703) |
+| Argentinien Black, Frau | 3,17 px/mm (die anderen fünf 3,92 bis 4,34), Hände in der Hüfte, 22,0° gedreht, Druck sichtbar nur 16,78 cm hoch | **neu erzeugt**: frontal, Arme hängen, Drehung −0,6°, 3,96 px/mm, Druck sichtbar 15,86 × 18,54 cm, dE 1,3 |
+| Andorra White, Frau | 3,63 px/mm (die anderen sieben 3,82 bis 4,67), Mitte bei 62,5 % der Breite | **neu gerahmt** (gleiche Aufnahme, 1,138-fach, Wand rechts 252 px fortgesetzt): 4,15 px/mm, Mitte 49,6 %, dE 0,5 (Faktor 0,995 / 1,005 / 0,967) |
+
+- **Kosten:** 2 Aufträge bei Higgsfield = 4 Credits (aus dem Protokoll: 19:58 und 20:00 UTC, je 2 Credits). Das Neurahmen
+  kostet nichts.
+- **Im Repo:** `OneFam_Andorra_Hoodie_VivaYellow_Mann.webp` md5 `1c0bcd1e…08d5` (122,9 KB), `_k` `9593c287…a328`;
+  `OneFam_Argentinien_Hoodie_Black_Frau.webp` `ca1a3ef3…be07` (101,1 KB), `_k` `fa011f1b…73bd`;
+  `OneFam_Andorra_Hoodie_White_Frau.webp` `82d558e8…6e3a` (110,4 KB), `_k` `d4daa0c4…7d4e`. Alle 192 Hoodie-Dateien
+  im Repo sind gleich der Liste `shop_reihenfolge.json` (dort nur die neun Prüfsummen dieser drei Bilder geändert).
+  Tests `schwebebilder.test.ts` und `farbbilder.test.ts` bestanden.
+- **Lage in der Reihe** (aus der Deckkraft; oben / Mitte / Breite des Rumpfs, Anteil am Bild): Andorra White Frau
+  0,048 / 0,496 / 0,532 (die anderen sieben 0,042–0,051 / 0,483–0,503 / 0,493–0,620; vorher Mitte 0,625, Breite 0,488);
+  Andorra Viva Yellow Mann 0,045 / 0,502 / 0,577; Argentinien Black Frau 0,053 / 0,501 / 0,523 (die anderen fünf
+  0,041–0,051 / 0,486–0,521 / 0,487–0,554).
+- **Geprüft:** Rohbilder ganz und im Ausschnitt (Gesicht gegen die Vorlage, beide Hände, Ösen, Kordeln, Tasche, Bund);
+  Druck unter Kordeln und Metallspitzen am Prüfblatt; Freistellung mit `helle_reste.py` (0 Funde bei allen drei),
+  „Wandreste im Band“ 0 px bei Gelb und Schwarz; Hände, Köpfe, Armspalten und Bund auf #0A0A0A gross angesehen. Beim
+  weissen Hoodie die neue Deckkraft gegen die umgerechnete alte gehalten: 10'348 Pixel Unterschied (0,17 % der Figur),
+  alles Kantenstellen, an den vier grössten nachgesehen.
+- **Von Hand nachgearbeitet:** Wandreste zwischen Fingern und Daumen und am Ärmelbund (Saat `W`, Splitter `S`, Vieleck
+  `V`), bei Gelb fünf Stellen, bei Schwarz drei. Zeilen in `nacharbeit/` und `werkzeuge/handzeilen_daten.py` des
+  Freistell-Ordners.
+- **Was bleibt:** Im Haar der Frau (Argentinien Black) scheint an zwei Stellen die Wand als heller Glanz zwischen den
+  Strähnen durch, wie bei den anderen Bildern mit offenem Haar. An der Hüfte des weissen Hoodies ist die Kante auf rund
+  1 Webpixel unruhig (weisser Stoff im Schatten vor heller Wand, 5 Helligkeitsstufen Abstand) — so schon in der alten
+  Fassung.
+- **Aufgefallen, nicht geändert:** **Andorra Black, Mann steht ebenfalls kleiner** als die anderen sieben Männer
+  (3,05 px/mm, die anderen 3,70 bis 4,47; Breite des Rumpfs 0,458 statt 0,562 bis 0,694). Das liesse sich ohne Kosten
+  neu rahmen wie Andorra White Frau. Labi gemeldet.
+- **Material:** Der Stand davor liegt in beiden Ordnern unter `vor_ersatz_23122026/`. Neu ist
+  `modellbilder-hoodie-22122026/werkzeuge/neu_rahmen.py` (gleiche Aufnahme grösser und mittig ausschneiden, Wand am
+  Rand fortsetzen, Messpunkte umrechnen); beide `LIESMICH.md` haben einen Nachtrag.
+- **Fallen:** `auto_nacharbeit.py` mit `LISTE=<teil>` überschreibt `pruef/haar_offen.tsv` mit nur diesem Teil (vorher
+  sichern, danach zusammenführen). `verlauf.py holen` liest die Adressen aus dem Verlauf einer anderen Sitzung — neue
+  Rohbilder aus der Antwort des Auftrags selbst laden. Nach dem Neurahmen schätzt die Tiefenkarte die Drehung neu
+  (−9,6° → 0,4°), der Druck sitzt trotzdem gleich (sichtbar 15,77 × 18,86 cm statt 15,68 × 18,87 cm).
 
 ### Dabei gefunden: woher der alte Katalogstand nach einem Bau kommt
 
