@@ -28,10 +28,17 @@
 // schwebend-stick-17122026/, LIESMICH.md dort). Die 50 Nahbilder (…_Nah_Stick) stehen bewusst
 // NICHT in der Liste: Sie füllen das Bild mit Stoff und bleiben rechteckig.
 //
+// STAND 23.12.2026: dazu die neuen Hoodie-Bilder derselben vier Länder — 96 Bilder, je Farbe Frau,
+// Mann und das freihängende Teil, in allen 32 Farben (onefam-material/mockups/
+// schwebend-hoodie-23122026/, LIESMICH.md dort). Ihre Namen enden auf "_Frau", "_Mann" oder
+// "_Freihaengend", OHNE "_4k" und ohne "_Stick" — dafür die dritte Regel in stamm(). Die 32
+// Nahbilder (…_Nah) stehen wieder bewusst NICHT in der Liste. Die alten Hoodie-Namen oben
+// (…_4k) bleiben stehen, solange ein Zurückstellen auf die alten Bilder denkbar ist.
+//
 // EIN BILD DAZU: Datei <Name>.webp (1200 x 1490) und <Name>_k.webp (240 x 298) nach
 // public/shop/schwebend/ legen und den Namen hier eintragen. <Name> = Dateiname im Shop ohne
-// Grössenanhang und ohne ".webp" (bei den Stick-Bildern auch ohne Zähler und ohne "-scaled",
-// siehe stamm()).
+// Grössenanhang und ohne ".webp" (bei den Stick- und den neuen Hoodie-Bildern auch ohne Zähler
+// und ohne "-scaled", siehe stamm()).
 
 const ORDNER = '/shop/schwebend';
 
@@ -210,6 +217,104 @@ const FREISTEHEND = new Set<string>([
   'OneFam_Argentinien_Sweater_White_Frau_Stick',
   'OneFam_Argentinien_Sweater_White_Freihaengend_Stick',
   'OneFam_Argentinien_Sweater_White_Mann_Stick',
+
+  // Hoodie-Bilder (23.12.2026): vier Länder, alle Farben — je Farbe Frau, Mann, freihängend.
+  'OneFam_Afghanistan_Hoodie_Anthracite_Frau',
+  'OneFam_Afghanistan_Hoodie_Anthracite_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_Anthracite_Mann',
+  'OneFam_Afghanistan_Hoodie_Black_Frau',
+  'OneFam_Afghanistan_Hoodie_Black_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_Black_Mann',
+  'OneFam_Afghanistan_Hoodie_CottonPink_Frau',
+  'OneFam_Afghanistan_Hoodie_CottonPink_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_CottonPink_Mann',
+  'OneFam_Afghanistan_Hoodie_GlazedGreen_Frau',
+  'OneFam_Afghanistan_Hoodie_GlazedGreen_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_GlazedGreen_Mann',
+  'OneFam_Afghanistan_Hoodie_GreenBay_Frau',
+  'OneFam_Afghanistan_Hoodie_GreenBay_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_GreenBay_Mann',
+  'OneFam_Afghanistan_Hoodie_Red_Frau',
+  'OneFam_Afghanistan_Hoodie_Red_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_Red_Mann',
+  'OneFam_Afghanistan_Hoodie_Stargazer_Frau',
+  'OneFam_Afghanistan_Hoodie_Stargazer_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_Stargazer_Mann',
+  'OneFam_Afghanistan_Hoodie_White_Frau',
+  'OneFam_Afghanistan_Hoodie_White_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_White_Mann',
+  'OneFam_Afghanistan_Hoodie_WorkerBlue_Frau',
+  'OneFam_Afghanistan_Hoodie_WorkerBlue_Freihaengend',
+  'OneFam_Afghanistan_Hoodie_WorkerBlue_Mann',
+  'OneFam_Albanien_Hoodie_Aloe_Frau',
+  'OneFam_Albanien_Hoodie_Aloe_Freihaengend',
+  'OneFam_Albanien_Hoodie_Aloe_Mann',
+  'OneFam_Albanien_Hoodie_Anthracite_Frau',
+  'OneFam_Albanien_Hoodie_Anthracite_Freihaengend',
+  'OneFam_Albanien_Hoodie_Anthracite_Mann',
+  'OneFam_Albanien_Hoodie_Black_Frau',
+  'OneFam_Albanien_Hoodie_Black_Freihaengend',
+  'OneFam_Albanien_Hoodie_Black_Mann',
+  'OneFam_Albanien_Hoodie_CottonPink_Frau',
+  'OneFam_Albanien_Hoodie_CottonPink_Freihaengend',
+  'OneFam_Albanien_Hoodie_CottonPink_Mann',
+  'OneFam_Albanien_Hoodie_GlazedGreen_Frau',
+  'OneFam_Albanien_Hoodie_GlazedGreen_Freihaengend',
+  'OneFam_Albanien_Hoodie_GlazedGreen_Mann',
+  'OneFam_Albanien_Hoodie_GreenBay_Frau',
+  'OneFam_Albanien_Hoodie_GreenBay_Freihaengend',
+  'OneFam_Albanien_Hoodie_GreenBay_Mann',
+  'OneFam_Albanien_Hoodie_HeatherGrey_Frau',
+  'OneFam_Albanien_Hoodie_HeatherGrey_Freihaengend',
+  'OneFam_Albanien_Hoodie_HeatherGrey_Mann',
+  'OneFam_Albanien_Hoodie_Red_Frau',
+  'OneFam_Albanien_Hoodie_Red_Freihaengend',
+  'OneFam_Albanien_Hoodie_Red_Mann',
+  'OneFam_Albanien_Hoodie_White_Frau',
+  'OneFam_Albanien_Hoodie_White_Freihaengend',
+  'OneFam_Albanien_Hoodie_White_Mann',
+  'OneFam_Andorra_Hoodie_Anthracite_Frau',
+  'OneFam_Andorra_Hoodie_Anthracite_Freihaengend',
+  'OneFam_Andorra_Hoodie_Anthracite_Mann',
+  'OneFam_Andorra_Hoodie_Black_Frau',
+  'OneFam_Andorra_Hoodie_Black_Freihaengend',
+  'OneFam_Andorra_Hoodie_Black_Mann',
+  'OneFam_Andorra_Hoodie_BrightBlue_Frau',
+  'OneFam_Andorra_Hoodie_BrightBlue_Freihaengend',
+  'OneFam_Andorra_Hoodie_BrightBlue_Mann',
+  'OneFam_Andorra_Hoodie_CottonPink_Frau',
+  'OneFam_Andorra_Hoodie_CottonPink_Freihaengend',
+  'OneFam_Andorra_Hoodie_CottonPink_Mann',
+  'OneFam_Andorra_Hoodie_MidHeatherGrey_Frau',
+  'OneFam_Andorra_Hoodie_MidHeatherGrey_Freihaengend',
+  'OneFam_Andorra_Hoodie_MidHeatherGrey_Mann',
+  'OneFam_Andorra_Hoodie_Red_Frau',
+  'OneFam_Andorra_Hoodie_Red_Freihaengend',
+  'OneFam_Andorra_Hoodie_Red_Mann',
+  'OneFam_Andorra_Hoodie_VivaYellow_Frau',
+  'OneFam_Andorra_Hoodie_VivaYellow_Freihaengend',
+  'OneFam_Andorra_Hoodie_VivaYellow_Mann',
+  'OneFam_Andorra_Hoodie_White_Frau',
+  'OneFam_Andorra_Hoodie_White_Freihaengend',
+  'OneFam_Andorra_Hoodie_White_Mann',
+  'OneFam_Argentinien_Hoodie_AquaBlue_Frau',
+  'OneFam_Argentinien_Hoodie_AquaBlue_Freihaengend',
+  'OneFam_Argentinien_Hoodie_AquaBlue_Mann',
+  'OneFam_Argentinien_Hoodie_Black_Frau',
+  'OneFam_Argentinien_Hoodie_Black_Freihaengend',
+  'OneFam_Argentinien_Hoodie_Black_Mann',
+  'OneFam_Argentinien_Hoodie_CottonPink_Frau',
+  'OneFam_Argentinien_Hoodie_CottonPink_Freihaengend',
+  'OneFam_Argentinien_Hoodie_CottonPink_Mann',
+  'OneFam_Argentinien_Hoodie_HeatherGrey_Frau',
+  'OneFam_Argentinien_Hoodie_HeatherGrey_Freihaengend',
+  'OneFam_Argentinien_Hoodie_HeatherGrey_Mann',
+  'OneFam_Argentinien_Hoodie_Red_Frau',
+  'OneFam_Argentinien_Hoodie_Red_Freihaengend',
+  'OneFam_Argentinien_Hoodie_Red_Mann',
+  'OneFam_Argentinien_Hoodie_White_Frau',
+  'OneFam_Argentinien_Hoodie_White_Freihaengend',
+  'OneFam_Argentinien_Hoodie_White_Mann',
 ]);
 
 /**
@@ -227,14 +332,33 @@ const FREISTEHEND = new Set<string>([
  * verkleinerte Fassung eines Bildes über 2560 px), noch die Grösse.
  *   "…_Mann_Stick-825x1024.webp"             → "…_Mann_Stick"
  *   "…_Mann_Stick-1-scaled.webp"             → "…_Mann_Stick"
+ *
+ * Die neuen Hoodie-Bilder (seit 23.12.2026) enden auf die Ansicht selbst: "_Frau", "_Mann",
+ * "_Freihaengend" — ohne "_4k", ohne "_Stick". Auch dort gehört nichts dahinter zum Namen.
+ * Die Regel ist bewusst eng (nur "OneFam_<Land>_Hoodie_<Farbe>_<Ansicht>"), damit sie kein
+ * fremdes Bild trifft, und sie nennt "_Nah" mit Absicht nicht: Das Nahbild bleibt rechteckig.
+ * Die alten Hoodie-Bilder trifft sie nicht — bei denen folgt auf die Ansicht "_frontal_4k"
+ * oder "_4k", und die fängt die erste Regel.
+ *   "…_Hoodie_Aloe_Frau-825x1024.webp"       → "…_Hoodie_Aloe_Frau"
+ *   "…_Hoodie_Aloe_Freihaengend-1-scaled.webp" → "…_Hoodie_Aloe_Freihaengend"
  * Geprüft wird das in lib/shop/schwebebilder.test.ts.
  */
+const HOODIE_NEU = /^(OneFam_[A-Za-z]+_Hoodie_[A-Za-z]+_(?:Frau|Mann|Freihaengend))(?:-\d+)?(?:-scaled)?(?:-\d+x\d+)?\.webp$/;
+/** Wie HOODIE_NEU, aber mit dem Nahbild — nur zum Erkennen, nie zum Tauschen (istHoodieBild). */
+const HOODIE_NEU_MIT_NAH = /^OneFam_[A-Za-z]+_Hoodie_[A-Za-z]+_(?:Frau|Mann|Nah|Freihaengend)(?:-\d+)?(?:-scaled)?(?:-\d+x\d+)?\.webp$/;
+
+function dateiname(adresse: string): string {
+  return adresse.split('?')[0].split('/').pop() ?? '';
+}
+
 function stamm(adresse: string): string | null {
-  const datei = adresse.split('?')[0].split('/').pop() ?? '';
+  const datei = dateiname(adresse);
   const alt = datei.match(/^(.+?_4k(?:-\d)?)(?:-\d+x\d+)?\.webp$/);
   if (alt) return alt[1];
   const stick = datei.match(/^(.+_Stick)(?:-\d+)?(?:-scaled)?(?:-\d+x\d+)?\.webp$/);
-  return stick ? stick[1] : null;
+  if (stick) return stick[1];
+  const hoodie = datei.match(HOODIE_NEU);
+  return hoodie ? hoodie[1] : null;
 }
 
 /**
@@ -243,6 +367,15 @@ function stamm(adresse: string): string | null {
  */
 export function istStickBild(adresse: string): boolean {
   return stamm(adresse)?.endsWith('_Stick') ?? false;
+}
+
+/**
+ * Ist das eines der neuen Hoodie-Bilder (seit 23.12.2026)? Am Dateinamen erkannt, mit allem, was
+ * WordPress anhängt; auch das Nahbild zählt. Die alten Hoodie-Bilder ("…_4k") sind es nicht.
+ * Gebraucht für das Kachelbild der Länderseite (lib/shop/katalog.ts) — wie istStickBild().
+ */
+export function istHoodieBild(adresse: string): boolean {
+  return HOODIE_NEU_MIT_NAH.test(dateiname(adresse));
 }
 
 /**

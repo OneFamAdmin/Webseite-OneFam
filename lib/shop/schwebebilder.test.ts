@@ -6,7 +6,7 @@
 //   1. Der Shop hängt an den Dateinamen an (Grösse, Zähler, "-scaled") — trifft stamm() dann noch?
 //   2. Die Liste nennt einen Namen, zu dem die Datei in public/shop/schwebend/ fehlt (oder umgekehrt).
 import { existsSync, readdirSync } from 'node:fs';
-import { FREISTEHENDE_NAMEN, istStickBild, schwebeBild } from './schwebebilder.ts';
+import { FREISTEHENDE_NAMEN, istHoodieBild, istStickBild, schwebeBild } from './schwebebilder.ts';
 
 let fehler = 0;
 function pruefe(ist: unknown, soll: unknown, text: string) {
@@ -58,7 +58,58 @@ pruefe(istStickBild(andereFarbe), false, 'istStickBild: 4k-Bild nicht');
 pruefe(istStickBild(`${SHOP}/2026/07/logo-black-hoodie-red.webp`), false, 'istStickBild: Logo-Bild nicht');
 pruefe(istStickBild(''), false, 'istStickBild: leere Adresse nicht');
 
-// ── 3. Liste gegen Dateien ──────────────────────────────────────────────────
+// ── 3. Neue Hoodie-Bilder (23.12.2026): der Name endet auf die Ansicht, nichts dahinter zählt ──
+const hoodie = 'OneFam_Albanien_Hoodie_Aloe_Frau';
+const hGross = `/shop/schwebend/${hoodie}.webp`;
+const hKlein = `/shop/schwebend/${hoodie}_k.webp`;
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}.webp`), hGross, 'Hoodie neu, Original');
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}-825x1024.webp`), hGross, 'Hoodie neu, grosse Fassung');
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}-300x300.webp`, true), hKlein, 'Hoodie neu, kleine Fassung');
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}-scaled.webp`), hGross, 'Hoodie neu, "-scaled"');
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}-1.webp`), hGross, 'Hoodie neu, Zähler');
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}-1-825x1024.webp`), hGross, 'Hoodie neu, Zähler und Grösse');
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}-2-scaled.webp`), hGross, 'Hoodie neu, Zähler und "-scaled"');
+pruefe(schwebeBild(`${SHOP}/2026/12/${hoodie}-600x745.webp?ver=3`), hGross, 'Hoodie neu, mit Abfrage dahinter');
+pruefe(
+  schwebeBild(`${SHOP}/2026/12/OneFam_Andorra_Hoodie_MidHeatherGrey_Freihaengend-300x300.webp`, true),
+  '/shop/schwebend/OneFam_Andorra_Hoodie_MidHeatherGrey_Freihaengend_k.webp',
+  'Hoodie neu, freihängend, Farbe aus drei Wörtern',
+);
+pruefe(
+  schwebeBild(`${SHOP}/2026/12/OneFam_Argentinien_Hoodie_Black_Mann-825x1024.webp`),
+  '/shop/schwebend/OneFam_Argentinien_Hoodie_Black_Mann.webp',
+  'Hoodie neu, Schwarz heisst "Black"',
+);
+// Das Nahbild bleibt rechteckig — die Regel nennt "_Nah" mit Absicht nicht.
+const hNah = `${SHOP}/2026/12/OneFam_Albanien_Hoodie_Aloe_Nah-819x1024.webp`;
+pruefe(schwebeBild(hNah), hNah, 'Hoodie neu: Nahbild bleibt Shop-Bild');
+pruefe(FREISTEHENDE_NAMEN.filter((n) => /_Nah$/.test(n)).length, 0, 'kein Hoodie-Nahbild in der Liste');
+// Die alten Hoodie-Bilder gehen weiter über die erste Regel und behalten ihren Zähler.
+pruefe(
+  schwebeBild(`${SHOP}/2026/08/OneFam_Albanien_Hoodie_schwarz_Frau_frontal_4k-825x1024.webp`),
+  '/shop/schwebend/OneFam_Albanien_Hoodie_schwarz_Frau_frontal_4k.webp',
+  'Hoodie alt bleibt bei der ersten Regel',
+);
+// Ein Hoodie-Name ausserhalb der Liste (Farbe, die es nicht gibt) bleibt Shop-Bild.
+const hFremd = `${SHOP}/2026/12/OneFam_Albanien_Hoodie_Lavender_Frau-825x1024.webp`;
+pruefe(schwebeBild(hFremd), hFremd, 'Hoodie neu: Name ohne Datei bleibt Shop-Bild');
+// Shirt und Sweater ohne "_Stick" trifft die Regel nicht.
+const keinHoodie = `${SHOP}/2026/12/OneFam_Albanien_Sweater_Aloe_Frau-825x1024.webp`;
+pruefe(schwebeBild(keinHoodie), keinHoodie, 'Regel gilt nur für Hoodies');
+
+// Neues Hoodie-Bild erkennen (Kachelbild der Länderseite): auch das Nahbild, ein altes 4k-Bild nicht.
+pruefe(istHoodieBild(`${SHOP}/2026/12/${hoodie}-825x1024.webp`), true, 'istHoodieBild: Modellbild');
+pruefe(istHoodieBild(`${SHOP}/2026/12/${hoodie}-1-scaled.webp`), true, 'istHoodieBild: mit Zähler und "-scaled"');
+pruefe(istHoodieBild(hNah), true, 'istHoodieBild: Nahbild');
+pruefe(istHoodieBild(`${SHOP}/2026/08/OneFam_Albanien_Hoodie_schwarz_Mann_frontal_4k-600x745.webp`), false, 'istHoodieBild: altes 4k-Bild nicht');
+pruefe(istHoodieBild(`${SHOP}/2026/08/OneFam_Andorra_Hoodie_schwarz_Freihaengend_4k-825x1024.webp`), false, 'istHoodieBild: altes freihängendes Bild nicht');
+pruefe(istHoodieBild(`${SHOP}/2026/08/argentina-hoodie-model-mann-600x745.webp`), false, 'istHoodieBild: altes Argentinien-Kachelbild nicht');
+pruefe(istHoodieBild(`${SHOP}/2026/07/onefam-logo-black-hoodie-mann.webp`), false, 'istHoodieBild: Logo-Bild nicht');
+pruefe(istHoodieBild(`${SHOP}/2026/12/${stick}-825x1024.webp`), false, 'istHoodieBild: Stick-Bild nicht');
+pruefe(istStickBild(`${SHOP}/2026/12/${hoodie}-825x1024.webp`), false, 'istStickBild: neues Hoodie-Bild nicht');
+pruefe(istHoodieBild(''), false, 'istHoodieBild: leere Adresse nicht');
+
+// ── 4. Liste gegen Dateien ──────────────────────────────────────────────────
 const ordner = new URL('../../public/shop/schwebend/', import.meta.url);
 const ohneDatei = FREISTEHENDE_NAMEN.filter(
   (n) => !existsSync(new URL(`${n}.webp`, ordner)) || !existsSync(new URL(`${n}_k.webp`, ordner)),
@@ -68,7 +119,23 @@ const namen = new Set(FREISTEHENDE_NAMEN);
 const ohneEintrag = readdirSync(ordner).filter((d) => !namen.has(d.replace(/(_k)?\.webp$/, '')));
 pruefe(ohneEintrag.join(', '), '', 'jede Datei steht in der Liste');
 pruefe(FREISTEHENDE_NAMEN.filter((n) => n.endsWith('_Stick')).length, 150, '150 Stick-Bilder');
-pruefe(FREISTEHENDE_NAMEN.length, 172, '172 Bilder im Ganzen');
+const hoodieNeu = FREISTEHENDE_NAMEN.filter((n) => /_Hoodie_[A-Za-z]+_(Frau|Mann|Freihaengend)$/.test(n));
+pruefe(hoodieNeu.length, 96, '96 neue Hoodie-Bilder');
+// Jeder der 96 Namen muss über stamm() auf sich selbst führen — sonst läge die Datei da und würde nie gezeigt.
+pruefe(
+  hoodieNeu.filter((n) => schwebeBild(`${SHOP}/2026/12/${n}-825x1024.webp`) !== `/shop/schwebend/${n}.webp`).join(', '),
+  '',
+  'jeder neue Hoodie-Name wird über seine Shop-Adresse gefunden',
+);
+// Je Farbe genau drei: Frau, Mann, freihängend (32 Farben).
+const jeFarbe = new Map<string, number>();
+for (const n of hoodieNeu) {
+  const farbe = n.replace(/_(Frau|Mann|Freihaengend)$/, '');
+  jeFarbe.set(farbe, (jeFarbe.get(farbe) ?? 0) + 1);
+}
+pruefe(jeFarbe.size, 32, '32 Hoodie-Farben');
+pruefe([...jeFarbe.values()].every((z) => z === 3), true, 'je Hoodie-Farbe Frau, Mann und freihängend');
+pruefe(FREISTEHENDE_NAMEN.length, 268, '268 Bilder im Ganzen');
 
 console.log(fehler === 0 ? '\nAlle Prüfungen bestanden.' : `\n${fehler} Prüfung(en) fehlgeschlagen.`);
 process.exit(fehler === 0 ? 0 : 1);

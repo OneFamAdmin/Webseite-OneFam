@@ -60,6 +60,39 @@ const ids = (liste: { id: number }[] | undefined) => (liste ?? []).map((b) => b.
   pruefe(ids(f.get('Eco Heather')?.eigene), [11, 12, 13, 14], 'Stick: das Produktbild (11) gehört zu Eco Heather');
 }
 
+// ── 2b. Neue Hoodie-Bilder (23.12.2026): Namen ohne "_4k" und ohne "_Stick"; Schwarz heisst "Black" ──
+{
+  const bilder = [
+    { id: 51, voll: `${U}OneFam_Andorra_Hoodie_BrightBlue_Mann.webp` },
+    { id: 52, voll: `${U}OneFam_Andorra_Hoodie_BrightBlue_Frau.webp` },
+    { id: 53, voll: `${U}OneFam_Andorra_Hoodie_BrightBlue_Nah.webp` },
+    { id: 54, voll: `${U}OneFam_Andorra_Hoodie_BrightBlue_Freihaengend.webp` },
+    { id: 61, voll: `${U}OneFam_Andorra_Hoodie_Black_Mann-scaled.webp` },
+    { id: 62, voll: `${U}OneFam_Andorra_Hoodie_Black_Frau-scaled.webp` },
+    { id: 63, voll: `${U}OneFam_Andorra_Hoodie_Black_Nah.webp` },
+    { id: 64, voll: `${U}OneFam_Andorra_Hoodie_Black_Freihaengend-scaled.webp` },
+    { id: 71, voll: `${U}OneFam_Andorra_Hoodie_MidHeatherGrey_Mann.webp` },
+    { id: 72, voll: `${U}OneFam_Andorra_Hoodie_MidHeatherGrey_Frau.webp` },
+    { id: 73, voll: `${U}OneFam_Andorra_Hoodie_MidHeatherGrey_Nah.webp` },
+    { id: 74, voll: `${U}OneFam_Andorra_Hoodie_MidHeatherGrey_Freihaengend.webp` },
+    { id: 81, voll: `${U}OneFam_Andorra_Hoodie_HeatherGrey_Mann.webp` },
+    { id: 84, voll: `${U}OneFam_Andorra_Hoodie_HeatherGrey_Freihaengend.webp` },
+  ];
+  const varianten = [
+    { farbe: 'Black', bild: 64 },
+    { farbe: 'Bright Blue', bild: 54 },
+    { farbe: 'Mid Heather Grey', bild: 74 },
+    { farbe: 'Heather Grey', bild: 84 },
+  ];
+  const f = bilderJeFarbe(['Black', 'Bright Blue', 'Mid Heather Grey', 'Heather Grey'], bilder, varianten);
+  pruefe(ids(f.get('Bright Blue')?.bilder), [51, 52, 53, 54], 'Hoodie neu: Reihenfolge der Galerie, freihängend zuletzt');
+  pruefe(ids(f.get('Black')?.bilder), [61, 62, 63, 64], 'Hoodie neu: Schwarz findet "Black" im Dateinamen');
+  pruefe(ids(f.get('Mid Heather Grey')?.bilder), [71, 72, 73, 74], 'Hoodie neu: Mid Heather Grey nur mit den eigenen Bildern');
+  pruefe(ids(f.get('Heather Grey')?.bilder), [81, 84], 'Hoodie neu: Heather Grey ohne die Bilder von Mid Heather Grey');
+  pruefe(f.get('Bright Blue')?.muster?.id, 54, 'Hoodie neu: Musterbild ist das freihängende Teil');
+  pruefe(ids(f.get('Bright Blue')?.eigene), [51, 52, 53, 54], 'Hoodie neu: das Produktbild (51) gehört zu Bright Blue');
+}
+
 // ── 3. Logo-Linie: Dateinamen ohne Farbe; Modellbilder hängen an jeder Farbe ──
 {
   const bilder = [

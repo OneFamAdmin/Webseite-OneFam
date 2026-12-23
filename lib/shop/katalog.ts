@@ -1,6 +1,6 @@
 import { bilderJeFarbe } from './farbbilder';
 import { KACHELBILD } from './kachelbilder';
-import { istStickBild, schwebeBild } from './schwebebilder';
+import { istHoodieBild, istStickBild, schwebeBild } from './schwebebilder';
 import type { Farbe, Kategorie, Produkt, Variante } from './typen';
 import type { Locale } from '@/i18n/routing';
 
@@ -271,8 +271,13 @@ export async function holeKategorie(slug: string, locale: Locale): Promise<Kateg
       // sieht. Es geht dem Eintrag in lib/shop/kachelbilder.ts vor — der zeigt dort noch den alten
       // Druck mit grossem Motiv. So schaltet die Kachel in dem Augenblick um, in dem der Shop das
       // neue Produktbild liefert, ohne dass hier etwas nachgezogen werden muss.
+      //
+      // Seit 23.12.2026 gilt dasselbe für die neuen Hoodie-Bilder der vier Länder: Auch dort ist das
+      // Produktbild des Shops das gewählte Modellbild, und der Eintrag in kachelbilder.ts zeigt noch
+      // das alte Bild (bei Afghanistan, Andorra und Argentinien im hellen Kasten). Jeder Hoodie
+      // schaltet einzeln um, sobald er im Shop umgehängt ist.
       bild: schwebeBild(
-        p.bild?.gross && istStickBild(p.bild.gross)
+        p.bild?.gross && (istStickBild(p.bild.gross) || istHoodieBild(p.bild.gross))
           ? p.bild.gross
           : KACHELBILD[p.slug]
             ? `${SHOP}${KACHELBILD[p.slug]}`

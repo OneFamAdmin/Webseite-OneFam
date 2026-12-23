@@ -15,6 +15,11 @@
 // Sweater der vier Länder bekommen im Shop Stick-Bilder; die Einträge hier zeigen für sie noch
 // den alten Druck mit grossem Motiv und gelten nur, bis der Shop das neue Produktbild liefert.
 // Sind alle acht umgestellt, können diese acht Einträge heraus.
+//
+// SEIT 23.12.2026 GEHT AUCH EIN NEUES HOODIE-PRODUKTBILD VOR (istHoodieBild): Die vier Länder-Hoodies
+// bekommen im Shop neue Bilder (Modell, Modell, Nahbild, freihängend). Die vier Hoodie-Einträge hier
+// gelten nur, bis der Shop das neue Produktbild liefert — und bleiben stehen, solange ein
+// Zurückstellen auf die alten Bilder denkbar ist. Die Logo-Linien sind davon nicht berührt.
 // Pfade ohne Domain; die Adresse des Shops setzt lib/shop/katalog.ts davor.
 
 export const KACHELBILD: Record<string, string> = {
