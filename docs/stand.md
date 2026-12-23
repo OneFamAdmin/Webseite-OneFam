@@ -276,6 +276,20 @@ brauchte deshalb nur die sechs neuen Dateien in `public/shop/schwebend/` (Regel,
   Rohbilder aus der Antwort des Auftrags selbst laden. Nach dem Neurahmen schätzt die Tiefenkarte die Drehung neu
   (−9,6° → 0,4°), der Druck sitzt trotzdem gleich (sichtbar 15,77 × 18,86 cm statt 15,68 × 18,87 cm).
 
+- **Push und Kontrolle:** `da8ebaf..2b6e0b2` um 21:35:09, Vercel meldete den Bau um 21:36:09 fertig. Die sechs Dateien
+  live gleich dem Repo (md5). `alle-seiten.py` 21:36–21:38, beide Abrufe: 72 von 72 Produktseiten, 24 von 24
+  Länderseiten, Übersicht 12 von 12, InStock 0. Browser (de): Andorra 16 von 16 Farbansichten, Argentinien 12 von 12,
+  Überbreite 0, CHF 75.00; iPhone-Umgebung (WebKit, iPhone 14) 14 von 14 Farben. Die drei Farben am Computer, in
+  Handybreite und in der iPhone-Umgebung angesehen.
+- **⚠️ Im Shop noch offen:** wp-admin war abgemeldet. In den Galerien hängen noch die **alten Originale** der drei
+  Bilder (Mediathek 8588 Andorra Viva Yellow Mann, Platz 25; 8593 Andorra White Frau, Platz 30; 8597 Argentinien Black
+  Frau, Platz 2). **Besucher sehen sie nicht:** Die Seite zeigt nach dem Dateinamen die freistehende Fassung; im HTML
+  der Produktseite kommt die Shop-Adresse dieser Bilder nicht vor (gemessen, 0 Treffer), `og:image` ist das Hauptbild
+  (8564), die Produktdaten nennen die freihängenden Bilder. Nach Labis Anmeldung: drei Originale einzeln über die
+  Schnittstelle hochladen (Snippet 94 an, danach aus und nachlesen), in 3968 und 1787 an derselben Stelle umhängen,
+  alte nicht löschen, Preise und Varianten nachmessen. WordPress hängt `-1` an den Namen, das erkennt die Seite.
+  Plan mit Prüfsummen: `docs/privat/shop-snippets/hoodie-bilder-23122026/ersatz-plan-23122026.json` (nur lokal).
+
 ### Dabei gefunden: woher der alte Katalogstand nach einem Bau kommt
 
 Der offene Punkt vom 20.12. („englische Produktseiten zeigen nach einem Deploy zuerst einen alten Katalogstand“)
