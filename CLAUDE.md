@@ -468,13 +468,17 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   `docs/privat/vertraege/`; **das Verzeichnis bei jeder Änderung der Datenverarbeitung nachführen**). Der
   Vertrag mit zahls.ch ist seit 06.12.2026 unterschrieben, der mit Infomaniak gilt ohne Unterschrift.
   → `docs/stand.md`
-- **Stick-Bilder für Shirt und Sweater (seit 20.12.2026 live):** 200 Bilder für die vier Länder, je Farbe
-  Modell, Modell, Nahbild, freihängend; 150 davon schweben (`public/shop/schwebend/`, `lib/shop/schwebebilder.ts`),
-  die 50 Nahbilder bleiben rechteckig. Alle acht Produkte sind im Shop umgehängt und in jeder Farbe geprüft.
+- **Neue Produktbilder für die vier Länder (Stick für Shirt und Sweater seit 20.12.2026 live, Hoodies seit
+  23.12.2026):** 328 Bilder (200 Stick, 128 Hoodie), je Farbe Modell, Modell, Nahbild, freihängend; 246 davon
+  schweben (`public/shop/schwebend/`, `lib/shop/schwebebilder.ts`), die 82 Nahbilder bleiben rechteckig. Alle zwölf
+  Produkte sind im Shop umgehängt und in jeder Farbe geprüft.
   **Für neue Bilder gilt die Reihenfolge: erst die Seite live, dann im Shop umhängen** — sonst stehen neue Bilder
   im hellen Kasten. Das Variantenbild bleibt das freihängende Teil (Farbwahl, Warenkorb), die Galerie folgt der
-  Reihenfolge im Shop (`lib/shop/farbbilder.ts`). Die Hoodies haben weiter die alten Bilder. Messwerte, Sicherung
-  des Vorher-Stands und was am Material aufgefallen ist: `docs/stand.md`, oberster Abschnitt.
+  Reihenfolge im Shop (`lib/shop/farbbilder.ts`). **Bei den Hoodies steht das Druckverfahren nirgends** (Siebdruck
+  oder DTF ist nicht entschieden) — auch nicht im Alt-Text. Die alten Bilder liegen weiter in der Mediathek, nur
+  nicht mehr in den Galerien. Hochgeladen wird über die REST-Schnittstelle, eine Datei nach der anderen: die Seite
+  „Medien hochladen“ lehnte am 23.12.2026 die grossen Bilder ab. Messwerte, Sicherung des Vorher-Stands und was am
+  Material aufgefallen ist: `docs/stand.md`, oberster Abschnitt (Hoodies) und Abschnitt vom 20.12. (Stick).
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
   nur im Zustand `buyer` sichtbar) ist am 08.09.2026 behoben. → `docs/stand.md`

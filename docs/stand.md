@@ -1,6 +1,6 @@
 # Stand — 23.12.2026
 
-## 🧥 23.12.2026: Neue Hoodie-Bilder für Albanien, Afghanistan, Andorra, Argentinien — Seite vorbereitet, Shop noch unberührt
+## 🧥 23.12.2026: Neue Hoodie-Bilder für Albanien, Afghanistan, Andorra, Argentinien — alle vier Hoodies sind live und in jeder der 32 Farben geprüft
 
 **Auftrag (Labi, 23.12.2026):** die 128 neuen Hoodie-Bilder der vier Länder in Shop und Seite einbauen, schwebend
 auf Schwarz, auf demselben Weg wie die Stick-Bilder vom 20.12. (Abschnitt weiter unten). Zuerst die Seite, **vor
@@ -10,18 +10,23 @@ Hoodie-Bilder nur aus der Galerie nehmen, nicht löschen. Am Schluss jede der 32
 Material und verbindliche Liste: `~/Projekte/onefam-material/mockups/schwebend-hoodie-23122026/`
 (`UEBERGABE-web.md`, `shop_reihenfolge.json`).
 
-**Wo es steht:** Die Seite ist lokal geändert, gebaut und gemessen, **noch nicht gepusht**. Im Shop ist nichts
-hochgeladen und nichts umgehängt.
+**Wo es steht (23.12.2026, 12:45):** Die Seite ist **live** (Push um 11:32 nach Labis Ja). **Alle vier Hoodies
+sind im Shop umgehängt** (128 neue Bilder, 298 aktive Varianten): Albanien um 11:49, Afghanistan, Andorra und
+Argentinien um 12:24 nach Labis zweitem Ja. **Jede der 32 Farben ist live angesehen** — am Computer, in
+Handybreite und in der iPhone-Umgebung. Preise, Texte, Grössen und die Bilder von Shirt und Sweater sind
+unverändert; die 170 alten Hoodie-Bilder liegen weiter in der Mediathek, nur nicht mehr in den Galerien. Snippet 94
+ist aus. Was am Material aufgefallen ist, steht unten und ist Labi gemeldet — **ob Bilder ersetzt werden, ist sein
+Entscheid** (Material-Chat). Messwerte in den zwei Abschnitten „Live“.
 
 ### Reihenfolge (wie am 20.12.)
 
-1. Seite pushen (kennt die neuen Namen, bevor der Shop sie liefert). ← wartet auf Labis Ja
-2. Vorher-Stand der vier Hoodies im wp-admin sichern (Galerie, Variantenbilder, Preise).
-3. Nur `albania-hoodie`: 36 Bilder in die Mediathek, echte Adressen gegen `stamm()` prüfen, umhängen, live ansehen.
-4. **Halt: Labi zeigen, auf sein Ja warten.**
-5. Die übrigen drei (92 Bilder), danach jede der 32 Farben live, `CLAUDE.md` nachführen.
+1. ~~Seite pushen (kennt die neuen Namen, bevor der Shop sie liefert).~~ erledigt 11:32
+2. ~~Vorher-Stand der vier Hoodies im wp-admin sichern (Galerie, Variantenbilder, Preise).~~ erledigt
+3. ~~Nur `albania-hoodie`: 36 Bilder in die Mediathek, echte Adressen gegen `stamm()` prüfen, umhängen, live ansehen.~~ erledigt 11:49
+4. ~~Halt: Labi zeigen, auf sein Ja warten.~~ Ja kurz nach 12:05
+5. ~~Die übrigen drei (92 Bilder), danach jede der 32 Farben live, `CLAUDE.md` nachführen.~~ erledigt 12:24, geprüft bis 12:45
 
-### Was an der Seite geändert ist (lokal)
+### Was an der Seite geändert ist (Commit `247ae91`)
 
 | Datei | was |
 |---|---|
@@ -59,11 +64,157 @@ nötig.**
 Ablage: `docs/privat/shop-snippets/hoodie-bilder-23122026/` (`katalog-vorher/`, `vergleich-lokal-live-vor-umhaengen.json`,
 `vorschau-lokal-albania-hoodie/` mit `bogen_computer_…_1–3.jpg`, `bogen_handy_…_1–3.jpg`, `befund.json`).
 
-### Am Material gesehen (lokale Vorschau, Albanien)
+### Live: Push, Vorher-Stand, Albanien-Hoodie hochgeladen und umgehängt (23.12.2026)
+
+**Push** `6b13910..ed2e0ab` um 11:32:33 (drei Commits: `bec9206`, `247ae91`, `ed2e0ab`), neuer Bau live um
+11:33:51 (78 s). Danach, Shop noch alt: `/de` 200, `/de/irgendwas` 404, `/de/widerruf` 200; `alle-seiten.py`
+(11:34): **72 von 72 Produktseiten schon beim ersten Abruf wie der Katalog**, 24 von 24 Länderseiten, nie
+`InStock`; **536 von 536 Dateien in `/shop/schwebend/` live gleich dem Repo** (`cache-control: public, max-age=0,
+must-revalidate`, etag = md5 bei allen 536).
+
+**Vorher-Stand aus dem wp-admin** (`vorher-wp-admin.txt`, `vorher-vier-hoodies.json`): albania-hoodie 2681 —
+Galerie 63, 84 Varianten; afghanistan-hoodie 2566 — 38, 86; andorra-hoodie 3968 — 37, 82 (72 aktiv, 10 private
+„Heather Grey“ mit Bild 4541, **bleiben unberührt**); argentina-hoodie 1787 — 32, 56. **Alle 308 Varianten:
+CHF 75, EUR-Festpreis 69.99.** Mediathek vor dem Hochladen: 0 Bilder mit den neuen Namen, höchste ID 7723 bei den
+Hoodies.
+
+**Hochgeladen (11:38–11:46):** 36 Bilder, **IDs 8489 und 8493–8527**, Ordner `2026/12`. Von aussen geprüft
+(`mediathek-pruefen.py`): **36 von 36 wie Soll** — md5 des Originals gleich der Liste, Name ohne Zähler und ohne
+`-scaled`, Titel = Dateiname, Alt-Text aus der Liste, 3712 × 4608 (20 Zwischengrössen) bzw. Nahbild 1600 × 2000
+(19), keine Zwischengrösse antwortet falsch. **Echte Adressen gegen `stamm()`** (`stamm-pruefen.test.ts`):
+27 von 27 freistehenden Namen an 567 von 567 Adressen getroffen, 180 von 180 Nahbild-Adressen bleiben Shop-Bild.
+Snippet 94 war dafür an und ist seit 11:47 **wieder aus** (nachgelesen: `active` false, Code unverändert,
+SHA-256-Anfang `f4cd57dd56db`).
+
+**Umgehängt (11:49:06 Galerie, 11:49:10 Varianten):** Plan in `verdrahten-albania-hoodie.json`, Ergebnis des
+Hochladens in `hochgeladen-albania-hoodie.json`. Galerie: 36 Bilder in der Reihenfolge der Liste (Aloe zuerst,
+Hauptbild 8493 Aloe Frau). Variantenbild je Farbe das freihängende: Aloe 8495, Anthracite 8499, Black 8503,
+Cotton Pink 8507, Glazed Green 8511, Green Bay 8515, Heather Grey 8519, Red 8523, White 8527. Zwischen beiden
+Schritten die alte Produktseite einmal aufgerufen: `og-jpg/8493-825-f1.jpg` antwortet mit 200 `image/jpeg`.
+
+**Nachgemessen:**
+
+- **wp-admin** (`nachher-wp-admin-albania-hoodie.txt`): Galerie 36 = Plan, 0 alte Bilder darin; 84 von 84
+  Varianten am richtigen Bild; **84 × CHF 75, EUR 69.99**; Status, Farben, Grössen Zeile für Zeile wie vorher
+  (nur die Bildnummer ist anders).
+- **Öffentlicher Katalog, vier Sprachen** (`katalog-nachher/`): 36 Bilder = Plan, Adressen und Alt-Texte wie
+  hochgeladen 36 von 36, 84 Varianten am richtigen Bild, `chf` 75, `eur` 69.99; ausser `bilder`, dem Bild der
+  Varianten und der Zeitangabe `stand` ist **nichts** anders. Kategorie Albanien: nur das Bild des Hoodies ist neu,
+  **Shirt und Sweater unverändert**; Afghanistan, Andorra, Argentinien (Kategorie und Hoodie, je vier Sprachen):
+  24 von 24 unverändert.
+- **Die 63 alten Bilder liegen weiter in der Mediathek** (63 von 63 über die REST-Schnittstelle gefunden).
+- **onefam.ch** (`alle-seiten.py`, `live-nach-albanien/`): 11:50 erster Abruf 68 von 72 (die vier
+  Albanien-Hoodie-Seiten noch alt), zweiter 72 von 72; Länderseiten 20, dann 23 von 24, um 11:53 beim zweiten
+  Abruf **24 von 24**; Übersicht 9 von 9 neue Hauptbilder in allen vier Sprachen; nie `InStock`. Die deutsche
+  Länderseite `/de/albania` brauchte **vier Abrufe** (rund drei Minuten), bis sie die neue Kachel zeigte.
+- **Im Browser** (`pruefung-hoodie.mjs`, Chrome ohne Fenster, Zeitzone Zürich; `live-albania-hoodie-de/` mit
+  Aufnahmen und Bögen, `-en`, `-fr`, `-es` ohne Aufnahmen): **in jeder der vier Sprachen 18 von 18 Farbansichten
+  wie Soll** (9 Farben × 1440 und 390 px; Frau, Mann, Nahbild, freihängend, jedes Bild angeklickt), Start Aloe
+  (Frau) 2 von 2, Länderkachel 2 von 2, 54 von 54 gezeigte schwebende Dateien gleich dem Repo, Überbreite 0 bei
+  360, 390 und 430 px, Preis CHF 75.00, Fehler 0.
+- **Vorschaubild** (`og:image`) von `/produkt/albania-hoodie` und `/albania` in vier Sprachen:
+  `og-jpg/8493-825-f1.jpg`, 200 `image/jpeg`; kein `_4k`-Name eines Albanien-Hoodies mehr im HTML.
+- **iPhone-Umgebung** (`iphone-hoodie.mjs`: WebKit 27.2 über Playwright 1.66.1, Gerätewerte „iPhone 14“,
+  390 × 664 bei Dichte 3, Berührung statt Maus; 12:05): **9 von 9 Farben wie Soll** (jede Farbe angetippt, jedes
+  der vier Bilder angetippt), Start 1 von 1, Länderkachel 1 von 1, Preis CHF 75.00, Bild 358 px breit, keine
+  Überbreite, kein Seitenfehler. Kein echter Simulator: Safari-Leisten und Bildschirmtastatur gibt es dort nicht.
+- **Selbst angesehen:** alle neun Farben am Computer, alle neun in Handybreite (Chrome) und alle neun in der
+  iPhone-Umgebung (neun Bögen: `bogen_computer_…`, `bogen_handy_…`, `bogen_iphone_…`, je 1–3), dazu die Länderseite
+  in beiden Breiten. Kein heller Kasten ausser beim Nahbild, Farbwahl zeigt das freihängende Teil.
+
+### Live: Afghanistan, Andorra, Argentinien hochgeladen und umgehängt (23.12.2026, nach Labis zweitem Ja)
+
+**Hochgeladen (12:08–12:21):** Snippet 94 an um 12:07:41. Mediathek vorher: 0 Bilder mit den neuen Namen (genaues
+Muster; 139 alte `_4k`-Bilder der drei Länder, höchste ID 7723). 92 Bilder, eines nach dem anderen über die
+REST-Schnittstelle, **92 von 92 ohne Fehler**, im Mittel 9,3 s je Bild: **Afghanistan IDs 8528–8563, Andorra
+8564–8595, Argentinien 8596–8619**, jeweils in der Reihenfolge der Liste. Snippet 94 **aus um 12:21:48**
+(nachgelesen: `active` false, Name, Beschreibung und Code gleich, `scope` global, Priorität 10, SHA-256-Anfang
+`f4cd57dd56db`; um 12:35:38 noch einmal gelesen, gleich).
+
+**Von aussen geprüft** (`mediathek-pruefen.py`): Afghanistan 36 von 36, Andorra 32 von 32, Argentinien 24 von 24
+wie Soll (md5, Name ohne Zähler und ohne `-scaled`, Titel, Alt-Text, Masse, 19 bzw. 20 Zwischengrössen, keine
+antwortet falsch). **Echte Adressen gegen `stamm()`:** Afghanistan 27 von 27 Namen an 567 von 567 Adressen,
+180 von 180 Nahbild-Adressen bleiben Shop-Bild; Andorra 24 von 24 an 504 von 504, Nahbild 160 von 160;
+Argentinien 18 von 18 an 378 von 378, Nahbild 120 von 120.
+
+**Umgehängt (12:24:27–12:24:39),** Pläne in `verdrahten-<slug>.json`:
+
+| Produkt | Galerie | Hauptbild | Varianten | Variantenbild je Farbe (freihängend) |
+|---|---|---|---|---|
+| afghanistan-hoodie 2566 | 36 | 8528 Worker Blue, Frau | 86 von 86 | Worker Blue 8531, Anthracite 8535, Black 8539, Cotton Pink 8543, Glazed Green 8547, Green Bay 8551, Red 8555, Stargazer 8559, White 8563 |
+| andorra-hoodie 3968 | 32 | 8564 Bright Blue, Mann | 72 von 72 | Bright Blue 8567, Anthracite 8571, Black 8575, Cotton Pink 8579, Mid Heather Grey 8583, Red 8587, Viva Yellow 8591, White 8595 |
+| argentina-hoodie 1787 | 24 | 8596 Black, Mann | 56 von 56 | Black 8599, Aqua Blue 8603, Cotton Pink 8607, Heather Grey 8611, Red 8615, White 8619 |
+
+**Andorra „Heather Grey“ (abgeschaltete Farbe, 10 private Varianten) ist nicht angefasst:** weiter Bild 4541,
+Status `private`. Vorschaubilder nach dem Aufruf der alten Produktseiten: `og-jpg/8528-825-f1.jpg`,
+`og-jpg/8564-825-f1.jpg`, `og-jpg/8596-825-f1.jpg` antworten mit 200 `image/jpeg`.
+
+**Nachgemessen:**
+
+- **wp-admin** (`nachher-wp-admin-drei-hoodies.txt`; alle vier um 12:35 noch einmal gelesen): Galerien 36, 36, 32,
+  24 = Plan, 0 alte Bilder darin; **308 von 308 Varianten CHF 75 und EUR-Festpreis 69.99, kein Angebotspreis**;
+  298 aktive Varianten am neuen Bild, die 10 privaten von Andorra unverändert an 4541; Status, Farben, Grössen
+  Zeile für Zeile wie vorher.
+- **Öffentlicher Katalog, vier Sprachen** (12:26, `katalog-nachher/`): Bilder = Plan (36, 32, 24), Adressen und
+  Alt-Texte wie hochgeladen, Varianten am richtigen Bild 86, 72, 56, `chf` 75, `eur` 69.99, übrige Felder gleich.
+  Kategorien: nur das Bild des Hoodies ist neu, **Shirt und Sweater unverändert**; Albanien seit 11:50 unverändert
+  (8 von 8).
+- **Die alten Bilder liegen weiter in der Mediathek:** 38 von 38, 37 von 37, 32 von 32 — mit Albanien 170 von 170.
+- **onefam.ch** (`alle-seiten.py`, `live-nach-allen-vier/`, 12:26–12:27): erster Abruf alt (erwartet), zweiter
+  **72 von 72 Produktseiten**, nie `InStock`; neue Hoodie-Bilder je Produkt (de) 36, 36, 32, 24; Länderseiten 12,
+  dann **24 von 24**; Übersicht 12 von 12 neue Hauptbilder in allen vier Sprachen. **Schlussmessung 12:33**
+  (`live-schluss/`): schon beim ersten Abruf 72 von 72 und 24 von 24; neue Bilder zusammen 328 (200 Stick,
+  128 Hoodie) — an Shirt und Sweater fehlt keines.
+- **Im Browser, deutsch** (`pruefung-hoodie.mjs`, `live-<slug>-de/` mit Aufnahmen, 12:27–12:32): Afghanistan
+  **18 von 18**, Andorra **16 von 16**, Argentinien **12 von 12** Farbansichten wie Soll (1440 und 390 px, jedes
+  der vier Bilder angeklickt), Start 2 von 2, Länderkachel 2 von 2, gezeigte schwebende Dateien gleich dem Repo
+  54 von 54, 48 von 48, 36 von 36, Überbreite 0 bei 360 und 430 px, CHF 75.00, Fehler 0.
+- **Im Browser, übrige Sprachen** (`live-drei-hoodies-<sprache>/`, ohne Aufnahmen, alle drei Hoodies zusammen):
+  **en, fr und es je 46 von 46 Farbansichten wie Soll** (18 + 16 + 12), Start 6 von 6, Länderkachel 6 von 6,
+  gezeigte schwebende Dateien gleich dem Repo 138 von 138, Überbreite 0 bei 360 und 430 px, CHF 75.00, Fehler 0
+  (12:30–12:42). Mit Albanien: 4 Produkte × 4 Sprachen, 256 von 256 Farbansichten.
+- **Vorschaubild** (`og:image`) von Produkt- und Länderseite in vier Sprachen: je 8 von 8 wie Soll, 200
+  `image/jpeg`; 0 alte `_4k`-Hoodie-Namen im HTML.
+- **iPhone-Umgebung** (WebKit, Gerätewerte „iPhone 14“, 12:27–12:28): Afghanistan 9 von 9, Andorra 8 von 8,
+  Argentinien 6 von 6 Farben wie Soll, Start 1 von 1, Länderkachel 1 von 1, CHF 75.00, Bild 358 px breit,
+  Fehler 0.
+- **Selbst angesehen:** jede der 23 Farben am Computer, in Handybreite (Chrome) und in der iPhone-Umgebung (Bögen
+  `bogen_computer_…`, `bogen_handy_…`, `bogen_iphone_…` je Land), dazu die drei Länderseiten in beiden Breiten
+  (`live-nach-allen-vier/bogen_laenderseiten_drei.jpg`). Überall Modell, Modell, Nahbild, freihängend
+  (Afghanistan Frau zuerst, Andorra und Argentinien Mann zuerst, wie in der Liste); kein heller Kasten ausser beim
+  Nahbild; die Farbwahl zeigt das freihängende Teil. Mit Albanien sind es 32 von 32 Farben.
+
+**Nicht geprüft:** Warenkorb und Kasse (vor dem 04.01.2027 ist nichts bestellbar) und ein echtes iPhone (nur
+WebKit, ohne Safari-Leisten).
+
+**Nicht beauftragt, liegt noch da:** Die vier alten Hoodie-Einträge in `lib/shop/kachelbilder.ts` wirken nicht
+mehr (das neue Produktbild geht vor) und könnten beim nächsten Aufräumen weg. Die 170 alten Hoodie-Bilder und die
+alten Stick-Vorgänger bleiben in der Mediathek, bis Labi sie löschen lässt.
+
+### Am Material gesehen (alle vier Länder, lokal und live) — Labi am 23.12.2026 gemeldet
 
 - Red: Vom Motiv sieht man fast nur das Schwarz, das Rot verschwindet im roten Stoff. Black: umgekehrt, das
   Schwarz verschwindet. Beides nennt die Übergabe als bekannt („so käme es auch im Druck“).
 - Die Models laufen unten weich aus (angeschnitten), wie bei den Stick-Bildern.
+- Live gesehen: Auf Anthracite und Glazed Green ist das Schwarz des Motivs schwach, am freihängenden Teil am
+  schwächsten. Das Nahbild von Black zeigt einen dunkelgrauen, nicht tiefschwarzen Stoff. Die Frau trägt die Haare
+  je Farbe anders (offen, Pferdeschwanz, Dutt, Locken bei White), der Mann sieht überall gleich aus.
+- **Afghanistan:** White — das Weiss des Motivs verschwindet ganz, übrig bleiben einzelne schwarze Stücke, auch im
+  Nahbild; das Gesicht ist darauf nicht mehr zu erkennen. Black — das Schwarz verschwindet, das Weiss trägt.
+  Cotton Pink — das Weiss hebt sich nur schwach ab. Alle drei nennt die Übergabe. Stargazer, Frau: Hand in der
+  Hüfte, Oberkörper leicht gedreht.
+- **Andorra:** Red — das Rot verschwindet; Viva Yellow — das Gelb hebt sich kaum ab (beides in der Übergabe). Auf
+  Black und Anthracite ist das Blau schwach. **White, Frau: steht kleiner und nach rechts versetzt im Bild** (so
+  in der Quelldatei), neben den sieben anderen Farben fällt das auf. Viva Yellow, Mann: im Gehen, Arm
+  abgespreizt, Oberkörper gedreht.
+- **Argentinien:** White — das Weiss verschwindet, es bleiben Hellblau und die goldene Sonne; Aqua Blue — das
+  Hellblau verschwindet; Heather Grey und Cotton Pink — das Weiss ist schwach (alles in der Übergabe). **Black,
+  Frau: kleiner im Bild als alle anderen** (bis zu den Knien zu sehen, beide Hände in der Hüfte, ein Bein
+  entlastet). Red, Mann: Hand in der Hüfte.
+- In allen vier Ländern wechselt die Frisur der Frau von Farbe zu Farbe (offen, Pferdeschwanz, Dutt); der Mann
+  sieht jeweils gleich aus. Die Posen mit Hand in der Hüfte und gedrehtem Oberkörper widersprechen den Regeln zur
+  Bildproduktion in `CLAUDE.md` („keine Standbein-Posen“, „Brustkorb frontal“) — hier nichts geändert, das ist
+  Sache des Material-Chats.
 
 ### Dabei gefunden: woher der alte Katalogstand nach einem Bau kommt
 
@@ -75,6 +226,22 @@ Abruf holt sie neu, der zweite stimmt. Ohne diesen Ordner gebaut, stimmt schon d
 — auf Vercel liegt der Speicher nicht in diesem Ordner. Weiter gilt: nach jedem Push alle Seiten zweimal abrufen.
 
 ### Fallen von heute
+
+- **Hochladen über „Medien hochladen“ (`media-new.php`, plupload) lehnte heute drei von vier Bildern ab:** „konnte
+  nicht verarbeitet werden. Das Bild ist möglicherweise beschädigt“ — bei den drei grossen (3712 × 4608), das
+  Nahbild im selben Paket ging durch. Die Dateien sind in Ordnung (im Browser dieselbe Prüfsumme wie auf der Platte,
+  lesbar, 3712 × 4608; die Stick-Bilder vom 20.12. haben denselben Aufbau). Ursache nicht gefunden. **Was ging:
+  jede Datei einzeln über die REST-Schnittstelle** (`POST /wp/v2/media` mit `file`, `title`, `alt_text` über
+  `wp.apiFetch`, eine nach der anderen, rund 9 s je Bild) — 35 von 35 ohne Fehler, Titel und Alt-Text sitzen
+  gleich. Die drei abgelehnten Versuche haben nichts hinterlassen (IDs 8490–8492 gibt es nicht, kein Name mit
+  Zähler).
+- **`wpApiSettings` gibt es auf `media-new.php` nicht**, `wp.apiFetch` schon.
+- **Der EUR-Festpreis einer Variante kommt über `wc/v3` als Objekt, nicht als Zeichenkette** (`meta_data`,
+  Schlüssel mit `regular_price_wmcp`). Wer blind `JSON.parse` darauf anwendet, liest „[object Object]“ und hält
+  den Preis für kaputt. Erst den Typ prüfen.
+- **Mehrere Chrome ohne Fenster nebeneinander gehen**, wenn jeder sein eigenes Profil und seinen eigenen Port hat
+  (`pruefung-hoodie.mjs` legt beides je Lauf an) — sie bremsen sich aber: drei Hoodies in einer Sprache brauchten
+  rund vier Minuten.
 
 - **Wer lokal mit vorgespielten Katalogantworten baut (`fetch-ersatz.cjs`), löscht danach
   `.next/cache/fetch-cache`** — sonst trägt der nächste Bau die erfundenen Antworten weiter.
