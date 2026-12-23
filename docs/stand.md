@@ -200,6 +200,13 @@ alten Stick-Vorgänger bleiben in der Mediathek, bis Labi sie löschen lässt.
 
 ### Am Material gesehen (alle vier Länder, lokal und live) — Labi am 23.12.2026 gemeldet
 
+**Entscheid Labi, 23.12.2026:** Der **Afghanistan-Hoodie in White bleibt eingeschaltet** — auf die Frage, ob die
+Farbe abgeschaltet werden soll (Varianten privat, Bilder aus der Galerie), sagte er Nein. Nicht noch einmal
+vorschlagen. Gelöscht wird nichts, auch nicht die 170 alten Bilder in der Mediathek. Meine Empfehlung, drei Bilder
+neu zu machen (Andorra White Frau, Argentinien Black Frau, Andorra Viva Yellow Mann), ist **nicht beauftragt** —
+das wäre Arbeit im Material-Ordner.
+
+
 - Red: Vom Motiv sieht man fast nur das Schwarz, das Rot verschwindet im roten Stoff. Black: umgekehrt, das
   Schwarz verschwindet. Beides nennt die Übergabe als bekannt („so käme es auch im Druck“).
 - Die Models laufen unten weich aus (angeschnitten), wie bei den Stick-Bildern.
