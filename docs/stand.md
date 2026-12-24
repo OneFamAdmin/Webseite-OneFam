@@ -1,4 +1,115 @@
-# Stand — 23.12.2026
+# Stand — 24.12.2026
+
+## 🎨 24.12.2026: Neue Bilder der Logo-Linie — Seite lokal umgebaut und gemessen, noch nicht gepusht, am Shop nichts geändert
+
+**Auftrag (Labi, 24.12.2026):** die neuen Bilder der Logo-Linie in Shop und Seite einbauen, schwebend auf Schwarz,
+auf demselben Weg wie die Hoodie-Bilder vom 23.12. (Abschnitt darunter). Zuerst die Seite, **vor jedem Push
+fragen**; erst wenn sie live ist, im Shop hochladen und umhängen; **zuerst nur der Logo-Black-Hoodie, am Computer
+und am Handy zeigen, auf Labis Ja warten**, dann die übrigen fünf. Alte Bilder nur aus der Galerie nehmen, nicht
+löschen. Preise, Texte und Grössen bleiben. Neue Produkte höchstens als Entwurf. Am Schluss jede Farbe live prüfen.
+Material und verbindliche Liste: `~/Projekte/onefam-material/mockups/schwebend-logo-24122026/`
+(`UEBERGABE-web.md`, `shop_reihenfolge.json`: 344 Bilder, 15 Produkte, 86 Farben).
+
+### Entscheide (Labi, 24.12.2026, 21:47)
+
+1. **Farblisten: Weg A — der Shop folgt den neuen Bildern.** Bei den sechs bestehenden Logo-Produkten werden die
+   21 Shop-Farben ohne neues Bild **abgeschaltet (privat, nicht gelöscht)** und die 9 neuen Farben als Varianten
+   angelegt, mit CHF-Preis und EUR-Festpreis. Jede Farbe hat dann vier neue Bilder.
+2. **Neue Linien: Logo White und Logo Pink als Entwurf**, erst wenn die sechs bestehenden fertig sind (sechs
+   Entwürfe, nicht öffentlich; Texte und Grössen als Vorschlag von Logo Black). **Logo Silber wartet**, bis
+   Druckstoff sagt, ob Metallic oder mattes Grau gedruckt wird.
+
+Was Weg A je Produkt heisst (Katalog vom 24.12.2026, 21:46):
+
+| Produkt | ID | bleibt (neue Bilder) | wird abgeschaltet | kommt neu | Hauptbild |
+|---|---|---|---|---|---|
+| logo-black-hoodie | 758 | Cotton Pink, Aloe, Green Bay, Red, White | Cool Heather Grey, Latte, Lavender, Purple Love, Viva Yellow (40 Varianten) | Heather Grey | Cotton Pink, Frau |
+| logo-black-sweater | 849 | Aloe, Cotton Pink, Red, White | Anthracite, Cool Heather Grey, Lavender, Off White (34) | Green Bay, Heather Grey | Aloe, Mann |
+| logo-black-shirt | 928 | White, Aloe | Anthracite (8) | Green Bay, Heather Grey | White, Frau |
+| onefam-logo-hoodie | 263 | Black, Anthracite, Glazed Green, Stargazer, White | Cool Heather Grey, Cotton Pink, Green Bay, Red, Worker Blue (44) | Heather Grey | Black, Mann |
+| onefam-logo-sweater | 568 | Stargazer, Anthracite, Black, Glazed Green, White | Cool Heather Grey, Cotton Pink, Green Bay, Red, Worker Blue (44) | Heather Grey | Stargazer, Frau |
+| onefam-logo-shirt | 665 | White, Anthracite, Black, Stargazer | Worker Blue (8) | Glazed Green, Heather Grey | White, Mann |
+
+Zusammen: 25 Farben bleiben, 21 Farben mit 178 Varianten werden privat, 9 Farben kommen dazu — danach 34 Farben.
+**Offen beim Anlegen:** welche Grössen eine neue Farbe bekommt. Geplant: dieselben wie dieselbe Farbe am selben
+Teil der Länderlinie (dort stehen Heather Grey, Green Bay und Glazed Green schon); vor dem Anlegen nachsehen.
+
+### Reihenfolge
+
+1. ~~Seite lokal umbauen, Tests, Bau, Vergleich mit live, lokale Vorschau.~~ erledigt 22:00
+2. **Labi fragen, dann pushen.** Danach live prüfen, dass sich nichts sichtbar geändert hat.
+3. Vorher-Stand der sechs Produkte im wp-admin sichern (Galerie, Variantenbilder, Preise, Varianten, Attribute).
+4. Nur `logo-black-hoodie`: 24 Bilder in die Mediathek, echte Adressen gegen `stamm()` prüfen, Farben nach Weg A,
+   Galerie und Variantenbilder umhängen, live in allen sechs Farben ansehen.
+5. **Halt: Labi am Computer und am Handy zeigen, auf sein Ja warten.**
+6. Die übrigen fünf (112 Bilder), danach jede der 34 Farben live, `CLAUDE.md` nachführen.
+7. Logo White und Logo Pink als Entwurf (sechs Produkte). Logo Silber nicht.
+
+### Was an der Seite geändert ist (lokal, noch nicht gepusht)
+
+| Datei | was |
+|---|---|
+| `public/shop/schwebend/` | 516 neue Dateien (258 × gross 1200 × 1490, 258 × klein 240 × 298, alle mit Durchsichtigkeit; md5 gleich der Liste), zusammen 25,63 MB; Ordner jetzt 1052 Dateien, 54,31 MB. **Alle fünf Logos**, auch Logo White, Logo Pink und Logo Silber (312 Dateien), die es im Shop noch nicht gibt: Die Seite zeigt sie nirgends, sie sind aber über ihre Adresse abrufbar |
+| `lib/shop/schwebebilder.ts` | 258 Namen dazu (526 im Ganzen); vierte Regel `LOGO_NEU` in `stamm()` für `OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>` (Sweater und Shirt ohne `_Stick`); neu `istLogoBild()`; die 86 Nahbilder stehen bewusst nicht in der Liste |
+| `lib/shop/katalog.ts`, `kachelbilder.ts` | Kachel der Kollektionsseite: ein neues Logo-Produktbild des Shops geht dem Eintrag in `kachelbilder.ts` vor. Die sechs Logo-Einträge bleiben stehen, bis alle umgestellt sind |
+| `lib/shop/schwebebilder.test.ts`, `farbbilder.test.ts` | jetzt 88 und 28 Prüfungen (neu: Logo-Namen in acht Schreibweisen; Nahbild bleibt; alte Logo-Bilder gelten nicht als neu; „LogoBlack“, „LogoWhite“, „LogoPink“ im Namen machen kein Bild zur Farbe Black, White oder Cotton Pink) |
+
+`lib/shop/farbbilder.ts` ist unverändert. Jedes Produkt schaltet einzeln um, sobald es im Shop umgehängt ist —
+**für die übrigen fünf und für die neuen Linien ist kein weiterer Push nötig** (für die neuen Linien aber
+`LINIEN_WARTELISTE`, `LOGO_BALD` und Texte, sobald sie öffentlich werden).
+
+### Gemessen (24.12.2026)
+
+- **Material:** `shop_reihenfolge.json` nennt 344 Bilder, 0 fehlen, keine doppelten Namen, md5 gleich bei allen
+  860 Dateien (344 Originale, 258 gross, 258 klein); Originale zusammen 587,5 MB, grösstes 3,76 MB; schwebend
+  gross 23,50 MB, klein 2,13 MB; alle 1200 × 1490 bzw. 240 × 298, RGBA. Kein Name stösst mit einem der 536
+  vorhandenen zusammen. Je Logo: Black 48, OneFam Logo 54, White 51, Pink 54, Silber 51; je Teil: Hoodie 90,
+  Sweater 90, Shirt 78.
+- **Vorher-Stand, öffentlicher Katalog** (21:46 und 21:50, vier Sprachen abgelegt, 96 Antworten, alle 200):
+  18 Produkte, 128 Farben, 386 Bilder, 1152 Varianten. Die sechs Logo-Produkte: logo-black-hoodie 758 —
+  10 Farben, 12 Bilder, 84 Varianten, CHF 75 / EUR 69.99; logo-black-sweater 849 — 8, 10, 70 (2 nicht lieferbar),
+  65 / 59.99; logo-black-shirt 928 — 3, 5, 24, 40 / 34.95; onefam-logo-hoodie 263 — 10, 12, 94 (1 nicht
+  lieferbar), 75 / 69.99; onefam-logo-sweater 568 — 10, 12, 94 (4 nicht lieferbar), 65 / 59.99; onefam-logo-shirt
+  665 — 5, 7, 40, 40 / 34.95. IDs, Namen und Farben gleich der Liste. Je Produkt zwei alte Modellbilder
+  (`hf_2026…`) vorn, dann je Farbe ein freihängendes Bild (`logo-black-hoodie-red.webp`), das auch Variantenbild ist.
+- **Namensregel gegen den heutigen Bestand:** 1112 verschiedene Bildadressen (18 Produkte, 6 Kollektionen,
+  vier Sprachen; voll, gross, klein) — `LOGO_NEU` trifft 0, mit Nahbild 0.
+- **Tests und Bau:** beide Bild-Tests bestanden (88 und 28), `tsc` sauber, Lint ohne Fehler (nur die bekannten
+  Warnungen). **Bau ohne Schalter:** `/de` 200, `/de/widerruf` 200, `/de/irgendwas` 404,
+  `/de/produkt/logo-black-hoodie` 404, `/de/logo-black` 404, `/de/onefam-logo` 404, `/de/shop-by-country` 404,
+  `/de/warenkorb` 404, `/de/albania` 404.
+- **Lokaler Bau gegen live** (`vergleich-lokal-live.py`, zwei Abrufe, 21:56): **72 von 72 Produktseiten, 24 von 24
+  Kollektionsseiten, 4 von 4 Übersichten gleich**; 128 Farben, 466 Galeriebilder (de); kein neues Logo-Bild
+  sichtbar, nie `InStock`. Die Änderung allein ändert also nichts.
+- **Lokale Vorschau aller sechs Produkte nach Weg A** (Katalogantwort lokal durch den künftigen Stand ersetzt:
+  Galerie, Variantenbilder, Farbliste; der Shop bleibt unberührt; `fetch-ersatz.cjs`, `nah-server.mjs`,
+  `pruefung-logo.mjs`; Chrome ohne Fenster, Zeitzone Zürich, deutsch):
+  logo-black-hoodie **12 von 12 Farbansichten wie Soll** (6 Farben × Computer 1440 und Handy 390; je Farbe Frau,
+  Mann, Nahbild, freihängend; jedes der vier Bilder angeklickt), Start mit Cotton Pink (Frau) 2 von 2, Kachel auf
+  `/de/logo-black` 2 von 2, 36 von 36 gezeigte schwebende Dateien gleich dem Repo, Überbreite 0 bei 360 und
+  430 px, CHF 75.00, Fehler 0. Die übrigen fünf zusammen **56 von 56**, Start 10 von 10, Kachel 10 von 10,
+  168 von 168 Dateien, Überbreite 0, CHF 65.00 / 40.00 / 75.00, Fehler 0. Alle 34 Farben am Computer selbst
+  angesehen (Bögen), der Logo-Black-Hoodie auch in Handybreite: kein heller Kasten ausser beim Nahbild, die
+  Farbwahl zeigt das freihängende Teil.
+
+Ablage (nur lokal): `docs/privat/shop-snippets/logo-bilder-24122026/` (`katalog-vorher/`,
+`vergleich-lokal-live-vor-umhaengen.json`, `vorschau-lokal-logo-black-hoodie/`, `vorschau-lokal-fuenf/` mit
+`kompakt_computer_<slug>.jpg` und `befund.json`; Skripte `pruefung-logo.mjs`, `iphone-logo.mjs`, `boegen.py`,
+`bogen-kompakt.py`).
+
+### Am Material gesehen (lokale Vorschau, alle sechs Produkte) — Labi am 24.12.2026 gemeldet
+
+- **Die Frisur der Frau wechselt von Farbe zu Farbe.** Logo Black: meist offener Afro, bei Sweater Heather Grey
+  und White und bei Shirt Green Bay hochgebunden. OneFam Logo: mal offen, mal zurückgebunden, beim Hoodie
+  Stargazer hoher Pferdeschwanz. Der Mann sieht jeweils gleich aus.
+- **Viele Posen mit Händen in den Taschen oder an der Hüfte** (Frau und Mann, alle Teile) — nicht die Haltung
+  „Arme hängen“ aus den Regeln zur Bildproduktion. Logo Black Shirt White, Mann: Kopf zur Seite gedreht.
+- **Beim Hoodie steht die Frau kleiner im Bild als der Mann** (Absicht laut Übergabe: gleicher Massstab).
+- **Schwarze Teile auf der schwarzen Seite** (OneFam Logo in Black, freihängend, vor allem Sweater und Shirt)
+  heben sich nur schwach ab — wie bei den Länderbildern in Black.
+- **Das Nahbild des Hoodies zeigt nur einen Ausschnitt des Logos** (16 cm breit), bei Sweater und Shirt das
+  ganze Logo (5,9 cm).
+- Logo Black auf Green Bay und Red: Das schwarze Logo ist schwächer als auf den hellen Farben, bleibt lesbar.
 
 ## 🧥 23.12.2026: Neue Hoodie-Bilder für Albanien, Afghanistan, Andorra, Argentinien — alle vier Hoodies sind live und in jeder der 32 Farben geprüft
 
