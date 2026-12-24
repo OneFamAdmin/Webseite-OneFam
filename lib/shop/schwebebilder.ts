@@ -36,16 +36,17 @@
 // (…_4k) bleiben stehen, solange ein Zurückstellen auf die alten Bilder denkbar ist.
 //
 // STAND 24.12.2026: dazu die Logo-Linie — 258 Bilder für fünf Logos (Logo Black, OneFam Logo,
-// Logo White, Logo Pink, Logo Silber) auf Hoodie, Sweater und Shirt, je Farbe Frau, Mann und das
-// freihängende Teil, 86 Farben (onefam-material/mockups/schwebend-logo-24122026/, LIESMICH.md
-// und UEBERGABE-web.md dort). Namen: "OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>", "LogoMain"
+// Logo White, Logo Pink, Logo Silver; in den Dateinamen heisst das fünfte "LogoSilber") auf Hoodie,
+// Sweater und Shirt, je Farbe Frau, Mann und das freihängende Teil, 86 Farben
+// (onefam-material/mockups/schwebend-logo-24122026/, LIESMICH.md und UEBERGABE-web.md dort). Namen: "OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>", "LogoMain"
 // ist das Produkt "OneFam Logo". Die Hoodies trifft schon die dritte Regel; Sweater und Shirt
 // tragen hier KEIN "_Stick" — dafür die vierte Regel in stamm(). Die 86 Nahbilder (…_Nah) stehen
 // wieder bewusst NICHT in der Liste.
-// Die Seite kennt alle fünf Logos, bevor der Shop sie liefert: Am 24.12.2026 gab es im Shop nur
-// Logo Black und OneFam Logo (sechs Produkte). Logo White und Logo Pink sollen als Entwurf
-// folgen, Logo Silber erst, wenn der Drucker sagt, ob er Metallic druckt (Labi, 24.12.2026).
-// Solange kein Produkt diese Namen liefert, zeigt die Seite sie nirgends.
+// Die Seite kennt alle fünf Logos, bevor der Shop sie liefert: Seit 24.12.2026 zeigen die sechs
+// Produkte von Logo Black und OneFam Logo die neuen Bilder. Logo White und Logo Pink liegen im
+// Shop als Entwurf (nicht öffentlich), Logo Silver wird erst angelegt, wenn der Drucker sagt, ob
+// er Metallic druckt (Labi, 24.12.2026). Solange kein öffentliches Produkt diese Namen liefert,
+// zeigt die Seite sie nirgends.
 //
 // EIN BILD DAZU: Datei <Name>.webp (1200 x 1490) und <Name>_k.webp (240 x 298) nach
 // public/shop/schwebend/ legen und den Namen hier eintragen. <Name> = Dateiname im Shop ohne

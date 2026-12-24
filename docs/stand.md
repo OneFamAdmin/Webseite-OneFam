@@ -1,6 +1,184 @@
 # Stand — 24.12.2026
 
-## 🎨 24.12.2026: Neue Bilder der Logo-Linie — Seite lokal umgebaut und gemessen, noch nicht gepusht, am Shop nichts geändert
+## 🎨 24.12.2026: Neue Bilder der Logo-Linie — Seite live, alle sechs Produkte im Shop umgestellt (34 Farben live geprüft), Logo White und Logo Pink als Entwurf
+
+### Stand 24.12.2026, 23:55 — kurz
+
+- **Seite live** seit Push `b5814dd..8806414` (22:11, von Labi freigegeben, mit allen 516 Dateien einschliesslich Logo Silver).
+- **Alle sechs bestehenden Logo-Produkte sind im Shop nach Weg A umgestellt** (22:25 bis 23:00): 136 neue Bilder in
+  der Mediathek, Galerien und Variantenbilder umgehängt, 178 Varianten von 21 Farben **privat gestellt (nichts
+  gelöscht)**, 80 Varianten für 9 neue Farben angelegt. **34 Farben, jede live geprüft.**
+- **Logo White und Logo Pink: sechs Produkte als Entwurf angelegt** (23:10 bis 23:22), 140 Bilder, 328 Varianten,
+  zwei neue Kategorien. **Von aussen nicht sichtbar** (gemessen). Textvorschlag in vier Sprachen liegt vor.
+  **Öffentlich erst nach Labis Ja.**
+- **Logo Silver ist nicht angelegt** — wartet auf die Antwort von Druckstoff (Metallic oder mattes Grau). Im Shop
+  heisst es «Logo Silver» (Adressen `logo-silver-…`), die Dateien heissen weiter `OneFam_LogoSilber_…`.
+- **Abweichung vom ersten Auftrag:** Die Übergabe verlangte einen Halt nach dem Logo-Black-Hoodie („auf Labis Ja
+  warten“). Labis spätere Nachricht (22:10) hob das auf: selbst prüfen, dann „ohne auf mich zu warten die übrigen
+  fünf“. Ebenso die Grössen der neuen Farben: zuerst wie dieselbe Farbe am selben Teil der Länderlinie, sonst wie
+  die übrigen aktiven Farben des Produkts.
+
+### Was noch offen ist
+
+1. **Labis Ja zu den Texten und zum Veröffentlichen von Logo White und Logo Pink.** Danach in dieser Reihenfolge:
+   a) Seite: `git apply docs/privat/shop-snippets/logo-bilder-24122026/website-neue-linien.patch`
+   (`LINIEN_WARTELISTE` um beide Linien, Kachel „Bald verfügbar“ fällt weg, sobald die Linie im Katalog steht,
+   `shop_kategorien.logo-white` und `.logo-pink` in vier Sprachen), Tests, Bau, **Push nach Frage**, live prüfen.
+   b) Shop: Snippet 68 (`onefam_motiv_key`: `'logo-white' => 'logo_weiss'`, neuer Text `logo_pink`) und Snippet 70
+   (Kollektionstext), vier Sprachen. c) Die sechs Entwürfe veröffentlichen, WP Super Cache leeren, jede Farbe live
+   prüfen. d) Danach können die zwei Einträge in `LOGO_BALD` weg.
+   **Nicht vorher veröffentlichen:** Ohne Schritt a fehlen der Seite die Namen der Linien, ohne Schritt b zeigt die
+   Produktseite keinen Erzähltext.
+2. **Drei alte private Produkte „OneFam White Logo“** stehen noch im Shop (`onefam-white-logo-hoodie` 69,
+   `-sweater` 365, `-shirt` 466; Kategorie 63 `onefam-white-logo`, 0 öffentliche Produkte). Nicht angefasst. An
+   ihrem Schlüssel hängen die Texte `logo_weiss` in Snippet 68 und 70. Labi entscheidet, was mit ihnen geschieht.
+3. **Logo Silver** — erst nach der Antwort von Druckstoff. 51 Bilder liegen bereit (17 Farben).
+4. **Nicht geprüft:** Warenkorb und Kasse (bis 04.01.2027 geht nichts in den Warenkorb, die Logo-Linien stehen auf
+   der Warteliste) und ein echtes iPhone (nur die iPhone-Umgebung mit WebKit).
+5. Aufräumen ohne Eile: die sechs alten Logo-Einträge in `lib/shop/kachelbilder.ts` (Zeilen 44–49) sind nur noch
+   Rückfall, seit alle sechs Produkte neue Bilder haben.
+
+### Im Shop gemacht (24.12.2026)
+
+**Vor dem ersten Eingriff (22:23):** Vorher-Stand der sechs Produkte aus dem wp-admin gesichert
+(`vorher-sechs-produkte.json`: Produkte, alle 488 Varianten mit `context=edit`, Galerien, Attribute).
+**Offene Bestellungen:** im ganzen Shop eine einzige (Status `processing`, aus dem Juli 2026; Nummer nur lokal in
+`vorher-sechs-produkte.json`) — **kein Logo-Produkt, keine der 488 Logo-Varianten.** Abgeschaltet wurde also nichts, an dem eine Bestellung hängt.
+
+Snippet 94 („OneFam TEMP volle Bildaufloesung (4K-Upload)“) war beim Hochladen an: 22:24:55 bis 22:29:23,
+22:43:29 bis 23:20:56. **Jetzt aus** (nachgelesen: inaktiv, 59 Zeichen, SHA-256 beginnt `f4cd57dd56db`).
+
+| Produkt | ID | neue Bilder (Mediathek-IDs) | Galerie | Varianten: Bild umgehängt | privat gestellt | neu angelegt (IDs) | danach |
+|---|---|---|---|---|---|---|---|
+| logo-black-hoodie | 758 | 8624–8647 | 24 | 44 | 40 (Cool Heather Grey, Latte, Lavender, Purple Love, Viva Yellow) | 10 Heather Grey (8648–8657) | 94 Varianten, 54 öffentlich, 6 Farben |
+| logo-black-sweater | 849 | 8658–8681 | 24 | 36 | 34 (Anthracite 10, Off White 8, Lavender 8, Cool Heather Grey 8) | 18: Green Bay 8, Heather Grey 10 (8695–8712) | 88, 54 öffentlich, 6 Farben |
+| logo-black-shirt | 928 | 8682–8694, 8713–8715 | 16 | 18 (davon 2 schon private White) | 8 (Anthracite; 2 weitere waren schon privat) | 16: Green Bay 8, Heather Grey 8 (8728–8743) | 78 (32 öffentlich, 46 privat), 4 Farben |
+| onefam-logo-hoodie | 263 | 8716–8727, 8744–8755 | 24 | 50 | 44 (Worker Blue, Red, Green Bay, Cotton Pink, Cool Heather Grey) | 10 Heather Grey (8764–8773) | 104, 60 öffentlich, 6 Farben |
+| onefam-logo-sweater | 568 | 8756–8763, 8774–8789 | 24 | 50 | 44 (dieselben fünf Farben) | 10 Heather Grey (8808–8817) | 104, 60 öffentlich, 6 Farben |
+| onefam-logo-shirt | 665 | 8790–8807, 8818–8823 | 24 | 40 (davon 8 schon private) | 8 (Worker Blue) | 16: Glazed Green 8824–8831, Heather Grey 8832–8839 | 100 (48 öffentlich, 52 privat), 6 Farben |
+
+Zeiten: Logo-Black-Hoodie Bilder 22:25 bis 22:29, umgestellt gegen 22:31, von aussen geprüft 22:32, im Browser
+22:37 (Computer, Handy, iPhone-Umgebung); Sweater 22:49:30–22:49:35; Shirt 22:51:11–22:51:15; OneFam-Logo-Hoodie
+22:53:33–22:53:38; -Sweater 22:57:06–22:57:11; -Shirt etwa 22:59:04. Hochladen der 112 Bilder für die fünf: 112 von
+112, Fehler 0, 770 s. Neue Varianten: `status publish`, Preis wie das Produkt, EUR-Festpreis in
+`_regular_price_wmcp`, Bestand 10000 mit Lagerverwaltung, Bild = das freihängende Teil der Farbe. Die alte
+Produktseite je einmal mit `?of_alt=1` abgerufen (200), damit das `og-jpg` entsteht: 8658, 8682, 8716, 8756, 8790 je
+200 `image/jpeg`.
+
+### Gemessen nach dem Umstellen (24.12.2026)
+
+- **Nach dem Push, vor dem Shop** (22:17): 72 von 72 Produktseiten und 24 von 24 Kollektionsseiten wie
+  zuvor, 1052 Dateien in `/shop/schwebend/` gleich dem Repo. Der Push allein änderte nichts Sichtbares.
+- **Mediathek, je Produkt** (`mediathek-pruefen.py`): 24 / 24 / 16 / 24 / 24 / 24 Bilder wie Soll — md5 gleich der
+  Liste, Name ohne angehängten Zähler, Titel, Alt-Text, 19 oder 20 Zwischengrössen, kaputte 0.
+  `stamm-pruefen.test.ts`: 18 von 18 Namen an 378 von 378 Adressen (Logo-Black-Shirt 12 von 12 an 252 von 252);
+  die Adressen der Nahbilder bleiben unverändert (sie sollen rechteckig bleiben).
+- **wp-admin, Nachher gegen Vorher** (`nachher-zwoelf-produkte.json`, 3 773 832 Bytes, 23:23): an bestehenden
+  Varianten nur `image` (238) und `status publish → private` (178) geändert; 80 neue; **0 gelöschte**; kein anderes
+  Feld. An den Produkten nur Galerie und Farb-Eigenschaft; Namen, Texte, Grössen-Eigenschaft gleich. **66 von 66
+  alten Bildern liegen weiter in der Mediathek.** Mediathek gesamt 1669 Dateien; 276 heissen `OneFam_Logo…`
+  (24 + 112 + 140), keine doppelten. Shop: 48 Produkte (18 öffentlich, 24 privat, 6 Entwurf).
+- **Preise im wp-admin (`wc/v3`, `context=edit`):** jede Variante der sechs Produkte, alte wie neue: Hoodie
+  75 / 69.99, Sweater 65 / 59.99, Shirt 40 / 34.95. Kein 82,50 / 71,50 / 44,00.
+- **Katalog, vier Sprachen** (`katalog-nachher-pruefen.py`): alle sechs wie Soll. Farben in der Reihenfolge des
+  Shops: logo-black-hoodie Cotton Pink, Green Bay, Red, Aloe, White, Heather Grey (54 Varianten);
+  logo-black-sweater Aloe, Cotton Pink, Red, White, Green Bay, Heather Grey (54); logo-black-shirt Aloe, White,
+  Green Bay, Heather Grey (32); onefam-logo-hoodie Black, Anthracite, Glazed Green, Stargazer, White, Heather Grey
+  (60, davon 1 nicht lieferbar — alter Bestand); onefam-logo-sweater dieselben (60, 4 nicht lieferbar);
+  onefam-logo-shirt Anthracite, Black, Stargazer, White, Glazed Green, Heather Grey (48).
+- **onefam.ch von aussen** (`alle-seiten.py`, 23:01:44 bis 23:03:14): erster Abruf 67 von 72 Produktseiten (fünf
+  englische noch aus dem Zwischenspeicher), **zweiter Abruf 72 von 72**; Status 200: 72; `InStock` 0; neue
+  Logo-Bilder je Produkt 24 / 24 / 16 / 24 / 24 / 24; Kollektionsseiten erster Abruf 22, **zweiter 24 von 24**;
+  Übersicht 200 in vier Sprachen, neue Hauptbilder 18 von 18.
+- **EUR-Anzeige** (lokaler Bau gegen den echten Shop, nachgestelltes deutsches Gerät, 23:08,
+  `eur-anzeige-lokal-DE.json`): alle sechs Produkte „69,99 €“ / „59,99 €“ / „34,95 €“ je „zzgl. Versand“;
+  Übersicht und Kollektionsseite in EUR.
+- **Schlussprüfung im Browser, live** (`pruefung-logo.mjs`, Chrome ohne Fenster, Zeitzone Zürich, Computer 1440 und
+  Handy 390, jede Farbe gewählt, jedes der vier Bilder angeklickt): **de 68 von 68 Farbansichten wie Soll**
+  (34 Farben × zwei Geräte; 23:22:48 bis 23:29:29), Start 12 von 12, Kollektionskachel 12 von 12, 204 von 204
+  freistehende Dateien gleich dem Repo, Überbreite 0 bei 360 und 430 px auf allen zwölf Seiten, CHF 75.00 / 65.00 /
+  40.00, Fehler 0. **en, fr, es je 68 von 68**, sonst dieselben Zahlen (bis 23:47:48). **iPhone-Umgebung** (iPhone 14,
+  WebKit 27.2, 390 × 664 @3; 23:47:48 bis 23:49:53): 34 von 34 Farben, Start 6 von 6, Kollektionskachel 6 von 6,
+  Bildbreite am Schirm 358 px, dieselben Preise, Fehler 0; zwei der sechs Bögen angesehen.
+  Die Farbwahl zeigt je Produkt genau die aktiven Farben, keine abgeschaltete. **Alle zwölf Bögen selbst angesehen**
+  (sechs Produkte × Computer und Handy, `live-schluss-de/kompakt_<geraet>_<slug>.jpg`): je Farbe zwei Modellbilder,
+  Nahbild, freihängend, schwebend auf Schwarz; kein heller Kasten ausser beim Nahbild (so gewollt).
+
+### Logo White und Logo Pink als Entwurf
+
+Bilder: 140 von 140 hochgeladen (23:01:16 bis 23:20:35), von aussen geprüft: 24 / 24 / 20 / 24 / 24 / 24 wie Soll,
+`stamm()` 18 von 18 (Logo-White-Shirt 15 von 15). Kategorien neu: **66 `logo-white` „Logo White“, 67 `logo-pink`
+„Logo Pink“.** Produkte: Status `draft`, Beschreibung leer, Varianten `publish` mit Bestand 10000, Variantenbild =
+freihängend, Galerie in der Reihenfolge der Liste.
+
+| Entwurf | ID | Bilder (Mediathek-IDs) | Varianten (IDs) | Farben | Grössen | CHF / EUR |
+|---|---|---|---|---|---|---|
+| logo-white-hoodie | 8903 | 8840–8863 | 60 (8904–8963) | Red, Anthracite, Black, Glazed Green, Stargazer, Worker Blue | XXS–5XL | 75 / 69.99 |
+| logo-white-sweater | 8964 | 8864–8887 | 60 (8965–9024) | Worker Blue, Anthracite, Black, Glazed Green, Red, Stargazer | 2XS–5XL | 65 / 59.99 |
+| logo-white-shirt | 9051 | 8888–8902, 9025–9029 | 40 (9053–9092) | Black, Anthracite, Glazed Green, Stargazer, Worker Blue | 2XS–3XL | 40 / 34.95 |
+| logo-pink-hoodie | 9103 | 9030–9050, 9052, 9093, 9094 | 60 (zwischen 9104 und 9164) | Black, Anthracite, Glazed Green, Stargazer, White, Worker Blue | XXS–5XL | 75 / 69.99 |
+| logo-pink-sweater | 9194 | 9095–9102, 9117, 9165–9179 | 60 (zwischen 9195 und 9255) | White, Anthracite, Black, Glazed Green, Stargazer, Worker Blue | 2XS–5XL | 65 / 59.99 |
+| logo-pink-shirt | 9265 | 9180–9193, 9241, 9256–9264 | 48 (9266–9313) | Anthracite, Black, Glazed Green, Stargazer, White, Worker Blue | 2XS–3XL | 40 / 34.95 |
+
+**Nicht öffentlich, ohne Anmeldung gemessen** (`entwurf-oeffentlich-pruefen.sh`, 23:24 und nochmals 23:51; im wp-admin
+um 23:41 nachgelesen: sechs Entwürfe, 18 öffentliche Produkte, 48 im Ganzen): Katalog je Produkt 404; Store-API
+leere Liste; Shop-Seite und Shop-Kategorie 302 auf onefam.ch/shop-by-country; onefam.ch `/de|fr|es/produkt/<slug>`
+404, `/de|fr|es/logo-white|logo-pink` 404, englisch 307 und dann 404; Katalog-Übersicht weiter 18 Produkte und 6
+Kollektionen; Sitemaps 0 Treffer; die Übersicht auf onefam.ch zeigt weiter die zwei Kacheln „Bald verfügbar“.
+(Der Katalog antwortet auf `kategorie/logo-white` mit 200 und leerer Liste — wie für jede leere Kategorie.)
+
+**Textvorschlag in vier Sprachen** (nur lokal, wartet auf Labis Ja):
+`docs/privat/shop-snippets/logo-bilder-24122026/textvorschlag-logo-white-logo-pink.md` (zum Lesen) und
+`textvorschlag.json` (dieselben Texte für die Vorschau). Je Linie Kachelzeilen (Motiv, Für wen), Kollektionstext,
+Erzähltext mit Schlusssatz. Logo White baut auf dem vorhandenen Text `logo_weiss` auf; Logo Pink ist neu. Das Pink
+in den Bildern (etwa `#E45A8C`) ist heller als das Marken-Pink `#EB356A`; der Text sagt deshalb „eine Farbe aus dem
+OneFam Logo“, nicht „das Pink des Logos“. Kein Druckverfahren, kein Preis, kein „kaufen“.
+
+**Lokale Vorschau** (23:28 bis 23:35; am Shop und an der Live-Seite nichts geändert): Die Katalogantworten für die
+sechs Entwürfe wurden lokal aus dem echten wp-admin-Stand und dem Textvorschlag gebaut (`vorschau-neu-bauen.py`,
+`fetch-ersatz-neu.cjs`), die Seite mit dem Patch gebaut und auf Port 3001 gestartet. Ergebnis
+(`vorschau-lokal-neue-linien/`): **70 von 70 Farbansichten wie Soll** (35 Farben × Computer und Handy), Start 12 von
+12, Kollektionskachel 12 von 12, 210 von 210 freistehende Dateien gleich dem Repo, Überbreite 0 bei 360 und 430,
+CHF 75.00 / 65.00 / 40.00, Fehler 0, `InStock` 0. Die Übersicht zeigt vier Linien (Logo Black, OneFam Logo, Logo
+White, Logo Pink), die Kacheln „Bald verfügbar“ fallen weg; Produktseiten zeigen die Warteliste („Zurzeit nicht
+bestellbar“). Alle sechs Bögen am Computer selbst angesehen, dazu ganze Seiten (`ganze-seiten/`: Produktseite,
+Kollektionsseite, Übersicht, Computer und Handy). Aufgefallen: Pink auf Anthracite ist beim Shirt (kleines Logo)
+schwach zu sehen. **Nach der Vorschau `.next/cache/fetch-cache` löschen und neu bauen** — sonst trägt ein
+späterer lokaler Start die nachgebauten Antworten weiter.
+
+### Fallen dieser Sitzung
+
+- **„Nicht angemeldet“ kann eine Fehlmeldung sein.** Eine erste Abfrage meldete das, Labi war angemeldet. Seite
+  neu laden und nochmals prüfen, bevor man ihn fragt.
+- **`POST /wp/v2/media` meldet manchmal `fetch_error`, obwohl das Bild angelegt ist** (Bilder 15 und 17 der neuen
+  Linien) — und einmal war es wirklich nicht angelegt (Bild 64). Regel, die trug: 8 s warten, nach dem Dateinamen
+  suchen; bei 0 Treffern 30 s warten und nochmals suchen; erst dann neu hochladen, höchstens drei Versuche. Ohne
+  die Suche entstehen Doppel mit angehängtem Zähler. Vermutung (nicht bewiesen): Der Server lässt Anfragen fallen,
+  wenn gleichzeitig von aussen viele Seiten geprüft werden.
+- **Auch das Nachlesen kann scheitern, obwohl alles geschrieben ist** (onefam-logo-shirt: „JavaScript execution
+  error“, alle Schreibschritte waren durch). Erst lesen, dann entscheiden — nie blind wiederholen, sonst entstehen
+  doppelte Varianten.
+- **Die IDs neuer Bilder sind nicht fortlaufend**, sobald dazwischen Varianten oder Produkte angelegt werden.
+  Immer die echte ID-Liste aus der Antwort nehmen, nie „erste ID + n“.
+- **`variations/batch` nimmt höchstens 100 Einträge** — in Blöcken zu höchstens 90 arbeiten.
+- **Hoodie-Varianten heissen `XXS`, Sweater und Shirt `2XS`.** Neue Varianten in der Schreibweise des Produkts.
+- **`pruefung-logo.mjs` nur mit `--nur <slug,…>` starten.** Ohne nimmt es alle 15 Produkte der Liste, auch die,
+  die es öffentlich nicht gibt, und bleibt dort stehen (ein Lauf hing so 18 Minuten).
+- **Ein automatischer Download je Tab** — für eine zweite Sicherungsdatei einen frischen Tab öffnen.
+- **`verdrahten-bauen.py`** führt schon private Varianten einer Abschaltfarbe jetzt als „unberührt“ (vorher Abbruch).
+
+Ablage neu (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`): `vorher-sechs-produkte.json`,
+`nachher-zwoelf-produkte.json`, `plan.json`, je Produkt `ids-`, `hochgeladen-`, `adressen-`, `verdrahten-` bzw.
+`neu-<slug>.json` und `auftrag-<slug>.js.txt`; `katalog-nachher/`, `live-nach-push/`, `live-nach-sechs/`,
+`live-schluss-de|en|fr|es/`, `live-schluss-iphone/`, `vorschau-lokal-neue-linien/`, `website-neue-linien.patch`,
+`textvorschlag-logo-white-logo-pink.md`, `textvorschlag.json`; Skripte `nach-hochladen.sh`, `neu-pruefen.sh`,
+`neue-produkte-bauen.py`, `katalog-nachher-pruefen.py`, `entwurf-oeffentlich-pruefen.sh`, `vorschau-neu-bauen.py`,
+`fetch-ersatz-neu.cjs`, `ganze-seiten.mjs`.
+
+---
+
+*Darunter der Stand von 22:00, vor dem Push — als Herleitung belassen.*
+
 
 **Auftrag (Labi, 24.12.2026):** die neuen Bilder der Logo-Linie in Shop und Seite einbauen, schwebend auf Schwarz,
 auf demselben Weg wie die Hoodie-Bilder vom 23.12. (Abschnitt darunter). Zuerst die Seite, **vor jedem Push
@@ -16,7 +194,7 @@ Material und verbindliche Liste: `~/Projekte/onefam-material/mockups/schwebend-l
    21 Shop-Farben ohne neues Bild **abgeschaltet (privat, nicht gelöscht)** und die 9 neuen Farben als Varianten
    angelegt, mit CHF-Preis und EUR-Festpreis. Jede Farbe hat dann vier neue Bilder.
 2. **Neue Linien: Logo White und Logo Pink als Entwurf**, erst wenn die sechs bestehenden fertig sind (sechs
-   Entwürfe, nicht öffentlich; Texte und Grössen als Vorschlag von Logo Black). **Logo Silber wartet**, bis
+   Entwürfe, nicht öffentlich; Texte und Grössen als Vorschlag von Logo Black). **Logo Silver wartet** (Dateien: `LogoSilber`), bis
    Druckstoff sagt, ob Metallic oder mattes Grau gedruckt wird.
 
 Was Weg A je Produkt heisst (Katalog vom 24.12.2026, 21:46):
@@ -37,19 +215,21 @@ Teil der Länderlinie (dort stehen Heather Grey, Green Bay und Glazed Green scho
 ### Reihenfolge
 
 1. ~~Seite lokal umbauen, Tests, Bau, Vergleich mit live, lokale Vorschau.~~ erledigt 22:00
-2. **Labi fragen, dann pushen.** Danach live prüfen, dass sich nichts sichtbar geändert hat.
-3. Vorher-Stand der sechs Produkte im wp-admin sichern (Galerie, Variantenbilder, Preise, Varianten, Attribute).
+2. ~~Labi fragen, dann pushen. Danach live prüfen, dass sich nichts sichtbar geändert hat.~~ erledigt 22:11 und 22:17
+3. ~~Vorher-Stand der sechs Produkte im wp-admin sichern (Galerie, Variantenbilder, Preise, Varianten, Attribute).~~ erledigt
 4. Nur `logo-black-hoodie`: 24 Bilder in die Mediathek, echte Adressen gegen `stamm()` prüfen, Farben nach Weg A,
    Galerie und Variantenbilder umhängen, live in allen sechs Farben ansehen.
-5. **Halt: Labi am Computer und am Handy zeigen, auf sein Ja warten.**
+5. ~~Halt: Labi am Computer und am Handy zeigen, auf sein Ja warten.~~ von Labi um 22:10 aufgehoben: selbst prüfen, dann weiter
 6. Die übrigen fünf (112 Bilder), danach jede der 34 Farben live, `CLAUDE.md` nachführen.
-7. Logo White und Logo Pink als Entwurf (sechs Produkte). Logo Silber nicht.
+7. ~~Logo White und Logo Pink als Entwurf (sechs Produkte).~~ erledigt 23:22. Logo Silver nicht.
 
-### Was an der Seite geändert ist (lokal, noch nicht gepusht)
+Schritt 4 und 6 sind ebenfalls erledigt (22:29 und 23:00); Messwerte oben.
+
+### Was an der Seite geändert ist (live seit Push `b5814dd..8806414`, 22:11)
 
 | Datei | was |
 |---|---|
-| `public/shop/schwebend/` | 516 neue Dateien (258 × gross 1200 × 1490, 258 × klein 240 × 298, alle mit Durchsichtigkeit; md5 gleich der Liste), zusammen 25,63 MB; Ordner jetzt 1052 Dateien, 54,31 MB. **Alle fünf Logos**, auch Logo White, Logo Pink und Logo Silber (312 Dateien), die es im Shop noch nicht gibt: Die Seite zeigt sie nirgends, sie sind aber über ihre Adresse abrufbar |
+| `public/shop/schwebend/` | 516 neue Dateien (258 × gross 1200 × 1490, 258 × klein 240 × 298, alle mit Durchsichtigkeit; md5 gleich der Liste), zusammen 25,63 MB; Ordner jetzt 1052 Dateien, 54,31 MB. **Alle fünf Logos**, auch Logo White, Logo Pink und Logo Silver (312 Dateien; die Dateien heissen `LogoSilber`), die es im Shop noch nicht gibt: Die Seite zeigt sie nirgends, sie sind aber über ihre Adresse abrufbar |
 | `lib/shop/schwebebilder.ts` | 258 Namen dazu (526 im Ganzen); vierte Regel `LOGO_NEU` in `stamm()` für `OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>` (Sweater und Shirt ohne `_Stick`); neu `istLogoBild()`; die 86 Nahbilder stehen bewusst nicht in der Liste |
 | `lib/shop/katalog.ts`, `kachelbilder.ts` | Kachel der Kollektionsseite: ein neues Logo-Produktbild des Shops geht dem Eintrag in `kachelbilder.ts` vor. Die sechs Logo-Einträge bleiben stehen, bis alle umgestellt sind |
 | `lib/shop/schwebebilder.test.ts`, `farbbilder.test.ts` | jetzt 88 und 28 Prüfungen (neu: Logo-Namen in acht Schreibweisen; Nahbild bleibt; alte Logo-Bilder gelten nicht als neu; „LogoBlack“, „LogoWhite“, „LogoPink“ im Namen machen kein Bild zur Farbe Black, White oder Cotton Pink) |

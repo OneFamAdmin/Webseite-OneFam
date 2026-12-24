@@ -479,6 +479,16 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   nicht mehr in den Galerien. Hochgeladen wird über die REST-Schnittstelle, eine Datei nach der anderen: die Seite
   „Medien hochladen“ lehnte am 23.12.2026 die grossen Bilder ab. Messwerte, Sicherung des Vorher-Stands und was am
   Material aufgefallen ist: `docs/stand.md`, oberster Abschnitt (Hoodies) und Abschnitt vom 20.12. (Stick).
+- **Logo-Linie seit 24.12.2026 mit neuen Bildern — der Shop folgt den Bildern (Labi, „Weg A“):** Die sechs Produkte
+  (Logo Black, OneFam Logo) zeigen 34 Farben, je Farbe Modell, Modell, Nahbild, freihängend. **178 Varianten von 21
+  Farben ohne neues Bild sind abgeschaltet, nicht gelöscht** (privat, Preise behalten), 80 Varianten für 9 neue
+  Farben sind angelegt; die alten Bilder liegen weiter in der Mediathek. **Logo White und Logo Pink liegen im Shop
+  als Entwurf** (sechs Produkte, Kategorien `logo-white` und `logo-pink`), dazu ein Textvorschlag in vier Sprachen.
+  **Öffentlich erst nach Labis Ja — und dann zuerst die Seite** (Patch und Texte nur lokal in
+  `docs/privat/shop-snippets/logo-bilder-24122026/`), danach Snippet 68 und 70, erst dann veröffentlichen: sonst
+  fehlen der Seite die Namen der Linien und der Erzähltext. **Logo Silver** (so heisst es im Shop; die Dateien
+  heissen `LogoSilber`) wird erst angelegt, wenn Druckstoff sagt, ob Metallic gedruckt wird. Drei alte private
+  Produkte „OneFam White Logo“ (69, 365, 466) sind unberührt. → `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
   nur im Zustand `buyer` sichtbar) ist am 08.09.2026 behoben. → `docs/stand.md`
