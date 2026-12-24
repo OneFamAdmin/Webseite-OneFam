@@ -6,7 +6,7 @@
 //   1. Der Shop hängt an den Dateinamen an (Grösse, Zähler, "-scaled") — trifft stamm() dann noch?
 //   2. Die Liste nennt einen Namen, zu dem die Datei in public/shop/schwebend/ fehlt (oder umgekehrt).
 import { existsSync, readdirSync } from 'node:fs';
-import { FREISTEHENDE_NAMEN, istHoodieBild, istStickBild, schwebeBild } from './schwebebilder.ts';
+import { FREISTEHENDE_NAMEN, istHoodieBild, istLogoBild, istStickBild, schwebeBild } from './schwebebilder.ts';
 
 let fehler = 0;
 function pruefe(ist: unknown, soll: unknown, text: string) {
@@ -109,7 +109,67 @@ pruefe(istHoodieBild(`${SHOP}/2026/12/${stick}-825x1024.webp`), false, 'istHoodi
 pruefe(istStickBild(`${SHOP}/2026/12/${hoodie}-825x1024.webp`), false, 'istStickBild: neues Hoodie-Bild nicht');
 pruefe(istHoodieBild(''), false, 'istHoodieBild: leere Adresse nicht');
 
-// ── 4. Liste gegen Dateien ──────────────────────────────────────────────────
+// ── 4. Logo-Linie (24.12.2026): "OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>", Sweater und Shirt OHNE "_Stick" ──
+const logo = 'OneFam_LogoBlack_Sweater_Aloe_Mann';
+const lGross = `/shop/schwebend/${logo}.webp`;
+const lKlein = `/shop/schwebend/${logo}_k.webp`;
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}.webp`), lGross, 'Logo Sweater, Original');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-825x1024.webp`), lGross, 'Logo Sweater, grosse Fassung');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-300x300.webp`, true), lKlein, 'Logo Sweater, kleine Fassung');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-scaled.webp`), lGross, 'Logo Sweater, "-scaled"');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-1.webp`), lGross, 'Logo Sweater, Zähler');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-1-825x1024.webp`), lGross, 'Logo Sweater, Zähler und Grösse');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-2-scaled.webp`), lGross, 'Logo Sweater, Zähler und "-scaled"');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-1-scaled-300x300.webp`, true), lKlein, 'Logo Sweater, Zähler, "-scaled" und Grösse');
+pruefe(schwebeBild(`${SHOP}/2026/12/${logo}-600x745.webp?ver=3`), lGross, 'Logo Sweater, mit Abfrage dahinter');
+pruefe(
+  schwebeBild(`${SHOP}/2026/12/OneFam_LogoMain_Shirt_GlazedGreen_Freihaengend-300x300.webp`, true),
+  '/shop/schwebend/OneFam_LogoMain_Shirt_GlazedGreen_Freihaengend_k.webp',
+  'Logo Shirt, freihängend, "LogoMain" ist das OneFam Logo',
+);
+pruefe(
+  schwebeBild(`${SHOP}/2026/12/OneFam_LogoBlack_Hoodie_CottonPink_Frau-825x1024.webp`),
+  '/shop/schwebend/OneFam_LogoBlack_Hoodie_CottonPink_Frau.webp',
+  'Logo Hoodie (geht über die Hoodie-Regel)',
+);
+pruefe(
+  schwebeBild(`${SHOP}/2026/12/OneFam_LogoPink_Shirt_Black_Frau-1-scaled.webp`),
+  '/shop/schwebend/OneFam_LogoPink_Shirt_Black_Frau.webp',
+  'Logo Pink (Produkt gibt es im Shop noch nicht, die Seite kennt den Namen schon)',
+);
+// Das Nahbild bleibt rechteckig.
+const lNah = `${SHOP}/2026/12/OneFam_LogoBlack_Sweater_Aloe_Nah-819x1024.webp`;
+pruefe(schwebeBild(lNah), lNah, 'Logo: Nahbild bleibt Shop-Bild');
+const lNahHoodie = `${SHOP}/2026/12/OneFam_LogoMain_Hoodie_Black_Nah-819x1024.webp`;
+pruefe(schwebeBild(lNahHoodie), lNahHoodie, 'Logo Hoodie: Nahbild bleibt Shop-Bild');
+// Ein Logo-Name ausserhalb der Liste (Farbe, die es nicht gibt) bleibt Shop-Bild.
+const lFremd = `${SHOP}/2026/12/OneFam_LogoBlack_Sweater_Lavender_Frau-825x1024.webp`;
+pruefe(schwebeBild(lFremd), lFremd, 'Logo: Name ohne Datei bleibt Shop-Bild');
+// Die alten Logo-Bilder des Shops trifft keine Regel.
+const lAlt = [
+  `${SHOP}/2026/07/logo-black-hoodie-red.webp`,
+  `${SHOP}/2026/07/onefam-logo-sweater-black-600x745.webp`,
+  `${SHOP}/2026/07/hf_20260714_210404_0116a320-4877-449c-b044-c2ad394e61d7.webp`,
+  `${SHOP}/2026/07/hf_20260714_211043_7ddee241-5c59-4d04-9fd2-8547e29a2210-1-825x1024.webp`,
+  `${SHOP}/2026/07/onefam-logo-black-hoodie-mann.webp`,
+];
+pruefe(lAlt.filter((a) => schwebeBild(a) !== a).join(', '), '', 'Logo: alte Bilder bleiben Shop-Bild');
+pruefe(lAlt.filter((a) => istLogoBild(a) || istHoodieBild(a) || istStickBild(a)).join(', '), '', 'Logo: alte Bilder gelten nicht als neu');
+
+// Neues Logo-Bild erkennen (Kachelbild der Kollektionsseite): Hoodie, Sweater, Shirt, auch das Nahbild.
+pruefe(istLogoBild(`${SHOP}/2026/12/${logo}-825x1024.webp`), true, 'istLogoBild: Sweater, Modellbild');
+pruefe(istLogoBild(`${SHOP}/2026/12/OneFam_LogoMain_Shirt_White_Mann-1-scaled.webp`), true, 'istLogoBild: Shirt, mit Zähler und "-scaled"');
+pruefe(istLogoBild(`${SHOP}/2026/12/OneFam_LogoBlack_Hoodie_CottonPink_Frau-825x1024.webp`), true, 'istLogoBild: Hoodie');
+pruefe(istHoodieBild(`${SHOP}/2026/12/OneFam_LogoBlack_Hoodie_CottonPink_Frau-825x1024.webp`), true, 'istHoodieBild: Logo-Hoodie auch');
+pruefe(istLogoBild(lNah), true, 'istLogoBild: Nahbild');
+pruefe(istHoodieBild(`${SHOP}/2026/12/${logo}-825x1024.webp`), false, 'istHoodieBild: Logo-Sweater nicht');
+pruefe(istStickBild(`${SHOP}/2026/12/${logo}-825x1024.webp`), false, 'istStickBild: Logo-Sweater nicht');
+pruefe(istLogoBild(`${SHOP}/2026/12/${hoodie}-825x1024.webp`), false, 'istLogoBild: Länder-Hoodie nicht');
+pruefe(istLogoBild(`${SHOP}/2026/12/${stick}-825x1024.webp`), false, 'istLogoBild: Stick-Bild nicht');
+pruefe(istLogoBild(keinHoodie), false, 'istLogoBild: Länder-Sweater ohne "_Stick" nicht');
+pruefe(istLogoBild(''), false, 'istLogoBild: leere Adresse nicht');
+
+// ── 5. Liste gegen Dateien ──────────────────────────────────────────────────
 const ordner = new URL('../../public/shop/schwebend/', import.meta.url);
 const ohneDatei = FREISTEHENDE_NAMEN.filter(
   (n) => !existsSync(new URL(`${n}.webp`, ordner)) || !existsSync(new URL(`${n}_k.webp`, ordner)),
@@ -119,8 +179,9 @@ const namen = new Set(FREISTEHENDE_NAMEN);
 const ohneEintrag = readdirSync(ordner).filter((d) => !namen.has(d.replace(/(_k)?\.webp$/, '')));
 pruefe(ohneEintrag.join(', '), '', 'jede Datei steht in der Liste');
 pruefe(FREISTEHENDE_NAMEN.filter((n) => n.endsWith('_Stick')).length, 150, '150 Stick-Bilder');
-const hoodieNeu = FREISTEHENDE_NAMEN.filter((n) => /_Hoodie_[A-Za-z]+_(Frau|Mann|Freihaengend)$/.test(n));
-pruefe(hoodieNeu.length, 96, '96 neue Hoodie-Bilder');
+// Nur die Länder-Hoodies: Die Hoodies der Logo-Linie ("OneFam_Logo…") zählen weiter unten.
+const hoodieNeu = FREISTEHENDE_NAMEN.filter((n) => /^OneFam_(?!Logo)[A-Za-z]+_Hoodie_[A-Za-z]+_(Frau|Mann|Freihaengend)$/.test(n));
+pruefe(hoodieNeu.length, 96, '96 neue Hoodie-Bilder der vier Länder');
 // Jeder der 96 Namen muss über stamm() auf sich selbst führen — sonst läge die Datei da und würde nie gezeigt.
 pruefe(
   hoodieNeu.filter((n) => schwebeBild(`${SHOP}/2026/12/${n}-825x1024.webp`) !== `/shop/schwebend/${n}.webp`).join(', '),
@@ -135,7 +196,36 @@ for (const n of hoodieNeu) {
 }
 pruefe(jeFarbe.size, 32, '32 Hoodie-Farben');
 pruefe([...jeFarbe.values()].every((z) => z === 3), true, 'je Hoodie-Farbe Frau, Mann und freihängend');
-pruefe(FREISTEHENDE_NAMEN.length, 268, '268 Bilder im Ganzen');
+// Logo-Linie: 258 Bilder, 86 Farben, je Farbe Frau, Mann und freihängend.
+const logoNeu = FREISTEHENDE_NAMEN.filter((n) => /^OneFam_Logo[A-Za-z]+_(Hoodie|Sweater|Shirt)_[A-Za-z]+_(Frau|Mann|Freihaengend)$/.test(n));
+pruefe(logoNeu.length, 258, '258 Bilder der Logo-Linie');
+pruefe(FREISTEHENDE_NAMEN.filter((n) => n.startsWith('OneFam_Logo')).length, 258, 'kein Logo-Name ausserhalb des Musters');
+pruefe(
+  ['Hoodie', 'Sweater', 'Shirt'].map((teil) => logoNeu.filter((n) => n.includes(`_${teil}_`)).length).join(' / '),
+  '90 / 90 / 78',
+  'Logo-Linie: 90 Hoodie-, 90 Sweater-, 78 Shirt-Bilder',
+);
+pruefe(
+  ['LogoBlack', 'LogoMain', 'LogoWhite', 'LogoPink', 'LogoSilber'].map((l) => logoNeu.filter((n) => n.startsWith(`OneFam_${l}_`)).length).join(' / '),
+  '48 / 54 / 51 / 54 / 51',
+  'Logo-Linie: Bilder je Logo (Black, OneFam Logo, White, Pink, Silber)',
+);
+// Jeder der 258 Namen muss über stamm() auf sich selbst führen — in jeder Schreibweise, die WordPress erzeugt.
+const ANHAENGE = ['', '-1', '-scaled', '-1-scaled', '-825x1024', '-300x300', '-2-600x745', '-1-scaled-300x300'];
+pruefe(
+  logoNeu.filter((n) => ANHAENGE.some((a) => schwebeBild(`${SHOP}/2026/12/${n}${a}.webp`) !== `/shop/schwebend/${n}.webp`)).join(', '),
+  '',
+  'jeder Logo-Name wird über seine Shop-Adresse gefunden (acht Schreibweisen)',
+);
+pruefe(logoNeu.filter((n) => !istLogoBild(`${SHOP}/2026/12/${n}-825x1024.webp`)).length, 0, 'jeder Logo-Name gilt als Logo-Bild');
+const jeLogoFarbe = new Map<string, number>();
+for (const n of logoNeu) {
+  const farbe = n.replace(/_(Frau|Mann|Freihaengend)$/, '');
+  jeLogoFarbe.set(farbe, (jeLogoFarbe.get(farbe) ?? 0) + 1);
+}
+pruefe(jeLogoFarbe.size, 86, '86 Logo-Farben');
+pruefe([...jeLogoFarbe.values()].every((z) => z === 3), true, 'je Logo-Farbe Frau, Mann und freihängend');
+pruefe(FREISTEHENDE_NAMEN.length, 526, '526 Bilder im Ganzen');
 
 console.log(fehler === 0 ? '\nAlle Prüfungen bestanden.' : `\n${fehler} Prüfung(en) fehlgeschlagen.`);
 process.exit(fehler === 0 ? 0 : 1);

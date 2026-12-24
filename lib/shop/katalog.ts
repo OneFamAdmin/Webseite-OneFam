@@ -1,6 +1,6 @@
 import { bilderJeFarbe } from './farbbilder';
 import { KACHELBILD } from './kachelbilder';
-import { istHoodieBild, istStickBild, schwebeBild } from './schwebebilder';
+import { istHoodieBild, istLogoBild, istStickBild, schwebeBild } from './schwebebilder';
 import type { Farbe, Kategorie, Produkt, Variante } from './typen';
 import type { Locale } from '@/i18n/routing';
 
@@ -276,8 +276,14 @@ export async function holeKategorie(slug: string, locale: Locale): Promise<Kateg
       // Produktbild des Shops das gewählte Modellbild, und der Eintrag in kachelbilder.ts zeigt noch
       // das alte Bild (bei Afghanistan, Andorra und Argentinien im hellen Kasten). Jeder Hoodie
       // schaltet einzeln um, sobald er im Shop umgehängt ist.
+      //
+      // Seit 24.12.2026 gilt es auch für die Logo-Linie (istLogoBild): Hoodie, Sweater und Shirt
+      // bekommen im Shop neue Bilder (Modell, Modell, Nahbild, freihängend). Die Logo-Hoodies traf
+      // istHoodieBild schon; Sweater und Shirt heissen dort ohne "_Stick" und brauchen die eigene
+      // Frage. Die sechs Logo-Einträge in kachelbilder.ts zeigen noch die alten Modellbilder im
+      // hellen Kasten und gelten nur, bis der Shop das neue Produktbild liefert.
       bild: schwebeBild(
-        p.bild?.gross && (istStickBild(p.bild.gross) || istHoodieBild(p.bild.gross))
+        p.bild?.gross && (istStickBild(p.bild.gross) || istHoodieBild(p.bild.gross) || istLogoBild(p.bild.gross))
           ? p.bild.gross
           : KACHELBILD[p.slug]
             ? `${SHOP}${KACHELBILD[p.slug]}`

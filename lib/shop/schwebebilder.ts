@@ -35,10 +35,22 @@
 // Nahbilder (…_Nah) stehen wieder bewusst NICHT in der Liste. Die alten Hoodie-Namen oben
 // (…_4k) bleiben stehen, solange ein Zurückstellen auf die alten Bilder denkbar ist.
 //
+// STAND 24.12.2026: dazu die Logo-Linie — 258 Bilder für fünf Logos (Logo Black, OneFam Logo,
+// Logo White, Logo Pink, Logo Silber) auf Hoodie, Sweater und Shirt, je Farbe Frau, Mann und das
+// freihängende Teil, 86 Farben (onefam-material/mockups/schwebend-logo-24122026/, LIESMICH.md
+// und UEBERGABE-web.md dort). Namen: "OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>", "LogoMain"
+// ist das Produkt "OneFam Logo". Die Hoodies trifft schon die dritte Regel; Sweater und Shirt
+// tragen hier KEIN "_Stick" — dafür die vierte Regel in stamm(). Die 86 Nahbilder (…_Nah) stehen
+// wieder bewusst NICHT in der Liste.
+// Die Seite kennt alle fünf Logos, bevor der Shop sie liefert: Am 24.12.2026 gab es im Shop nur
+// Logo Black und OneFam Logo (sechs Produkte). Logo White und Logo Pink sollen als Entwurf
+// folgen, Logo Silber erst, wenn der Drucker sagt, ob er Metallic druckt (Labi, 24.12.2026).
+// Solange kein Produkt diese Namen liefert, zeigt die Seite sie nirgends.
+//
 // EIN BILD DAZU: Datei <Name>.webp (1200 x 1490) und <Name>_k.webp (240 x 298) nach
 // public/shop/schwebend/ legen und den Namen hier eintragen. <Name> = Dateiname im Shop ohne
-// Grössenanhang und ohne ".webp" (bei den Stick- und den neuen Hoodie-Bildern auch ohne Zähler
-// und ohne "-scaled", siehe stamm()).
+// Grössenanhang und ohne ".webp" (bei den Stick-, den neuen Hoodie- und den Logo-Bildern auch
+// ohne Zähler und ohne "-scaled", siehe stamm()).
 
 const ORDNER = '/shop/schwebend';
 
@@ -315,11 +327,271 @@ const FREISTEHEND = new Set<string>([
   'OneFam_Argentinien_Hoodie_White_Frau',
   'OneFam_Argentinien_Hoodie_White_Freihaengend',
   'OneFam_Argentinien_Hoodie_White_Mann',
+
+  // Logo-Linie (24.12.2026): fünf Logos, Hoodie, Sweater und Shirt, alle Farben.
+  'OneFam_LogoBlack_Hoodie_Aloe_Frau',
+  'OneFam_LogoBlack_Hoodie_Aloe_Freihaengend',
+  'OneFam_LogoBlack_Hoodie_Aloe_Mann',
+  'OneFam_LogoBlack_Hoodie_CottonPink_Frau',
+  'OneFam_LogoBlack_Hoodie_CottonPink_Freihaengend',
+  'OneFam_LogoBlack_Hoodie_CottonPink_Mann',
+  'OneFam_LogoBlack_Hoodie_GreenBay_Frau',
+  'OneFam_LogoBlack_Hoodie_GreenBay_Freihaengend',
+  'OneFam_LogoBlack_Hoodie_GreenBay_Mann',
+  'OneFam_LogoBlack_Hoodie_HeatherGrey_Frau',
+  'OneFam_LogoBlack_Hoodie_HeatherGrey_Freihaengend',
+  'OneFam_LogoBlack_Hoodie_HeatherGrey_Mann',
+  'OneFam_LogoBlack_Hoodie_Red_Frau',
+  'OneFam_LogoBlack_Hoodie_Red_Freihaengend',
+  'OneFam_LogoBlack_Hoodie_Red_Mann',
+  'OneFam_LogoBlack_Hoodie_White_Frau',
+  'OneFam_LogoBlack_Hoodie_White_Freihaengend',
+  'OneFam_LogoBlack_Hoodie_White_Mann',
+  'OneFam_LogoBlack_Shirt_Aloe_Frau',
+  'OneFam_LogoBlack_Shirt_Aloe_Freihaengend',
+  'OneFam_LogoBlack_Shirt_Aloe_Mann',
+  'OneFam_LogoBlack_Shirt_GreenBay_Frau',
+  'OneFam_LogoBlack_Shirt_GreenBay_Freihaengend',
+  'OneFam_LogoBlack_Shirt_GreenBay_Mann',
+  'OneFam_LogoBlack_Shirt_HeatherGrey_Frau',
+  'OneFam_LogoBlack_Shirt_HeatherGrey_Freihaengend',
+  'OneFam_LogoBlack_Shirt_HeatherGrey_Mann',
+  'OneFam_LogoBlack_Shirt_White_Frau',
+  'OneFam_LogoBlack_Shirt_White_Freihaengend',
+  'OneFam_LogoBlack_Shirt_White_Mann',
+  'OneFam_LogoBlack_Sweater_Aloe_Frau',
+  'OneFam_LogoBlack_Sweater_Aloe_Freihaengend',
+  'OneFam_LogoBlack_Sweater_Aloe_Mann',
+  'OneFam_LogoBlack_Sweater_CottonPink_Frau',
+  'OneFam_LogoBlack_Sweater_CottonPink_Freihaengend',
+  'OneFam_LogoBlack_Sweater_CottonPink_Mann',
+  'OneFam_LogoBlack_Sweater_GreenBay_Frau',
+  'OneFam_LogoBlack_Sweater_GreenBay_Freihaengend',
+  'OneFam_LogoBlack_Sweater_GreenBay_Mann',
+  'OneFam_LogoBlack_Sweater_HeatherGrey_Frau',
+  'OneFam_LogoBlack_Sweater_HeatherGrey_Freihaengend',
+  'OneFam_LogoBlack_Sweater_HeatherGrey_Mann',
+  'OneFam_LogoBlack_Sweater_Red_Frau',
+  'OneFam_LogoBlack_Sweater_Red_Freihaengend',
+  'OneFam_LogoBlack_Sweater_Red_Mann',
+  'OneFam_LogoBlack_Sweater_White_Frau',
+  'OneFam_LogoBlack_Sweater_White_Freihaengend',
+  'OneFam_LogoBlack_Sweater_White_Mann',
+  'OneFam_LogoMain_Hoodie_Anthracite_Frau',
+  'OneFam_LogoMain_Hoodie_Anthracite_Freihaengend',
+  'OneFam_LogoMain_Hoodie_Anthracite_Mann',
+  'OneFam_LogoMain_Hoodie_Black_Frau',
+  'OneFam_LogoMain_Hoodie_Black_Freihaengend',
+  'OneFam_LogoMain_Hoodie_Black_Mann',
+  'OneFam_LogoMain_Hoodie_GlazedGreen_Frau',
+  'OneFam_LogoMain_Hoodie_GlazedGreen_Freihaengend',
+  'OneFam_LogoMain_Hoodie_GlazedGreen_Mann',
+  'OneFam_LogoMain_Hoodie_HeatherGrey_Frau',
+  'OneFam_LogoMain_Hoodie_HeatherGrey_Freihaengend',
+  'OneFam_LogoMain_Hoodie_HeatherGrey_Mann',
+  'OneFam_LogoMain_Hoodie_Stargazer_Frau',
+  'OneFam_LogoMain_Hoodie_Stargazer_Freihaengend',
+  'OneFam_LogoMain_Hoodie_Stargazer_Mann',
+  'OneFam_LogoMain_Hoodie_White_Frau',
+  'OneFam_LogoMain_Hoodie_White_Freihaengend',
+  'OneFam_LogoMain_Hoodie_White_Mann',
+  'OneFam_LogoMain_Shirt_Anthracite_Frau',
+  'OneFam_LogoMain_Shirt_Anthracite_Freihaengend',
+  'OneFam_LogoMain_Shirt_Anthracite_Mann',
+  'OneFam_LogoMain_Shirt_Black_Frau',
+  'OneFam_LogoMain_Shirt_Black_Freihaengend',
+  'OneFam_LogoMain_Shirt_Black_Mann',
+  'OneFam_LogoMain_Shirt_GlazedGreen_Frau',
+  'OneFam_LogoMain_Shirt_GlazedGreen_Freihaengend',
+  'OneFam_LogoMain_Shirt_GlazedGreen_Mann',
+  'OneFam_LogoMain_Shirt_HeatherGrey_Frau',
+  'OneFam_LogoMain_Shirt_HeatherGrey_Freihaengend',
+  'OneFam_LogoMain_Shirt_HeatherGrey_Mann',
+  'OneFam_LogoMain_Shirt_Stargazer_Frau',
+  'OneFam_LogoMain_Shirt_Stargazer_Freihaengend',
+  'OneFam_LogoMain_Shirt_Stargazer_Mann',
+  'OneFam_LogoMain_Shirt_White_Frau',
+  'OneFam_LogoMain_Shirt_White_Freihaengend',
+  'OneFam_LogoMain_Shirt_White_Mann',
+  'OneFam_LogoMain_Sweater_Anthracite_Frau',
+  'OneFam_LogoMain_Sweater_Anthracite_Freihaengend',
+  'OneFam_LogoMain_Sweater_Anthracite_Mann',
+  'OneFam_LogoMain_Sweater_Black_Frau',
+  'OneFam_LogoMain_Sweater_Black_Freihaengend',
+  'OneFam_LogoMain_Sweater_Black_Mann',
+  'OneFam_LogoMain_Sweater_GlazedGreen_Frau',
+  'OneFam_LogoMain_Sweater_GlazedGreen_Freihaengend',
+  'OneFam_LogoMain_Sweater_GlazedGreen_Mann',
+  'OneFam_LogoMain_Sweater_HeatherGrey_Frau',
+  'OneFam_LogoMain_Sweater_HeatherGrey_Freihaengend',
+  'OneFam_LogoMain_Sweater_HeatherGrey_Mann',
+  'OneFam_LogoMain_Sweater_Stargazer_Frau',
+  'OneFam_LogoMain_Sweater_Stargazer_Freihaengend',
+  'OneFam_LogoMain_Sweater_Stargazer_Mann',
+  'OneFam_LogoMain_Sweater_White_Frau',
+  'OneFam_LogoMain_Sweater_White_Freihaengend',
+  'OneFam_LogoMain_Sweater_White_Mann',
+  'OneFam_LogoPink_Hoodie_Anthracite_Frau',
+  'OneFam_LogoPink_Hoodie_Anthracite_Freihaengend',
+  'OneFam_LogoPink_Hoodie_Anthracite_Mann',
+  'OneFam_LogoPink_Hoodie_Black_Frau',
+  'OneFam_LogoPink_Hoodie_Black_Freihaengend',
+  'OneFam_LogoPink_Hoodie_Black_Mann',
+  'OneFam_LogoPink_Hoodie_GlazedGreen_Frau',
+  'OneFam_LogoPink_Hoodie_GlazedGreen_Freihaengend',
+  'OneFam_LogoPink_Hoodie_GlazedGreen_Mann',
+  'OneFam_LogoPink_Hoodie_Stargazer_Frau',
+  'OneFam_LogoPink_Hoodie_Stargazer_Freihaengend',
+  'OneFam_LogoPink_Hoodie_Stargazer_Mann',
+  'OneFam_LogoPink_Hoodie_White_Frau',
+  'OneFam_LogoPink_Hoodie_White_Freihaengend',
+  'OneFam_LogoPink_Hoodie_White_Mann',
+  'OneFam_LogoPink_Hoodie_WorkerBlue_Frau',
+  'OneFam_LogoPink_Hoodie_WorkerBlue_Freihaengend',
+  'OneFam_LogoPink_Hoodie_WorkerBlue_Mann',
+  'OneFam_LogoPink_Shirt_Anthracite_Frau',
+  'OneFam_LogoPink_Shirt_Anthracite_Freihaengend',
+  'OneFam_LogoPink_Shirt_Anthracite_Mann',
+  'OneFam_LogoPink_Shirt_Black_Frau',
+  'OneFam_LogoPink_Shirt_Black_Freihaengend',
+  'OneFam_LogoPink_Shirt_Black_Mann',
+  'OneFam_LogoPink_Shirt_GlazedGreen_Frau',
+  'OneFam_LogoPink_Shirt_GlazedGreen_Freihaengend',
+  'OneFam_LogoPink_Shirt_GlazedGreen_Mann',
+  'OneFam_LogoPink_Shirt_Stargazer_Frau',
+  'OneFam_LogoPink_Shirt_Stargazer_Freihaengend',
+  'OneFam_LogoPink_Shirt_Stargazer_Mann',
+  'OneFam_LogoPink_Shirt_White_Frau',
+  'OneFam_LogoPink_Shirt_White_Freihaengend',
+  'OneFam_LogoPink_Shirt_White_Mann',
+  'OneFam_LogoPink_Shirt_WorkerBlue_Frau',
+  'OneFam_LogoPink_Shirt_WorkerBlue_Freihaengend',
+  'OneFam_LogoPink_Shirt_WorkerBlue_Mann',
+  'OneFam_LogoPink_Sweater_Anthracite_Frau',
+  'OneFam_LogoPink_Sweater_Anthracite_Freihaengend',
+  'OneFam_LogoPink_Sweater_Anthracite_Mann',
+  'OneFam_LogoPink_Sweater_Black_Frau',
+  'OneFam_LogoPink_Sweater_Black_Freihaengend',
+  'OneFam_LogoPink_Sweater_Black_Mann',
+  'OneFam_LogoPink_Sweater_GlazedGreen_Frau',
+  'OneFam_LogoPink_Sweater_GlazedGreen_Freihaengend',
+  'OneFam_LogoPink_Sweater_GlazedGreen_Mann',
+  'OneFam_LogoPink_Sweater_Stargazer_Frau',
+  'OneFam_LogoPink_Sweater_Stargazer_Freihaengend',
+  'OneFam_LogoPink_Sweater_Stargazer_Mann',
+  'OneFam_LogoPink_Sweater_White_Frau',
+  'OneFam_LogoPink_Sweater_White_Freihaengend',
+  'OneFam_LogoPink_Sweater_White_Mann',
+  'OneFam_LogoPink_Sweater_WorkerBlue_Frau',
+  'OneFam_LogoPink_Sweater_WorkerBlue_Freihaengend',
+  'OneFam_LogoPink_Sweater_WorkerBlue_Mann',
+  'OneFam_LogoSilber_Hoodie_Anthracite_Frau',
+  'OneFam_LogoSilber_Hoodie_Anthracite_Freihaengend',
+  'OneFam_LogoSilber_Hoodie_Anthracite_Mann',
+  'OneFam_LogoSilber_Hoodie_Black_Frau',
+  'OneFam_LogoSilber_Hoodie_Black_Freihaengend',
+  'OneFam_LogoSilber_Hoodie_Black_Mann',
+  'OneFam_LogoSilber_Hoodie_GlazedGreen_Frau',
+  'OneFam_LogoSilber_Hoodie_GlazedGreen_Freihaengend',
+  'OneFam_LogoSilber_Hoodie_GlazedGreen_Mann',
+  'OneFam_LogoSilber_Hoodie_Red_Frau',
+  'OneFam_LogoSilber_Hoodie_Red_Freihaengend',
+  'OneFam_LogoSilber_Hoodie_Red_Mann',
+  'OneFam_LogoSilber_Hoodie_Stargazer_Frau',
+  'OneFam_LogoSilber_Hoodie_Stargazer_Freihaengend',
+  'OneFam_LogoSilber_Hoodie_Stargazer_Mann',
+  'OneFam_LogoSilber_Hoodie_WorkerBlue_Frau',
+  'OneFam_LogoSilber_Hoodie_WorkerBlue_Freihaengend',
+  'OneFam_LogoSilber_Hoodie_WorkerBlue_Mann',
+  'OneFam_LogoSilber_Shirt_Anthracite_Frau',
+  'OneFam_LogoSilber_Shirt_Anthracite_Freihaengend',
+  'OneFam_LogoSilber_Shirt_Anthracite_Mann',
+  'OneFam_LogoSilber_Shirt_Black_Frau',
+  'OneFam_LogoSilber_Shirt_Black_Freihaengend',
+  'OneFam_LogoSilber_Shirt_Black_Mann',
+  'OneFam_LogoSilber_Shirt_GlazedGreen_Frau',
+  'OneFam_LogoSilber_Shirt_GlazedGreen_Freihaengend',
+  'OneFam_LogoSilber_Shirt_GlazedGreen_Mann',
+  'OneFam_LogoSilber_Shirt_Stargazer_Frau',
+  'OneFam_LogoSilber_Shirt_Stargazer_Freihaengend',
+  'OneFam_LogoSilber_Shirt_Stargazer_Mann',
+  'OneFam_LogoSilber_Shirt_WorkerBlue_Frau',
+  'OneFam_LogoSilber_Shirt_WorkerBlue_Freihaengend',
+  'OneFam_LogoSilber_Shirt_WorkerBlue_Mann',
+  'OneFam_LogoSilber_Sweater_Anthracite_Frau',
+  'OneFam_LogoSilber_Sweater_Anthracite_Freihaengend',
+  'OneFam_LogoSilber_Sweater_Anthracite_Mann',
+  'OneFam_LogoSilber_Sweater_Black_Frau',
+  'OneFam_LogoSilber_Sweater_Black_Freihaengend',
+  'OneFam_LogoSilber_Sweater_Black_Mann',
+  'OneFam_LogoSilber_Sweater_GlazedGreen_Frau',
+  'OneFam_LogoSilber_Sweater_GlazedGreen_Freihaengend',
+  'OneFam_LogoSilber_Sweater_GlazedGreen_Mann',
+  'OneFam_LogoSilber_Sweater_Red_Frau',
+  'OneFam_LogoSilber_Sweater_Red_Freihaengend',
+  'OneFam_LogoSilber_Sweater_Red_Mann',
+  'OneFam_LogoSilber_Sweater_Stargazer_Frau',
+  'OneFam_LogoSilber_Sweater_Stargazer_Freihaengend',
+  'OneFam_LogoSilber_Sweater_Stargazer_Mann',
+  'OneFam_LogoSilber_Sweater_WorkerBlue_Frau',
+  'OneFam_LogoSilber_Sweater_WorkerBlue_Freihaengend',
+  'OneFam_LogoSilber_Sweater_WorkerBlue_Mann',
+  'OneFam_LogoWhite_Hoodie_Anthracite_Frau',
+  'OneFam_LogoWhite_Hoodie_Anthracite_Freihaengend',
+  'OneFam_LogoWhite_Hoodie_Anthracite_Mann',
+  'OneFam_LogoWhite_Hoodie_Black_Frau',
+  'OneFam_LogoWhite_Hoodie_Black_Freihaengend',
+  'OneFam_LogoWhite_Hoodie_Black_Mann',
+  'OneFam_LogoWhite_Hoodie_GlazedGreen_Frau',
+  'OneFam_LogoWhite_Hoodie_GlazedGreen_Freihaengend',
+  'OneFam_LogoWhite_Hoodie_GlazedGreen_Mann',
+  'OneFam_LogoWhite_Hoodie_Red_Frau',
+  'OneFam_LogoWhite_Hoodie_Red_Freihaengend',
+  'OneFam_LogoWhite_Hoodie_Red_Mann',
+  'OneFam_LogoWhite_Hoodie_Stargazer_Frau',
+  'OneFam_LogoWhite_Hoodie_Stargazer_Freihaengend',
+  'OneFam_LogoWhite_Hoodie_Stargazer_Mann',
+  'OneFam_LogoWhite_Hoodie_WorkerBlue_Frau',
+  'OneFam_LogoWhite_Hoodie_WorkerBlue_Freihaengend',
+  'OneFam_LogoWhite_Hoodie_WorkerBlue_Mann',
+  'OneFam_LogoWhite_Shirt_Anthracite_Frau',
+  'OneFam_LogoWhite_Shirt_Anthracite_Freihaengend',
+  'OneFam_LogoWhite_Shirt_Anthracite_Mann',
+  'OneFam_LogoWhite_Shirt_Black_Frau',
+  'OneFam_LogoWhite_Shirt_Black_Freihaengend',
+  'OneFam_LogoWhite_Shirt_Black_Mann',
+  'OneFam_LogoWhite_Shirt_GlazedGreen_Frau',
+  'OneFam_LogoWhite_Shirt_GlazedGreen_Freihaengend',
+  'OneFam_LogoWhite_Shirt_GlazedGreen_Mann',
+  'OneFam_LogoWhite_Shirt_Stargazer_Frau',
+  'OneFam_LogoWhite_Shirt_Stargazer_Freihaengend',
+  'OneFam_LogoWhite_Shirt_Stargazer_Mann',
+  'OneFam_LogoWhite_Shirt_WorkerBlue_Frau',
+  'OneFam_LogoWhite_Shirt_WorkerBlue_Freihaengend',
+  'OneFam_LogoWhite_Shirt_WorkerBlue_Mann',
+  'OneFam_LogoWhite_Sweater_Anthracite_Frau',
+  'OneFam_LogoWhite_Sweater_Anthracite_Freihaengend',
+  'OneFam_LogoWhite_Sweater_Anthracite_Mann',
+  'OneFam_LogoWhite_Sweater_Black_Frau',
+  'OneFam_LogoWhite_Sweater_Black_Freihaengend',
+  'OneFam_LogoWhite_Sweater_Black_Mann',
+  'OneFam_LogoWhite_Sweater_GlazedGreen_Frau',
+  'OneFam_LogoWhite_Sweater_GlazedGreen_Freihaengend',
+  'OneFam_LogoWhite_Sweater_GlazedGreen_Mann',
+  'OneFam_LogoWhite_Sweater_Red_Frau',
+  'OneFam_LogoWhite_Sweater_Red_Freihaengend',
+  'OneFam_LogoWhite_Sweater_Red_Mann',
+  'OneFam_LogoWhite_Sweater_Stargazer_Frau',
+  'OneFam_LogoWhite_Sweater_Stargazer_Freihaengend',
+  'OneFam_LogoWhite_Sweater_Stargazer_Mann',
+  'OneFam_LogoWhite_Sweater_WorkerBlue_Frau',
+  'OneFam_LogoWhite_Sweater_WorkerBlue_Freihaengend',
+  'OneFam_LogoWhite_Sweater_WorkerBlue_Mann',
 ]);
 
 /**
- * Der Name eines Shop-Bildes ohne das, was WordPress anhängt — null, wenn es keines der beiden
- * Namensmuster ist.
+ * Der Name eines Shop-Bildes ohne das, was WordPress anhängt — null, wenn es keines der vier
+ * Namensmuster ist (bis 20.12.2026 waren es zwei; seither Stick, neue Hoodies, Logo-Linie).
  *
  * Bilder bis 11.2026 enden auf "_4k". Ein Zähler dahinter GEHÖRT dort zum Namen: Die Liste
  * führt die Namen so, wie sie im Shop stehen ("…_Freihaengend_4k-1"), und unter demselben
@@ -347,6 +619,21 @@ const HOODIE_NEU = /^(OneFam_[A-Za-z]+_Hoodie_[A-Za-z]+_(?:Frau|Mann|Freihaengen
 /** Wie HOODIE_NEU, aber mit dem Nahbild — nur zum Erkennen, nie zum Tauschen (istHoodieBild). */
 const HOODIE_NEU_MIT_NAH = /^OneFam_[A-Za-z]+_Hoodie_[A-Za-z]+_(?:Frau|Mann|Nah|Freihaengend)(?:-\d+)?(?:-scaled)?(?:-\d+x\d+)?\.webp$/;
 
+/**
+ * Die Logo-Linie (seit 24.12.2026): "OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>", zum Beispiel
+ * "OneFam_LogoBlack_Sweater_Aloe_Mann". Auch hier gehört nichts hinter der Ansicht zum Namen.
+ * Die Hoodies der Logo-Linie trifft HOODIE_NEU schon (die Regel nennt kein Land); Sweater und
+ * Shirt enden bei den Logos aber auf die Ansicht selbst, OHNE "_Stick" — anders als bei den
+ * Ländern. Die Regel verlangt "Logo" am Anfang der Linie, damit sie kein Länderbild trifft, und
+ * nennt "_Nah" wieder mit Absicht nicht.
+ *   "…_LogoBlack_Sweater_Aloe_Mann-825x1024.webp"        → "…_LogoBlack_Sweater_Aloe_Mann"
+ *   "…_LogoMain_Shirt_White_Freihaengend-1-scaled.webp"  → "…_LogoMain_Shirt_White_Freihaengend"
+ * Am 24.12.2026 gegen alle 1112 Bildadressen der 18 Produkte geprüft: Sie traf keine.
+ */
+const LOGO_NEU = /^(OneFam_Logo[A-Za-z]+_(?:Hoodie|Sweater|Shirt)_[A-Za-z]+_(?:Frau|Mann|Freihaengend))(?:-\d+)?(?:-scaled)?(?:-\d+x\d+)?\.webp$/;
+/** Wie LOGO_NEU, aber mit dem Nahbild — nur zum Erkennen, nie zum Tauschen (istLogoBild). */
+const LOGO_NEU_MIT_NAH = /^OneFam_Logo[A-Za-z]+_(?:Hoodie|Sweater|Shirt)_[A-Za-z]+_(?:Frau|Mann|Nah|Freihaengend)(?:-\d+)?(?:-scaled)?(?:-\d+x\d+)?\.webp$/;
+
 function dateiname(adresse: string): string {
   return adresse.split('?')[0].split('/').pop() ?? '';
 }
@@ -358,7 +645,9 @@ function stamm(adresse: string): string | null {
   const stick = datei.match(/^(.+_Stick)(?:-\d+)?(?:-scaled)?(?:-\d+x\d+)?\.webp$/);
   if (stick) return stick[1];
   const hoodie = datei.match(HOODIE_NEU);
-  return hoodie ? hoodie[1] : null;
+  if (hoodie) return hoodie[1];
+  const logo = datei.match(LOGO_NEU);
+  return logo ? logo[1] : null;
 }
 
 /**
@@ -372,10 +661,23 @@ export function istStickBild(adresse: string): boolean {
 /**
  * Ist das eines der neuen Hoodie-Bilder (seit 23.12.2026)? Am Dateinamen erkannt, mit allem, was
  * WordPress anhängt; auch das Nahbild zählt. Die alten Hoodie-Bilder ("…_4k") sind es nicht.
+ * Seit 24.12.2026 trifft das auch die Hoodies der Logo-Linie ("OneFam_LogoBlack_Hoodie_…") —
+ * gewollt, die Regel nennt kein Land.
  * Gebraucht für das Kachelbild der Länderseite (lib/shop/katalog.ts) — wie istStickBild().
  */
 export function istHoodieBild(adresse: string): boolean {
   return HOODIE_NEU_MIT_NAH.test(dateiname(adresse));
+}
+
+/**
+ * Ist das eines der neuen Bilder der Logo-Linie (seit 24.12.2026)? Am Dateinamen erkannt, mit
+ * allem, was WordPress anhängt; auch das Nahbild zählt, und Hoodie, Sweater und Shirt gleich.
+ * Die alten Logo-Bilder ("logo-black-hoodie-red.webp", "hf_2026….webp") sind es nicht.
+ * Gebraucht für das Kachelbild der Kollektionsseite (lib/shop/katalog.ts) — wie istStickBild().
+ * Ein Logo-Hoodie ist zugleich ein istHoodieBild(); für Sweater und Shirt braucht es diese Frage.
+ */
+export function istLogoBild(adresse: string): boolean {
+  return LOGO_NEU_MIT_NAH.test(dateiname(adresse));
 }
 
 /**

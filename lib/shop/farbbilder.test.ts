@@ -93,7 +93,48 @@ const ids = (liste: { id: number }[] | undefined) => (liste ?? []).map((b) => b.
   pruefe(ids(f.get('Bright Blue')?.eigene), [51, 52, 53, 54], 'Hoodie neu: das Produktbild (51) gehört zu Bright Blue');
 }
 
-// ── 3. Logo-Linie: Dateinamen ohne Farbe; Modellbilder hängen an jeder Farbe ──
+// ── 2c. Logo-Linie neu (24.12.2026): das Logo trägt selbst ein Farbwort ("LogoBlack", "LogoWhite", "LogoPink") ──
+{
+  const bilder = [
+    { id: 91, voll: `${U}OneFam_LogoBlack_Sweater_White_Mann.webp` },
+    { id: 92, voll: `${U}OneFam_LogoBlack_Sweater_White_Frau.webp` },
+    { id: 93, voll: `${U}OneFam_LogoBlack_Sweater_White_Nah.webp` },
+    { id: 94, voll: `${U}OneFam_LogoBlack_Sweater_White_Freihaengend.webp` },
+    { id: 95, voll: `${U}OneFam_LogoBlack_Sweater_HeatherGrey_Mann-scaled.webp` },
+    { id: 96, voll: `${U}OneFam_LogoBlack_Sweater_HeatherGrey_Frau-scaled.webp` },
+    { id: 97, voll: `${U}OneFam_LogoBlack_Sweater_HeatherGrey_Nah.webp` },
+    { id: 98, voll: `${U}OneFam_LogoBlack_Sweater_HeatherGrey_Freihaengend-scaled.webp` },
+  ];
+  const varianten = [
+    { farbe: 'White', bild: 94 },
+    { farbe: 'Heather Grey', bild: 98 },
+    { farbe: 'Black', bild: 0 },
+  ];
+  const f = bilderJeFarbe(['White', 'Heather Grey', 'Black'], bilder, varianten);
+  pruefe(ids(f.get('White')?.bilder), [91, 92, 93, 94], 'Logo neu: Reihenfolge der Galerie, freihängend zuletzt');
+  pruefe(ids(f.get('Heather Grey')?.bilder), [95, 96, 97, 98], 'Logo neu: Farbe aus zwei Wörtern');
+  pruefe(ids(f.get('Black')?.eigene), [], 'Logo neu: "LogoBlack" im Namen macht kein Bild zur Farbe Black');
+  pruefe(f.get('White')?.muster?.id, 94, 'Logo neu: Musterbild ist das freihängende Teil');
+}
+{
+  // Umgekehrt: Logo White und Logo Pink auf schwarzem und weissem Stoff, OneFam Logo auf Schwarz.
+  const bilder = [
+    { id: 101, voll: `${U}OneFam_LogoWhite_Shirt_Black_Frau.webp` },
+    { id: 102, voll: `${U}OneFam_LogoWhite_Shirt_Black_Freihaengend.webp` },
+    { id: 103, voll: `${U}OneFam_LogoPink_Shirt_White_Mann.webp` },
+    { id: 104, voll: `${U}OneFam_LogoPink_Shirt_White_Freihaengend.webp` },
+    { id: 105, voll: `${U}OneFam_LogoMain_Shirt_Black_Mann.webp` },
+  ];
+  const f = bilderJeFarbe(['Black', 'White', 'Cotton Pink'], bilder, [
+    { farbe: 'Black', bild: 102 },
+    { farbe: 'White', bild: 104 },
+  ]);
+  pruefe(ids(f.get('Black')?.bilder), [101, 102, 105], 'Logo neu: Black ohne die Bilder von "LogoWhite" auf Weiss');
+  pruefe(ids(f.get('White')?.bilder), [103, 104], 'Logo neu: "LogoWhite" im Namen macht kein Bild zur Farbe White');
+  pruefe(ids(f.get('Cotton Pink')?.eigene), [], 'Logo neu: "LogoPink" im Namen macht kein Bild zur Farbe Cotton Pink');
+}
+
+// ── 3. Logo-Linie alt (bis 24.12.2026): Dateinamen ohne Farbe; Modellbilder hängen an jeder Farbe ──
 {
   const bilder = [
     { id: 31, voll: `${U}logo-black-hoodie-red.webp` },
