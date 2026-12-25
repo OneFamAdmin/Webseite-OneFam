@@ -186,6 +186,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Währungs- und Lieferland-Tests | `node --experimental-strip-types lib/shop/waehrung.test.ts` |
 | Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
 | Bild-Tests (freistehende Bilder: Namen des Shops, Liste gegen Dateien; Galerie je Farbe) | `node --experimental-strip-types lib/shop/schwebebilder.test.ts` · `… lib/shop/farbbilder.test.ts` |
+| Grössentabellen-Test (Tabelle des Shops wird hochkant gedreht) | `node --experimental-strip-types lib/shop/masstabelle.test.ts` |
 | Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
 
 `*.test.ts` ist aus `tsconfig.json` ausgeschlossen, weil es mit expliziter
@@ -267,6 +268,14 @@ zu zeigen — Absicht.
 Pullover, Sweatshirt, sweat à capuche, sudadera). Produktdaten (`lib/schema.ts`) melden **nie `InStock`** — nur
 `PreOrder` in einer offenen Runde, sonst `OutOfStock`. Kein Preis in der Beschreibung, kein „kaufen“, keine
 Wörter wie Trikot, Nationalmannschaft, Fanartikel (falsche Suchabsicht, Begriffe der Verbände).
+**Die Beschreibung trägt beide Sätze der Kollektion** (`motiv` und `fuer`), höchstens 158 Zeichen: Passen sie neben
+den langen Pflichtteil nicht, nimmt `seoTexte.ts` den kurzen (`shop_seo.*_beschreibung_kurz`, seit 25.12.2026 —
+vorher fehlte der zweite Satz auf 53 von 128 Seiten). Wer einen der Sätze oder einen Pflichtteil ändert, misst
+alle Seiten nach, in allen vier Sprachen.
+
+**Bilder des Shops laufen über `components/shop/ShopBild.tsx`, nicht über `next/image` direkt** (seit 25.12.2026):
+Der Baustein wiederholt einen gescheiterten Abruf und zeigt nie den leeren Rahmen mit Alt-Text. **Die Grössentabelle
+dreht onefam.ch um** (`lib/shop/masstabelle.ts`: eine Zeile je Grösse); der Shop liefert sie weiter quer (Snippet 61).
 
 ### Supabase und die Auth-Grenze
 
@@ -483,15 +492,18 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   (Logo Black, OneFam Logo) zeigen 34 Farben, je Farbe Modell, Modell, Nahbild, freihängend. **178 Varianten von 21
   Farben ohne neues Bild sind abgeschaltet, nicht gelöscht** (privat, Preise behalten), 80 Varianten für 9 neue
   Farben sind angelegt; die alten Bilder liegen weiter in der Mediathek. **Logo White und Logo Pink sind seit
-  25.12.2026 öffentlich** (Labis Ja; sechs Produkte, Kategorien `logo-white` und `logo-pink`, 35 Farben) — **nicht
-  bestellbar**, wie alles ausser Albanien: Die Seite zeigt die Warteliste. Eine neue Linie braucht drei Dinge, in
+  25.12.2026 öffentlich** (Labis Ja; sechs Produkte, Kategorien `logo-white` und `logo-pink`, 33 Farben) — **nicht
+  bestellbar**, wie alles ausser Albanien: Die Seite zeigt die Warteliste. **Anthracite ist bei Logo Pink Sweater
+  und Shirt seit 25.12.2026 abgeschaltet** (Labi; Pink auf Grau war mit 2,4 : 1 zu schwach, 18 Varianten privat,
+  am Hoodie bleibt die Farbe); das Shirt beginnt seither mit Glazed Green. Eine neue Linie braucht drei Dinge, in
   dieser Reihenfolge: **erst die Seite** (`messages/<sprache>.json` → `shop_kategorien.<slug>` mit `name`, `motiv`,
   `fuer`; `LINIEN_WARTELISTE` in `lib/shop/laender.ts`), **dann die Texte im Shop** (Snippet 68: Zuordnung in
   `onefam_motiv_key` und Erzähltext; Snippet 70: Zuordnung in `onefam_kat_key` und Kollektionstext; je vier
   Sprachen), **erst dann veröffentlichen** — sonst fehlen der Seite Name und Erzähltext. Die Texte von Logo White
-  hängen an `logo_white`, **nicht** an `logo_weiss`: Der alte Schlüssel gehört den drei alten privaten Produkten
-  „OneFam White Logo“ (69, 365, 466), die unberührt sind. **Logo Silver** (so heisst es im Shop; die Dateien
-  heissen `LogoSilber`) wird erst angelegt, wenn Druckstoff sagt, ob Metallic gedruckt wird.
+  hängen an `logo_white`, **nicht** an `logo_weiss`: Der alte Schlüssel gehörte den drei alten privaten Produkten
+  „OneFam White Logo“ (69, 365, 466); sie liegen seit 25.12.2026 im Papierkorb des Shops (Labi), ihre Bilder
+  bleiben in der Mediathek. **Logo Silver ist gestrichen** (Labi, 25.12.2026: „lassen wir komplett weg“) — nicht
+  anlegen; die Bilder sind aus dem Repo entfernt, die Vorlagen liegen im Material-Ordner.
   → `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,

@@ -1,6 +1,115 @@
 # Stand — 25.12.2026
 
-## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (35 Farben), alles live geprüft
+## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
+
+### Stand 25.12.2026, 16:20 — Nacharbeit nach Labis acht Punkten
+
+Labi am 25.12.2026 (nach dem Bericht von 14:40): den leeren Rahmen klären; Pink auf Anthracite wegnehmen, wenn es
+zu schwach ist; den fehlenden Satz der Beschreibung berichtigen; alle Grössen der Tabelle sichtbar machen;
+Warenkorb und Kasse prüfen; Logo Silver ganz weglassen; die alten Produkte „OneFam White Logo“ wegmachen; die
+neuen Adressen an Bing melden.
+
+**Im Shop geändert und live geprüft · an Bing gemeldet · der Code liegt in neun Commits lokal, NICHT gepusht**
+(`dd17f43` bis zum Stand-Commit; der Push wartet auf Labis Ja). Der Commit `5bb8f8b` ist seit 14:45 gepusht.
+
+1. **Leerer Rahmen.** Der Befund von 14:17 (Bild 2 mit Breite 0, Leiste in Ordnung) sieht in WebKit aus wie ein
+   **gescheiterter** Abruf (Rahmen, Alt-Text, Fragezeichen), nicht wie ein hängender (der zeigt nichts).
+   Wiederholen liess er sich nicht: live **14 frische Durchläufe, 336 Bilder, 0 Ausfälle** (14:45–14:47), mit
+   gleichzeitigem Chrome-Prüflauf **18 Durchläufe, 432 Bilder, 0 Ausfälle** (14:48–14:50). Was der Server damals
+   antwortete, ist nicht nachlesbar: Die Messdaten von Vercel sind für das Werkzeug gesperrt (403).
+   **Abhilfe:** `components/shop/ShopBild.tsx` — scheitert ein Abruf, wird das Bild sofort unsichtbar und bis zu
+   dreimal neu abgerufen (250 ms, 1 s, 3 s; ab dem dritten Abruf mit `?neu=<n>`). Eingesetzt auf Produktseite,
+   Kollektionsseite, Übersicht und Warteliste. **Störfall-Prüfung lokal (`rahmen-probe-lokal.mjs`, 15:59–16:02):
+   20 von 20 Fällen gut.** WebKit (iPhone 14): 1 Abbruch → Bild steht nach 299 ms; 2 Abbrüche → 1313 ms; 3 → 4330 ms;
+   Antwort 200 ohne Bild → 295 ms; 503 → 295 ms; scheitern alle vier Abrufe, bleibt die Fläche leer — **Fehlbild
+   gezeichnet: 0 in allen Fällen.** Chrome: 757 / 1923 / 5020 / 726 / 785 ms, alles geladen und sichtbar; **dort
+   kann je gescheitertem Abruf ein einzelnes gezeichnetes Bild lang (1/60 s) das Fehlbild stehen** (Chrome meldet
+   den Fehler erst danach). Farbprüfung lokal nach dem Umbau: 36 von 36 und 24 von 24 Farbansichten wie Soll.
+2. **Pink auf Anthracite.** Gemessen (Kontrast Zeichen gegen Stoff, freihängend): Anthracite 2,37–2,42 : 1 — der
+   schwächste Wert; Stargazer 2,6, White 2,8, Glazed Green 3,0–3,1, Worker Blue 3,4–3,6, Black 4,3–4,6. Am Hoodie
+   ist das Zeichen gross (rund 13 800 Bildpunkte) und gut lesbar, an Sweater und Shirt klein (rund 2 500).
+   **Abgeschaltet (15:26, nichts gelöscht): Anthracite bei Logo Pink Sweater (9194, Varianten 9205–9214) und
+   Logo Pink Shirt (9265, Varianten 9266–9273)** — 18 Varianten privat, Preise behalten; je vier Bilder aus der
+   Galerie genommen (9099–9102, 9180–9183). **Am Hoodie bleibt Anthracite.** Das Shirt begann mit Anthracite: Es
+   beginnt jetzt mit **Glazed Green** (Hauptbild 9188, die acht Varianten haben `menu_order -1`). Offene
+   Bestellungen mit einer dieser Varianten: keine. **Logo Pink hat damit 16 Farben (6 + 5 + 5), beide neuen
+   Linien zusammen 33.** Nachgemessen: Katalog von aussen 12 von 12 wie Soll (15:27:59, vier Sprachen); live 20
+   von 20 Seiten zweimal (15:44); im Browser je Sprache **32 von 32 Farbansichten, Start 6 von 6, Kachel 6 von 6,
+   96 von 96 Dateien gleich dem Repo, Überbreite 0, CHF 75 / 65 / 40, Fehler 0** (de 15:44–15:47, en/fr/es bis
+   15:57); iPhone-Umgebung 16 von 16 Farben, 0 gescheiterte Abrufe. Soll-Liste dafür:
+   `soll-logo-pink-25122026.json` (mit `--plan`); `shop_reihenfolge.json` im Material-Ordner nennt Anthracite weiter.
+3. **Beschreibung für Suchmaschinen.** Live gemessen an allen 128 öffentlichen Kollektions- und Produktseiten
+   (`beschreibung-messen.py`): **auf 53 fehlte der zweite Satz** (de 8, en 9, fr 23, es 13) — nicht nur bei den
+   neuen Linien, auch bei Afghanistan, Argentinien, Andorra, Albanien. Ursache: Pflichtteil und beide Sätze
+   zusammen über 158 Zeichen. **Neu:** ein kurzer Pflichtteil je Sprache (`shop_seo.kategorie_beschreibung_kurz`,
+   `produkt_beschreibung_kurz`), der einspringt, wenn neben dem langen nicht beide Sätze passen
+   (`lib/shop/seoTexte.ts`, `mitBeidenSaetzen`). **Lokal nachgemessen: 128 von 128 mit beiden Sätzen, 53 geändert,
+   75 unverändert, längste 158 Zeichen.**
+4. **Grössentabelle.** Der Shop liefert sie quer (Snippet 61). `lib/shop/masstabelle.ts` dreht sie um: eine Zeile
+   je Grösse, vier Spalten; die Zahlen bleiben die des Shops. **Gemessen lokal an Computer 1440, Handy 390,
+   iPhone 14 (WebKit) und 360 px, vier Sprachen (16 Ansichten): Tabelle so breit wie das Feld (496 / 358 / 358 /
+   328), 11 Zeilen bei Hoodie und Sweater (XXS…5XL), 9 beim Shirt (XXS…3XL), 0 Zellen ausserhalb, Überbreite 0.**
+   Rückfall geprüft: Eine quer nachgestellte Tabelle (579 px) verbreitert die Seite nicht, sie lässt sich im
+   Textblock schieben (83 / 221 / 221 / 251 px). Test: `lib/shop/masstabelle.test.ts` (14 Prüfungen).
+5. **Warenkorb und Kasse (ohne Bestellung, ohne Zahlung).**
+   - **Es geht nichts hinein, auch nicht an der Seite vorbei:** `POST /api/shop/warenkorb` (`hinzu`) für sieben
+     Varianten (Logo White Hoodie, Logo Pink Shirt und Sweater, eine abgeschaltete Anthracite-Variante, Albania
+     Hoodie, Logo Black Hoodie, OneFam Logo Shirt): **7 × 409 `gesperrt`**. Direkt an der Store-Schnittstelle des
+     Shops: **6 von 6 abgelehnt** (400 `woocommerce_rest_product_not_purchasable`). Warenkorb danach beide Male leer.
+   - **Leerer Zustand live: 24 von 24 Seiten in Ordnung** (Warenkorb und Kasse, vier Sprachen, Computer, Handy,
+     iPhone-Umgebung): 200, richtige Sprache, Satz „Dein Warenkorb ist leer“ mit Weg zur Übersicht, Überbreite 0.
+   - **Mit Inhalt nur nachgestellt** (`korb-kasse-pruefen.mjs --nachgestellt`, lokal: die Antwort des Warenkorbs
+     wird dem Browser vorgespielt, die Kasse ist im Netz gesperrt): 18 von 18 Seiten in Ordnung. Liegt ein nicht
+     bestellbares Teil im Warenkorb, steht der Hinweis da und **kein Knopf „Zur Kasse“**; in der Kasse ist
+     „Zahlungspflichtig bestellen“ gesperrt. Mit einer offenen Runde (ausgedachte Daten) stehen Vorbestell-Hinweis
+     und Knopf da; Summen CHF 155.00 + 9.00 = 164.00 und 75.00 + 9.00 = 84.00 richtig dargestellt.
+   - **Nicht prüfbar vor dem Start:** ein echter Warenkorb mit Inhalt, die Versandrechnung des Shops und das
+     Zahlungsfenster von zahls.ch. Das geht erst mit einer offenen Runde (ab 04.01.2027) und Labis Testkauf
+     (`docs/testkauf-kasse-onefam.md`). `tools/kasse-probe.mjs` legt eine echte Bestellung an — nicht gelaufen.
+   - Nebenbei gemessen: Der Inhalt des Warenkorbs steht erst, wenn der Shop geantwortet hat — 0,8 bis 2,1 s.
+6. **Logo Silver ist gestrichen** (Labi: „lassen wir komplett weg“). 102 Dateien (4,7 MB) aus
+   `public/shop/schwebend/` entfernt (1052 → 950), 51 Namen aus `lib/shop/schwebebilder.ts`, Zählwerte im Test
+   nachgezogen (207 Logo-Bilder, 69 Farben, vier Linien). Die Vorlagen liegen weiter im Material-Ordner.
+7. **Die drei alten Produkte „OneFam White Logo“ liegen im Papierkorb des Shops** (15:27; 69 Hoodie mit 84
+   Varianten, 365 Sweater, 466 Shirt mit 92 Varianten). Sie waren privat und nirgends sichtbar. Ihre Bilder
+   bleiben in der Mediathek. Vorher gesichert: `vorher-pink-anthracite-und-alte-produkte-25122026.json` (786 kB,
+   Produkte samt Varianten). Stand danach: 24 öffentlich, 21 privat, 3 im Papierkorb. **WordPress leert den
+   Papierkorb in der Regel nach 30 Tagen von selbst** — wer sie zurückwill, stellt sie vorher wieder her. Die
+   Kategorie 63 `onefam-white-logo` ist leer und bleibt; die Texte `logo_weiss` in Snippet 68 und 70 sind ohne Gegenstück.
+8. **Bing:** 32 neue Adressen (8 Kollektions-, 24 Produktadressen von Logo White und Logo Pink) über IndexNow
+   gemeldet, **15:57, Antwort 200**. Vorher geprüft: alle 32 in der Live-Sitemap (1136 Adressen), 200, richtige
+   Sprache, kanonische Adresse gleich, kein `noindex`. Liste: `bing-gemeldet-25122026.txt`.
+
+**Nach dem Push zu tun:** Deploy über das Vercel-Werkzeug abwarten; live nachmessen (`beschreibung-messen.py` →
+128 von 128, Grössentabelle, `rahmen-probe.mjs`, Farbprüfung); die geänderten Seiten an Bing melden.
+
+**Geprüft vor dem Commit:** `tsc` und Lint ohne Fehler, alle Tests bestanden, Bau mit Schalter 0, Bau ohne Schalter
+0 (`/de` und `/de/widerruf` 200; `/de/irgendwas`, `/de/logo-white`, `/de/produkt/logo-white-hoodie`,
+`/de/shop-by-country`, `/de/warenkorb`, `/de/kasse`, `/api/shop/warenkorb` 404).
+
+**Fallen dieser Nacharbeit**
+
+- **Englische Seiten haben kein Präfix und kommen ohne das Cookie `NEXT_LOCALE=en` auf Deutsch** (die Erkennung
+  nimmt sonst das Land). Wer englische Seiten misst, setzt das Cookie — sonst misst er die deutschen.
+- **`motiv` und `fuer` der Länder stehen in `content/laendertexte/`, die der Logo-Linien in `messages/`.** Eine
+  Messung gegen die falsche Quelle meldete zuerst 79 statt 53 Seiten.
+- **next/image und eigene `onError`-Funktionen:** Ändert sich die Funktion von Zeichnung zu Zeichnung, setzt
+  next/image `img.src` neu; in Chrome war das Bild danach geladen, aber unsichtbar. Die Funktionen in `ShopBild`
+  bleiben deshalb dieselben (`useCallback` ohne Abhängigkeiten).
+- **Das unsichtbare Chrome dieses Macs rechnet sehr langsam:** Der Warenkorb wurde dort erst nach 5,2–6,1 s
+  abgerufen (in Labis echtem Chrome nach 1,1 s, in WebKit nach 0,1–0,6 s). Prüfskripte warten auf den Inhalt,
+  nicht auf die Uhr — sonst sieht eine gesunde Seite leer aus.
+- **Der lokale Bau nimmt den Katalog aus seinem Zwischenspeicher** (`.next/cache/fetch-cache`): Direkt nach dem
+  Bauen zeigte Logo Pink Shirt lokal noch Anthracite, nach dem ersten Abruf den neuen Stand. Kein Befund.
+- **Das Vorabladen des Hauptbildes steht lokal in der Kopfzeile `Link` der Antwort, live im HTML.** Beides lädt
+  vorab; wer nur im HTML sucht, hält es lokal für verloren.
+
+Ablage neu (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`): `rahmen-probe.mjs`, `rahmen-probe-1|2/`,
+`rahmen-probe-lokal.mjs`, `rahmen-lokal-1…4/`, `beschreibung-messen.py`, `beschreibungen-vorher-25122026.json`,
+`beschreibungen-lokal-nachher-25122026.json`, `tabelle-lokal/`, `tabelle-lokal-2/`, `korb-kasse-pruefen.mjs`,
+`korb-kasse-live-leer/`, `korb-kasse-lokal-nachgestellt/`, `soll-logo-pink-25122026.json`,
+`live-pink-nach-anthracite-de|en|fr|es/`, `live-pink-nach-anthracite-iphone/`, `bing-gemeldet-25122026.txt`,
+`vorher-pink-anthracite-und-alte-produkte-25122026.json`.
 
 ### Stand 25.12.2026, 14:40 — kurz
 
@@ -13,7 +122,7 @@
   iPhone-Umgebung. Preise CHF 75 / 65 / 40 und 69,99 € / 59,99 € / 34,95 €.
 - **Einmal stimmte etwas nicht:** In der iPhone-Umgebung stand beim ersten Lauf bei Logo White Hoodie in Red
   statt des Mann-Bildes ein leerer Rahmen. Drei Nachmessungen zeigten das Bild; die Ursache ist nicht geklärt
-  (Abschnitt „25.12.2026“ unten).
+  (Abschnitt „25.12.2026“ unten). *(Nacharbeit vom Nachmittag: oben, Punkt 1.)*
 - Die sechs Produkte von Logo Black und OneFam Logo sind unverändert (nachgemessen).
 
 ### Stand 24.12.2026, 23:55 — kurz
@@ -35,22 +144,21 @@
 ### Was noch offen ist
 
 1. ~~Labis Ja zu den Texten und zum Veröffentlichen von Logo White und Logo Pink~~ — **erledigt am 25.12.2026**
-   (Abschnitt unten). Offen daraus: Die neuen Adressen sind **nicht an Bing gemeldet** (`tools/indexnow-melden.mjs`
-   sendet nach aussen, also erst nach Labis Ja); die Sitemap nennt sie seit 14:11.
-2. **Drei alte private Produkte „OneFam White Logo“** stehen noch im Shop (`onefam-white-logo-hoodie` 69,
-   `-sweater` 365, `-shirt` 466; Kategorie 63 `onefam-white-logo`, 0 öffentliche Produkte). Nicht angefasst. An
-   ihrem Schlüssel hängen die Texte `logo_weiss` in Snippet 68 und 70. Labi entscheidet, was mit ihnen geschieht.
-3. **Logo Silver** — erst nach der Antwort von Druckstoff. 51 Bilder liegen bereit (17 Farben).
-4. **Nicht geprüft:** Warenkorb und Kasse (bis 04.01.2027 geht nichts in den Warenkorb, die Logo-Linien stehen auf
-   der Warteliste) und ein echtes iPhone (nur die iPhone-Umgebung mit WebKit).
+   (Abschnitt unten). Die 32 neuen Adressen sind **seit 25.12.2026, 15:57 an Bing gemeldet** (Antwort 200).
+2. ~~Drei alte private Produkte „OneFam White Logo“~~ — **seit 25.12.2026, 15:27 im Papierkorb des Shops**
+   (`onefam-white-logo-hoodie` 69, `-sweater` 365, `-shirt` 466; Labi: „würde ich wegmachen“). Die Kategorie 63
+   `onefam-white-logo` ist leer; die Texte `logo_weiss` in Snippet 68 und 70 sind ohne Gegenstück.
+3. ~~Logo Silver~~ — **gestrichen** (Labi, 25.12.2026). Die 51 Bilder sind aus dem Repo entfernt.
+4. Warenkorb und Kasse sind **am 25.12.2026 geprüft, so weit es ohne Bestellung geht** (oben, Punkt 5). **Weiter
+   nicht geprüft:** ein echter Warenkorb mit Inhalt samt Versand und Zahlung (erst ab 04.01.2027, mit Labis
+   Testkauf) und ein echtes iPhone (nur die iPhone-Umgebung mit WebKit).
 5. Aufräumen ohne Eile: die sechs alten Logo-Einträge in `lib/shop/kachelbilder.ts` (Zeilen 44–49) sind nur noch
    Rückfall, seit alle sechs Produkte neue Bilder haben. Die zwei Einträge in `LOGO_BALD` (`lib/shop/laender.ts`)
    bleiben mit Absicht: Stellt jemand die Produkte wieder auf privat, steht dort von selbst wieder „Bald verfügbar“.
-6. **Grössentabelle am Computer** (am 25.12.2026 gesehen, nicht von dieser Arbeit): Bei Hoodie und Sweater (zehn
-   Grössen) ist die Tabelle 496 px breit, ihr Inhalt 532 px — die Spalte 5XL steht ausserhalb des Kastens und
-   erscheint erst beim seitlichen Schieben. Gilt für alle Hoodies und Sweater, auch die Länder. Nicht geändert.
-7. **Pink auf Anthracite** ist bei Shirt und Sweater schwach zu sehen (kleines Zeichen auf Grau). Die Bilder sind,
-   wie sie geliefert wurden (Labi, 24.12.2026).
+6. ~~Grössentabelle am Computer~~ — bei Hoodie und Sweater (zehn Grössen) stand die Spalte 5XL ausserhalb des
+   Kastens (Feld 496 px, Inhalt 532 px). **Am 25.12.2026 behoben, lokal** (oben, Punkt 4) — live erst nach dem Push.
+7. ~~Pink auf Anthracite~~ — bei Shirt und Sweater **am 25.12.2026 abgeschaltet** (oben, Punkt 2). Am Hoodie
+   bleibt die Farbe; will Labi sie auch dort nicht, sind es zehn Varianten und vier Bilder.
 
 ### 25.12.2026: Logo White und Logo Pink öffentlich gemacht
 
