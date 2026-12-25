@@ -35,18 +35,17 @@
 // Nahbilder (…_Nah) stehen wieder bewusst NICHT in der Liste. Die alten Hoodie-Namen oben
 // (…_4k) bleiben stehen, solange ein Zurückstellen auf die alten Bilder denkbar ist.
 //
-// STAND 24.12.2026: dazu die Logo-Linie — 258 Bilder für fünf Logos (Logo Black, OneFam Logo,
-// Logo White, Logo Pink, Logo Silver; in den Dateinamen heisst das fünfte "LogoSilber") auf Hoodie,
-// Sweater und Shirt, je Farbe Frau, Mann und das freihängende Teil, 86 Farben
-// (onefam-material/mockups/schwebend-logo-24122026/, LIESMICH.md und UEBERGABE-web.md dort). Namen: "OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>", "LogoMain"
-// ist das Produkt "OneFam Logo". Die Hoodies trifft schon die dritte Regel; Sweater und Shirt
-// tragen hier KEIN "_Stick" — dafür die vierte Regel in stamm(). Die 86 Nahbilder (…_Nah) stehen
-// wieder bewusst NICHT in der Liste.
-// Die Seite kennt alle fünf Logos, bevor der Shop sie liefert: Seit 24.12.2026 zeigen die sechs
-// Produkte von Logo Black und OneFam Logo die neuen Bilder, seit 25.12.2026 sind auch Logo White
-// und Logo Pink im Shop öffentlich (sechs Produkte, Labis Ja am 25.12.2026). Logo Silver wird erst
-// angelegt, wenn der Drucker sagt, ob er Metallic druckt (Labi, 24.12.2026). Solange kein
-// öffentliches Produkt diese Namen liefert, zeigt die Seite sie nirgends.
+// STAND 24.12.2026: dazu die Logo-Linie — Bilder für vier Logos (Logo Black, OneFam Logo, Logo White,
+// Logo Pink) auf Hoodie, Sweater und Shirt, je Farbe Frau, Mann und das freihängende Teil, 207 Bilder
+// in 69 Farben (onefam-material/mockups/schwebend-logo-24122026/, LIESMICH.md und UEBERGABE-web.md dort).
+// Namen: "OneFam_Logo<Linie>_<Teil>_<Farbe>_<Ansicht>", "LogoMain" ist das Produkt "OneFam Logo".
+// Die Hoodies trifft schon die dritte Regel; Sweater und Shirt tragen hier KEIN "_Stick" — dafür die
+// vierte Regel in stamm(). Die Nahbilder (…_Nah) stehen wieder bewusst NICHT in der Liste.
+// Seit 24.12.2026 zeigen die sechs Produkte von Logo Black und OneFam Logo die neuen Bilder, seit
+// 25.12.2026 sind auch Logo White und Logo Pink im Shop öffentlich (sechs Produkte, Labis Ja am 25.12.2026).
+// Ein fünftes Logo (Silber, 51 Bilder) lag bis 25.12.2026 mit im Repo, ohne dass ein Produkt es zeigte.
+// Labi hat es am 25.12.2026 gestrichen ("lassen wir komplett weg"): Dateien und Namen sind entfernt.
+// Die Vorlagen liegen weiter im Material-Ordner; wer es doch braucht, findet den Stand in Git vor diesem Commit.
 //
 // EIN BILD DAZU: Datei <Name>.webp (1200 x 1490) und <Name>_k.webp (240 x 298) nach
 // public/shop/schwebend/ legen und den Namen hier eintragen. <Name> = Dateiname im Shop ohne
@@ -486,57 +485,6 @@ const FREISTEHEND = new Set<string>([
   'OneFam_LogoPink_Sweater_WorkerBlue_Frau',
   'OneFam_LogoPink_Sweater_WorkerBlue_Freihaengend',
   'OneFam_LogoPink_Sweater_WorkerBlue_Mann',
-  'OneFam_LogoSilber_Hoodie_Anthracite_Frau',
-  'OneFam_LogoSilber_Hoodie_Anthracite_Freihaengend',
-  'OneFam_LogoSilber_Hoodie_Anthracite_Mann',
-  'OneFam_LogoSilber_Hoodie_Black_Frau',
-  'OneFam_LogoSilber_Hoodie_Black_Freihaengend',
-  'OneFam_LogoSilber_Hoodie_Black_Mann',
-  'OneFam_LogoSilber_Hoodie_GlazedGreen_Frau',
-  'OneFam_LogoSilber_Hoodie_GlazedGreen_Freihaengend',
-  'OneFam_LogoSilber_Hoodie_GlazedGreen_Mann',
-  'OneFam_LogoSilber_Hoodie_Red_Frau',
-  'OneFam_LogoSilber_Hoodie_Red_Freihaengend',
-  'OneFam_LogoSilber_Hoodie_Red_Mann',
-  'OneFam_LogoSilber_Hoodie_Stargazer_Frau',
-  'OneFam_LogoSilber_Hoodie_Stargazer_Freihaengend',
-  'OneFam_LogoSilber_Hoodie_Stargazer_Mann',
-  'OneFam_LogoSilber_Hoodie_WorkerBlue_Frau',
-  'OneFam_LogoSilber_Hoodie_WorkerBlue_Freihaengend',
-  'OneFam_LogoSilber_Hoodie_WorkerBlue_Mann',
-  'OneFam_LogoSilber_Shirt_Anthracite_Frau',
-  'OneFam_LogoSilber_Shirt_Anthracite_Freihaengend',
-  'OneFam_LogoSilber_Shirt_Anthracite_Mann',
-  'OneFam_LogoSilber_Shirt_Black_Frau',
-  'OneFam_LogoSilber_Shirt_Black_Freihaengend',
-  'OneFam_LogoSilber_Shirt_Black_Mann',
-  'OneFam_LogoSilber_Shirt_GlazedGreen_Frau',
-  'OneFam_LogoSilber_Shirt_GlazedGreen_Freihaengend',
-  'OneFam_LogoSilber_Shirt_GlazedGreen_Mann',
-  'OneFam_LogoSilber_Shirt_Stargazer_Frau',
-  'OneFam_LogoSilber_Shirt_Stargazer_Freihaengend',
-  'OneFam_LogoSilber_Shirt_Stargazer_Mann',
-  'OneFam_LogoSilber_Shirt_WorkerBlue_Frau',
-  'OneFam_LogoSilber_Shirt_WorkerBlue_Freihaengend',
-  'OneFam_LogoSilber_Shirt_WorkerBlue_Mann',
-  'OneFam_LogoSilber_Sweater_Anthracite_Frau',
-  'OneFam_LogoSilber_Sweater_Anthracite_Freihaengend',
-  'OneFam_LogoSilber_Sweater_Anthracite_Mann',
-  'OneFam_LogoSilber_Sweater_Black_Frau',
-  'OneFam_LogoSilber_Sweater_Black_Freihaengend',
-  'OneFam_LogoSilber_Sweater_Black_Mann',
-  'OneFam_LogoSilber_Sweater_GlazedGreen_Frau',
-  'OneFam_LogoSilber_Sweater_GlazedGreen_Freihaengend',
-  'OneFam_LogoSilber_Sweater_GlazedGreen_Mann',
-  'OneFam_LogoSilber_Sweater_Red_Frau',
-  'OneFam_LogoSilber_Sweater_Red_Freihaengend',
-  'OneFam_LogoSilber_Sweater_Red_Mann',
-  'OneFam_LogoSilber_Sweater_Stargazer_Frau',
-  'OneFam_LogoSilber_Sweater_Stargazer_Freihaengend',
-  'OneFam_LogoSilber_Sweater_Stargazer_Mann',
-  'OneFam_LogoSilber_Sweater_WorkerBlue_Frau',
-  'OneFam_LogoSilber_Sweater_WorkerBlue_Freihaengend',
-  'OneFam_LogoSilber_Sweater_WorkerBlue_Mann',
   'OneFam_LogoWhite_Hoodie_Anthracite_Frau',
   'OneFam_LogoWhite_Hoodie_Anthracite_Freihaengend',
   'OneFam_LogoWhite_Hoodie_Anthracite_Mann',

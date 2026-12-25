@@ -196,21 +196,21 @@ for (const n of hoodieNeu) {
 }
 pruefe(jeFarbe.size, 32, '32 Hoodie-Farben');
 pruefe([...jeFarbe.values()].every((z) => z === 3), true, 'je Hoodie-Farbe Frau, Mann und freihängend');
-// Logo-Linie: 258 Bilder, 86 Farben, je Farbe Frau, Mann und freihängend.
+// Logo-Linie: 207 Bilder, 69 Farben, je Farbe Frau, Mann und freihängend (bis 25.12.2026 mit Logo Silber 258).
 const logoNeu = FREISTEHENDE_NAMEN.filter((n) => /^OneFam_Logo[A-Za-z]+_(Hoodie|Sweater|Shirt)_[A-Za-z]+_(Frau|Mann|Freihaengend)$/.test(n));
-pruefe(logoNeu.length, 258, '258 Bilder der Logo-Linie');
-pruefe(FREISTEHENDE_NAMEN.filter((n) => n.startsWith('OneFam_Logo')).length, 258, 'kein Logo-Name ausserhalb des Musters');
+pruefe(logoNeu.length, 207, '207 Bilder der Logo-Linie');
+pruefe(FREISTEHENDE_NAMEN.filter((n) => n.startsWith('OneFam_Logo')).length, 207, 'kein Logo-Name ausserhalb des Musters');
 pruefe(
   ['Hoodie', 'Sweater', 'Shirt'].map((teil) => logoNeu.filter((n) => n.includes(`_${teil}_`)).length).join(' / '),
-  '90 / 90 / 78',
-  'Logo-Linie: 90 Hoodie-, 90 Sweater-, 78 Shirt-Bilder',
+  '72 / 72 / 63',
+  'Logo-Linie: 72 Hoodie-, 72 Sweater-, 63 Shirt-Bilder',
 );
 pruefe(
-  ['LogoBlack', 'LogoMain', 'LogoWhite', 'LogoPink', 'LogoSilber'].map((l) => logoNeu.filter((n) => n.startsWith(`OneFam_${l}_`)).length).join(' / '),
-  '48 / 54 / 51 / 54 / 51',
-  'Logo-Linie: Bilder je Logo (Black, OneFam Logo, White, Pink, Silber)',
+  ['LogoBlack', 'LogoMain', 'LogoWhite', 'LogoPink'].map((l) => logoNeu.filter((n) => n.startsWith(`OneFam_${l}_`)).length).join(' / '),
+  '48 / 54 / 51 / 54',
+  'Logo-Linie: Bilder je Logo (Black, OneFam Logo, White, Pink)',
 );
-// Jeder der 258 Namen muss über stamm() auf sich selbst führen — in jeder Schreibweise, die WordPress erzeugt.
+// Jeder der 207 Namen muss über stamm() auf sich selbst führen — in jeder Schreibweise, die WordPress erzeugt.
 const ANHAENGE = ['', '-1', '-scaled', '-1-scaled', '-825x1024', '-300x300', '-2-600x745', '-1-scaled-300x300'];
 pruefe(
   logoNeu.filter((n) => ANHAENGE.some((a) => schwebeBild(`${SHOP}/2026/12/${n}${a}.webp`) !== `/shop/schwebend/${n}.webp`)).join(', '),
@@ -223,9 +223,9 @@ for (const n of logoNeu) {
   const farbe = n.replace(/_(Frau|Mann|Freihaengend)$/, '');
   jeLogoFarbe.set(farbe, (jeLogoFarbe.get(farbe) ?? 0) + 1);
 }
-pruefe(jeLogoFarbe.size, 86, '86 Logo-Farben');
+pruefe(jeLogoFarbe.size, 69, '69 Logo-Farben');
 pruefe([...jeLogoFarbe.values()].every((z) => z === 3), true, 'je Logo-Farbe Frau, Mann und freihängend');
-pruefe(FREISTEHENDE_NAMEN.length, 526, '526 Bilder im Ganzen');
+pruefe(FREISTEHENDE_NAMEN.length, 475, '475 Bilder im Ganzen');
 
 console.log(fehler === 0 ? '\nAlle Prüfungen bestanden.' : `\n${fehler} Prüfung(en) fehlgeschlagen.`);
 process.exit(fehler === 0 ? 0 : 1);
