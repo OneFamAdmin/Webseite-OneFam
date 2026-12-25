@@ -321,7 +321,15 @@ export const LOGO_BALD: { en: string; bild: string }[] = [
  * Länder: der englische Name, wie auf der Wunschwand. Die beiden Logo-Linien heissen
  * dort wie ihre Produkte — dieselbe Schreibweise wie "Logo White" und "Logo Pink" oben.
  */
-const LINIEN_WARTELISTE: Record<string, string> = { 'logo-black': 'Logo Black', 'onefam-logo': 'OneFam Logo' };
+const LINIEN_WARTELISTE: Record<string, string> = {
+  'logo-black': 'Logo Black',
+  'onefam-logo': 'OneFam Logo',
+  // Seit 25.12.2026: Logo White und Logo Pink (Labis Ja am 25.12.2026). Die Einträge wirken erst,
+  // wenn die Linie im Katalog des Shops steht; der Schlüssel ist derselbe wie zuvor bei den
+  // Kacheln "Bald verfügbar" (LOGO_BALD) — wer sich dort eingetragen hat, steht auf derselben Liste.
+  'logo-white': 'Logo White',
+  'logo-pink': 'Logo Pink',
+};
 
 export function wartelistenSchluessel(kategorie: string | null | undefined): string | null {
   if (!kategorie) return null;

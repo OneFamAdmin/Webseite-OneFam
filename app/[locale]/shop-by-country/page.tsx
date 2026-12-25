@@ -6,7 +6,7 @@ import MaxWidth from '@/components/MaxWidth';
 import SiteFooter from '@/components/SiteFooter';
 import LaenderWand, { type Linie } from '@/components/shop/LaenderWand';
 import { holeKategorie, holeKategorieSlugs } from '@/lib/shop/katalog';
-import { LAENDER, LOGO_BALD } from '@/lib/shop/laender';
+import { LAENDER, LOGO_BALD, wartelistenSchluessel } from '@/lib/shop/laender';
 import { kennungenMitText } from '@/lib/shop/laendertexte';
 import { ZEICHENBILD } from '@/lib/shop/zeichenbilder';
 import { SITE_URL } from '@/lib/seo';
@@ -106,7 +106,11 @@ export default async function ShopByCountry({ params }: Props) {
     }))
     .sort((a, b) => vergleich.compare(a.name, b.name));
 
-  const bald = LOGO_BALD.map((b) => ({ en: b.en, bild: `https://shop.onefam.ch${b.bild}` }));
+  // Eine Kachel "Bald verfügbar" fällt von selbst weg, sobald es die Linie im Katalog gibt (25.12.2026):
+  // Sobald Logo White und Logo Pink im Shop veröffentlicht sind, steht die Linie mit ihren Produkten
+  // in der Reihe — beides zugleich wäre dieselbe Linie zweimal.
+  const linieDa = new Set(linien.map((l) => wartelistenSchluessel(l.slug)));
+  const bald = LOGO_BALD.filter((b) => !linieDa.has(b.en)).map((b) => ({ en: b.en, bild: `https://shop.onefam.ch${b.bild}` }));
 
   return (
     <div className="flex min-h-screen flex-col bg-bg pt-14 md:pt-16">
