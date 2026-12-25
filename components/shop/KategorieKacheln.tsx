@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import ShopBild from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import type { KachelProdukt } from '@/lib/shop/typen';
@@ -46,7 +46,7 @@ export default function KategorieKacheln({ produkte }: { produkte: KachelProdukt
             <Link href={produktPfad(locale, p.slug)} className="group block">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg">
                 {p.bild && (
-                  <Image
+                  <ShopBild
                     src={p.bild}
                     alt={p.name}
                     fill

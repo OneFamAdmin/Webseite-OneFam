@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import ShopBild from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import Button from '@/components/Button';
@@ -98,7 +98,7 @@ export default async function WunschLand({
             </div>
 
             <div className="relative aspect-[4/5] w-full lg:max-w-[32rem] lg:justify-self-end">
-              <Image
+              <ShopBild
                 src={`/shop/zeichen/${id}.webp`}
                 // Die Bildsuche liest diesen Satz. Er sagt, was zu sehen ist — nicht bloss den Ländernamen.
                 alt={t('wunsch_bild_alt', { name })}

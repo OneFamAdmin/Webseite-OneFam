@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import ShopBild from '@/components/shop/ShopBild';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Button from '@/components/Button';
@@ -290,7 +290,7 @@ export default async function KategorieSeite({ params }: Props) {
                   Bild 750 px hoch und ragte auf einem Laptop unten aus dem Bild. */}
               {einstiegsBild && (
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg lg:max-w-[32rem] lg:justify-self-end">
-                  <Image
+                  <ShopBild
                     src={einstiegsBild}
                     alt={produkte[0].name}
                     fill

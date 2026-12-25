@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Image from 'next/image';
+import ShopBild from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import Button from '@/components/Button';
@@ -238,7 +238,7 @@ function LinienKarte({ linie, locale }: { linie: Linie; locale: Locale }) {
         {linie.zeichen ? (
           // Kein Kasten, keine Fläche: Das Bild ist am Rand durchsichtig und steht direkt auf der Seite.
           <div className="relative aspect-[4/5] w-full">
-            <Image
+            <ShopBild
               src={linie.zeichen}
               alt={linie.name}
               fill
@@ -249,7 +249,7 @@ function LinienKarte({ linie, locale }: { linie: Linie; locale: Locale }) {
         ) : (
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg">
             {linie.bild && (
-              <Image
+              <ShopBild
                 src={linie.bild}
                 alt={linie.name}
                 fill
@@ -433,7 +433,7 @@ export default function LaenderWand({
                   className="group block w-full text-left"
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg">
-                    <Image src={b.bild} alt={b.en} fill unoptimized className="object-cover opacity-80" />
+                    <ShopBild src={b.bild} alt={b.en} fill unoptimized className="object-cover opacity-80" />
                     <span className="absolute left-3 top-3 rounded-full bg-bg/85 px-3 py-1 font-body text-[11px] uppercase tracking-[0.14em] text-primary">
                       {t('bald')}
                     </span>
@@ -478,7 +478,7 @@ export default function LaenderWand({
                   className="group block w-full text-left"
                 >
                   <span className="relative block aspect-[4/5] w-full">
-                    <Image
+                    <ShopBild
                       src={`${ZEICHEN_KLEIN}/${l.id}.webp`}
                       alt=""
                       fill
@@ -548,7 +548,7 @@ export default function LaenderWand({
             <div className="relative min-h-[9.5rem] flex-[0_1_19rem] md:my-7 md:ml-7 md:min-h-[26rem] md:flex-none">
               {wunsch.bild ? (
                 <div className="absolute inset-y-4 left-1/2 aspect-[4/5] -translate-x-1/2 overflow-hidden rounded-[4px] md:inset-0 md:left-0 md:aspect-auto md:translate-x-0">
-                  <Image src={wunsch.bild} alt={wunsch.name} fill unoptimized className="object-cover" />
+                  <ShopBild src={wunsch.bild} alt={wunsch.name} fill unoptimized className="object-cover" />
                 </div>
               ) : (
                 // Zwei Masken ineinander, eine je Richtung: Der Ausschnitt läuft an allen vier Seiten über 8 % weich
@@ -557,7 +557,7 @@ export default function LaenderWand({
                 // der Brauen aus (am 21.12.2026 so gesehen). Ab 768 px ohne Vergrösserung und ohne Maske.
                 <div className="absolute inset-y-0 left-1/2 aspect-[4/5] -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent,#000_8%,#000_92%,transparent)] md:inset-0 md:left-0 md:aspect-auto md:translate-x-0 md:[mask-image:none]">
                   <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] md:overflow-visible md:[mask-image:none]">
-                    <Image
+                    <ShopBild
                       key={wunsch.id}
                       src={`/shop/zeichen/${wunsch.id}.webp`}
                       alt={t('wunsch_bild_alt', { name: wunsch.name })}

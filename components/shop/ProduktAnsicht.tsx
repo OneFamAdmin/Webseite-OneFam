@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Image from 'next/image';
+import ShopBild from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
@@ -268,7 +268,7 @@ export default function ProduktAnsicht({
               auf der Seite stehen. Shop-Bilder mit eigenem hellem Grund füllen die Fläche ohnehin. */}
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg">
             {bild && (
-              <Image
+              <ShopBild
                 key={bild.src}
                 src={bild.src}
                 alt={bild.alt}
@@ -292,7 +292,7 @@ export default function ProduktAnsicht({
                   i === bildNr ? 'ring-1 ring-gold' : 'opacity-70 hover:opacity-100',
                 )}
               >
-                <Image src={b.klein} alt="" fill unoptimized className="object-cover" />
+                <ShopBild src={b.klein} alt="" fill unoptimized className="object-cover" />
               </button>
             ))}
           </div>
@@ -324,7 +324,7 @@ export default function ProduktAnsicht({
                 >
                   {/* Das Musterbild, nicht das erste der Galerie: Bei den Stick-Bildern beginnt die
                       Galerie mit dem Modell, das Bildchen soll aber das Teil allein zeigen (20.12.2026). */}
-                  {f.muster && <Image src={f.muster.klein} alt="" fill unoptimized className="object-cover" />}
+                  {f.muster && <ShopBild src={f.muster.klein} alt="" fill unoptimized className="object-cover" />}
                 </button>
               ))}
             </div>
