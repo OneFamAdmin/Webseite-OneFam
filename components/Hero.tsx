@@ -5,6 +5,9 @@ import MaxWidth from './MaxWidth';
 import Reveal from './Reveal';
 import Button from './Button';
 import HeroVideo from './HeroVideo';
+// ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
+// auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import { ShopBildSchlicht } from './shop/ShopBild';
 import { BRAND_GRADIENT_CTA } from '@/lib/brand';
 
 const Hero = () => {
@@ -26,7 +29,7 @@ const Hero = () => {
               className="absolute inset-0 -z-10 blur-2xl"
               style={{ background: 'radial-gradient(circle, rgba(235,128,49,0.4), rgba(107,70,241,0.18), transparent 70%)', transform: 'scale(1.6)' }}
             />
-            <img src="/assets/logo-face-gradient.svg" alt="OneFam" className="mx-auto h-20 w-20 md:h-[104px] md:w-[104px]" />
+            <ShopBildSchlicht src="/assets/logo-face-gradient.svg" alt="OneFam" className="mx-auto h-20 w-20 md:h-[104px] md:w-[104px]" />
           </div>
           <p className="font-body text-sm font-medium uppercase tracking-[0.22em] text-gold sm:text-[15px]">
             {t('kicker')}

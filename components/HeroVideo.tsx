@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { type CSSProperties, useEffect, useRef } from 'react';
 
 // Läuft auf jedem Gerät. Ein einzelnes play() beim Einhängen reicht nicht — das ist am
 // 26.10.2026 aufgefallen: In Safari am Mac (privates Fenster) blieb das Standbild stehen,
@@ -17,6 +17,8 @@ import { useEffect, useRef } from 'react';
 // Vollbild-Video genauso. Das ist eine Sperre des Geräts (Stromspar- oder Datensparmodus),
 // keine der Seite, und lässt sich nicht umgehen. Ein Versuch, die Sperre mit einem
 // unsichtbaren 1-px-Scrollen zu lösen, hat nachweislich nichts gebracht und ist wieder raus.
+const STANDBILD = '/assets/hero-poster.jpg';
+
 const HeroVideo = () => {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -66,15 +68,24 @@ const HeroVideo = () => {
   }, []);
 
   return (
+    // Das Feld um den Film gibt es seit 25.12.2026 (nachts), für Besucher ohne JavaScript: Dort zeichnet
+    // der Browser über jeden Film eine Bedienleiste (Abspielknopf, Zeitleiste), auch wenn keine verlangt
+    // ist. Gemessen: Chrome 9315 Bildpunkte auf 200 × 150, die iPhone-Umgebung zwei Knöpfe. In Chrome
+    // lässt sich die Leiste per Stilregel abstellen, in der iPhone-Umgebung mit keiner von sieben
+    // versuchten Regeln. Deshalb steht ohne JavaScript statt des Films sein Standbild: Die Regel zu
+    // `data-film` in app/globals.css blendet den Film aus und legt das Standbild aus `--bild` als
+    // Hintergrund auf dieses Feld. Scheitert dessen Abruf, ist dort nichts. Mit JavaScript greift die
+    // Regel nicht, das Feld ist dann nur ein Rahmen ohne Wirkung.
+    <div data-film="" className="absolute inset-0 z-0" style={{ '--bild': `url("${STANDBILD}")` } as CSSProperties}>
     <video
       ref={ref}
-      className="absolute inset-0 z-0 h-full w-full object-cover"
+      className="absolute inset-0 h-full w-full object-cover"
       autoPlay
       muted
       loop
       playsInline
       preload="auto"
-      poster="/assets/hero-poster.jpg"
+      poster={STANDBILD}
     >
       {/* Handy zuerst (26.10.2026): 960 × 540, H.264, 4,4 MB statt 9,5 MB (WebM) bzw.
           17,7 MB (MP4). Im Mobilfunk teilte sich das Video die Leitung mit allen Bildern;
@@ -85,6 +96,7 @@ const HeroVideo = () => {
       <source src="/hero.webm" type="video/webm" />
       <source src="/hero.mp4" type="video/mp4" />
     </video>
+    </div>
   );
 };
 

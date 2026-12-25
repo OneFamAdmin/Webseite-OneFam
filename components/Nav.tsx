@@ -222,8 +222,14 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
                 (4,81 : 1) sind es 115 — also 29 % der Bildschirmbreite statt 18 %.
                 Die Hoehe blieb gleich, die Flaeche wuchs um zwei Drittel, und genau
                 das sieht man. 20 px sind 96 px breit (24 %) und stehen im selben
-                Verhaeltnis zur Kopfzeile wie im Shop: rund 36 % ihrer Hoehe. */}
-            <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="h-5 w-auto md:h-6" />
+                Verhaeltnis zur Kopfzeile wie im Shop: rund 36 % ihrer Hoehe.
+                aspect-[1312/273] (seit 25.12.2026 nachts) ist das genaue Seitenverhaeltnis der
+                Datei. Die Angaben width/height (656 x 137) treffen es nur fast (4,788 statt
+                4,806): Ohne JavaScript, wo das Bild als Hintergrund kommt und kein eigenes
+                Seitenverhaeltnis mitbringt, war die Wortmarke deshalb 95,77 statt 96,1 px breit
+                (gemessen). Die Klasse steht an allen fuenf Stellen der Wortmarke
+                (lib/shop/bildwache.test.ts prueft das). */}
+            <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="aspect-[1312/273] h-5 w-auto md:h-6" />
           </Link>
 
           {/* Desktop links */}
@@ -305,7 +311,7 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
         <div className="flex h-14 items-center justify-between px-4">
           <div className="flex items-center">
             {/* dieselbe Groesse wie im Kopf daneben */}
-            <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="h-5 w-auto" />
+            <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="aspect-[1312/273] h-5 w-auto" />
           </div>
           <button
             ref={schliessKnopf}

@@ -61,7 +61,7 @@ const SiteFooter = () => {
                   wurde ueber Nacht anderthalbmal so breit und erschlug den Claim
                   darunter. 24 px sind wieder rund 115 px breit und damit nie
                   groesser als die Wortmarke im Kopf. */}
-              <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="h-6 w-auto" />
+              <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="aspect-[1312/273] h-6 w-auto" />
               {/* Claim seit 19.10.2026 in EB Garamond, normal geschrieben — er wiederholt den Hero
                   und sieht jetzt auch so aus. Vorher Cabinet in Versalien (dritte Schrift). */}
               <p className="mt-4 text-balance font-serif text-xl font-normal leading-[1.3] text-gold">

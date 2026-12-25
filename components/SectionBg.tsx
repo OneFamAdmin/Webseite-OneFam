@@ -1,4 +1,6 @@
-import Image from 'next/image';
+// ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
+// auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild from './shop/ShopBild';
 
 type SectionBgProps = {
   /** drop in a real photo later; without it a clean dark placeholder renders */
@@ -22,7 +24,7 @@ export default function SectionBg({
   return (
     <div className={`absolute inset-0 z-0 overflow-hidden bg-bg ${className ?? ''}`}>
       {src ? (
-        <Image
+        <ShopBild
           src={src}
           alt={alt}
           fill

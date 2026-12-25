@@ -155,7 +155,10 @@ export function hatWiderruf(land: string): boolean {
   return WIDERRUF_EU_AKTIV && LAENDER_MIT_WIDERRUF.includes(land);
 }
 
-/** Zeichen der Zahlarten, wie die Kasse des Shops sie zeigt (Dateien des zahls-Plugins). */
+/** Zeichen der Zahlarten, wie die Kasse des Shops sie zeigt (Dateien des zahls-Plugins).
+ *  Alle fünf Dateien sind 3 : 2 (31,75 × 21,167 mm oder 120 × 80 px; am 25.12.2026 nachgesehen). Wo sie stehen,
+ *  tragen sie deshalb Breite UND Höhe: Ohne JavaScript liest der Browser die Breite nicht aus der Datei
+ *  (components/shop/ShopBild.tsx). Kommt ein Zeichen mit anderem Seitenverhältnis dazu, dort die Breite anpassen. */
 export const ZAHLARTEN_BILDER = ['twint', 'mastercard', 'visa', 'apple_pay', 'google_pay'].map((name) => ({
   name,
   src: `${SHOP}/wp-content/plugins/zahls-ch-payment-gateway/cardicons/card_${name}.svg`,

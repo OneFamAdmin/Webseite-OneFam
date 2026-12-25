@@ -225,7 +225,7 @@ export default function WarenkorbAnsicht({ weiterPfad, kassePfad }: { weiterPfad
         <p className="mt-4 font-body text-xs leading-[1.6] text-faint">{tKasse('lieferung_zahlung')}</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {ZAHLARTEN_BILDER.map((z) => (
-            <ShopBildSchlicht key={z.name} src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
+            <ShopBildSchlicht key={z.name} src={z.src} alt={z.name.replace('_', ' ')} width={33} height={22} className="h-[22px] w-auto" loading="lazy" />
           ))}
         </div>
       </div>

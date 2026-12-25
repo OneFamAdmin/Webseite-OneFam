@@ -431,7 +431,7 @@ export default function ProduktAnsicht({
                 <ul aria-label={t('zahlarten')} className="mt-4 flex flex-wrap items-center gap-2">
                   {ZAHLARTEN_BILDER.map((z) => (
                     <li key={z.name}>
-                      <ShopBildSchlicht src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
+                      <ShopBildSchlicht src={z.src} alt={z.name.replace('_', ' ')} width={33} height={22} className="h-[22px] w-auto" loading="lazy" />
                     </li>
                   ))}
                 </ul>

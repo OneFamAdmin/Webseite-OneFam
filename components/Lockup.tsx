@@ -1,4 +1,6 @@
-import Image from 'next/image';
+// ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
+// auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild, { ShopBildSchlicht } from './shop/ShopBild';
 
 /**
  * Gesichtsmarke und Wortmarke nebeneinander. Steht im Kopf der Rechtstexte, der
@@ -25,8 +27,8 @@ export default function Lockup() {
     <span className="flex items-center gap-2.5">
       {/* Kein next/image: das ist ein SVG, und next/image reicht SVG ohnehin nur
           unverändert durch — mit dangerouslyAllowSVG als Preis. */}
-      <img src="/assets/logo-face-gradient.svg" alt="" aria-hidden="true" className="h-10 w-10" />
-      <Image src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="h-4 w-auto" />
+      <ShopBildSchlicht src="/assets/logo-face-gradient.svg" alt="" aria-hidden="true" className="h-10 w-10" />
+      <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="aspect-[1312/273] h-4 w-auto" />
     </span>
   );
 }

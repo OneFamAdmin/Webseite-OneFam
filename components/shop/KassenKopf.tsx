@@ -29,7 +29,7 @@ export default function KassenKopf({
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-bg">
       <MaxWidth className="flex h-14 items-center justify-between md:h-16">
         <Link href={startPfad} aria-label="OneFam — Home" className="-my-3 py-3">
-          <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="h-5 w-auto md:h-6" />
+          <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="aspect-[1312/273] h-5 w-auto md:h-6" />
         </Link>
         <Link
           href={warenkorbPfad}

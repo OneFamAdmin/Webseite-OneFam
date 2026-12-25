@@ -1,4 +1,6 @@
-import Image from 'next/image';
+// ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
+// auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild from './shop/ShopBild';
 import { ArrowRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { shopEinstieg, type Locale } from '@/i18n/routing';
@@ -82,7 +84,7 @@ const ProductBridge = () => {
                     Ohne Optimierung kommt die Datei zeichengenau an. Sie ist mit 1200 px
                     bereits die richtige Groesse fuer den 420-px-Platz auf 2x-Bildschirmen
                     und wiegt nur rund 60 KB. */}
-                <Image
+                <ShopBild
                   src={LINE_IMAGES[i].src}
                   alt={tAlt(LINE_IMAGES[i].altKey)}
                   fill

@@ -1,4 +1,6 @@
-import Image from 'next/image';
+// ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
+// auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild from './shop/ShopBild';
 import { useTranslations } from 'next-intl';
 import MaxWidth from './MaxWidth';
 import Reveal from './Reveal';
@@ -57,7 +59,7 @@ const WhyWeDoThis = () => {
                   leicht gedreht, dunkler Schatten — dieselbe Bildsprache wie die Ansichtskarte
                   bei der Vision: Dinge, die man aufhebt. Kein Rahmen-Kasten mehr drumherum.
                   Herkunft: ~/Projekte/onefam-material/designs/sofortbild-warum/ */}
-              <Image
+              <ShopBild
                 src="/assets/why-sofortbild.webp"
                 alt={tAlt('why')}
                 width={1000}

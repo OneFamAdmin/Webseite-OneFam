@@ -1,4 +1,6 @@
-import Image from 'next/image';
+// ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
+// auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild from './shop/ShopBild';
 import { useTranslations } from 'next-intl';
 import MaxWidth from './MaxWidth';
 import Reveal from './Reveal';
@@ -16,8 +18,8 @@ const Philosophy = () => {
           marble inside the head shape, so the head clearly sits ON TOP of it */}
       <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
         <div className="relative aspect-[509/717] h-[82%]">
-          <Image src="/assets/philosophy.png" alt="" aria-hidden fill sizes="520px" className="object-contain brightness-0" />
-          <Image src="/assets/philosophy.png" alt="" aria-hidden fill sizes="520px" className="object-contain opacity-[0.55] grayscale" />
+          <ShopBild src="/assets/philosophy.png" alt="" aria-hidden fill sizes="520px" className="object-contain brightness-0" />
+          <ShopBild src="/assets/philosophy.png" alt="" aria-hidden fill sizes="520px" className="object-contain opacity-[0.55] grayscale" />
         </div>
       </div>
 

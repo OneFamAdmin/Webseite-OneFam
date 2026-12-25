@@ -1,7 +1,9 @@
 import { useTranslations } from 'next-intl';
 import MaxWidth from './MaxWidth';
 import Reveal from './Reveal';
-import Image from 'next/image';
+// ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
+// auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild from './shop/ShopBild';
 import MarbleBg from './MarbleBg';
 import WaitlistForm from './WaitlistForm';
 
@@ -38,7 +40,7 @@ const TravelPool = () => {
             wie das Foto „Warum“ — das Original war das bunteste Bild der Seite. Herkunft und
             Fassungen: ~/Projekte/onefam-material/designs/ansichtskarten-vision/ */}
         <Reveal className="mb-10 w-full">
-          <Image
+          <ShopBild
             src="/assets/vision-karte.webp"
             alt=""
             width={1600}

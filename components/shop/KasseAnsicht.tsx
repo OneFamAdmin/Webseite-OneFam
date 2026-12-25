@@ -383,7 +383,7 @@ export default function KasseAnsicht({
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {ZAHLARTEN_BILDER.map((z) => (
                 // Kleine Zeichen des zahls-Plugins, fertig als SVG — nichts umzurechnen.
-                <ShopBildSchlicht key={z.name} src={z.src} alt={z.name.replace('_', ' ')} height={26} className="h-[26px] w-auto" loading="lazy" />
+                <ShopBildSchlicht key={z.name} src={z.src} alt={z.name.replace('_', ' ')} width={39} height={26} className="h-[26px] w-auto" loading="lazy" />
               ))}
             </div>
           </div>

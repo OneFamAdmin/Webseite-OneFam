@@ -56,6 +56,9 @@ export default function Reveal({ children, delay = 0, className, as = 'div' }: R
   return (
     <MotionTag
       ref={ref as never}
+      // Ohne JavaScript holt niemand das Feld herein: Die Regel zu `data-reveal` in app/globals.css
+      // zeigt es dann sofort (seit 25.12.2026; vorher blieb die Startseite ohne JavaScript fast leer).
+      data-reveal=""
       className={className}
       initial={{ opacity: 0, y: 28 }}
       animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}

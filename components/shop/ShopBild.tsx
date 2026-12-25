@@ -1,10 +1,15 @@
 'use client';
 
-import Image, { type ImageProps } from 'next/image';
-import { type ImgHTMLAttributes, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
+import Image, { getImageProps, type ImageProps } from 'next/image';
+import { type CSSProperties, type ImgHTMLAttributes, type SyntheticEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { cssAdresse, ersatzAdresse } from '@/lib/shop/ersatzbild';
 
 /**
- * Ein Bild des Shops, das nie als Fehlbild erscheint und einen gescheiterten Abruf von selbst wiederholt.
+ * Ein Bild, das nie als Fehlbild erscheint und einen gescheiterten Abruf von selbst wiederholt.
+ * Zuerst für den Shop gebaut, seit 25.12.2026 (nachts) für JEDES Bild der öffentlichen Seiten: auch
+ * Gesichtsmarke, Trägerbilder, „Warum“ und Ansichtskarte der Startseite und das Zeichen über den
+ * Rechtstexten. Der Name ist geblieben. lib/shop/bildwache.test.ts scheitert, wenn eine öffentliche
+ * Seite ein Bild an diesem Baustein vorbei einhängt.
  *
  * Warum es das gibt (25.12.2026): Bei der Prüfung in der iPhone-Umgebung stand auf der
  * Produktseite von Logo White einmal statt des Bildes ein leerer Rahmen mit dem Alt-Text
@@ -26,6 +31,11 @@ import { type ImgHTMLAttributes, type SyntheticEvent, useCallback, useEffect, us
  *   wird. Der Shop und Vercel liefern die Datei mit und ohne diesen Zusatz gleich aus.
  * - Scheitern alle Abrufe, bleibt die Fläche leer. Das ist kein schönes Bild, aber kein
  *   Fehlerbild.
+ * - Läuft das Skript der Bildwache nicht (JavaScript aus), zeichnet das Bild sich gar nicht selbst:
+ *   Die Regel in app/globals.css gibt ihm einen leeren Inhalt und legt die Datei als Hintergrund
+ *   darunter. Die Adresse dafür steht hier am Bild, in `--bild`. Ein Hintergrund, dessen Abruf
+ *   scheitert, ist in jedem Browser einfach nicht da. Gemessen und begründet in lib/shop/bildwache.ts,
+ *   Abschnitt „Ohne JavaScript“.
  *
  * Dinge, die beim Bauen aufgefallen sind (alle gemessen, 25.12.2026):
  * - Die beiden Ereignis-Funktionen müssen über alle Zeichnungen DIESELBEN bleiben (useCallback
@@ -43,13 +53,25 @@ import { type ImgHTMLAttributes, type SyntheticEvent, useCallback, useEffect, us
  *   wieder zu sehen.
  * - Ein Bild darf keinen eigenen Hintergrund tragen, der schon vor dem Laden zu sehen sein soll:
  *   Der wäre mit versteckt. Die Länderwand legt ihr kleines Vorschaubild deshalb auf das Feld um
- *   das Bild, nicht auf das Bild.
+ *   das Bild, nicht auf das Bild. Ohne JavaScript gehört der Hintergrund ohnehin der Datei selbst.
+ * - Wie das Bild sein Feld füllt, steht als Klasse am Bild (`object-contain`, `object-cover`,
+ *   `object-top`). Die Regel für „ohne JavaScript“ übersetzt genau diese drei für den Hintergrund.
+ *   Wer eine andere `object-`Klasse braucht, zieht die Regel in app/globals.css nach (der Test
+ *   scheitert sonst).
+ * - Ein Bild mit freier Breite (`w-auto`) oder freier Höhe (`h-auto`) braucht die Angaben `width`
+ *   und `height`: Ohne JavaScript hat es keinen eigenen Inhalt mehr, aus dem der Browser das
+ *   Seitenverhältnis lesen könnte. Deshalb tragen die Zeichen der Zahlarten ihre Breite (3 : 2).
+ * - Früher versteckte der Baustein ein gescheitertes Bild zusätzlich selbst (`visibility` am
+ *   Element, als Rückfall für den Fall, dass das Skript der Bildwache fehlt). Das ist seit
+ *   25.12.2026 (nachts) weg: Ohne das Skript zeichnet das Bild sich nicht mehr selbst, es gibt also
+ *   nichts zu verstecken, und die Angabe hätte den Hintergrund mit versteckt, auch wenn er da ist.
  *
  * Wer hier etwas ändert, prüft es nach (Skripte nur lokal, in
  * docs/privat/shop-snippets/logo-bilder-24122026/): rahmen-probe-lokal.mjs lässt einzelne Abrufe
  * absichtlich scheitern und sieht nach, ob das Bild danach steht und ob je ein Fehlbild sichtbar
  * war; fehlbild-pixel.mjs lässt ALLE Bilder scheitern und vergleicht Bildpunkt für Bildpunkt mit
- * „nichts gezeichnet“.
+ * „nichts gezeichnet“ (mit `--modus ohne-skripte` ohne JavaScript); ohne-js-gut.mjs sieht nach, ob
+ * ohne JavaScript jedes Bild da ist, wenn nichts scheitert.
  */
 
 // Pausen vor dem zweiten, dritten und vierten Abruf, in Millisekunden.
@@ -66,7 +88,6 @@ function useNachladen<Q>(src: Q, onLoad?: (e: Ereignis) => void, onError?: (e: E
   // `versuch` zählt die Abrufe für die Zeichnung, `zaehler` hält denselben Wert für die
   // Ereignis-Funktion bereit, die sich nie ändern darf (siehe oben).
   const [versuch, setVersuch] = useState(0);
-  const [fehlt, setFehlt] = useState(false);
   const zaehler = useRef(0);
   const uhr = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Eigene Funktionen des Aufrufers (die Länderwand hängt eine an onLoad): über einen Halter
@@ -83,7 +104,6 @@ function useNachladen<Q>(src: Q, onLoad?: (e: Ereignis) => void, onError?: (e: E
   if (quelle !== src) {
     setQuelle(src);
     setVersuch(0);
-    setFehlt(false);
   }
   useEffect(() => {
     zaehler.current = 0;
@@ -98,19 +118,15 @@ function useNachladen<Q>(src: Q, onLoad?: (e: Ereignis) => void, onError?: (e: E
   }, [src]);
 
   const beiFehler = useCallback((e: Ereignis) => {
-    // Mit Bildwache ist das Bild hier schon unsichtbar (es wurde nie geladen). Die zwei Zeilen
-    // bleiben als Rückfall: Fehlt das Skript der Bildwache einmal, verhält sich der Baustein
-    // wie am Mittag des 25.12.2026 und versteckt das Bild wenigstens im Fehler-Ereignis.
+    // Mit Bildwache ist das Bild hier schon unsichtbar (es wurde nie geladen). Die Zeile gilt dem
+    // seltenen Fall, dass ein Element nach einem gelungenen Abruf noch einmal lädt und scheitert.
     e.currentTarget.removeAttribute('data-da');
-    e.currentTarget.style.visibility = 'hidden';
-    setFehlt(true);
     eigene.current.onError?.(e);
     if (uhr.current || zaehler.current >= PAUSEN.length) return;
     uhr.current = setTimeout(() => {
       uhr.current = null;
       zaehler.current += 1;
       setVersuch(zaehler.current);
-      setFehlt(false);
     }, PAUSEN[zaehler.current]);
   }, []);
 
@@ -120,8 +136,6 @@ function useNachladen<Q>(src: Q, onLoad?: (e: Ereignis) => void, onError?: (e: E
       uhr.current = null;
     }
     e.currentTarget.setAttribute('data-da', '');
-    e.currentTarget.style.visibility = '';
-    setFehlt(false);
     eigene.current.onLoad?.(e);
   }, []);
 
@@ -135,16 +149,22 @@ function useNachladen<Q>(src: Q, onLoad?: (e: Ereignis) => void, onError?: (e: E
     return () => el.removeEventListener('load', da);
   }, []);
 
-  return { versuch, fehlt, beiFehler, beiLaden, merken };
+  return { versuch, beiFehler, beiLaden, merken };
 }
+
+// Die Adresse für den Hintergrund „ohne JavaScript“ als Angabe am Bild (Kopfkommentar).
+const mitErsatz = (style: CSSProperties | undefined, adresse: string) => ({ ...style, '--bild': cssAdresse(adresse) }) as CSSProperties;
 
 // Ab dem dritten Abruf eine frische Adresse (Kopfkommentar).
 const mitZusatz = (src: string, versuch: number) =>
   versuch >= 2 ? `${src}${src.includes('?') ? '&' : '?'}neu=${versuch}` : src;
 
 export default function ShopBild({ src, alt, style, onLoad, onError, ...rest }: ImageProps) {
-  const { versuch, fehlt, beiFehler, beiLaden, merken } = useNachladen(src, onLoad, onError);
+  const { versuch, beiFehler, beiLaden, merken } = useNachladen(src, onLoad, onError);
   const adresse = typeof src === 'string' ? mitZusatz(src, versuch) : src;
+  // Dieselben Angaben, die next/image gleich an das <img> schreibt: Daraus die eine Fassung für den Hintergrund.
+  const { props: fertig } = getImageProps({ ...rest, src: adresse, alt });
+  const ersatz = ersatzAdresse(fertig.src, fertig.srcSet, fertig.sizes);
 
   return (
     <Image
@@ -158,7 +178,7 @@ export default function ShopBild({ src, alt, style, onLoad, onError, ...rest }: 
       data-shopbild=""
       // Die Bildwache setzt `data-da` schon vor React am Element; React soll das nicht als Abweichung melden.
       suppressHydrationWarning
-      style={fehlt ? { ...style, visibility: 'hidden' } : style}
+      style={mitErsatz(style, ersatz)}
       onLoad={beiLaden}
       onError={beiFehler}
     />
@@ -167,8 +187,9 @@ export default function ShopBild({ src, alt, style, onLoad, onError, ...rest }: 
 
 /**
  * Dasselbe für ein schlichtes <img> ohne next/image: die Bildchen in Warenkorb und Kasse (der Shop
- * hat sie schon klein gerechnet) und die Zeichen der Zahlarten (fertige SVG vom Shop, Breite aus der
- * Datei). Sie kommen von shop.onefam.ch und können genauso scheitern wie jedes andere Bild.
+ * hat sie schon klein gerechnet), die Zeichen der Zahlarten (fertige SVG vom Shop) und die
+ * Gesichtsmarke (SVG, das next/image ohnehin nur durchreichte). Auch eine Datei von shop.onefam.ch
+ * oder aus public/ kann scheitern wie jedes andere Bild.
  */
 export function ShopBildSchlicht({
   src,
@@ -178,7 +199,7 @@ export function ShopBildSchlicht({
   onError,
   ...rest
 }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'> & { src: string; alt: string }) {
-  const { versuch, fehlt, beiFehler, beiLaden, merken } = useNachladen(src, onLoad, onError);
+  const { versuch, beiFehler, beiLaden, merken } = useNachladen(src, onLoad, onError);
 
   const einhaengen = useCallback(
     (el: HTMLImageElement | null) => {
@@ -203,7 +224,7 @@ export function ShopBildSchlicht({
       alt={alt}
       data-shopbild=""
       suppressHydrationWarning
-      style={fehlt ? { ...style, visibility: 'hidden' } : style}
+      style={mitErsatz(style, mitZusatz(src, versuch))}
       onLoad={beiLaden}
       onError={beiFehler}
     />

@@ -85,6 +85,55 @@ html[data-bildwache] img[data-shopbild]:not([data-da]) {
   visibility: hidden;
 }
 
+/* Ohne das Skript der Bildwache (JavaScript aus; seit 25.12.2026 nachts): Niemand kann melden, dass ein
+   Bild geladen ist. Also zeichnet das Bild sich dann gar nicht selbst. Es bekommt einen leeren Inhalt,
+   der nicht scheitern kann (ein SVG ohne Masse, in der Regel selbst), und die Datei liegt als
+   Hintergrund darunter; die Adresse schreibt ShopBild.tsx in `--bild`. Ein Hintergrund, dessen Abruf
+   scheitert, ist in jedem Browser einfach nicht da: kein Rahmen, kein Zeichen, kein Alt-Text.
+   Gemessen an einer Versuchsseite mit 21 Wegen (lib/shop/bildwache.ts, „Ohne JavaScript“): Ein <img>
+   zeichnet in Chrome und in der iPhone-Umgebung immer ein Fehlbild, gleich mit welchem Alt-Text.
+   Die Grösse des Feldes bleibt, weil das leere SVG kein eigenes Seitenverhältnis hat und der Browser
+   dann die Angaben width/height des Bildes nimmt.
+   Wie der Hintergrund das Feld füllt, folgt den drei Klassen, die an den Bildern stehen. Kommt eine
+   andere `object-`Klasse dazu, gehört sie hierher (lib/shop/bildwache.test.ts scheitert sonst). */
+html:not([data-bildwache]) img[data-shopbild] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E");
+  background-image: var(--bild);
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+}
+html:not([data-bildwache]) img[data-shopbild].object-contain {
+  background-size: contain;
+}
+html:not([data-bildwache]) img[data-shopbild].object-cover {
+  background-size: cover;
+}
+html:not([data-bildwache]) img[data-shopbild].object-top {
+  background-position: 50% 0;
+}
+
+/* Ohne JavaScript blendet auch niemand die Abschnitte der Startseite ein (components/Reveal.tsx setzt
+   sie unsichtbar und holt sie beim Blättern herein). Sie stünden sonst leer da, samt ihren Bildern.
+   Am 25.12.2026 an der Live-Seite so gemessen: Startseite ohne JavaScript, 43 Felder durchsichtig,
+   darin die ganze Schrift unter dem Kopf und fünf von neun Bildern (Gesichtsmarke, beide Trägerbilder,
+   „Warum“, Ansichtskarte). Zu sehen waren nur Kopfzeile, Standbild des Films, Philosophenkopf, Fusszeile. */
+html:not([data-bildwache]) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Ohne JavaScript steht statt des Films der Startseite sein Standbild (components/HeroVideo.tsx): Der
+   Browser zeichnete sonst eine Bedienleiste über den Film. Das Standbild ist ein Hintergrund; scheitert
+   sein Abruf, ist dort nichts. */
+html:not([data-bildwache]) [data-film] {
+  background: var(--bild) 50% 50% / cover no-repeat;
+}
+html:not([data-bildwache]) [data-film] > video {
+  display: none;
+}
+
 /* anchor offset so sticky-nav doesn't cover scrolled-to headings */
 section[id] {
   scroll-margin-top: 64px;
