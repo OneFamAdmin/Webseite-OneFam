@@ -92,6 +92,10 @@ Beschreibung meldete das als richtig, Labis iPhone im Swisscom-Netz zeigte EUR.
    → `docs/shop-https.md`
 2. **Messen, nicht raten.** Ausgeloggt messen, ohne Cache-Umgehung, ohne
    Query-Parameter — sonst misst man nicht das, was Besucher sehen.
+   **Zeiten aus dem Mess-Browser (Chrome ohne Fenster über Playwright) sind keine Besucherzeiten:** Er rechnet hier
+   um ein Vielfaches langsamer als ein echter Browser und kommt unter Last allein auf zweistellige Sekunden
+   (gemessen 25.12.2026, `docs/stand.md`). Zwei Stände damit vergleichen: ja, mit gleich langem Messfenster.
+   Aussagen über die Seite: im echten Chrome nachmessen.
 3. **Bei „alle" auch alle prüfen**, nicht drei Stichproben. Und nie zweimal dieselbe.
 4. **Ein Suchmuster ist erst ein Befund, wenn geprüft ist, dass es das Richtige trifft.**
 5. **Bei einem Fehler, den ich nicht sehe, zuerst fragen: gibt es eine Seite, auf der
@@ -187,7 +191,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
 | Bild-Tests (freistehende Bilder: Namen des Shops, Liste gegen Dateien; Galerie je Farbe) | `node --experimental-strip-types lib/shop/schwebebilder.test.ts` · `… lib/shop/farbbilder.test.ts` |
 | Grössentabellen-Test (Tabelle des Shops wird hochkant gedreht) | `node --experimental-strip-types lib/shop/masstabelle.test.ts` |
-| Bildwache-Test (Skript, Stilblatt und Baustein tragen dieselben Merkmale; Bild erst sichtbar, wenn geladen) | `node --experimental-strip-types lib/shop/bildwache.test.ts` |
+| Bildwache-Test (Skript, Stilblatt und Baustein tragen dieselben Merkmale; Bild erst sichtbar, wenn geladen; ohne JavaScript Hintergrund statt Bild; kein Bild am Baustein vorbei) | `node --experimental-strip-types lib/shop/bildwache.test.ts` |
 | Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
 
 `*.test.ts` ist aus `tsconfig.json` ausgeschlossen, weil es mit expliziter
@@ -274,16 +278,26 @@ den langen Pflichtteil nicht, nimmt `seoTexte.ts` den kurzen (`shop_seo.*_beschr
 vorher fehlte der zweite Satz auf 53 von 128 Seiten). Wer einen der Sätze oder einen Pflichtteil ändert, misst
 alle Seiten nach, in allen vier Sprachen.
 
-**Bilder des Shops laufen über `components/shop/ShopBild.tsx`, nicht über `next/image` oder `<img>` direkt** (seit
-25.12.2026): Der Baustein wiederholt einen gescheiterten Abruf, und ein Bild ist **unsichtbar, bis es geladen ist**
-(„Bildwache“) — so zeichnet der Browser nie ein Fehlbild, auch nicht für einen Augenblick (Labi: „das darf nicht
-sein“). Die Bildwache hat drei Teile, die nur zusammen wirken: das Skript aus `lib/shop/bildwache.ts` (steht in
-`app/layout.tsx` als Erstes im `<body>`), die Regel in `app/globals.css` und das Merkmal `data-shopbild` am Bild.
-Für ein schlichtes `<img>` (Warenkorb, Kasse, Zeichen der Zahlarten) gibt es `ShopBildSchlicht`; auch die Wortmarke
-in Kopf- und Fusszeile läuft über `ShopBild`. **Ein solches Bild darf keinen eigenen Hintergrund tragen, der vor dem
-Laden zu sehen sein soll** — der wäre mit versteckt (das Vorschaubild im Fenster der Länderwand liegt deshalb auf dem
-Feld um das Bild). Wer daran etwas ändert, misst mit den Skripten nach, die der Kopfkommentar nennt. **Die Grössentabelle
-dreht onefam.ch um** (`lib/shop/masstabelle.ts`: eine Zeile je Grösse); der Shop liefert sie weiter quer (Snippet 61).
+**Jedes Bild der öffentlichen Seiten läuft über `components/shop/ShopBild.tsx`, nicht über `next/image` oder `<img>`
+direkt** (Shop seit 25.12.2026, Startseite, `/join` und Rechtstexte seit dem Umbau vom 25.12.2026 nachts): Der Baustein
+wiederholt einen gescheiterten Abruf, und ein Bild ist **unsichtbar, bis es geladen ist** („Bildwache“) — so zeichnet
+der Browser nie ein Fehlbild, auch nicht für einen Augenblick (Labi: „das darf nicht sein“). Die Bildwache hat drei
+Teile, die nur zusammen wirken: das Skript aus `lib/shop/bildwache.ts` (steht in `app/layout.tsx` als Erstes im
+`<body>`), die Regeln in `app/globals.css` und das Merkmal `data-shopbild` am Bild. Für ein schlichtes `<img>` gibt es
+`ShopBildSchlicht`. **Ohne JavaScript zeichnet das Bild sich nicht selbst:** Es bekommt einen leeren Inhalt, und die
+Datei liegt als Hintergrund darunter (Adresse in `--bild`, gerechnet in `lib/shop/ersatzbild.ts`); scheitert der Abruf,
+ist dort nichts. Daraus folgen vier Regeln, über die `bildwache.test.ts` wacht:
+**(1)** Kein `<img>`, `<picture>` oder `next/image` ausserhalb von `ShopBild.tsx` (ausgenommen die geparkte
+`VotingDesignMap.tsx`). **(2)** Am Bild stehen nur `object-contain`, `object-cover`, `object-top`; eine andere
+`object-`Klasse braucht ihre Regel in `globals.css`. **(3)** Ein Bild mit `w-auto` oder `h-auto` trägt `width` und
+`height`; die Wortmarke dazu ihr genaues Seitenverhältnis (`aspect-[1312/273]`), weil ihre Angaben es nur fast treffen. **(4)** Ein Bild trägt keinen eigenen Hintergrund (`bg-…`): Mit JavaScript wäre er vor dem Laden mit
+versteckt, ohne JavaScript gehört der Hintergrund der Datei (das Vorschaubild im Fenster der Länderwand liegt deshalb
+auf dem Feld um das Bild). Dazu gehören zwei Dinge der Startseite, die ohne JavaScript sonst leer oder falsch
+dastünden: Abschnitte aus `Reveal.tsx` tragen `data-reveal` (sonst blieben sie durchsichtig), und der Film steht in
+einem Feld mit `data-film` (ohne JavaScript zeigt es das Standbild, weil der Browser sonst eine Bedienleiste über den
+Film zeichnet). Wer daran etwas ändert, misst mit den Skripten nach, die der Kopfkommentar von `ShopBild.tsx` nennt.
+**Die Grössentabelle dreht onefam.ch um** (`lib/shop/masstabelle.ts`: eine Zeile je Grösse); der Shop liefert sie
+weiter quer (Snippet 61).
 
 ### Supabase und die Auth-Grenze
 

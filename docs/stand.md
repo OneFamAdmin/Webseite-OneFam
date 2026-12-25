@@ -2,10 +2,230 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
 
+### Stand 25.12.2026, 23:45 — Bilder: auch ohne JavaScript kein Fehlbild, und jedes Bild der öffentlichen Seiten unter der Bildwache (lokal fertig und gemessen, **noch nicht gepusht**)
+
+Labis Auftrag im neuen Chat (25.12.2026): (1) auch ohne JavaScript kein Fehlbild, Messlatte 0 abweichende Bildpunkte;
+(2) alle Bilder ausserhalb des Shops unter dieselbe Lösung, alle suchen, keine Stichproben; (3) zwei Vorfälle klären,
+so weit es geht. Das sind die „Nächsten Schritte“ 1 bis 3 des Abschnitts darunter; Schritt 4 (echtes iPhone) macht Labi.
+
+**Stand des Codes:** Commit `493f531` (Code und Test) und der Commit mit diesem Stand liegen lokal, dazu `d0b6d9e` von vorher. **Nicht gepusht — Labi ist gefragt.** Nach dem Push live nachmessen (Liste am Ende).
+
+**Was gebaut ist**
+- **Ohne JavaScript zeichnet ein Bild sich nicht selbst.** Läuft das Skript der Bildwache nicht, gibt die Regel in
+  `app/globals.css` jedem Bild mit `data-shopbild` einen leeren Inhalt (ein SVG ohne Masse) und legt die Datei als
+  Hintergrund darunter. Die Adresse schreibt `ShopBild.tsx` in `--bild`; welche Fassung, rechnet
+  `lib/shop/ersatzbild.ts` (neu). Gelingt der Abruf, steht das Bild da; scheitert er, ist dort nichts. Mit JavaScript
+  greift die Regel nie (das Skript setzt `data-bildwache`, bevor der Browser das erste Bild anlegt).
+- **Warum dieser Weg** (zuerst gemessen, Versuchsseite `wege-ohne-js/`, 21 Wege und elf zum Film, Feld 200 × 150,
+  Chrome Computer / Chrome Handy / iPhone-Umgebung, alles ohne JavaScript): Ein `<img>` zeichnet bei einem Fehler immer
+  etwas (mit Alt-Text 1369 Bildpunkte in Chrome, 11 985 in der iPhone-Umgebung; ohne Alt-Text 925 und 4400), ebenso
+  `<picture>`, `<svg><image>` und `<embed>`. Null Bildpunkte bei einem Fehler in allen drei Umgebungen: ein Hintergrund,
+  ein `<object>` und ein `<img>` mit `content: url(…)`. `<object>` schied aus (zweites Element je Bild; Chrome fragt
+  dafür nicht nach WebP). Gewählter Weg „g“: bei Fehler 0 / 0 / 0; wenn die Datei kommt, weicht er vom gewöhnlichen Bild
+  an den Kanten ab (`object-contain` 841 / 3397 / 0 von 8529 / 33 711 / 74 953 gezeichneten Bildpunkten, `object-cover`
+  80 / 447 / 0), weil Chrome einen Hintergrund auf ganze Bildpunkte setzt. Alle Einzelwerte: Kopf von
+  `lib/shop/bildwache.ts`, Ergebnisse in `wege-ohne-js/lauf-3`, `lauf-4`.
+- **Jedes Bild der öffentlichen Seiten läuft über den Baustein.** Neu umgestellt: `Hero.tsx` (Gesichtsmarke),
+  `Lockup.tsx` (Gesichtsmarke und Wortmarke über den Rechtstexten, auf `/join/bestaetigen` und im Admin-Bereich), `Philosophy.tsx`,
+  `ProductBridge.tsx` (Trägerbilder), `SectionBg.tsx`, `TravelPool.tsx` (Ansichtskarte), `WhyWeDoThis.tsx` (Sofortbild).
+  Die Wortmarke in Kopfzeile, Handymenü, Fusszeile und Kassenkopf lief schon darüber. `bildwache.test.ts` scheitert,
+  wenn eine Datei `<img>`, `<picture>` oder `next/image` am Baustein vorbei benutzt (ausgenommen die geparkte
+  `VotingDesignMap.tsx`).
+- **Abschnitte, die erst JavaScript hereinholt** (`Reveal.tsx`), tragen `data-reveal`; ohne das Skript zeigt die Regel
+  sie sofort. Vorher, live: Startseite ohne JavaScript mit 43 durchsichtigen Feldern, nur 4 von 10 Bildern zu sehen.
+- **Der Film der Startseite** steht in einem Feld mit `data-film` (`HeroVideo.tsx`). Ohne JavaScript zeigt das Feld das
+  Standbild als Hintergrund, der Film ist aus. Grund: Ohne JavaScript startet der Film nicht verlässlich, und der
+  Browser zeichnet etwas Eigenes darüber (Versuchsseite: Chrome eine Bedienleiste, 9315 / 37 136 Bildpunkte, die
+  iPhone-Umgebung zwei Knöpfe, 1278; per Stilregel nur in Chrome abstellbar: 0 / 0 / 1278; ohne `autoplay` 0 / – / 2451).
+- **Die Wortmarke trägt ihr genaues Seitenverhältnis als Klasse** (`aspect-[1312/273]`, fünf Stellen). Ihre Angaben
+  `width`/`height` (656 × 137 = 4,788) treffen die Datei (1312 × 273 = 4,806) nur fast; ohne JavaScript zählt allein
+  die Angabe, die Wortmarke war dort 95,77 statt 96,1 Punkte breit (bei 24 Punkten Höhe 114,91 statt 115,3).
+- Zwei Folgen im Shop: Die Zeichen der Zahlarten tragen `width` und `height` (Warenkorb 33 × 22, Kasse 39 × 26); der
+  Rückfall `visibility` am Baustein ist weg (er hätte den Hintergrund mit versteckt).
+
+**Gemessen, lokal am Endstand** (Produktionsbau mit Schalter, Port 3001; alle Skripte nur lokal in
+`docs/privat/shop-snippets/logo-bilder-24122026/`)
+- **Messlatte** `fehlbild-pixel.mjs --modus ohne-skripte` (alle Bilder und der Film scheitern, JavaScript aus, Vergleich
+  mit „nichts gezeichnet“): **0 abweichende Bildpunkte in 45 von 45 Ansichten** (15 Seiten × Chrome Computer, Chrome
+  Handy, iPhone-Umgebung; `ohne-js-lokal-5/`, davor schon `ohne-js-lokal-4/`).
+  Bilder je Seite (alle gescheitert, keines versteckt, keines ohne Baustein): Produkt 14, Kollektion 7, Übersicht 257,
+  Warteliste 4, Albanien 7, Startseite 10, `/join` 2, Danke 3, Impressum, AGB, Datenschutz je 2, Widerruf 3, Login 2,
+  Archiv 0, Fehlerseite 0.
+- **Derselbe Lauf gegen den Stand davor (live, `ohne-js-live-vorher/`): 925 204.** Chrome Computer: Produkt 5332,
+  Kollektion 1370, Übersicht 30 366, Warteliste 687, Albanien 1370, Startseite 8419, `/join` 229, Danke 458, Impressum,
+  AGB, Datenschutz je 614, Widerruf 458, Login 229. Chrome Handy: 21 124 / 4551 / 78 758 / 2745 / 4551 / 16 062 / 915 /
+  1830 / 2454 / 2454 / 2454 / 1830 / 915. iPhone-Umgebung: 42 660 / 20 331 / 133 360 / 12 764 / 20 329 / 477 609 / 2804 /
+  5632 / 3256 / 3256 / 3256 / 5740 / 2804. (Die vier Seiten der alten Messung zusammen 354 048; damals 353 919.)
+- Zwischenläufe, damit klar ist, woher die Null kommt: vor dem Umbau des Films 787 236 (Startseite 297 867 / 190 412 /
+  298 722); danach 739, nur in Chrome am Handy (Kollektion 216, Startseite 496, Widerruf 13, Login 14) — das war Zittern
+  der Aufnahme, siehe Fallen; nach `--disable-gpu` und stillgelegten Animationen 468 (Menüstriche der Startseite); nach
+  dem Vergleich über Durchsichtigkeit 0.
+- **Gegenprobe „wenn nichts scheitert“** (`ohne-js-gut.mjs`, 14 Seiten × 3 Umgebungen, je Besuch ohne und mit
+  JavaScript): **999 Bilder, ohne JavaScript fehlt
+  keines, kein Hintergrund blieb aus, kein Feld liegt oder misst um einen halben Punkt oder mehr anders** (grösste
+  Abweichung 0,49). Gleich viele Bilder ohne und mit JavaScript auf jeder Seite, gleicher Text (Startseite 6597 Zeichen,
+  iPhone-Umgebung 3777). 20 Bilder meldet die Auswertung als „stark anders“ (mehr als 2 % der Bildpunkte um mehr als 60
+  Stufen): Wortmarke in der iPhone-Umgebung (2,0–2,8 %; vor der Klasse mit dem Seitenverhältnis 3,7–5,8 %), Wortmarke
+  der Fusszeile in Chrome am Handy (7,8 %), Kopf der Philosophie in Chrome am Handy (3,3 %), zwei Farbbildchen der
+  Albanien-Produktseite (2,1 und 2,4 %). Alle fünf Arten vergrössert nebeneinander angesehen: gleich; die Abweichung
+  sitzt an den Kanten (halber Bildpunkt Versatz, andere Verkleinerung in WebKit). Startseite ohne JavaScript ganz
+  angesehen (`gut-probe/`): Standbild, Gesichtsmarke, Sofortbild, beide Trägerbilder, Kopf, Karte, Fusszeile da.
+- **Im Seitentext gezählt** (`html-zaehlen.mjs`, Sitemap und Seiten ausserhalb, vier Sprachen): **1169 Adressen
+  (1162 × 200, 2 × 307, 5 × 404), 6692 Bilder, 0 ohne `data-shopbild`, 0 ohne `--bild`, 0 fremde Bildelemente**
+  (`<picture>`, `<object>`, `<embed>`, `<svg><image>`, Bild-Knopf, `<noscript>`), der Film immer im Feld mit `data-film`.
+  (Erster Lauf am selben Abend: 6693 Bilder.)
+- **Mit JavaScript, alle Bilder scheitern** (`fehlbild-pixel.mjs`): `--modus nur-html-skript` (React gesperrt) **0 in
+  45 Ansichten**, `--modus mit-react` **0 in 51 Ansichten** (dazu Warenkorb und Kasse mit vorgespieltem Inhalt; die Kasse
+  ist gesperrt, es wird nichts bestellt). In beiden Läufen zeigte die Startseite der iPhone-Umgebung zuerst 478 578 und
+  634 908: Das war der laufende Film, den das Skript dort nicht scheitern liess (siehe Fallen); nach der Berichtigung 0
+  (`fehlbild-lokal-nur-html-film/`, `fehlbild-lokal-mit-react-film/`).
+- **Mit JavaScript, nichts scheitert** (`bildwache-normal.mjs`): **58 von 58 Prüfungen gut** (`normal-lokal-3/`, davor
+  `normal-lokal-2/`), darin: ohne JavaScript alle Bilder der Produktseite da, mit JavaScript kein Bild geladen und
+  unsichtbar. Zeit bis zum Hauptbild im Mess-Browser: Computer Produktseite 1576 ms, `/de/logo-white` 904; Handy 1512 und
+  960 (Lauf davor 1380 / 1192 und 1216 / 952).
+- **Einzelne Abrufe scheitern** (`rahmen-probe-lokal.mjs`): **20 von 20 Fällen gut** (`rahmen-lokal-7/`): Das Bild steht nach der Wiederholung, nie war ein Fehlbild zu sehen.
+- **Alle Produkte, jede Farbe, jedes Galeriebild, mit JavaScript** (`alle-produkte-live.mjs --basis http://localhost:3001`):
+  iPhone-Umgebung **596 von 596 Ansichten wie Soll**, Chrome **596 von 596** (24 Produkte, 149 Farben, Seitenfehler 0;
+  die 48 abgelehnten Abrufe je Lauf sind das Zählskript von Vercel, das es lokal nicht gibt). Längstes Warten auf kleine
+  Bilder 480 ms (iPhone-Umgebung) und 195 ms (Chrome).
+- Tests: `bildwache.test.ts` 73 Prüfungen (vorher 33), alle anderen unverändert bestanden (engine 13, accounting 25,
+  abrechnung 26, waehrung 50, vorbestellung 47, schwebebilder 88, farbbilder 28, masstabelle 14). `tsc` 0 Fehler,
+  Lint 0 Fehler (3 Warnungen in der geparkten `VotingDesignMap.tsx`). Bau mit Schalter: Ende 0. **Bau ohne Schalter** (am Endstand, 23:42):
+  Ende 0; `/de` 200, `/de/irgendwas` 404, `/de/widerruf` 200, `/de/shop-by-country`, `/de/logo-white`,
+  `/de/produkt/logo-white-hoodie`, `/de/warenkorb`, `/de/kasse`, `/api/shop/warenkorb` je 404, `/de/join` 200,
+  `/de/impressum` 200, `/irgendwas` 404, `/login` 200.
+
+**Mit JavaScript ist nichts schlechter geworden** (alter Stand = wie live, im Hilfsordner gebaut, Port 3002; neu Port 3001;
+abwechselnd, Chrome, je sieben Läufe, Mitte; `alt-neu-zeit-lokal-25122026.txt`)
+- Abrufe und Bilder je Seite gleich: `/de/logo-white` 27 → 27 Dateien, 7 → 7 Bilder; Produktseite 35 → 35, 14 → 14;
+  Übersicht 38 → 38, 18 → 18 (Handy 32 → 32, 12 → 12); Startseite 28 → 28, 8 → 8. Die Adresse in `--bild` holt der
+  Browser mit JavaScript also nicht. Konsole 0 → 0. Geladen und unsichtbar: 0.
+- Zeit bis zum Hauptbild (alt → neu): Computer `/de/logo-white` 996 → 1012 ms, Produktseite 908 → 884, Übersicht
+  1136 → 1116; Handy 964 → 956, 920 → 900, 1084 → 1500 (Einzelläufe alt 1084, 1076, 1632, 1084, 1072, 1068, 1124; neu
+  2388, 1080, 1500, 1148, 2356, 2124, 1088; am Computer umgekehrt: alt 2984, 1092, 1156, 1116, 1100, 3532, 1136; neu
+  1092, 1144, 1464, 1608, 1084, 1084, 1116 — die Ausreisser verteilen sich auf beide Stände).
+- Übertragene Bytes: `/de/logo-white` 756 521 → 756 640, Produktseite 646 764 → 646 929, Übersicht 1 870 828 →
+  1 872 136, Startseite 631 889 → 632 446. HTML (entpackt): 110 099 → 110 725, 141 678 → 143 005, 348 865 → 364 317,
+  146 367 → 148 477 Zeichen. Über alle 1169 Adressen macht die Angabe `--bild` 0,921 von 122,8 MB aus (0,75 %).
+- Rechenzeit (Skript): `/de/logo-white` 2155 → 2140 ms, Produktseite 2179 → 2197, Übersicht 2208 → 2245.
+  **Startseite: gleich**, im festen Fenster von 22 s gemessen (`rechenzeit-fenster.mjs`, `alt-neu-fenster-lokal-25122026.txt`):
+  Handy alt 15 632 / 13 330 / 12 155 / 12 384, neu 14 805 / 12 309 / 12 156 / 12 996 (Mitte 12 857 gegen 12 653);
+  Computer alt 14 496 / 15 282, neu 15 350 / 14 334. Die erste Messung zeigte dort 12 490 → 14 405 (Computer) und
+  12 803 → 14 203 (Handy): ein Messfehler, siehe Fallen.
+
+**Aufgabe 3 — die zwei Vorfälle. Beide sind nicht bewiesen, aber eingegrenzt.**
+- **Messreihe** (`messreihe-vorfaelle.mjs`, vier Stunden ab 21:01 gegen die Live-Seite, alle 15 s ein Aufruf, abwechselnd
+  Chrome-Handy `/de/logo-white` und iPhone-Umgebung Produktseite Logo White Hoodie; je Aufruf jede Datei mit Zeiten,
+  Antwort und Fehler; `messreihe-25122026.jsonl`, Auswertung `messreihe-auswerten.py`): Stand 23:38 nach 2 h 37 min:
+  **625 Aufrufe, 26 995 Dateien, 1 gescheiterter Abruf, 1 Datei über 3 s, 0 Fehlantworten, kein Bild geladen und
+  unsichtbar.** Chrome-Handy (313 Aufrufe): Hauptbild gezeichnet kleinster 1252, Mitte 1688, 90 % unter 2200, 99 % unter
+  2596, grösster 2756 ms; Hauptbild geladen Mitte 1396, grösster 2453; „Seite fertig“ kleinster 3066, Mitte 4055, 90 %
+  unter 4842, grösster 6037 (Mess-Browser, siehe Fallen; in der ersten Stunde, bevor meine lokalen Prüfungen den Rechner
+  belegten, 114 Aufrufe: Mitte 3383); Warten auf das HTML kleinster 211, Mitte 235, 90 % unter 283, grösster 614 ms; HTML 313 × `MISS`, 313 ×
+  gerechnet in `iad1`. iPhone-Umgebung (312 Aufrufe): „Seite fertig“ kleinster 522, Mitte 854, 90 % unter 1123, 99 %
+  unter 1860, grösster 3166; Warten auf das HTML Mitte 236, grösster 606; Shop-Bilder (1872) Mitte 231, 90 % unter 437,
+  99 % unter 1285, längstes 5310 ms; feste Bilder von Vercel (7488) Mitte 89, 99 % unter 742, längstes 2307 ms.
+  Die Reihe läuft bis etwa 01:01; danach `python3 -I messreihe-auswerten.py messreihe-25122026.jsonl --einzeln`.
+- **Drei Auffälligkeiten, alle zwischen 21:47 und 21:52, genau während meiner Gegenprobe gegen die Live-Seite**
+  (45 Ansichten in drei Browsern von derselben Leitung), sonst keine: Nr. 187 (21:47:35) Wortmarke beim Nachsehen noch
+  nicht geladen (6 von 7); Nr. 196 (21:49:51, iPhone-Umgebung) Nahbild des Logo White Hoodie Red vom Shop 5310 ms
+  (warten 1116, laden 4194), gleichzeitig feste Dateien von Vercel 2,3 s; **Nr. 201 (21:51:06, Chrome-Handy)
+  `/shop/schwebend/OneFam_LogoWhite_Sweater_WorkerBlue_Mann.webp` → `net::ERR_CONNECTION_RESET`**: Die Antwort (200, aus
+  dem Zwischenspeicher von Vercel) hatte begonnen und riss ab. **Der Baustein holte die Datei 2,7 s später noch einmal
+  (121 ms), am Ende standen 7 von 7 Bildern, kein Fehlbild** — das ist der Fall vom Mittag, diesmal mit Bildwache.
+  In Fünf-Minuten-Fenstern: feste Dateien von Vercel sonst Mitte 118–166 ms, 90 % unter 285–470 ms; nur 21:45–21:50
+  90 % unter 696, längste 2308; Shop-Bilder dort 90 % unter 852, längste 5310; die Wartezeit auf das HTML blieb
+  unauffällig (231 / 355). Zwei verschiedene Server gleichzeitig langsam, das HTML nicht: Das spricht für die Leitung
+  dieses Rechners unter Last, nicht für Vercel oder den Shop.
+- **Der gescheiterte Abruf vom Mittag** (14:16–14:19, iPhone-Umgebung, Logo White Hoodie, Red, Bild mit dem Mann): Auch
+  damals luden drei Browser gleichzeitig von derselben Leitung. Dasselbe Muster wie Nr. 201. Am Mittag gab es weder
+  Wiederholung noch Bildwache, deshalb blieb der Rahmen stehen. Was die Verbindung abreissen liess (Router, Anbieter,
+  Vercel), lässt sich von hier nicht sagen.
+- **Der Aufruf mit 17 720 ms** (20:06, Chrome-Handy, `/de/logo-white`, Lauf 2 von 9 der Fassung „mit“ in
+  `bildwache-zeit.mjs`): Im Protokoll der alten Sitzung lief zu der Zeit nur diese eine Messung, keine zweite Sitzung.
+  In der Messreihe kam nichts Ähnliches wieder (längster 2756 ms bis zum Hauptbild). Neu ist: **Der Mess-Browser selbst
+  kann solche Zeiten erzeugen.** Lastprobe ohne Leitung (`last-probe.mjs`, lokaler Server, n Browser gleichzeitig,
+  Hauptbild gezeichnet Mitte / längster, Seite fertig längste): 1 → 1180 / 1180 / 3099 ms; 3 → 2384 / 2512 / 5387;
+  6 → 4696 / 5300 / 9031; 10 → 6092 / 7020 / 12 340; 16 → 7588 / 11 820 / 16 731. Ob am 25.12. um 20:06 der Rechner
+  beschäftigt war oder die Leitung hing, ist nicht mehr festzustellen.
+- **Was der echte Browser zeigt** (Chrome auf dem Mac, Live-Seite, 22:40, je ein Aufruf): Startseite fertig nach 834 ms,
+  keine Aufgabe über 50 ms; `/de/logo-white` fertig nach 700 ms, Hauptbild nach 672 ms, 7 von 7 Bildern, eine Aufgabe
+  von 55 ms; `/de/impressum` fertig nach 1915 ms, keine. (Die Messung findet lange Aufgaben: Eine absichtliche von
+  130 ms stand in der Liste.)
+- **Vercel:** Laufzeitfehler der letzten 24 Stunden und 7 Tage: eine Gruppe „fetch failed“, 6 Fälle seit 21.11.,
+  zuletzt 24.12.2026, 23:08 UTC (Seite konnte den Shop nicht erreichen: `connect ETIMEDOUT 185.176.225.11:443`,
+  `ECONNRESET … shop.onefam.ch`, „other side closed“); **am 25.12. kein Eintrag.** Die Abfragen zur Firewall verweigert
+  das Werkzeug (404), die Messdaten (Observability) auch (403) — nicht umgangen.
+  **Nur Labi kann nachsehen:** vercel.com → Team „OneFamAdmin's projects“ → Projekt „webseite-one-fam“ → Reiter
+  „Observability“ (dort „Edge Requests“ und „External APIs“), Reiter „Logs“ (im Hobby-Tarif nur die letzte Stunde),
+  Reiter „Firewall“. Zeitfenster 25.12.: 14:16–14:19, 20:00–20:10, 21:45–21:52. Wie lange der Hobby-Tarif die
+  Observability-Daten hält, habe ich in der Dokumentation nicht bestätigt gefunden.
+- **Nebenbefund, nicht geändert:** Das Projekt rechnet seine Seiten in Washington (`iad1`), ausgeliefert wird über
+  Frankfurt (`x-vercel-id: fra1::iad1::…`), jede HTML-Antwort ist `MISS` (erstes Byte live 279–297 ms). Die Abrufe an den
+  Shop (`lib/shop/katalog.ts`, `vorbestellung.ts`, `kasse.ts`) haben kein Zeitlimit. Vorschlag als eigener Schritt:
+  Region Frankfurt (`"regions": ["fra1"]` in `vercel.json`, im Hobby-Tarif ist eine Region frei wählbar) — erst
+  nach Labis Ja.
+
+**Was bleibt, ehrlich**
+- **Firefox nicht gesehen** (auf dem Mac nicht installiert, über Playwright startet er in der Sandbox nicht). Laut
+  Mozilla gilt `content: url()` an einem `<img>` dort seit Version 96. In einem Browser, der die Angabe nicht kennt,
+  stünde das Bild ohne JavaScript wie bisher da, und der Hintergrund läge deckungsgleich darunter.
+- **Ohne JavaScript lädt ein umgerechnetes Bild manchmal zweimal** (das Bild holt seine Fassung weiter, der Hintergrund
+  eine feste): in Chrome am Computer bei 18 von 332 Bildern der 14 Seiten, am Handy bei 2, in der iPhone-Umgebung bei 3;
+  betroffen sind Wortmarke, Sofortbild, Kopf der Philosophie und Ansichtskarte. Freistehende Bilder des Shops nie.
+- **Ohne JavaScript sitzt ein Bild in Chrome bis zu einem halben Bildpunkt anders** (Hintergrund auf ganzen
+  Bildpunkten). Angesehen: mit blossem Auge kein Unterschied.
+- **Ohne JavaScript steht statt des Films das Standbild.**
+- **Ohne JavaScript lassen sich die sechs Antworten der FAQ und „Die lange Fassung“ nicht aufklappen** (sieben Felder
+  bleiben zu). Kein Bildthema, nicht geändert.
+- **Die Zeiten aus dem Mess-Browser sind keine Besucherzeiten** — auch die im Abschnitt darunter (1444–1604 ms bis zum
+  Hauptbild). Sie taugen zum Vergleich zweier Stände, nicht als Aussage über die Seite. Siehe Fallen.
+- Die beiden Vorfälle sind eingegrenzt, nicht bewiesen.
+- Echtes iPhone: prüft Labi. Entwicklungsbetrieb (`next dev`) nicht angesehen.
+
+**Fallen**
+- **Der Mess-Browser (Chrome ohne Fenster, über Playwright, in der Sandbox) rechnet viel langsamer als ein echter.**
+  Startseite hier 12–15 s Rechenzeit beim Aufbau, `/de/impressum` 4,4 s, `/de/logo-white` 2,1 s — im echten Chrome
+  keine Aufgabe über 55 ms. Eine feste Rechenaufgabe dauert im Mess-Browser 272–530 ms, im echten Chrome 58 ms
+  (`mess-browser-tempo.mjs`); der Rest des Unterschieds ist nicht aufgeklärt. Die „lange Rechenaufgabe von 2,0–2,7 s vor
+  Seite fertig“, die ich zuerst für einen Befund hielt, gibt es bei Besuchern nicht.
+- **Ein Vergleich „alt gegen neu“ braucht gleich lange Fenster.** `alt-neu-zeit.mjs` wartet auf ein ruhiges Netz; auf der
+  Startseite lädt der Film weiter, das Fenster ist je Lauf verschieden lang, und die Rechenzeit wächst mit.
+- **Chrome mit Grafikkarte zittert zwischen zwei Aufnahmen derselben Seite** (unverändert: Startseite 368 / 188 / 368
+  abweichende Bildpunkte, `/de/logo-white` 216, Widerruf 229, Login 14, `/join` 6). `fehlbild-pixel.mjs` startet Chrome
+  deshalb mit `--disable-gpu` und legt Animationen still.
+- **`visibility: hidden` an einem Bild ausserhalb des Bildschirms ändert die Kantenglättung anderer Teile** (Wortmarke im
+  eingeklappten Handymenü → 468 Bildpunkte an den Menüstrichen; `clip-path` ebenso; `opacity: 0` → 0). Der Vergleichszustand
+  „nichts“ im Skript ist deshalb `opacity: 0`.
+- **Die iPhone-Umgebung meldet den Film als Abruf der Art „other“, nicht „media“.** Wer ihn im Prüfskript scheitern
+  lassen will, erkennt ihn an der Adresse (`.mp4`, `.webm`). Sonst läuft er weiter, und die Startseite zeigt mit
+  JavaScript 478 578 (React gesperrt) und 634 908 (mit React) „abweichende“ Bildpunkte, die nur der Film sind.
+- Aufnahmen in Chrome sind höchstens 16 384 Bildpunkte hoch; das Skript nimmt in Streifen auf.
+- Ohne JavaScript kommen `page.addStyleTag` und `setTimeout` in `page.evaluate` nie zurück (steht schon unten; ein
+  Kontrollskript hing wieder daran).
+- `html-zaehlen.mjs` mit `accept-language: en` abrufen; mit `de` leiteten 293 Adressen um (307).
+- Der leere Inhalt muss ein SVG ohne Masse sein (mit einem Bild von 1 × 1 wurde die Wortmarke 20 × 20 statt 96 × 20).
+- zsh trennt `$t` nicht in Wörter; Schleifen über Befehle mit `eval "$t"`.
+
+**Ablage (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`):** `wege-ohne-js/` (Versuchsseite,
+`wege-server.mjs`, `lauf-3`, `lauf-4`), `fehlbild-pixel.mjs` und `fehlbild-auswerten.py` (umgebaut: 15 Seiten, Streifen,
+auch der Film scheitert), `ohne-js-lokal-1` bis `-5`, `ohne-js-live-vorher/`, `ohne-js-gut.mjs`,
+`ohne-js-gut-auswerten.py`, `gut-probe/`, `gut-lokal-1/`, `gut-lokal-2/`, `html-zaehlen.mjs`, `alt-neu-zeit.mjs`,
+`alt-neu-zeit-lokal-25122026.json` und `.txt`, `rechenzeit-fenster.mjs`, `alt-neu-fenster-lokal-25122026.txt`,
+`last-probe.mjs`, `mess-browser-tempo.mjs`, `messreihe-vorfaelle.mjs`, `messreihe-25122026.jsonl`,
+`messreihe-auswerten.py`, `normal-lokal-2/`, `normal-lokal-3/`, `fehlbild-lokal-nur-html-2/`,
+`fehlbild-lokal-mit-react-2/`, `fehlbild-lokal-nur-html-film/`, `fehlbild-lokal-mit-react-film/`, `rahmen-lokal-7/`,
+`alle-produkte-lokal-ohne-js-umbau-webkit.json`, `…-chrome.json`.
+
+**Nach dem Push nachmessen (live):** `fehlbild-pixel.mjs --modus ohne-skripte --basis https://onefam.ch` → 0;
+`ohne-js-gut.mjs`; `html-zaehlen.mjs https://onefam.ch`; `bildwache-normal.mjs`; Bau-Stand über `list_deployments`.
+Nicht mehrere Browser gleichzeitig gegen die Live-Seite laufen lassen (siehe Vorfälle).
+
 ### Stand 25.12.2026, 20:15 — Bildwache: kein Fehlbild mehr, auch nicht für einen Augenblick (live seit 19:17)
 
 **Nächste Schritte (Labi, 25.12.2026, 20:35: „das mit javascript muss auch gelöst werden. das mit dem echten iphone
-kann ich machen. alles andere musst du übernehmen“) — Arbeit für den nächsten Chat:**
+kann ich machen. alles andere musst du übernehmen“) — Schritte 1 bis 3 sind abgearbeitet, siehe Abschnitt darüber
+(lokal fertig, Push offen); Schritt 4 bleibt bei Labi:**
 1. **Auch ohne JavaScript kein Fehlbild.** Heute greift die Bildwache dort mit Absicht nicht (sonst blieben alle Bilder
    unsichtbar). Ziel: Scheitert ein Abruf, bleibt die Fläche leer; scheitert keiner, sind alle Bilder da. Messlatte:
    `fehlbild-pixel.mjs --modus ohne-skripte` → 0 abweichende Bildpunkte (heute 353 919) in Chrome Computer, Chrome
@@ -97,6 +317,7 @@ jetzt auf dem Feld um das Bild statt auf dem Bild selbst (sonst wäre es mit ver
   geendet) — das spricht für Leitung oder Auslieferung, nicht für ein geladenes, verstecktes Bild. Bewiesen ist es nicht.
 
 **Was bleibt, ehrlich:**
+- *(Die ersten zwei Punkte sind mit dem Abschnitt darüber überholt, sobald er live ist.)*
 - **Ohne JavaScript** greift die Bildwache nicht (Absicht, sonst blieben dort alle Bilder unsichtbar). Scheitert dann
   ein Abruf, zeigt der Browser sein Fehlbild wie auf jeder Seite (gemessen, alle Bilder scheitern, JavaScript aus:
   353 919 abweichende Bildpunkte in 12 Ansichten). Ohne JavaScript lässt sich im Shop ohnehin nichts in den
