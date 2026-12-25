@@ -43,10 +43,10 @@
 // tragen hier KEIN "_Stick" — dafür die vierte Regel in stamm(). Die 86 Nahbilder (…_Nah) stehen
 // wieder bewusst NICHT in der Liste.
 // Die Seite kennt alle fünf Logos, bevor der Shop sie liefert: Seit 24.12.2026 zeigen die sechs
-// Produkte von Logo Black und OneFam Logo die neuen Bilder. Logo White und Logo Pink liegen im
-// Shop als Entwurf (nicht öffentlich), Logo Silver wird erst angelegt, wenn der Drucker sagt, ob
-// er Metallic druckt (Labi, 24.12.2026). Solange kein öffentliches Produkt diese Namen liefert,
-// zeigt die Seite sie nirgends.
+// Produkte von Logo Black und OneFam Logo die neuen Bilder, seit 25.12.2026 sind auch Logo White
+// und Logo Pink im Shop öffentlich (sechs Produkte, Labis Ja am 25.12.2026). Logo Silver wird erst
+// angelegt, wenn der Drucker sagt, ob er Metallic druckt (Labi, 24.12.2026). Solange kein
+// öffentliches Produkt diese Namen liefert, zeigt die Seite sie nirgends.
 //
 // EIN BILD DAZU: Datei <Name>.webp (1200 x 1490) und <Name>_k.webp (240 x 298) nach
 // public/shop/schwebend/ legen und den Namen hier eintragen. <Name> = Dateiname im Shop ohne

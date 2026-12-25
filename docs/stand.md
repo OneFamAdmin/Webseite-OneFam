@@ -1,6 +1,20 @@
-# Stand — 24.12.2026
+# Stand — 25.12.2026
 
-## 🎨 24.12.2026: Neue Bilder der Logo-Linie — Seite live, alle sechs Produkte im Shop umgestellt (34 Farben live geprüft), Logo White und Logo Pink als Entwurf
+## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (35 Farben), alles live geprüft
+
+### Stand 25.12.2026, 14:40 — kurz
+
+- **Logo White und Logo Pink sind öffentlich** (Labi am 25.12.2026: „ja, push und mach Logo White und Logo Pink
+  öffentlich“). Sechs Produkte, 35 Farben, 140 Bilder, 328 Varianten. **Nicht bestellbar** — die Seite zeigt die
+  Warteliste, wie bei allem ausser Albanien.
+- Reihenfolge wie geplant: Seite gepusht (`8806414..f56c971`, 13:54), Texte in Snippet 70 und 68 (14:00, 14:01),
+  Produkte veröffentlicht (14:02), Cache geleert (14:03), live geprüft (bis 14:36).
+- **Jede der 35 Farben live geprüft**, am Computer und am Handy in vier Sprachen (je 70 von 70) und in der
+  iPhone-Umgebung. Preise CHF 75 / 65 / 40 und 69,99 € / 59,99 € / 34,95 €.
+- **Einmal stimmte etwas nicht:** In der iPhone-Umgebung stand beim ersten Lauf bei Logo White Hoodie in Red
+  statt des Mann-Bildes ein leerer Rahmen. Drei Nachmessungen zeigten das Bild; die Ursache ist nicht geklärt
+  (Abschnitt „25.12.2026“ unten).
+- Die sechs Produkte von Logo Black und OneFam Logo sind unverändert (nachgemessen).
 
 ### Stand 24.12.2026, 23:55 — kurz
 
@@ -10,7 +24,7 @@
   gelöscht)**, 80 Varianten für 9 neue Farben angelegt. **34 Farben, jede live geprüft.**
 - **Logo White und Logo Pink: sechs Produkte als Entwurf angelegt** (23:10 bis 23:22), 140 Bilder, 328 Varianten,
   zwei neue Kategorien. **Von aussen nicht sichtbar** (gemessen). Textvorschlag in vier Sprachen liegt vor.
-  **Öffentlich erst nach Labis Ja.**
+  **Öffentlich erst nach Labis Ja.** *(Seit 25.12.2026 öffentlich, siehe oben.)*
 - **Logo Silver ist nicht angelegt** — wartet auf die Antwort von Druckstoff (Metallic oder mattes Grau). Im Shop
   heisst es «Logo Silver» (Adressen `logo-silver-…`), die Dateien heissen weiter `OneFam_LogoSilber_…`.
 - **Abweichung vom ersten Auftrag:** Die Übergabe verlangte einen Halt nach dem Logo-Black-Hoodie („auf Labis Ja
@@ -20,15 +34,9 @@
 
 ### Was noch offen ist
 
-1. **Labis Ja zu den Texten und zum Veröffentlichen von Logo White und Logo Pink.** Danach in dieser Reihenfolge:
-   a) Seite: `git apply docs/privat/shop-snippets/logo-bilder-24122026/website-neue-linien.patch`
-   (`LINIEN_WARTELISTE` um beide Linien, Kachel „Bald verfügbar“ fällt weg, sobald die Linie im Katalog steht,
-   `shop_kategorien.logo-white` und `.logo-pink` in vier Sprachen), Tests, Bau, **Push nach Frage**, live prüfen.
-   b) Shop: Snippet 68 (`onefam_motiv_key`: `'logo-white' => 'logo_weiss'`, neuer Text `logo_pink`) und Snippet 70
-   (Kollektionstext), vier Sprachen. c) Die sechs Entwürfe veröffentlichen, WP Super Cache leeren, jede Farbe live
-   prüfen. d) Danach können die zwei Einträge in `LOGO_BALD` weg.
-   **Nicht vorher veröffentlichen:** Ohne Schritt a fehlen der Seite die Namen der Linien, ohne Schritt b zeigt die
-   Produktseite keinen Erzähltext.
+1. ~~Labis Ja zu den Texten und zum Veröffentlichen von Logo White und Logo Pink~~ — **erledigt am 25.12.2026**
+   (Abschnitt unten). Offen daraus: Die neuen Adressen sind **nicht an Bing gemeldet** (`tools/indexnow-melden.mjs`
+   sendet nach aussen, also erst nach Labis Ja); die Sitemap nennt sie seit 14:11.
 2. **Drei alte private Produkte „OneFam White Logo“** stehen noch im Shop (`onefam-white-logo-hoodie` 69,
    `-sweater` 365, `-shirt` 466; Kategorie 63 `onefam-white-logo`, 0 öffentliche Produkte). Nicht angefasst. An
    ihrem Schlüssel hängen die Texte `logo_weiss` in Snippet 68 und 70. Labi entscheidet, was mit ihnen geschieht.
@@ -36,7 +44,112 @@
 4. **Nicht geprüft:** Warenkorb und Kasse (bis 04.01.2027 geht nichts in den Warenkorb, die Logo-Linien stehen auf
    der Warteliste) und ein echtes iPhone (nur die iPhone-Umgebung mit WebKit).
 5. Aufräumen ohne Eile: die sechs alten Logo-Einträge in `lib/shop/kachelbilder.ts` (Zeilen 44–49) sind nur noch
-   Rückfall, seit alle sechs Produkte neue Bilder haben.
+   Rückfall, seit alle sechs Produkte neue Bilder haben. Die zwei Einträge in `LOGO_BALD` (`lib/shop/laender.ts`)
+   bleiben mit Absicht: Stellt jemand die Produkte wieder auf privat, steht dort von selbst wieder „Bald verfügbar“.
+6. **Grössentabelle am Computer** (am 25.12.2026 gesehen, nicht von dieser Arbeit): Bei Hoodie und Sweater (zehn
+   Grössen) ist die Tabelle 496 px breit, ihr Inhalt 532 px — die Spalte 5XL steht ausserhalb des Kastens und
+   erscheint erst beim seitlichen Schieben. Gilt für alle Hoodies und Sweater, auch die Länder. Nicht geändert.
+7. **Pink auf Anthracite** ist bei Shirt und Sweater schwach zu sehen (kleines Zeichen auf Grau). Die Bilder sind,
+   wie sie geliefert wurden (Labi, 24.12.2026).
+
+### 25.12.2026: Logo White und Logo Pink öffentlich gemacht
+
+**1. Seite.** Der vorbereitete Patch ist angewendet: `5a37695` (Warteliste je Linie; die Kachel „Bald verfügbar“
+fällt weg, sobald die Linie im Katalog steht), `b51b665`, `5df26fe`, `66e9a51`, `f56c971` (`shop_kategorien`
+für `logo-white` und `logo-pink`, ein Commit je Sprache), dazu `d7efce8` (Stand). Vor dem Push: Typen sauber,
+Lint 0 Fehler, Tests `waehrung`, `vorbestellung`, `schwebebilder`, `farbbilder` bestanden. **Bau ohne Schalter:**
+`/de` 200, `/de/widerruf` 200, `/de/irgendwas` 404, alle Shop-Seiten 404. **Bau mit Schalter gegen den echten
+Shop** (Entwürfe noch nicht öffentlich): Übersicht lokal gleich live in de, fr, es; `/de/logo-white` 404.
+Push `8806414..f56c971` um 13:54:12; Deploy für `f56c971` laut Vercel „READY“. Live vor dem Veröffentlichen
+(13:56:26 bis 13:57:46): 72 von 72 Produktseiten und 24 von 24 Kollektionsseiten wie zuvor, Übersicht 18 von 18,
+beide Kacheln „Bald verfügbar“ noch da.
+
+**2. Texte im Shop** (nur Einfügungen, über die REST-Schnittstelle mit vollständigem Objekt, danach nachgelesen:
+aktiv, kein `code_error`, Prüfsumme gleich der lokal gebauten Datei):
+
+| Snippet | geschrieben | Zeichen | Zeilen dazu | SHA-256 vorher → nachher |
+|---|---|---|---|---|
+| 70 Kategorietexte | 14:00:40 | 20 852 → 23 279 | 11 | `fbb5ca70438f68cc` → `ce31074edbf38d4c` |
+| 68 Produkttexte je Motiv | 14:01:00 | 71 969 → 78 171 | 76 | `28c0d30dafe81cf8` → `a44ed81e1f45410e` |
+
+Neu sind die Schlüssel `logo_white` und `logo_pink` in vier Sprachen und die Zuordnung `'logo-white'` und
+`'logo-pink'` in `onefam_motiv_key` (68) und `onefam_kat_key` (70). **Abweichung vom Plan vom 24.12.:** Dort stand
+`'logo-white' => 'logo_weiss'`. Der alte Text unter `logo_weiss` („OneFam White Logo …“) ist nicht der freigegebene;
+deshalb ein eigener Schlüssel, `logo_weiss` bleibt unberührt für die drei alten privaten Produkte. Lokal gibt es
+kein PHP: `snippets-bauen-25122026.py` baut die neue Fassung und prüft selbst, dass nichts wegfällt und Klammern
+und Zeichenketten aufgehen (68: 586 → 646 Zeichenketten, 70: 183 → 203); im wp-admin wurde dieselbe Einfügung auf
+den Live-Code angewendet und per Prüfsumme gegen die lokale Datei gehalten. Sicherung vorher:
+`snippets-68-70-114-vor-25122026.json`. Nach dem Schreiben: Katalog der sechs bestehenden Produkte in vier
+Sprachen „alle wie Soll“ (14:01), Kollektionstext von `logo-black` unverändert.
+
+**3. Veröffentlicht** um 14:02:11 bis 14:02:19: 8903, 8964, 9051, 9103, 9194, 9265 von `draft` auf `publish`.
+WP Super Cache geleert um 14:03:43 (Knopf „Cache leeren“ der Admin-Leiste, 200). Alte Produktseiten je einmal mit
+`?of_alt=1` abgerufen (200); `og-jpg/8840`, `8864`, `8888`, `9030`, `9095`, `9180-825-f1.jpg` antworten 200
+`image/jpeg`.
+
+**Gemessen (alles am 25.12.2026):**
+
+- **Katalog des Shops, vier Sprachen** (14:02:47 bis 14:03:16, `katalog-neue-linien-pruefen.py`): 24 von 24
+  Produktantworten und 8 von 8 Kollektionsantworten wie Soll. Bilder 24 / 24 / 20 / 24 / 24 / 24 in der Reihenfolge
+  des Shops, Farben 6 / 6 / 5 / 6 / 6 / 6, Grössen 10 / 10 / 8 / 10 / 10 / 8, Varianten 60 / 60 / 40 / 60 / 60 / 48,
+  Preise 75 und 69.99, 65 und 59.99, 40 und 34.95, Variantenbild = das freihängende Teil; Erzähltext, Schlusssatz
+  und Kollektionstext wortgleich mit dem freigegebenen Text. Übersicht: 24 Produkte, 8 Kollektionen.
+- **wp-admin, `wc/v3`** (14:04:27): 328 von 328 Varianten `publish`, CHF 75 / 65 / 40, EUR-Festpreis 69.99 / 59.99 /
+  34.95 auf jeder Variante, kein Angebotspreis, **`purchasable false` bei allen 328**. Um 14:24: 24 Produkte
+  öffentlich, 0 Entwürfe, 24 privat; die drei alten „OneFam White Logo“ unberührt (zuletzt geändert 05.12., 15.10.,
+  06.12.); Snippet 68, 70, 114, 118, 119 aktiv, 94 inaktiv; eine Bestellung im ganzen Shop, wie zuvor.
+- **Store-Schnittstelle von aussen** (14:04:46): 24 Produkte, **alle `is_purchasable false`**; die Varianten 8904,
+  9053, 9266 ebenso. Alte Shop-Produktseite ausgeloggt: 302 nach `onefam.ch/shop-by-country`.
+- **onefam.ch braucht nach dem Veröffentlichen etwa fünf Minuten:** Produktseiten 200 sofort (14:03:56);
+  Kollektionsseiten und Übersicht zeigten bis 14:06:22 den alten Stand (404), **ab 14:06:59 alle acht
+  Kollektionsseiten 200** und die Übersicht in vier Sprachen mit beiden Linien. Sitemap um 14:11:46: 1104 → 1136
+  Adressen, 32 neue.
+- **Alle Seiten von aussen** (`alle-seiten.py`, 14:07:20 bis 14:08:49): erster und zweiter Abruf 96 von 96
+  Produktseiten wie der Katalog, Status 200: 96, `InStock` 0; 32 von 32 Kollektionsseiten; Übersicht 200 in vier
+  Sprachen, 24 von 24 Hauptbilder; keine Kachel „Bald verfügbar“ mehr, vier Linien verlinkt.
+- **Titel, Beschreibung, Produktdaten** (14:05:19, 24 Seiten): 200, kanonische Adresse richtig, `hreflang` 5,
+  Verfügbarkeit nur `OutOfStock`, Warteliste da, Vorschaubild `og-jpg/<id>-825-f1.jpg`. **Der zweite Satz der
+  Beschreibung fehlt** auf den sechs französischen Produktseiten (92 bis 96 Zeichen) und auf der Kollektionsseite
+  von Logo White französisch (92) und spanisch (103) — die bestehende Längenregel in `lib/shop/seoTexte.ts` lässt
+  ihn weg, wenn er nicht passt. Die Sätze selbst sind vollständig.
+- **Texte auf den Seiten** (14:10:30): 8 Kollektionsseiten und 24 Produktseiten tragen alle Absätze und den
+  Schlusssatz; kein Druckverfahren genannt. **Zwei meiner Suchmuster trafen dabei daneben, nicht die Seite:** Die
+  Übersicht zeigt von jeder Linie nur den Namen (auch bei Logo Black), und englisch heisst die Stoffangabe „gsm“.
+- **EUR-Anzeige** (lokaler Bau gegen den echten Shop, nachgestelltes deutsches Gerät, 14:09:30,
+  `eur-anzeige-lokal-DE-neue-linien.json`): „69,99 €“ / „59,99 €“ / „34,95 €“, je „zzgl. Versand“, alle sechs.
+- **Im Browser, live** (`pruefung-logo.mjs`, Computer 1440 und Handy 390, jede Farbe gewählt, jedes der vier Bilder
+  angeklickt; `neu-live-lauf.txt`): **de 70 von 70 Farbansichten** (35 Farben × zwei Geräte; 14:09:04 bis 14:16:01),
+  **en 70 von 70** (bis 14:22:41), **fr 70 von 70** (bis 14:29:27), **es 70 von 70** (bis 14:36:27). Je Sprache:
+  Start 12 von 12, Kollektionskachel 12 von 12, 210 von 210 freistehende Dateien gleich dem Repo, Überbreite 0 bei
+  360 und 430, CHF 75.00 / 65.00 / 40.00, Fehler 0.
+- **Selbst angesehen:** alle zwölf Bögen (sechs Produkte, Computer und Handy), zwei iPhone-Bögen und ganze Seiten
+  von Übersicht, beiden Kollektionen und einer Produktseite (`live-neu-de/`, `live-neu-iphone/`,
+  `live-neu-ganze-seiten/`): je Farbe Modell, Modell, Nahbild, freihängend; Texte und Warteliste stehen.
+- **iPhone-Umgebung** (iPhone 14, WebKit 27.2, 390×664@3, `iphone-logo.mjs`): **erster Lauf 34 von 35**
+  (14:16:49 bis 14:19:11) — bei **Logo White Hoodie, Red, Bild 2 (Mann)** stand ein leerer Rahmen mit dem Alt-Text
+  (`naturalWidth 0`). Die Datei antwortet live mit 200, 107 038 Bytes, Prüfsumme gleich dem Repo. Nachgemessen:
+  dieses Produkt zweimal **6 von 6** (14:19:21, 14:19:43), alle sechs Produkte noch einmal mit Netzprotokoll
+  **35 von 35**, gescheiterte Abrufe 0 (14:21:11 bis 14:23:20). **Nicht wieder aufgetreten, Ursache nicht geklärt;**
+  beim ersten Lauf luden drei Browser gleichzeitig von derselben Leitung. Das Skript schreibt seither jeden
+  gescheiterten Abruf mit.
+
+**Abgelegt** (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`): `snippets-68-70-114-vor-25122026.json`,
+`snippet-68-vor-…` und `-neu-25122026.php`, `snippet-70-vor-…` und `-neu-25122026.php`, `snippets-bauen-25122026.py`,
+`auftrag-snippets-25122026.json`, `katalog-neue-linien-pruefen.py`, `katalog-neue-linien/`, `live-nach-push-2/`,
+`live-nach-veroeffentlichen/`, `live-neu-de|en|fr|es/`, `live-neu-iphone/`, `-iphone-nach1/`, `-nach2/`, `-iphone-2/`,
+`live-neu-ganze-seiten/`, `neu-live-lauf.txt`, `eur-anzeige-lokal-DE-neue-linien.json`.
+
+**Rückgängig:** die sechs Produkte im wp-admin auf „Entwurf“ oder „privat“ stellen, WP Super Cache leeren. Nach
+etwa fünf Minuten zeigt die Übersicht wieder die zwei Kacheln „Bald verfügbar“. Die Einträge in Snippet 68 und 70
+stören nicht und können bleiben.
+
+**Fallen dieses Tages:**
+- **Ob ein Deploy live ist, sagt die Seite nicht:** Die Kennung des Baus steht nicht im HTML, und die Dateinamen
+  der Skripte ändern sich nur, wenn sich ihr Inhalt ändert. Verlässlich ist das Vercel-Werkzeug
+  (`list_deployments`, Commit und Zustand).
+- **Eine neue Kollektion ist auf onefam.ch erst nach zwei Runden des Zwischenspeichers da** (`revalidate: 300` für
+  Seite und Katalogabruf): der erste Abruf rechnet noch mit dem alten Katalog. Fünf Minuten warten, nicht suchen.
+- **Der Schlüssel `logo_weiss` ist nicht Logo White.** Wer die Texte von Logo White ändert, ändert `logo_white`.
 
 ### Im Shop gemacht (24.12.2026)
 

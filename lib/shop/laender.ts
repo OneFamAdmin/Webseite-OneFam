@@ -307,6 +307,11 @@ export const LAENDER: Land[] = [
  * Logo-Varianten, die es noch nicht gibt — im Shop zwei Kacheln "Bald verfügbar"
  * in der Signature-Reihe, mit derselben Warteliste wie die Länder. `en` ist auch
  * hier der Schlüssel der Warteliste.
+ *
+ * Seit 25.12.2026 sind beide Linien im Shop öffentlich; die Übersicht blendet eine
+ * Kachel aus, sobald die Linie im Katalog steht (shop-by-country/page.tsx). Die zwei
+ * Einträge bleiben als Rückfall: Stellt jemand die Produkte wieder auf privat, steht
+ * hier von selbst wieder "Bald verfügbar" statt einer Lücke.
  */
 export const LOGO_BALD: { en: string; bild: string }[] = [
   { en: 'Logo White', bild: '/wp-content/uploads/2026/07/onefam-card-white-logo-v2-opt.webp' },

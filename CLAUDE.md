@@ -482,13 +482,17 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
 - **Logo-Linie seit 24.12.2026 mit neuen Bildern — der Shop folgt den Bildern (Labi, „Weg A“):** Die sechs Produkte
   (Logo Black, OneFam Logo) zeigen 34 Farben, je Farbe Modell, Modell, Nahbild, freihängend. **178 Varianten von 21
   Farben ohne neues Bild sind abgeschaltet, nicht gelöscht** (privat, Preise behalten), 80 Varianten für 9 neue
-  Farben sind angelegt; die alten Bilder liegen weiter in der Mediathek. **Logo White und Logo Pink liegen im Shop
-  als Entwurf** (sechs Produkte, Kategorien `logo-white` und `logo-pink`), dazu ein Textvorschlag in vier Sprachen.
-  **Öffentlich erst nach Labis Ja — und dann zuerst die Seite** (Patch und Texte nur lokal in
-  `docs/privat/shop-snippets/logo-bilder-24122026/`), danach Snippet 68 und 70, erst dann veröffentlichen: sonst
-  fehlen der Seite die Namen der Linien und der Erzähltext. **Logo Silver** (so heisst es im Shop; die Dateien
-  heissen `LogoSilber`) wird erst angelegt, wenn Druckstoff sagt, ob Metallic gedruckt wird. Drei alte private
-  Produkte „OneFam White Logo“ (69, 365, 466) sind unberührt. → `docs/stand.md`, oberster Abschnitt.
+  Farben sind angelegt; die alten Bilder liegen weiter in der Mediathek. **Logo White und Logo Pink sind seit
+  25.12.2026 öffentlich** (Labis Ja; sechs Produkte, Kategorien `logo-white` und `logo-pink`, 35 Farben) — **nicht
+  bestellbar**, wie alles ausser Albanien: Die Seite zeigt die Warteliste. Eine neue Linie braucht drei Dinge, in
+  dieser Reihenfolge: **erst die Seite** (`messages/<sprache>.json` → `shop_kategorien.<slug>` mit `name`, `motiv`,
+  `fuer`; `LINIEN_WARTELISTE` in `lib/shop/laender.ts`), **dann die Texte im Shop** (Snippet 68: Zuordnung in
+  `onefam_motiv_key` und Erzähltext; Snippet 70: Zuordnung in `onefam_kat_key` und Kollektionstext; je vier
+  Sprachen), **erst dann veröffentlichen** — sonst fehlen der Seite Name und Erzähltext. Die Texte von Logo White
+  hängen an `logo_white`, **nicht** an `logo_weiss`: Der alte Schlüssel gehört den drei alten privaten Produkten
+  „OneFam White Logo“ (69, 365, 466), die unberührt sind. **Logo Silver** (so heisst es im Shop; die Dateien
+  heissen `LogoSilber`) wird erst angelegt, wenn Druckstoff sagt, ob Metallic gedruckt wird.
+  → `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
   nur im Zustand `buyer` sichtbar) ist am 08.09.2026 behoben. → `docs/stand.md`
