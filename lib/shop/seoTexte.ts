@@ -77,6 +77,28 @@ function kuerze(pflicht: string, zugaben: (string | null | undefined)[]): string
   return text;
 }
 
+/**
+ * Beschreibung mit BEIDEN Sätzen der Kollektion (seit 25.12.2026).
+ *
+ * Gemessen am 25.12.2026 an allen 128 öffentlichen Kollektions- und Produktseiten: Auf 53
+ * fehlte der zweite Satz ("Für alle, die …"), weil Pflichtteil und beide Sätze zusammen
+ * länger als 158 Zeichen waren — französisch auf 23 von 32 Seiten, spanisch auf 13, englisch
+ * auf 9, deutsch auf 8. Gerade dieser Satz sagt, für wen das Teil ist.
+ *
+ * Deshalb gibt es den Pflichtteil in zwei Fassungen (wie schon bei den Wartelisten-Seiten,
+ * wunschMetadata): Passen neben die lange nicht beide Sätze, kommt die kurze zum Zug. Sie
+ * nennt weiter Namen, Kleidungsstück und Bio-Baumwolle, lässt aber "unisex" und das Wort
+ * "Grössen" weg. Passt es auch damit nicht, bleibt es beim alten Verhalten (kuerze).
+ */
+function mitBeidenSaetzen(lang: string, kurz: string, motiv: string | null, fuer: string | null): string {
+  if (!motiv || !fuer) return kuerze(lang, [motiv, fuer]);
+  for (const pflicht of [lang, kurz]) {
+    const alles = `${pflicht.trim()} ${motiv.trim()} ${fuer.trim()}`;
+    if (alles.length <= BESCHREIBUNG_MAX) return alles;
+  }
+  return kuerze(lang, [motiv, fuer]);
+}
+
 export type SeoBild = { url: string; alt: string; width?: number; height?: number };
 
 /** Hoodie, Sweater oder Shirt — am Ende des Slugs abgelesen, wie im Shop (Snippet 68). */
@@ -125,7 +147,7 @@ export async function kategorieMetadata({
   const pflicht = t('kategorie_beschreibung', { name, motiv: '', fuer: '' });
   return pageMetadata({
     title: mitMarke(t('kategorie_titel', { name })),
-    description: kuerze(pflicht, [motiv, fuer]),
+    description: mitBeidenSaetzen(pflicht, t('kategorie_beschreibung_kurz', { name }), motiv, fuer),
     path: pfad(locale),
     locale,
     languages: sprachAlternativen(pfad),
@@ -214,9 +236,13 @@ export async function produktMetadata({
           fuer: '',
         })
       : name;
+  const kurz =
+    groessen.length > 0
+      ? t('produkt_beschreibung_kurz', { name, von: groessen[0], bis: groessen[groessen.length - 1], n: farben })
+      : name;
   return pageMetadata({
     title: mitMarke(titel),
-    description: kuerze(pflicht, [motiv, fuer]),
+    description: mitBeidenSaetzen(pflicht, kurz, motiv, fuer),
     path: pfad(locale),
     locale,
     languages: sprachAlternativen(pfad),
