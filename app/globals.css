@@ -75,6 +75,16 @@ html {
   overflow-x: hidden;
 }
 
+/* Bildwache (25.12.2026): Ein Bild des Shops ist unsichtbar, bis es geladen ist. So zeichnet der
+   Browser nie ein Fehlbild (Rahmen, Zeichen, Alt-Text), wenn ein Abruf scheitert, auch nicht für
+   einen Augenblick. `data-bildwache` setzt das Skript aus lib/shop/bildwache.ts an <html>, `data-shopbild`
+   der Baustein components/shop/ShopBild.tsx, `data-da` beide, sobald das Bild geladen ist. Die Regel
+   hängt mit Absicht am Merkmal des Skripts: Ohne JavaScript macht niemand sichtbar, also wird dann
+   auch nichts versteckt. Begründung und Messwerte: lib/shop/bildwache.ts. */
+html[data-bildwache] img[data-shopbild]:not([data-da]) {
+  visibility: hidden;
+}
+
 /* anchor offset so sticky-nav doesn't cover scrolled-to headings */
 section[id] {
   scroll-margin-top: 64px;

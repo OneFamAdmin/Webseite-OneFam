@@ -7,6 +7,7 @@ import MainLayout from '@/layout';
 import Reichweite from '@/components/Reichweite';
 import { SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, pageMetadata } from '@/lib/seo';
 import { headers } from 'next/headers';
+import { BILDWACHE_SKRIPT } from '@/lib/shop/bildwache';
 import {
   DEFAULT_LOCALE,
   HTML_LANG,
@@ -120,8 +121,13 @@ export default async function RootLayout({
   // englisch war. Das ist die Angabe, an der Vorleseprogramme ihre Aussprache
   // wählen und an der Google die Sprache der Seite abliest.
   return (
-    <html lang={htmlSprache}>
+    // suppressHydrationWarning: Das Skript der Bildwache setzt `data-bildwache` an <html>, bevor
+    // React die Seite übernimmt. Ohne die Angabe meldete React das im Entwicklungsbetrieb als Abweichung.
+    <html lang={htmlSprache} suppressHydrationWarning>
       <body className={`${cabinet.variable} ${satoshi.variable} ${garamond.variable} antialiased`}>
+        {/* Bildwache (25.12.2026): muss als Erstes im <body> stehen, vor jedem Bild der Seite.
+            Was sie tut und warum: lib/shop/bildwache.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: BILDWACHE_SKRIPT }} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MainLayout>{children}</MainLayout>
         </NextIntlClientProvider>

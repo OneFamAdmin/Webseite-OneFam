@@ -557,16 +557,23 @@ export default function LaenderWand({
                 // der Brauen aus (am 21.12.2026 so gesehen). Ab 768 px ohne Vergrösserung und ohne Maske.
                 <div className="absolute inset-y-0 left-1/2 aspect-[4/5] -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent,#000_8%,#000_92%,transparent)] md:inset-0 md:left-0 md:aspect-auto md:translate-x-0 md:[mask-image:none]">
                   <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] md:overflow-visible md:[mask-image:none]">
-                    <ShopBild
-                      key={wunsch.id}
-                      src={`/shop/zeichen/${wunsch.id}.webp`}
-                      alt={t('wunsch_bild_alt', { name: wunsch.name })}
-                      fill
-                      unoptimized
-                      onLoad={() => setGrossDa(true)}
-                      className="scale-[1.3] bg-contain bg-center bg-no-repeat object-contain md:scale-100"
+                    {/* Das kleine Vorschaubild liegt auf diesem Feld, nicht auf dem Bild selbst (seit 25.12.2026):
+                        Ein Bild des Shops ist unsichtbar, bis es geladen ist (lib/shop/bildwache.ts), und sein
+                        eigener Hintergrund wäre mit versteckt. Vergrösserung und Lage sind dieselben wie vorher. */}
+                    <div
+                      className="absolute inset-0 scale-[1.3] bg-contain bg-center bg-no-repeat md:scale-100"
                       style={grossDa ? undefined : { backgroundImage: `url(${ZEICHEN_KLEIN}/${wunsch.id}.webp)` }}
-                    />
+                    >
+                      <ShopBild
+                        key={wunsch.id}
+                        src={`/shop/zeichen/${wunsch.id}.webp`}
+                        alt={t('wunsch_bild_alt', { name: wunsch.name })}
+                        fill
+                        unoptimized
+                        onLoad={() => setGrossDa(true)}
+                        className="object-contain"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
