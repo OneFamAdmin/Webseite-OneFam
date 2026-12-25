@@ -361,6 +361,16 @@
       "name": "OneFam Logo",
       "motiv": "Alle Farben in einem Gesicht.",
       "fuer": "Der Anfang, aus dem OneFam entstanden ist."
+    },
+    "logo-white": {
+      "name": "Logo White",
+      "motiv": "Das Lachen in Weiss.",
+      "fuer": "Für alle, die dunkel tragen und trotzdem gute Laune haben."
+    },
+    "logo-pink": {
+      "name": "Logo Pink",
+      "motiv": "Das Lachen in Pink.",
+      "fuer": "Für alle, die gute Laune nicht für sich behalten."
     }
   },
   "shop_laender": {
