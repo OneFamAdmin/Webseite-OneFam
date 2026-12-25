@@ -74,8 +74,17 @@ const FLIESSTEXT = clsx(
   'font-body leading-[1.75] tracking-[0.012em] text-secondary',
   '[&_p]:mb-4 [&_em]:text-primary [&_a]:text-gold [&_a]:underline-offset-4 hover:[&_a]:underline',
   '[&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-lg [&_h3]:text-primary',
-  '[&_table]:my-3 [&_table]:block [&_table]:overflow-x-auto [&_table]:text-sm',
-  '[&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left [&_th]:font-normal [&_th]:text-primary [&_td]:px-2 [&_td]:py-1.5',
+  // Grössentabelle: seit 25.12.2026 hochkant (lib/shop/masstabelle.ts), eine Zeile je Grösse und vier
+  // Spalten. Sie nimmt die ganze Breite; die Zahlen stehen untereinander (tabular-nums), die Köpfe
+  // dürfen umbrechen ("Halbe Brustweite" am Handy). Bis dahin stand sie quer in einem eigenen
+  // Schiebefeld, und "5XL" lag ausserhalb des Bildes.
+  // overflow-x-auto am ganzen Textblock ist nur der Notausgang: Liefert der Shop die Tabelle einmal
+  // in einer Form, die masstabelle.ts nicht dreht, lässt sie sich seitlich schieben, statt die
+  // ganze Seite breiter als den Bildschirm zu machen.
+  'overflow-x-auto',
+  '[&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:tabular-nums',
+  '[&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left [&_th]:align-bottom [&_th]:font-normal [&_th]:text-primary [&_td]:px-2 [&_td]:py-1.5',
+  '[&_thead_th]:border-b [&_thead_th]:border-white/15 [&_tbody_tr]:border-b [&_tbody_tr]:border-white/5',
   '[&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1 [&_strong]:font-medium [&_strong]:text-primary',
 );
 

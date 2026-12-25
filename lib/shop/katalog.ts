@@ -3,6 +3,7 @@ import { KACHELBILD } from './kachelbilder';
 import { istHoodieBild, istLogoBild, istStickBild, schwebeBild } from './schwebebilder';
 import type { Farbe, Kategorie, Produkt, Variante } from './typen';
 import type { Locale } from '@/i18n/routing';
+import { dreheMasstabelle } from './masstabelle';
 
 // lib/shop/katalog.ts — NUR serverseitig benutzen.
 //
@@ -165,7 +166,8 @@ export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt
     slug: p.slug,
     name: p.name,
     beschreibungHtml: shopHtml(p.inhalt ?? '', locale),
-    abschnitte: teileInhalt(shopHtml(p.inhalt ?? '', locale)),
+    // Grössentabelle hochkant: eine Zeile je Grösse, damit keine Grösse ausserhalb des Bildes steht (masstabelle.ts).
+    abschnitte: teileInhalt(dreheMasstabelle(shopHtml(p.inhalt ?? '', locale))),
     lieferzeit: p.lieferzeit,
     kategorie: p.kategorie,
     farben,
