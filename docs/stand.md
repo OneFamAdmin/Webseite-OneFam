@@ -2,15 +2,16 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
 
-### Stand 25.12.2026, 16:20 — Nacharbeit nach Labis acht Punkten
+### Stand 25.12.2026, 16:55 — Nacharbeit nach Labis acht Punkten, live seit 16:30
 
 Labi am 25.12.2026 (nach dem Bericht von 14:40): den leeren Rahmen klären; Pink auf Anthracite wegnehmen, wenn es
 zu schwach ist; den fehlenden Satz der Beschreibung berichtigen; alle Grössen der Tabelle sichtbar machen;
 Warenkorb und Kasse prüfen; Logo Silver ganz weglassen; die alten Produkte „OneFam White Logo“ wegmachen; die
 neuen Adressen an Bing melden.
 
-**Im Shop geändert und live geprüft · an Bing gemeldet · der Code liegt in neun Commits lokal, NICHT gepusht**
-(`dd17f43` bis zum Stand-Commit; der Push wartet auf Labis Ja). Der Commit `5bb8f8b` ist seit 14:45 gepusht.
+**Alles ist live:** im Shop geändert und geprüft, an Bing gemeldet, der Code in neun Commits **seit 16:30 gepusht**
+(`5bb8f8b..66caffe`, Labi: „ja, push und melde die geänderten Seiten an Bing“) und live nachgemessen — die Werte
+stehen unter „Nach dem Push“ am Ende dieses Abschnitts. Wo unten „lokal“ steht, ist der Stand vor dem Push gemeint.
 
 1. **Leerer Rahmen.** Der Befund von 14:17 (Bild 2 mit Breite 0, Leiste in Ordnung) sieht in WebKit aus wie ein
    **gescheiterter** Abruf (Rahmen, Alt-Text, Fragezeichen), nicht wie ein hängender (der zeigt nichts).
@@ -80,8 +81,30 @@ neuen Adressen an Bing melden.
    gemeldet, **15:57, Antwort 200**. Vorher geprüft: alle 32 in der Live-Sitemap (1136 Adressen), 200, richtige
    Sprache, kanonische Adresse gleich, kein `noindex`. Liste: `bing-gemeldet-25122026.txt`.
 
-**Nach dem Push zu tun:** Deploy über das Vercel-Werkzeug abwarten; live nachmessen (`beschreibung-messen.py` →
-128 von 128, Grössentabelle, `rahmen-probe.mjs`, Farbprüfung); die geänderten Seiten an Bing melden.
+**Nach dem Push (16:30) — live nachgemessen, 16:31 bis 16:51**
+
+- Push `5bb8f8b..66caffe` um 16:30:23; Vercel meldet den Deploy `dpl_3QKBUXY6zdNg9qnnfMcq5WsFvDrP` als READY.
+- **Beschreibungen: 128 von 128 Seiten mit beiden Sätzen, längste 158 Zeichen.** Gegen die Messung von vorher sind
+  59 geändert (de 10, en 11, fr 23, es 15): die 53 berichtigten und sechs Seiten von Logo Pink Sweater und Shirt,
+  auf denen aus „6 Farben“ richtig „5 Farben“ wurde.
+- **Grössentabelle: 16 von 16 Ansichten wie Soll** (Computer, Handy, iPhone-Umgebung, 360 px; vier Sprachen): vier
+  Spalten, 11 bzw. 9 Zeilen, Breite gleich dem Feld (496 / 358 / 358 / 328), keine Zelle ausserhalb. Aufnahmen angesehen.
+- **Wiederholung bei gestörtem Abruf, live: 20 von 20 Fällen gut.** WebKit: Bild steht nach 377 / 1378 / 4478 ms
+  (ein, zwei, drei Abbrüche), 377 ms (Antwort ohne Bild), 410 ms (503); Fehlbild gezeichnet 0. Chrome: 718 / 2127 /
+  5188 / 902 / 826 ms; je gescheitertem Abruf ein Einzelbild lang Fehlbild. Das Bild mit `?neu=2` antwortet 200.
+- **Alle 24 Produkte, 149 Farben, 596 Ansichten je Browser** (`alle-produkte-live.mjs`, Deutsch): jedes Bild geladen
+  und sichtbar, nirgends `?neu=`, keine Überbreite, **0 gescheiterte Abrufe, 0 Seitenfehler**. Beim ersten Messen
+  593 (WebKit) und 591 (Chrome) von 596: Die acht Abweichungen waren alle das kleine Nahbild der Leiste (kommt
+  vom Shop), 120 ms nach dem Hauptbild noch am Laden. Mit Warten wiederholt: **184 von 184 in beiden Browsern**,
+  längstes Warten 516 ms (Chrome) und 266 ms (WebKit).
+- Alle Shop-Seiten in vier Sprachen gegen den Katalog, zweimal (`alle-seiten.py`): Produktseiten 96 von 96,
+  `InStock` 0, Kollektionsseiten 32 von 32, Übersicht 24 von 24 je Sprache. Logo Pink 20 von 20, zweimal.
+- Warenkorb und Kasse leer: 24 von 24 Seiten. Grundantworten: `/de` und `/de/widerruf` 200, `/de/irgendwas` 404,
+  eine Silber-Datei 404.
+- **Bing:** 109 geänderte Adressen gemeldet (alle 96 Produktseiten wegen der Tabelle, dazu 13 Kollektionsseiten
+  mit geänderter Beschreibung), **16:46, Antwort 200**. Liste: `bing-gemeldet-nach-push-25122026.txt`.
+- Falle: **Ein Prüfskript, das gleich nach dem Hauptbild misst, hält ein noch ladendes Bildchen für ein
+  fehlendes.** `alle-produkte-live.mjs` wartet deshalb auf die kleinen Bilder und hält die Wartezeit fest.
 
 **Geprüft vor dem Commit:** `tsc` und Lint ohne Fehler, alle Tests bestanden, Bau mit Schalter 0, Bau ohne Schalter
 0 (`/de` und `/de/widerruf` 200; `/de/irgendwas`, `/de/logo-white`, `/de/produkt/logo-white-hoodie`,
@@ -109,7 +132,9 @@ Ablage neu (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`): `rahm
 `beschreibungen-lokal-nachher-25122026.json`, `tabelle-lokal/`, `tabelle-lokal-2/`, `korb-kasse-pruefen.mjs`,
 `korb-kasse-live-leer/`, `korb-kasse-lokal-nachgestellt/`, `soll-logo-pink-25122026.json`,
 `live-pink-nach-anthracite-de|en|fr|es/`, `live-pink-nach-anthracite-iphone/`, `bing-gemeldet-25122026.txt`,
-`vorher-pink-anthracite-und-alte-produkte-25122026.json`.
+`vorher-pink-anthracite-und-alte-produkte-25122026.json`; nach dem Push: `beschreibungen-live-nachher-25122026.json`,
+`tabelle-live/`, `rahmen-live-nach-push/`, `alle-produkte-live.mjs`, `alle-produkte-live-webkit|chrome-de[-2].json`,
+`korb-kasse-live-leer-nach-push/`, `bing-gemeldet-nach-push-25122026.txt`.
 
 ### Stand 25.12.2026, 14:40 — kurz
 
@@ -156,7 +181,7 @@ Ablage neu (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`): `rahm
    Rückfall, seit alle sechs Produkte neue Bilder haben. Die zwei Einträge in `LOGO_BALD` (`lib/shop/laender.ts`)
    bleiben mit Absicht: Stellt jemand die Produkte wieder auf privat, steht dort von selbst wieder „Bald verfügbar“.
 6. ~~Grössentabelle am Computer~~ — bei Hoodie und Sweater (zehn Grössen) stand die Spalte 5XL ausserhalb des
-   Kastens (Feld 496 px, Inhalt 532 px). **Am 25.12.2026 behoben, lokal** (oben, Punkt 4) — live erst nach dem Push.
+   Kastens (Feld 496 px, Inhalt 532 px). **Am 25.12.2026 behoben** (oben, Punkt 4), live seit 16:30.
 7. ~~Pink auf Anthracite~~ — bei Shirt und Sweater **am 25.12.2026 abgeschaltet** (oben, Punkt 2). Am Hoodie
    bleibt die Farbe; will Labi sie auch dort nicht, sind es zehn Varianten und vier Bilder.
 
