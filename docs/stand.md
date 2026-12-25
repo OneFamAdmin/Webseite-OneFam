@@ -4,6 +4,21 @@
 
 ### Stand 25.12.2026, 20:15 — Bildwache: kein Fehlbild mehr, auch nicht für einen Augenblick (live seit 19:17)
 
+**Nächste Schritte (Labi, 25.12.2026, 20:35: „das mit javascript muss auch gelöst werden. das mit dem echten iphone
+kann ich machen. alles andere musst du übernehmen“) — Arbeit für den nächsten Chat:**
+1. **Auch ohne JavaScript kein Fehlbild.** Heute greift die Bildwache dort mit Absicht nicht (sonst blieben alle Bilder
+   unsichtbar). Ziel: Scheitert ein Abruf, bleibt die Fläche leer; scheitert keiner, sind alle Bilder da. Messlatte:
+   `fehlbild-pixel.mjs --modus ohne-skripte` → 0 abweichende Bildpunkte (heute 353 919) in Chrome Computer, Chrome
+   Handy und iPhone-Umgebung, und die Gegenprobe „ohne JavaScript“ in `bildwache-normal.mjs` zeigt weiter jedes Bild.
+   Erst messen, was die Browser je Weg zeichnen, dann bauen. Mit JavaScript darf nichts langsamer werden.
+2. **Bilder ausserhalb des Shops unter dieselbe Lösung:** Startseite (Gesichtsmarke, Trägerbilder, „Warum“), `/join`,
+   Rechtstexte — alle Bilder der öffentlichen Seiten suchen, keine Stichproben. Geparkte Bausteine bleiben, wie sie sind.
+3. **Zwei Vorfälle klären, so weit es geht:** der Seitenaufruf mit 17 720 ms (25.12., gegen 20:06, Handy,
+   `/de/logo-white`) und der gescheiterte Bildabruf vom Mittag (Logo White Hoodie, Red, Bild mit dem Mann). Lange
+   Messreihe, die je Aufruf festhält, welche Datei spät kam oder scheiterte (`bildwache-zeit-einzeln.mjs` als Anfang).
+   Die Messdaten von Vercel sind für das Werkzeug gesperrt (403) — nicht umgehen; Laufzeitmeldungen sind lesbar.
+4. **Echtes iPhone:** prüft Labi selbst.
+
 Labi am 25.12.2026 zum Aufblitzen in Chrome: „dann behebe das problem mit dem aufblitzen das darf nicht sein ist
 höschtst unproffesionell gegenüber dem besucher kunden“. Mein Vorschlag, es zu lassen, war falsch.
 
