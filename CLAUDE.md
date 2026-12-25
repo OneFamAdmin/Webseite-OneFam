@@ -187,6 +187,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
 | Bild-Tests (freistehende Bilder: Namen des Shops, Liste gegen Dateien; Galerie je Farbe) | `node --experimental-strip-types lib/shop/schwebebilder.test.ts` · `… lib/shop/farbbilder.test.ts` |
 | Grössentabellen-Test (Tabelle des Shops wird hochkant gedreht) | `node --experimental-strip-types lib/shop/masstabelle.test.ts` |
+| Bildwache-Test (Skript, Stilblatt und Baustein tragen dieselben Merkmale; Bild erst sichtbar, wenn geladen) | `node --experimental-strip-types lib/shop/bildwache.test.ts` |
 | Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
 
 `*.test.ts` ist aus `tsconfig.json` ausgeschlossen, weil es mit expliziter
@@ -273,8 +274,15 @@ den langen Pflichtteil nicht, nimmt `seoTexte.ts` den kurzen (`shop_seo.*_beschr
 vorher fehlte der zweite Satz auf 53 von 128 Seiten). Wer einen der Sätze oder einen Pflichtteil ändert, misst
 alle Seiten nach, in allen vier Sprachen.
 
-**Bilder des Shops laufen über `components/shop/ShopBild.tsx`, nicht über `next/image` direkt** (seit 25.12.2026):
-Der Baustein wiederholt einen gescheiterten Abruf und zeigt nie den leeren Rahmen mit Alt-Text. **Die Grössentabelle
+**Bilder des Shops laufen über `components/shop/ShopBild.tsx`, nicht über `next/image` oder `<img>` direkt** (seit
+25.12.2026): Der Baustein wiederholt einen gescheiterten Abruf, und ein Bild ist **unsichtbar, bis es geladen ist**
+(„Bildwache“) — so zeichnet der Browser nie ein Fehlbild, auch nicht für einen Augenblick (Labi: „das darf nicht
+sein“). Die Bildwache hat drei Teile, die nur zusammen wirken: das Skript aus `lib/shop/bildwache.ts` (steht in
+`app/layout.tsx` als Erstes im `<body>`), die Regel in `app/globals.css` und das Merkmal `data-shopbild` am Bild.
+Für ein schlichtes `<img>` (Warenkorb, Kasse, Zeichen der Zahlarten) gibt es `ShopBildSchlicht`; auch die Wortmarke
+in Kopf- und Fusszeile läuft über `ShopBild`. **Ein solches Bild darf keinen eigenen Hintergrund tragen, der vor dem
+Laden zu sehen sein soll** — der wäre mit versteckt (das Vorschaubild im Fenster der Länderwand liegt deshalb auf dem
+Feld um das Bild). Wer daran etwas ändert, misst mit den Skripten nach, die der Kopfkommentar nennt. **Die Grössentabelle
 dreht onefam.ch um** (`lib/shop/masstabelle.ts`: eine Zeile je Grösse); der Shop liefert sie weiter quer (Snippet 61).
 
 ### Supabase und die Auth-Grenze

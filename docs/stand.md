@@ -2,6 +2,81 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
 
+### Stand 25.12.2026, 19:15 — Bildwache: kein Fehlbild mehr, auch nicht für einen Augenblick (lokal, NICHT gepusht)
+
+Labi am 25.12.2026 zum Aufblitzen in Chrome: „dann behebe das problem mit dem aufblitzen das darf nicht sein ist
+höschtst unproffesionell gegenüber dem besucher kunden“. Mein Vorschlag, es zu lassen, war falsch.
+
+**Was vorher war (gemessen, `fehlbild-pixel.mjs`):** Alle Bilder absichtlich scheitern lassen, React gesperrt, Aufnahme
+gegen „nichts gezeichnet“ verglichen: **278 907 abweichende Bildpunkte** in 12 Ansichten (Chrome Computer, Chrome Handy,
+iPhone-Umgebung × Produkt, Kollektion, Übersicht, Warteliste). Chrome zeichnete an jedem Bild ein Zeichen, bei Bildchen
+ohne Alt-Text dazu einen grauen Rahmen; die iPhone-Umgebung Rahmen und Fragezeichen. Das ist das Bild, das in Chrome
+je gescheitertem Abruf ein Sechzigstel einer Sekunde stand, und in jedem Browser so lange, bis React die Seite übernahm.
+
+**Abhilfe — die Bildwache:** Ein Bild des Shops ist unsichtbar, bis es geladen ist. Drei Teile, die nur zusammen wirken:
+- `lib/shop/bildwache.ts`: ein kleines Skript, das `app/layout.tsx` als Erstes in den `<body>` schreibt. Es hört auf
+  jedes „geladen“ der Seite, sieht zusätzlich vor jedem gezeichneten Bild nach, solange die Seite lädt (und 3 s danach),
+  und setzt am fertigen Bild `data-da`; an `<html>` setzt es `data-bildwache`.
+- `app/globals.css`: `html[data-bildwache] img[data-shopbild]:not([data-da]) { visibility: hidden }`. Die Regel hängt am
+  Merkmal des Skripts: ohne JavaScript wird nichts versteckt.
+- `components/shop/ShopBild.tsx`: setzt `data-shopbild`, macht das Bild selbst sichtbar (auch eines, das schon fertig
+  ist, wenn React es einhängt) und wiederholt gescheiterte Abrufe wie bisher. Neu daneben `ShopBildSchlicht` für ein
+  gewöhnliches `<img>`.
+
+**Mit umgestellt:** die Bildchen in Warenkorb und Kasse und die Zeichen der Zahlarten (Produktseite, Warenkorb, Kasse;
+sie kommen von shop.onefam.ch) → `ShopBildSchlicht`; die Wortmarke in Kopfzeile, Handymenü, Fusszeile und Kassenkopf
+(`Nav.tsx`, `SiteFooter.tsx`, `KassenKopf.tsx`) → `ShopBild`. Im Fenster der Länderwand liegt das kleine Vorschaubild
+jetzt auf dem Feld um das Bild statt auf dem Bild selbst (sonst wäre es mit versteckt).
+
+**Messwerte (alles lokal, Bau mit Schalter, 18:43–19:15):**
+- **Alle Bilder scheitern, React gesperrt: 0 abweichende Bildpunkte in 12 von 12 Ansichten** (vorher 278 907).
+- **Alle Bilder scheitern, React läuft, auch Warenkorb und Kasse mit vorgespieltem Inhalt: 0 abweichende Bildpunkte in
+  18 von 18 Ansichten.**
+- **Einzelne Abrufe scheitern (`rahmen-probe-lokal.mjs`): 20 von 20 Fällen gut, Fehlbild gesehen 0 in beiden Browsern**
+  (Chrome vorher 1 / 2 / 3 / 1 / 1 / 4 gezeichnete Bilder in den Fällen 1–6). Zeiten bis das Bild steht: WebKit
+  296 / 1310 / 4329 / 295 / 311 ms, Chrome 813 / 1968 / 4945 / 994 / 708 ms.
+- **Gegenprobe Normalbetrieb (`bildwache-normal.mjs`): 58 von 58 Prüfungen gut** auf drei Geräten — frisch geladen
+  (Produkt, Kollektion, Übersicht eingeklappt und mit allen 246 Kacheln, Warteliste, Albanien, Startseite),
+  Seitenwechsel ohne Neuladen, Farbe und Bild wechseln, Zurück-Taste, Fenster der Länderwand (Vorschau steht, während das
+  grosse Bild lädt, dann das grosse), Warenkorb und Kasse vorgespielt, ohne JavaScript. **Kein Bild blieb geladen und
+  unsichtbar.** Aufnahmen angesehen.
+- **Alle 24 Produkte, 149 Farben, jedes Galeriebild (`alle-produkte-live.mjs --basis` lokal):** iPhone-Umgebung
+  **596 von 596 Ansichten wie Soll**, Chrome **596 von 596**; gescheiterte Bildabrufe 0 (gemeldet werden 48 Abrufe von
+  `/_vercel/insights/script.js`, das gibt es nur auf Vercel).
+- **Kostet die Bildwache Zeit? Nein** (`bildwache-zeit.mjs`, Chrome, je sieben Läufe, Mitte der Zeit bis zum grössten
+  gezeichneten Bild, mit / nur Ereignis / ohne Bildwache): Produktseite Computer 884 / 856 / 880 ms, Handy
+  **888 / 1092 / 892 ms**; Kollektionsseite Computer 912 / 888 / 896, Handy 952 / 956 / 944. Nur mit dem Ereignis wäre
+  das Hauptbild am Handy 200 ms später erschienen; deshalb der Blick vor jedem gezeichneten Bild. Das grösste Element
+  bleibt das Hauptbild.
+- Tests: `lib/shop/bildwache.test.ts` (33 Prüfungen) und alle übrigen bestanden; `tsc` 0, Lint 0 Fehler; die Wortmarke
+  lässt sich auch mit `?neu=2` über `/_next/image` abrufen (lokal und live 200).
+- Bau ohne Schalter (19:12): `/de` und `/de/widerruf` 200; `/de/irgendwas`, `/de/logo-white`,
+  `/de/produkt/logo-white-hoodie`, `/de/shop-by-country`, `/de/warenkorb`, `/de/kasse`, `/api/shop/warenkorb`,
+  `/irgendwas` 404.
+
+**Was bleibt, ehrlich:**
+- **Ohne JavaScript** greift die Bildwache nicht (Absicht, sonst blieben dort alle Bilder unsichtbar). Scheitert dann
+  ein Abruf, zeigt der Browser sein Fehlbild wie auf jeder Seite (gemessen, alle Bilder scheitern, JavaScript aus:
+  353 919 abweichende Bildpunkte in 12 Ansichten). Ohne JavaScript lässt sich im Shop ohnehin nichts in den
+  Warenkorb legen.
+- Bilder ausserhalb des Shops (Startseite: Gesichtsmarke, Trägerbilder, „Warum“) laufen nicht über die Bildwache.
+- Ein Bild, das auf einer langsamen Leitung lädt, baut sich nicht mehr von oben nach unten auf, sondern erscheint,
+  wenn es ganz da ist.
+- Im Entwicklungsbetrieb (`next dev`) nicht angesehen; gemessen ist der Produktionsbau.
+
+**Fallen:**
+- Playwright wartet bei `waitForSelector` auf ein *sichtbares* Element. Ein Bild der Bildwache ist erst nach dem Laden
+  sichtbar — in Prüfskripten `state: 'attached'` nehmen.
+- Ohne JavaScript läuft in der Seite keine Uhr: `setTimeout` in `page.evaluate` und `page.addStyleTag` kommen nie zurück.
+- Wer die Zeit mit und ohne Bildwache vergleicht, lässt das Skript im HTML und benennt nur das Merkmal um. Nimmt man
+  das Skript heraus, baut React die Seite neu auf, und es sieht nach 40–64 ms Verzug aus, die es nicht gibt.
+- Die eingeklappte Länderwand hält 222 Bilder mit `display:none` zurück; der Browser lädt sie mit Absicht nicht.
+
+**Ablage (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`):** `fehlbild-pixel.mjs`, `fehlbild-auswerten.py`,
+`fehlbild-vorher/`, `fehlbild-nachher-ohne-react/`, `fehlbild-nachher-mit-react/`, `bildwache-normal.mjs`,
+`bildwache-normal-lokal/`, `bildwache-fenster.mjs`, `bildwache-zeit.mjs`, `bildwache-zeit-lokal-25122026.txt`,
+`fehlbild-nachher-ohne-javascript/`, `rahmen-lokal-6/`, `alle-produkte-lokal-bildwache-webkit.json`, `alle-produkte-lokal-bildwache-chrome.json`.
+
 ### Stand 25.12.2026, 16:55 — Nacharbeit nach Labis acht Punkten, live seit 16:30
 
 Labi am 25.12.2026 (nach dem Bericht von 14:40): den leeren Rahmen klären; Pink auf Anthracite wegnehmen, wenn es
@@ -25,7 +100,7 @@ stehen unter „Nach dem Push“ am Ende dieses Abschnitts. Wo unten „lokal“
    Antwort 200 ohne Bild → 295 ms; 503 → 295 ms; scheitern alle vier Abrufe, bleibt die Fläche leer — **Fehlbild
    gezeichnet: 0 in allen Fällen.** Chrome: 757 / 1923 / 5020 / 726 / 785 ms, alles geladen und sichtbar; **dort
    kann je gescheitertem Abruf ein einzelnes gezeichnetes Bild lang (1/60 s) das Fehlbild stehen** (Chrome meldet
-   den Fehler erst danach). Farbprüfung lokal nach dem Umbau: 36 von 36 und 24 von 24 Farbansichten wie Soll.
+   den Fehler erst danach). **Am Abend behoben: Abschnitt „Bildwache“ oben.** Farbprüfung lokal nach dem Umbau: 36 von 36 und 24 von 24 Farbansichten wie Soll.
 2. **Pink auf Anthracite.** Gemessen (Kontrast Zeichen gegen Stoff, freihängend): Anthracite 2,37–2,42 : 1 — der
    schwächste Wert; Stargazer 2,6, White 2,8, Glazed Green 3,0–3,1, Worker Blue 3,4–3,6, Black 4,3–4,6. Am Hoodie
    ist das Zeichen gross (rund 13 800 Bildpunkte) und gut lesbar, an Sweater und Shirt klein (rund 2 500).
@@ -91,7 +166,7 @@ stehen unter „Nach dem Push“ am Ende dieses Abschnitts. Wo unten „lokal“
   Spalten, 11 bzw. 9 Zeilen, Breite gleich dem Feld (496 / 358 / 358 / 328), keine Zelle ausserhalb. Aufnahmen angesehen.
 - **Wiederholung bei gestörtem Abruf, live: 20 von 20 Fällen gut.** WebKit: Bild steht nach 377 / 1378 / 4478 ms
   (ein, zwei, drei Abbrüche), 377 ms (Antwort ohne Bild), 410 ms (503); Fehlbild gezeichnet 0. Chrome: 718 / 2127 /
-  5188 / 902 / 826 ms; je gescheitertem Abruf ein Einzelbild lang Fehlbild. Das Bild mit `?neu=2` antwortet 200.
+  5188 / 902 / 826 ms; je gescheitertem Abruf ein Einzelbild lang Fehlbild (am Abend behoben, Abschnitt „Bildwache“ oben). Das Bild mit `?neu=2` antwortet 200.
 - **Alle 24 Produkte, 149 Farben, 596 Ansichten je Browser** (`alle-produkte-live.mjs`, Deutsch): jedes Bild geladen
   und sichtbar, nirgends `?neu=`, keine Überbreite, **0 gescheiterte Abrufe, 0 Seitenfehler**. Beim ersten Messen
   593 (WebKit) und 591 (Chrome) von 596: Die acht Abweichungen waren alle das kleine Nahbild der Leiste (kommt
