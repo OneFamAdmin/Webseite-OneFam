@@ -361,6 +361,16 @@
       "name": "OneFam Logo",
       "motiv": "Todos los colores en un rostro.",
       "fuer": "El comienzo del que nació OneFam."
+    },
+    "logo-white": {
+      "name": "Logo White",
+      "motiv": "La risa en blanco.",
+      "fuer": "Para quienes visten de oscuro y aun así están de buen humor."
+    },
+    "logo-pink": {
+      "name": "Logo Pink",
+      "motiv": "La risa en rosa.",
+      "fuer": "Para quienes no se guardan el buen humor."
     }
   },
   "shop_laender": {
