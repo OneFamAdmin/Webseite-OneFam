@@ -365,6 +365,16 @@
       "name": "OneFam Logo",
       "motiv": "Every colour in one face.",
       "fuer": "The beginning OneFam grew out of."
+    },
+    "logo-white": {
+      "name": "Logo White",
+      "motiv": "The laugh in white.",
+      "fuer": "For everyone who wears dark and is in a good mood anyway."
+    },
+    "logo-pink": {
+      "name": "Logo Pink",
+      "motiv": "The laugh in pink.",
+      "fuer": "For everyone who does not keep a good mood to themselves."
     }
   },
   "shop_laender": {
