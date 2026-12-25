@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import ShopBild from '@/components/shop/ShopBild';
+import ShopBild, { ShopBildSchlicht } from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
@@ -431,8 +431,7 @@ export default function ProduktAnsicht({
                 <ul aria-label={t('zahlarten')} className="mt-4 flex flex-wrap items-center gap-2">
                   {ZAHLARTEN_BILDER.map((z) => (
                     <li key={z.name}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
+                      <ShopBildSchlicht src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
                     </li>
                   ))}
                 </ul>

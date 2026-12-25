@@ -18,6 +18,7 @@ import {
 import { merkeKorbAnzahl } from '@/lib/shop/korbZaehler';
 import type { Warenkorb } from '@/lib/shop/typen';
 import { preisText } from '@/lib/shop/waehrung';
+import { ShopBildSchlicht } from './ShopBild';
 import { useWaehrung } from './useWaehrung';
 import VorbestellHinweis from './VorbestellHinweis';
 
@@ -382,8 +383,7 @@ export default function KasseAnsicht({
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {ZAHLARTEN_BILDER.map((z) => (
                 // Kleine Zeichen des zahls-Plugins, fertig als SVG — nichts umzurechnen.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={z.name} src={z.src} alt={z.name.replace('_', ' ')} height={26} className="h-[26px] w-auto" loading="lazy" />
+                <ShopBildSchlicht key={z.name} src={z.src} alt={z.name.replace('_', ' ')} height={26} className="h-[26px] w-auto" loading="lazy" />
               ))}
             </div>
           </div>
@@ -397,8 +397,7 @@ export default function KasseAnsicht({
           {korb.positionen.map((p) => (
             <li key={p.key} className="flex gap-4 py-4">
               <div className="h-20 w-16 flex-none overflow-hidden rounded-[3px] bg-bg">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {p.bild && <img src={p.bild} alt="" className="h-full w-full object-cover" loading="lazy" />}
+                {p.bild && <ShopBildSchlicht src={p.bild} alt="" className="h-full w-full object-cover" loading="lazy" />}
               </div>
               <div className="flex-1 font-body">
                 <p className="text-primary">{p.name}</p>

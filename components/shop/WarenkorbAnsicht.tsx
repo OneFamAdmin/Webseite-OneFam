@@ -8,6 +8,7 @@ import { LAENDER_MIT_EINFUHR, ZAHLARTEN_BILDER } from '@/lib/shop/kasse';
 import { merkeKorbAnzahl } from '@/lib/shop/korbZaehler';
 import type { Warenkorb } from '@/lib/shop/typen';
 import { preisText } from '@/lib/shop/waehrung';
+import { ShopBildSchlicht } from './ShopBild';
 import { useWaehrung } from './useWaehrung';
 import VorbestellHinweis from './VorbestellHinweis';
 
@@ -108,7 +109,7 @@ export default function WarenkorbAnsicht({ weiterPfad, kassePfad }: { weiterPfad
           <li key={p.key} className="flex gap-4 py-5">
             <div className="h-24 w-20 flex-none overflow-hidden rounded-[3px] bg-bg">
               {/* Vorschaubild der Variante, von WooCommerce schon klein gerechnet */}
-              {p.bild && <img src={p.bild} alt="" className="h-full w-full object-cover" loading="lazy" />}
+              {p.bild && <ShopBildSchlicht src={p.bild} alt="" className="h-full w-full object-cover" loading="lazy" />}
             </div>
             <div className="flex flex-1 flex-col gap-1">
               <p className="font-body text-primary">{p.name}</p>
@@ -224,8 +225,7 @@ export default function WarenkorbAnsicht({ weiterPfad, kassePfad }: { weiterPfad
         <p className="mt-4 font-body text-xs leading-[1.6] text-faint">{tKasse('lieferung_zahlung')}</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {ZAHLARTEN_BILDER.map((z) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={z.name} src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
+            <ShopBildSchlicht key={z.name} src={z.src} alt={z.name.replace('_', ' ')} height={22} className="h-[22px] w-auto" loading="lazy" />
           ))}
         </div>
       </div>

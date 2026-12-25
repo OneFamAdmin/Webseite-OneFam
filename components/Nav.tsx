@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+// ShopBild statt next/image (25.12.2026): Die Wortmarke steht auf jeder Seite des Shops. Scheitert ihr Abruf,
+// soll dort nichts stehen statt eines Fehlbilds, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, ShoppingBag, X } from 'lucide-react';
@@ -221,7 +223,7 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
                 Die Hoehe blieb gleich, die Flaeche wuchs um zwei Drittel, und genau
                 das sieht man. 20 px sind 96 px breit (24 %) und stehen im selben
                 Verhaeltnis zur Kopfzeile wie im Shop: rund 36 % ihrer Hoehe. */}
-            <Image src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="h-5 w-auto md:h-6" />
+            <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} priority className="h-5 w-auto md:h-6" />
           </Link>
 
           {/* Desktop links */}
@@ -303,7 +305,7 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
         <div className="flex h-14 items-center justify-between px-4">
           <div className="flex items-center">
             {/* dieselbe Groesse wie im Kopf daneben */}
-            <Image src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="h-5 w-auto" />
+            <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="h-5 w-auto" />
           </div>
           <button
             ref={schliessKnopf}

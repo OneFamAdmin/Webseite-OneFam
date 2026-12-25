@@ -1,7 +1,9 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+// ShopBild statt next/image (25.12.2026): Die Wortmarke steht auf jeder Seite des Shops. Scheitert ihr Abruf,
+// soll dort nichts stehen statt eines Fehlbilds, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
+import ShopBild from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { SHOP_AUF_ONEFAM, homePath, legalPath, shopEinstieg, widerrufPfad, type Locale } from '@/i18n/routing';
@@ -59,7 +61,7 @@ const SiteFooter = () => {
                   wurde ueber Nacht anderthalbmal so breit und erschlug den Claim
                   darunter. 24 px sind wieder rund 115 px breit und damit nie
                   groesser als die Wortmarke im Kopf. */}
-              <Image src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="h-6 w-auto" />
+              <ShopBild src="/assets/logo-white.png" alt="OneFam" width={656} height={137} className="h-6 w-auto" />
               {/* Claim seit 19.10.2026 in EB Garamond, normal geschrieben — er wiederholt den Hero
                   und sieht jetzt auch so aus. Vorher Cabinet in Versalien (dritte Schrift). */}
               <p className="mt-4 text-balance font-serif text-xl font-normal leading-[1.3] text-gold">
