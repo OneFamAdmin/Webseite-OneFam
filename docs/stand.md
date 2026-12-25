@@ -2,7 +2,7 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
 
-### Stand 25.12.2026, 19:15 — Bildwache: kein Fehlbild mehr, auch nicht für einen Augenblick (lokal, NICHT gepusht)
+### Stand 25.12.2026, 20:15 — Bildwache: kein Fehlbild mehr, auch nicht für einen Augenblick (live seit 19:17)
 
 Labi am 25.12.2026 zum Aufblitzen in Chrome: „dann behebe das problem mit dem aufblitzen das darf nicht sein ist
 höschtst unproffesionell gegenüber dem besucher kunden“. Mein Vorschlag, es zu lassen, war falsch.
@@ -54,6 +54,33 @@ jetzt auf dem Feld um das Bild statt auf dem Bild selbst (sonst wäre es mit ver
   `/de/produkt/logo-white-hoodie`, `/de/shop-by-country`, `/de/warenkorb`, `/de/kasse`, `/api/shop/warenkorb`,
   `/irgendwas` 404.
 
+**Nach dem Push (Labi: „ja, push und miss live nach“; `66caffe..67b25c9` um 19:15:06, Vercel meldet READY für
+`67b25c9`, Deploy `dpl_GYLMKVoPRJ2PBREeW4VmaS2Rrutu`; alles live gemessen, 19:18–20:10):**
+- Ausgeliefert: Skript im HTML vor dem ersten Bild (Stelle 4688 gegen 10065), 14 von 14 Bildern der Produktseite mit
+  `data-shopbild`, die Regel steht im Stilblatt. `/de`, `/de/shop-by-country`, `/de/logo-white`, `/de/albania`,
+  `/de/warenkorb`, `/de/kasse`, `/de/widerruf`: 200.
+- **Einzelne Abrufe scheitern: 20 von 20 Fällen gut, Fehlbild gesehen 0 in beiden Browsern.** Zeiten bis das Bild
+  steht: WebKit 546 / 1496 / 4529 / 363 / 427 ms, Chrome 973 / 2048 / 5308 / 869 / 769 ms.
+- **Alle Bilder scheitern, React gesperrt: 0 abweichende Bildpunkte in 12 von 12 Ansichten.**
+- **Alle Bilder scheitern, React läuft, mit Warenkorb und Kasse (vorgespielt): 0 abweichende Bildpunkte in 18 von 18.**
+- **Gegenprobe Normalbetrieb: 58 von 58 Prüfungen gut**, kein Bild geladen und unsichtbar; Übersicht mit allen 246
+  Kacheln: 256 / 257 / 257 Bilder geladen und sichtbar. Aufnahmen angesehen (Produkt, Übersicht, Länderfenster früh und
+  spät, Warenkorb, Kasse).
+- **Alle 24 Produkte, 149 Farben, jedes Galeriebild: iPhone-Umgebung 596 von 596, Chrome 596 von 596; gescheiterte
+  Abrufe 0, Seitenfehler 0.**
+- **Zeit bis zum grössten gezeichneten Bild, live** (Chrome, je neun Läufe, Mitte; mit / nur Ereignis / ohne Bildwache;
+  die Reihenfolge der drei Fassungen wechselt je Durchgang): Produktseite Computer 1444 / 1480 / 1452 ms, Handy
+  1552 / 1752 / 1604; Kollektionsseite Computer 1448 / 1532 / 1500, Handy 1552 / 1524 / 1496. Unterschied mit gegen
+  ohne: −8 / −52 / −52 / +56 ms. Erste Reihe mit fester Reihenfolge (je fünf Läufe): mit 1604 / 1476 / 1476 / 1420,
+  ohne 1464 / 1400 / 1396 / 1516 (+140 / +76 / +80 / −96). Einzelne Läufe streuen zwischen 1300 und 1800 ms; **der
+  Unterschied liegt live im Rauschen der Leitung**, lokal war keiner messbar. Einzelläufe (Handy, Kollektionsseite, je 15):
+  gezeichnet Mitte 1472 (mit) gegen 1440 ms (ohne), längster 1572 gegen 1636; geladen bis gezeichnet Mitte 307 gegen
+  286 ms, längste 488 gegen 424; geladen und unsichtbar: 0.
+- **Ein Ausreisser, nicht geklärt:** 1 von 198 Seitenaufrufen der Zeitmessung (Handy, `/de/logo-white`, gegen 20:06)
+  brauchte 17 720 ms bis zum Hauptbild. In 30 Einzelläufen danach nicht wiederholt; Vercel meldet 19:47–20:12 keine
+  Fehler oder Warnungen. In dem Lauf muss auch das „load“ der Seite spät gekommen sein (sonst hätte die Messung vorher
+  geendet) — das spricht für Leitung oder Auslieferung, nicht für ein geladenes, verstecktes Bild. Bewiesen ist es nicht.
+
 **Was bleibt, ehrlich:**
 - **Ohne JavaScript** greift die Bildwache nicht (Absicht, sonst blieben dort alle Bilder unsichtbar). Scheitert dann
   ein Abruf, zeigt der Browser sein Fehlbild wie auf jeder Seite (gemessen, alle Bilder scheitern, JavaScript aus:
@@ -71,11 +98,15 @@ jetzt auf dem Feld um das Bild statt auf dem Bild selbst (sonst wäre es mit ver
 - Wer die Zeit mit und ohne Bildwache vergleicht, lässt das Skript im HTML und benennt nur das Merkmal um. Nimmt man
   das Skript heraus, baut React die Seite neu auf, und es sieht nach 40–64 ms Verzug aus, die es nicht gibt.
 - Die eingeklappte Länderwand hält 222 Bilder mit `display:none` zurück; der Browser lädt sie mit Absicht nicht.
+- Zeiten über das Netz: die Reihenfolge der verglichenen Fassungen je Durchgang wechseln. Mit fester Reihenfolge sah
+  die Bildwache live nach +76 bis +140 ms aus, mit wechselnder nach −52 bis +56 ms.
 
 **Ablage (nur lokal, `docs/privat/shop-snippets/logo-bilder-24122026/`):** `fehlbild-pixel.mjs`, `fehlbild-auswerten.py`,
 `fehlbild-vorher/`, `fehlbild-nachher-ohne-react/`, `fehlbild-nachher-mit-react/`, `bildwache-normal.mjs`,
 `bildwache-normal-lokal/`, `bildwache-fenster.mjs`, `bildwache-zeit.mjs`, `bildwache-zeit-lokal-25122026.txt`,
-`fehlbild-nachher-ohne-javascript/`, `rahmen-lokal-6/`, `alle-produkte-lokal-bildwache-webkit.json`, `alle-produkte-lokal-bildwache-chrome.json`.
+`fehlbild-nachher-ohne-javascript/`, `rahmen-lokal-6/`, live: `rahmen-live-bildwache/`, `fehlbild-live-ohne-react/`,
+`fehlbild-live-mit-react/`, `bildwache-normal-live/`, `alle-produkte-live-bildwache-webkit.json`, `…-chrome.json`,
+`bildwache-zeit-live-25122026.txt`, `bildwache-zeit-einzeln.mjs`, `bildwache-zeit-einzeln-live-25122026.txt`; `alle-produkte-lokal-bildwache-webkit.json`, `alle-produkte-lokal-bildwache-chrome.json`.
 
 ### Stand 25.12.2026, 16:55 — Nacharbeit nach Labis acht Punkten, live seit 16:30
 
