@@ -255,6 +255,16 @@ pruefe(ohneMasse, [], 'ein Bild mit freier Breite oder Höhe trägt width und he
 const mitGrund = stellen.filter((s) => /className=[^>]*\bbg-/.test(s.text)).map((s) => s.datei);
 pruefe(mitGrund, [], 'kein Bild trägt einen eigenen Hintergrund (er wäre versteckt oder läge unter der Datei)');
 
+// Die Länderwand (26.12.2026): Eine ausgeblendete Kachel trägt kein Bild. Ohne JavaScript beachtet der Browser
+// loading="lazy" nicht und holte sonst alle 246 Kacheln auf einmal (12,3 MB, 259 Abrufe); dabei riss die Verbindung
+// zu Vercel in 6 von 23 Aufrufen ab, und ohne JavaScript holt niemand ein Bild neu (Kopfkommentar LaenderWand.tsx).
+const wand = lies('../../components/shop/LaenderWand.tsx');
+const kachel = /const versteckt = eingeklappt && i >= ZEIGEN;[\s\S]*?<li key=\{l\.id\} className=\{versteckt \? 'hidden' : undefined\}>[\s\S]*?<\/li>/.exec(wand)?.[0] ?? '';
+pruefe(kachel !== '', true, 'LaenderWand.tsx: die Kachel der Wand kennt „versteckt“ und ist dann ausgeblendet');
+pruefe(/\{!versteckt && \(\s*<ShopBild\b/.test(kachel), true, 'LaenderWand.tsx: das Bild einer Kachel steht nur da, wenn sie nicht ausgeblendet ist');
+pruefe((kachel.match(/<ShopBild\b/g) ?? []).length, 1, 'LaenderWand.tsx: die Kachel hat genau dieses eine Bild (kein zweites an der Bedingung vorbei)');
+pruefe(/\{\.\.\.\(l\.seite \? \{ href: kategoriePfad\(locale, l\.id\) \}/.test(kachel), true, 'LaenderWand.tsx: der Link auf die Seite des Landes steht in jeder Kachel, auch in der ausgeblendeten');
+
 if (fehler) {
   console.log(`\n${fehler} Prüfung(en) fehlgeschlagen.`);
   process.exit(1);

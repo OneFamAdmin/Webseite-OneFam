@@ -72,7 +72,20 @@ import { WARTELISTE } from './WartelisteEintrag';
 //   - ALLE Länder stehen im ausgelieferten HTML; was eingeklappt nicht zu sehen ist, ist nur
 //     ausgeblendet (hidden). Vorher standen dort die ersten 24, und Links auf die übrigen 215
 //     gab es für eine Suchmaschine nicht. Die Bilder laden weiter erst beim Hinscrollen
-//     (loading="lazy" — ein ausgeblendetes Bild wird nicht geholt).
+//     (loading="lazy").
+//   - SEIT 26.12.2026 TRÄGT EINE AUSGEBLENDETE KACHEL KEIN BILD: Name und Link stehen weiter im
+//     HTML, das Bild kommt erst dazu, wenn die Kachel zu sehen ist ("Alle zeigen" oder Suche).
+//     Der Satz "ein ausgeblendetes Bild wird nicht geholt" stimmte nur MIT JavaScript. Ohne
+//     JavaScript beachtet kein Browser loading="lazy" (so steht es in der Vorgabe für HTML, damit
+//     sich niemand über das Nachladen beobachten lässt): Er holte alle 246 Kacheln auf einmal,
+//     12,3 MB in 259 Abrufen — für 222 Kacheln, die ohne JavaScript gar nicht aufzuklappen sind.
+//     Und so viele Abrufe auf einmal hält die Verbindung zu Vercel oft nicht aus: Am 26.12.2026
+//     riss sie in 6 von 23 Aufrufen der Seite ohne JavaScript mitten im Laden ab (Chrome meldet
+//     ERR_CONNECTION_RESET, ohne Ankündigung des Servers), 64 bis 118 Bilder kamen nicht an, bis
+//     zu 18 davon sichtbare; mit einem zweiten Programm 4 von 20, dieselben Dateien von GitHub
+//     0 von 22. Ohne JavaScript holt niemand ein Bild neu — die Fläche blieb leer.
+//     Mit JavaScript ändert sich nichts: Das Bild einer ausgeblendeten Kachel wurde auch vorher
+//     nie geholt. Messwerte und Skripte: docs/stand.md, Abschnitt vom 26.12.2026.
 //   - Fehlt der Text eines Landes in dieser Sprache, bleibt die Kachel ein Knopf wie bisher.
 //
 // SEIT 06.12.2026 heisst die Überschrift über den Ländern mit Produkten "Die Kollektionen"
@@ -329,7 +342,8 @@ export default function LaenderWand({
     [verfuegbar, suche],
   );
   const sucht = suche.trim() !== '';
-  // Eingeklappt sind nur die ersten ZEIGEN zu sehen; im HTML stehen alle (Kopfkommentar, 06.12.2026).
+  // Eingeklappt sind nur die ersten ZEIGEN zu sehen; im HTML stehen alle (Kopfkommentar, 06.12.2026) —
+  // seit 26.12.2026 mit Name und Link, aber ohne Bild, solange sie ausgeblendet sind.
   const eingeklappt = !sucht && !offen;
   // Die Nummer eines Landes ist sein Platz in der ganzen Liste — sie bleibt beim Suchen dieselbe.
   const nummer = useMemo(() => new Map(wand.map((l, i) => [l.id, String(i + 1).padStart(2, '0')])), [wand]);
@@ -463,8 +477,11 @@ export default function LaenderWand({
           <ol className="mt-6 grid grid-cols-3 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-5 lg:grid-cols-6">
             {treffer.map((l, i) => {
               const Kachel = l.seite ? 'a' : 'button';
+              // Eine ausgeblendete Kachel trägt kein Bild (Kopfkommentar, 26.12.2026): Ohne JavaScript
+              // holte der Browser sonst alle 246 auf einmal, und die Verbindung riss dabei oft ab.
+              const versteckt = eingeklappt && i >= ZEIGEN;
               return (
-              <li key={l.id} className={eingeklappt && i >= ZEIGEN ? 'hidden' : undefined}>
+              <li key={l.id} className={versteckt ? 'hidden' : undefined}>
                 <Kachel
                   {...(l.seite ? { href: kategoriePfad(locale, l.id) } : { type: 'button' as const })}
                   aria-haspopup="dialog"
@@ -478,14 +495,16 @@ export default function LaenderWand({
                   className="group block w-full text-left"
                 >
                   <span className="relative block aspect-[4/5] w-full">
-                    <ShopBild
-                      src={`${ZEICHEN_KLEIN}/${l.id}.webp`}
-                      alt=""
-                      fill
-                      unoptimized
-                      loading="lazy"
-                      className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]"
-                    />
+                    {!versteckt && (
+                      <ShopBild
+                        src={`${ZEICHEN_KLEIN}/${l.id}.webp`}
+                        alt=""
+                        fill
+                        unoptimized
+                        loading="lazy"
+                        className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                      />
+                    )}
                   </span>
                   <span className="flex items-baseline gap-2 border-t border-white/10 pt-2">
                     {/* Am Telefon ohne Nummer und in 13 px: Die Spalte ist dort 111 px breit, mit Nummer blieben

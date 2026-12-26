@@ -72,6 +72,14 @@ import { cssAdresse, ersatzAdresse } from '@/lib/shop/ersatzbild';
  * war; fehlbild-pixel.mjs lässt ALLE Bilder scheitern und vergleicht Bildpunkt für Bildpunkt mit
  * „nichts gezeichnet“ (mit `--modus ohne-skripte` ohne JavaScript); ohne-js-gut.mjs sieht nach, ob
  * ohne JavaScript jedes Bild da ist, wenn nichts scheitert.
+ *
+ * OHNE JAVASCRIPT HOLT DER BROWSER JEDES BILD SOFORT (26.12.2026): `loading="lazy"` gilt dort nicht.
+ * Eine Seite, die viele Bilder „für später“ im HTML trägt, holt sie dann alle auf einmal — und bei
+ * 259 Abrufen auf einmal riss die Verbindung zu Vercel in 6 von 23 Aufrufen ab (Länderübersicht;
+ * Kopfkommentar von LaenderWand.tsx). Ohne JavaScript holt niemand ein Bild neu, die Fläche bleibt
+ * leer. Deshalb: Was ausgeblendet ist, trägt kein Bild. Nachmessen mit abriss-probe.mjs (ruft eine
+ * Seite oft auf und hält je Abruf die Fehlermeldung fest) und wand-probe.mjs (Länderwand ohne
+ * JavaScript, eingeklappt, aufgeklappt, Suche).
  */
 
 // Pausen vor dem zweiten, dritten und vierten Abruf, in Millisekunden.
