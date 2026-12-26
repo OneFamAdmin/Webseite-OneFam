@@ -2,6 +2,77 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
 
+### Stand 26.12.2026, 14:50 — ⚠️ Verbrauch bei Vercel gelesen: **Rechenzeit 3 h 16 min von 4 h** (letzte 30 Tage). Geht sie über 4 h, kann Vercel die Seite anhalten — und die erste Vorbestellrunde beginnt am 04.01.2027
+
+**Push:** 26.12.2026, 14:32:06, `1782f2a..aa490be` (nur `docs/stand.md` und `CLAUDE.md`), nach Labis Ja. Deployment
+`dpl_45PKbAAeSMj7Geui9h6FHM6T58cp`, READY; `/de` antwortet mit 200. **Der Commit mit diesem Abschnitt ist nicht
+gepusht** — er geht mit dem nächsten Push mit (ein Push nur für Text lohnt den Bau nicht).
+
+**Gelesen in Chrome, angemeldet als Labi, 14:33 bis 14:38, nur gelesen** (vercel.com → Team → „Usage“). Dort steht:
+„The Hobby plan has no billing cycle. Usage limits apply to the last 30 days, so each day's usage stops counting 30 days
+later.“ Gezählt wird also **gleitend über 30 Tage**, nicht nach Kalendermonat.
+
+| Grösse | Verbrauch der letzten 30 Tage | Grenze im Tarif Hobby | Anteil |
+|---|---|---|---|
+| **Rechenzeit der Funktionen (Fluid Active CPU)** | **3 h 16 min** | 4 h | **82 %** |
+| Datenverkehr zwischen Vercels Netz und den Funktionen (Fast Origin Transfer) | 3,33 GB | 10 GB | 33 % |
+| Abrufe (CDN Requests) | 258 069 | 1 000 000 | 26 % |
+| Funktionsaufrufe | 189 419 (davon 32 mit Fehler des Aufrufers) | 1 000 000 | 19 % |
+| Seiten neu gerechnet und abgelegt (ISR Writes) | 24 662 | 200 000 | 12 % |
+| Datenverkehr zu den Besuchern (Fast Data Transfer) | 9,78 GB (9,35 hinaus, 0,43 herein) | 100 GB | 10 % |
+| Speicherzeit der Funktionen (Fluid Provisioned Memory) | 15,0 GB-Stunden | 360 | 4 % |
+| Bildumwandlungen | 72 (Lesen 2 800, Schreiben 628) | 5 000 | 1 % |
+| ISR Reads 27 900 · Web-Analytics-Ereignisse 665 · gedrosselte Aufrufe 0 | | | |
+
+**Rechenzeit je Tag** (Balken der Usage-Seite; ohne „rund“ = abgelesener Wert, mit „rund“ = aus der Balkenhöhe
+gerechnet; die Summe der 31 Balken ergibt 196 min = 3 h 16 min, der heutige Tag bis 14:35 ist dabei)
+
+| Zeitraum | Minuten je Tag |
+|---|---|
+| 26.11. bis 04.12. | 1:48 · rund 3,6 · 2:53 · rund 3,6 · 3:27 · rund 3,2 · 3:40 · rund 3,7 · 3:14 — **im Mittel 3,2** |
+| 05.12. bis 15.12. | 6:17 · 7:46 · rund 6,1 · 6:45 · rund 7,5 · 8:01 · rund 6,1 · rund 6,3 · rund 9,7 · rund 10,4 · rund 7,9 |
+| 16.12. bis 22.12. | 4:53 · rund 5,3 · rund 6,4 · rund 6,5 · rund 8,5 · rund 8,4 · 6:06 |
+| 23.12. bis 26.12. | rund 10,0 · 8:00 · **rund 13,5 (25.12., der Tag der langen Messreihe)** · 7:12 (26.12. bis 14:35) |
+
+- **Seit 05.12. kostet ein Tag im Mittel 7,6 Minuten** (05. bis 25.12.). 4 h in 30 Tagen sind **8,0 Minuten je Tag**.
+  Die Seite läuft also seit drei Wochen bei rund 95 % dessen, was der Tarif auf Dauer trägt. Die Summe steht nur
+  deshalb erst bei 82 %, weil die neun leichten Tage vor dem 05.12. noch mitzählen; sie fallen bis 04.01. heraus.
+- **Hochgerechnet auf den 04.01.2027:** bleiben die Tage bei 5 Minuten (die ruhigsten Tage seit 05.12.), steht die
+  Summe bei rund 3 h 32 min; bleiben sie beim Mittel von 7,6 Minuten, bei rund 3 h 55 min; ein weiterer Tag wie der
+  25.12. hebt sie über 4 h.
+- **Was am 05./06.12. dazukam:** An dem Tag beginnen die „ISR Writes“ (vorher 0, seither 800 bis 2100 je Tag) und die
+  Funktionsaufrufe springen von rund 1 000 auf 2 600 bis 13 000 je Tag (25.12.: rund 24 000). Seit 06.12. gibt es die rund 1 150 Shop-Seiten
+  für Suchmaschinen; jede wird alle fünf Minuten neu gerechnet, wenn jemand sie abruft (`revalidate = 300`).
+- **Der Anteil der Messungen:** Abrufe je Tag vor dem 05.12. rund 1 000 bis 2 000, danach 3 000 bis 16 000, am 25.12.
+  rund 68 000, am 26.12. bis 14:35 rund 40 000. An der Rechenzeit ist der Anteil kleiner: Der 25.12. liegt rund 6 bis
+  8 Minuten über einem gewöhnlichen Tag. Auch ohne jede Messung bleibt die Seite also nahe an der Grenze.
+- **Was beim Überschreiten geschieht** (Vercel, Seiten zu „Hobby“, „Fair use“ und „DEPLOYMENT_PAUSED“, gelesen
+  26.12.2026): Vercel **kann** das Team anhalten. Besucher sehen dann „503 DEPLOYMENT_PAUSED“. Ein angehaltenes
+  Hobby-Team läuft nicht von selbst wieder an; man muss das Projekt von Hand fortsetzen oder in einen bezahlten Tarif
+  wechseln. Die Rechenzeit zählt auch die Middleware mit („Active CPU includes Routing Middleware“); Warten auf eine
+  Antwort (etwa des Shops) zählt nicht.
+- **Nicht geklärt:** ob Vercel den kostenlosen Tarif für einen Shop überhaupt zulässt. Nach meinem Wissen ist er für
+  nicht-gewerbliche Seiten gedacht; auf den Seiten, die ich heute lesen konnte, steht dazu nichts, die
+  Nutzungsbedingungen selbst liessen sich nicht abrufen. Vor dem 04.01. nachlesen.
+- **Widerspruch, nicht aufgelöst:** Die Ansicht „Observability“ nannte um 13:55 für die letzten 12 Stunden 2 Minuten
+  Rechenzeit, die Usage-Seite für den 26.12. bis 14:35 schon 7:12. Für die Grenze zählt die Usage-Seite.
+
+**Was daraus folgt (Entscheidungen bei Labi)**
+1. **Bis das geklärt ist, keine grossen Messungen gegen die Live-Seite** — keine Messreihen, kein `html-zaehlen`
+   (1169 Seitenaufrufe je Lauf), keine Schwälle. Lokal messen (Produktionsbau), live nur das Nötigste.
+2. **Vor dem 04.01. entscheiden: bezahlter Tarif (Pro) oder Rechenzeit senken.** Senken hiesse: Seiten seltener neu
+   rechnen (längeres `revalidate`, dafür gezielt auffrischen, wenn sich im Shop etwas ändert) — das ist eine eigene
+   Aufgabe, nichts davon ist gebaut oder gemessen.
+3. Den Verbrauch bis dahin alle paar Tage ansehen (Usage → „Fluid Active CPU“).
+
+**Der Abriss im Abrufprotokoll von Vercel** (14:36, Protokoll der letzten Stunde, Suche nach dem Bildpfad)
+- Der abgerissene Abruf von 13:58 (`/shop/zeichen/afghanistan.webp`, Aufruf 12 der Probe) steht dort als **gewöhnliche
+  Antwort**: 13:58:21.828, Status 200, aus dem Zwischenspeicher, Standort Frankfurt, Firewall „Allowed“. In der
+  Liste unterscheidet er sich nicht von den Abrufen davor und danach, die ankamen (alle 200).
+- **Vercel verbucht einen Abriss also als ausgeliefert.** Aus dem Konto lässt sich nicht sehen, wie oft Besuchern das
+  geschieht. Ob Vercels Netz die Verbindung fallen liess, nachdem die Antwort begonnen war, oder ob sie auf dem Weg
+  zum Mobilfunkanschluss abriss, bleibt offen.
+
 ### Stand 26.12.2026, 14:30 — Abhilfe für die Länderübersicht ist live und nachgemessen; im Vercel-Konto selbst nachgesehen: Vercel hat keinen Abruf dieses Anschlusses abgewiesen. **Neu und wichtig: Die Messungen haben in 24 Stunden rund 94 000 Abrufe verbraucht — das Monatskontingent ist nicht geprüft**
 
 **Push:** 26.12.2026, 13:49:27, `396f82e..1782f2a` (`337b828`, `1782f2a`), nach Labis Ja. Vercel-Deployment
@@ -78,10 +149,10 @@ bis 14:00, **nur gelesen**, nichts geändert; Adressen und Einzelheiten nur loka
   (15.12.2026). Ob nach Kalendermonat oder über 30 Tage gezählt wird, steht dort nicht.
 - **Allein die letzten 24 Stunden kosteten rund 94 000 Abrufe und gut 1 GB** — knapp ein Zehntel des Monats an Abrufen,
   rund ein Hundertstel an Daten. Dazu kommen die Messungen vom 24. und 25.12.
-- **Wie viel vom Monat verbraucht ist, ist nicht gelesen** (vercel.com → Team → „Usage“). Bis das feststeht: keine
-  langen Reihen und keine Schwälle mehr gegen die Live-Seite. Lokal messen, live nur nachmessen.
+- ~~Wie viel vom Monat verbraucht ist, ist nicht gelesen.~~ **Nachtrag 14:50:** gelesen, siehe Abschnitt darüber —
+  knapp ist nicht die Zahl der Abrufe, sondern die **Rechenzeit: 3 h 16 min von 4 h**.
 
-**Nicht mehr gelesen**
+**Nicht mehr gelesen** (um 14:35 mit Labis Ja nachgeholt, siehe Abschnitt darüber)
 - Den zweiten Blick ins Abrufprotokoll hat die Sicherheitsprüfung meines Werkzeugs gesperrt: Die Firewall-Seite zeigte
   die Angriffspfade der fremden Suchroboter als Text, und danach waren weitere Schritte im Browser gesperrt, bis Labi
   zustimmt. Offen sind damit zwei Dinge: der Verbrauch des Monats („Usage“) und die Frage, ob Vercel die sechs
