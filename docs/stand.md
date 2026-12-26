@@ -1,14 +1,143 @@
-# Stand — 25.12.2026
+# Stand — 26.12.2026
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
 
-### Stand 25.12.2026, 23:45 — Bilder: auch ohne JavaScript kein Fehlbild, und jedes Bild der öffentlichen Seiten unter der Bildwache (lokal fertig und gemessen, **noch nicht gepusht**)
+### Stand 26.12.2026, 13:45 — Bilder ohne JavaScript sind live und nachgemessen; die Länderübersicht holte ohne JavaScript 259 Bilder auf einmal, und die Verbindung riss dabei oft ab — Abhilfe lokal fertig, **noch nicht gepusht**
+
+**Push:** 26.12.2026, 11:14:06, `67a0a1e..396f82e` (`d0b6d9e`, `493f531`, `396f82e`), nach Labis Ja. Vercel-Deployment
+`dpl_5jt462F3rW2Lg4ZDdpM42Zbzcobk`, um 11:15:43 lieferte `/de` den neuen Stand (Feld `data-film`), Zustand READY.
+
+**Live nachgemessen (11:16 bis 12:17, eine Prüfung nach der anderen, Skripte in `docs/privat/shop-snippets/logo-bilder-24122026/`)**
+
+| Prüfung | Ergebnis live | Ablage |
+|---|---|---|
+| `fehlbild-pixel --modus ohne-skripte` (Messlatte) | **0 abweichende Bildpunkte in 45 von 45 Ansichten** (Stand davor live: 925 204) | `ohne-js-live-nachher` |
+| `fehlbild-pixel --modus nur-html-skript` | 0 in 45 von 45 | `fehlbild-live-nur-html-2` |
+| `fehlbild-pixel --modus mit-react` | 51 Ansichten: 50 × 0; iPhone-Umgebung Kasse 1 (siehe unten) | `fehlbild-live-mit-react-2` |
+| `ohne-js-gut` (kein Abruf scheitert → jedes Bild da?) | 999 Bilder, **8 fehlten ohne JavaScript** (siehe „Der Befund“), Feld anders 0, Hintergrund fehlt 0, ohne Wache 0, stark anders 12 (die bekannten: Wortmarke, „Warum“-Bild, zwei Farbbildchen, dazu 7 der fehlenden), grösste Abweichung eines Feldes 0,49 CSS-Bildpunkte | `gut-live-1` |
+| `bildwache-normal` (mit JavaScript) | **58 von 58 gut**; Hauptbild im Mess-Browser: Computer Produktseite 1604 ms (geladen 1224), `/de/logo-white` 1276 (1070); Handy 1316 (1166) und 1536 (1246) | `bildwache-normal-live-2` |
+| `rahmen-probe-lokal --basis https://onefam.ch` | 20 von 20 Fällen gut | `rahmen-live-2` |
+| `alle-produkte-live` | WebKit **596 von 596**, Chrome **596 von 596** (24 Produkte, 149 Farben, gescheiterte Abrufe 0, Seitenfehler 0); längstes Warten auf kleine Bilder 151 ms (WebKit, argentina-sweater Cotton Pink Bild 1) und 401 ms (Chrome, andorra-shirt Black Bild 1) | `alle-produkte-live-ohne-js-umbau-webkit.json`, `…-chrome.json` |
+| `html-zaehlen https://onefam.ch` | 1169 Adressen (1162 × 200, 2 × 307, 5 × 404), **6688 Bilder, 0 ohne Baustein, 0 ohne `--bild`, 0 fremde Bildelemente, 0 Filme ohne Feld**; HTML 122,21 MB, `--bild` 0,92 MB | `html-zaehlen-live-26122026-mit-sprachwahl.json` |
+
+- **Kasse in der iPhone-Umgebung, 1 „abweichender Bildpunkt“:** kein Fehlbild. Die zweite Aufnahme war 34 CSS-Bildpunkte
+  länger (1170 × 3522 gegen 1170 × 3420 Gerätepunkte), unten nur leerer Hintergrund; der gemeinsame Teil ist Punkt für
+  Punkt gleich. Dreimal nachgemessen (12:54): 0, 0, 0. Warum die Seite einmal länger war, weiss ich nicht.
+- **`html-zaehlen` zählte live zuerst zu wenig:** 872 × 200, **293 × 307**, 4 × 404, 5017 Bilder. Live leitet onefam.ch
+  eine englische Adresse nach dem Land des Anschlusses um (von hier auf `/de`); lokal gibt es dieses Zeichen nicht. Das
+  Skript schickt seither die Sprachwahl mit (`NEXT_LOCALE`); die Zeile der Tabelle ist der zweite Lauf (12:52).
+
+**Der Befund: Ohne JavaScript holte die Länderübersicht alle 246 Kacheln auf einmal, und dabei riss die Verbindung ab**
+
+- **Gesehen in `ohne-js-gut`:** `/de/shop-by-country`, Chrome-Handy, ohne JavaScript: 71 von 258 Bild-Abrufen gescheitert
+  (Antwort 200 begonnen, Datei nie fertig), 8 sichtbare Bilder fehlten. Chrome-Computer und iPhone-Umgebung im selben
+  Lauf: 0.
+- **Warum so viele Abrufe:** In der Wand „Alle Länder“ sind 222 von 246 Kacheln ausgeblendet, standen aber mit Bild im
+  HTML (`loading="lazy"`). Mit JavaScript holt der Browser ein ausgeblendetes Bild nicht. **Ohne JavaScript beachtet
+  kein Browser `loading="lazy"`** — er holt alles sofort: 259 Bild-Abrufe, 12,3 MB (mit JavaScript 36 Abrufe).
+- **Wiederholt (`abriss-probe.mjs`, 12:17 bis 12:28, jeder Aufruf ein neuer Besucher, `abriss-26122026.jsonl`):**
+  23 Aufrufe ohne JavaScript, **6 mit `net::ERR_CONNECTION_RESET`** (114, 82, 118, 100, 64 und 113 Abrufe gescheitert;
+  sichtbare Bilder, die fehlten: 18, 0, 16, 18, 2, 7), dazu **1 Aufruf, der eine Minute hängen blieb** (206 von 259
+  fertig, längster Abruf 57 192 ms). Je Aufruf 266–267 Anfragen, davon 259 Bilder; längster Abruf Mitte 3651 ms.
+- **Was Chrome auf der Leitung mitschreibt** (`--netlog`, Auswertung `abriss-netlog.py`, vier Abrisse): Der Server nennt
+  höchstens 160 gleichzeitige Abrufe (`SETTINGS_MAX_CONCURRENT_STREAMS`), Chrome hält sich daran (107–141 Abrufe
+  gestaut). **Kein `GOAWAY`, kein `RST_STREAM`** — der Server kündigt nichts an. Die Verbindung endet hart
+  (`SOCKET_READ_ERROR`, `os_error 54`, `net_error −101`), 2469 / 2542 / 2554 / 2787 ms nach ihrem Aufbau, das sind
+  1903–2386 ms nach Beginn des Bilderschwalls; bis dahin 185–264 Abrufe gesendet, 126–245 Antworten, 2,37–9,41 MB.
+  Die laufenden Abrufe scheitern, Chrome holt sie nicht neu; die restlichen gehen über eine neue Verbindung.
+- **Nicht mein Mess-Browser:** `curl` (anderes Programm, eine Verbindung, dieselben 254 Dateien, 12,05 MB): **Vercel 4
+  von 20 Versuchen mit Abriss** („Recv failure: Connection reset by peer“ nach 1,15–1,80 s, je 82–92 Dateien nicht
+  fertig).
+- **Nicht die Leitung hier:** dieselben 254 Dateien von GitHub (`raw.githubusercontent.com`, das öffentliche Repo),
+  gleiche Menge, gleiche Leitung: **0 von 22** (12 hintereinander, 10 abwechselnd mit Vercel; in den 10 abwechselnden
+  Versuchen Vercel 2, GitHub 0).
+- **Wie gross der Schwall sein muss** (curl gegen Vercel): 36 Dateien (2,41 MB): **1 von 24**; 160 Dateien (7,90 MB):
+  0 von 12; 254 Dateien: 4 von 20. Zu wenige Versuche für eine Schwelle — sicher ist nur: Mit 259 Abrufen auf einmal
+  geschieht es oft, mit wenigen selten. Ein erster Versuch mit 254 **getrennten** Verbindungen: 6 von 6 ohne Fehler.
+- **Mit JavaScript ist die Übersicht unauffällig:** 15 von 15 Aufrufen ohne Abriss (36 Bild-Abrufe, 71 Anfragen,
+  längster Abruf Mitte 388 ms, grösster 1061; `abriss-mit-js-26122026.jsonl`).
+- **Wer bei Vercel die Verbindung beendet, sehe ich von aussen nicht.** Die Messdaten und die Firewall von Vercel sind
+  für mein Werkzeug gesperrt (nicht umgangen). Labi kann nachsehen: vercel.com → Projekt „webseite-one-fam“ →
+  **Firewall** (Verkehr, der abgewiesen wurde; dort auch „System Mitigations“) für 26.12.2026, 11:20–11:35 und
+  12:17–12:40. Vermutung, nicht belegt: ein Schutz von Vercel gegen sehr viele Abrufe von einem Anschluss.
+- **Zu den zwei Vorfällen vom 25.12.:** Der eine Abriss in der Messreihe (Nr. 201) trug dieselbe Meldung
+  (`ERR_CONNECTION_RESET`) — die Verbindung zu Vercel reisst gelegentlich ab, auch bei wenigen Abrufen. Der gescheiterte
+  Bildabruf vom Mittag passt dazu; belegen lässt es sich nicht mehr. Mit JavaScript holt der Baustein das Bild dann neu
+  (dafür gibt es ihn); ohne JavaScript bleibt die Fläche leer. Zu den 17,7 Sekunden gibt es nichts Neues.
+
+**Die Abhilfe (lokal, Code und Test; nicht gepusht)**
+- `components/shop/LaenderWand.tsx`: **Eine ausgeblendete Kachel trägt kein Bild mehr.** Name und Link stehen weiter für
+  alle 246 Länder im HTML (Suchmaschinen); das Bild kommt dazu, sobald die Kachel zu sehen ist („Alle zeigen“ oder
+  Suche). Mit JavaScript ändert sich nichts: Das Bild einer ausgeblendeten Kachel wurde auch vorher nie geholt.
+- `lib/shop/bildwache.test.ts`: vier neue Prüfungen (77 statt 73). `CLAUDE.md`: fünfte Regel zu den Bildern.
+  `components/shop/ShopBild.tsx`: nur der Kopfkommentar (Hinweis und die zwei neuen Skripte).
+- Nur lokal neu: `abriss-probe.mjs`, `abriss-netlog.py`, `wand-probe.mjs`; `html-zaehlen.mjs` schickt die Sprachwahl mit.
+
+**Lokal gemessen mit der Abhilfe (Produktionsbau mit Schalter, Port 3001, 12:51 bis 13:39)**
+
+| Prüfung | Ergebnis lokal |
+|---|---|
+| `wand-probe.mjs` (drei Umgebungen) | **30 von 30 gut.** Ohne JavaScript holt die Übersicht **36–37 Bilder statt 259**, 24 Kacheln zu sehen, jede mit Bild, alle 246 Länder mit Link im HTML, kein Abruf gescheitert. Mit JavaScript eingeklappt: 24 Kacheln, 24 Bilder, alle geladen und sichtbar (beim Laden 18 / 12 / 8 Bild-Abrufe, nach dem Rollen 36). Nach „Alle zeigen“ und Rollen: **246 von 246 Bildern geladen und sichtbar**, 258 Bild-Abrufe, 0 gescheitert. Suche „Zypern“: 1 Treffer, Bild geladen und sichtbar |
+| HTML der Übersicht (`/de/shop-by-country`) | 283 775 Bytes (vorher 364 317), 35 `<img>` statt 257 |
+| Bilder je Seite über alle 1154 Seiten | die Übersicht hat mit 35 die meisten, danach 18 (Produktseite Albanien Sweater); keine Seite über 40 |
+| `ohne-js-gut` (`gut-lokal-3`) | 333 Bilder (999 − 3 × 222), **fehlt ohne JavaScript 0**, Feld anders 0, Hintergrund fehlt 0, ohne Wache 0, stark anders 22 (dieselben wie vorher: Wortmarke 18 × 2,0–2,8 %, Fusszeilen-Wortmarke 7,8 %, „Warum“-Bild 2 × 3,3 %, zwei Farbbildchen 2,1 / 2,4 %), grösste Abweichung 0,49. Übersicht zeichnet gleich viel wie vorher (Computer 871 012 ohne / 870 660 mit JavaScript — dieselben Zahlen wie live vor der Abhilfe) |
+| `fehlbild-pixel --modus ohne-skripte` (`ohne-js-lokal-6`) | **0 in 45 von 45** |
+| `fehlbild-pixel --modus nur-html-skript` (`fehlbild-lokal-nur-html-3`) | 0 in 45 von 45 |
+| `fehlbild-pixel --modus mit-react` (`fehlbild-lokal-mit-react-3`) | 0 in 51 von 51 (mit Warenkorb und Kasse) |
+| `bildwache-normal` (`normal-lokal-4`) | **58 von 58 gut**; Hauptbild im Mess-Browser: Computer Produktseite 860 ms (geladen 671), `/de/logo-white` 908 (696); Handy 900 (609) und 948 (611) |
+| `rahmen-probe-lokal` (`rahmen-lokal-8`) | 20 von 20 Fällen gut |
+| `html-zaehlen` lokal (`html-zaehlen-lokal-26122026.json`) | 1169 Adressen (1162 × 200, 2 × 307, 5 × 404), **5801 Bilder** (live vor der Abhilfe 6688: 887 weniger), 0 ohne Baustein, 0 ohne `--bild`, 0 fremde Bildelemente, 0 Filme ohne Feld; HTML 122,54 MB (lokal am 25.12.: 122,86), `--bild` 0,783 MB (0,921) |
+| Tests | engine 13, accounting 25, abrechnung 26, waehrung 50, vorbestellung 47, schwebebilder 88, farbbilder 28, masstabelle 14, **bildwache 77** — alle bestanden; `tsc` 0 Fehler, `lint` 0 Fehler |
+| Bau ohne Schalter (13:40) | Ende 0; `/de` 200, `/de/irgendwas` **404**, `/de/widerruf` 200, `/de/shop-by-country`, `/de/logo-white`, `/de/produkt/logo-white-hoodie`, `/de/warenkorb`, `/de/kasse`, `/api/shop/warenkorb` je 404, `/de/join` 200, `/de/impressum` 200, `/login` 200 (`/irgendwas` mit Sprachwahl `de`: 307 auf `/de/irgendwas`); Startseite 10 Bilder, 0 ohne Baustein, Film-Feld 1. Danach wieder mit Schalter gebaut |
+
+**Echter Chrome, Live-Stand VOR der Abhilfe** (`/de/shop-by-country`, 26.12.2026 gegen 13:45, Dateien schon im Speicher
+des Browsers; zum Vergleichen nach dem Push): zwei Aufrufe — Seite aufgebaut nach 777 / 613 ms, fertig geladen 816 /
+713 ms, erstes Zeichnen 768 / 624 ms, Hauptbild 876 / 736 ms (`afghanistan.webp`), je eine Rechenaufgabe von 57 ms,
+2029 Elemente im Dokument, 246 Bilder in der Wand, HTML 364 777 Bytes (entpackt), 44 Abrufe.
+
+**Messreihe vom 25.12. — Endstand:** steht im Abschnitt darunter (685 Aufrufe bis 23:52, danach endete die Sitzung).
+
+**Was bleibt, ehrlich**
+- **Ohne JavaScript gibt es keinen zweiten Versuch.** Reisst die Verbindung ab, bleiben die betroffenen Flächen leer,
+  bis die Seite neu geladen wird. Die Abhilfe macht das selten (36 statt 259 Abrufe), nicht unmöglich: Mit 36 Dateien
+  riss sie in 1 von 24 Versuchen ab.
+- **Ohne JavaScript sind in der Wand nur die ersten 24 Länder zu sehen.** Der Knopf „Alle zeigen“ und die Suche
+  brauchen JavaScript. Das war schon so; die Links der übrigen 222 stehen im HTML, sind aber ausgeblendet.
+- **Mit JavaScript holt „Alle zeigen“ beim Durchrollen bis zu 258 Bilder**, aber nach und nach (immer nur die Kacheln
+  in der Nähe des Bildschirms), nicht auf einmal. Reisst dabei die Verbindung ab, holt der Baustein neu. Live nicht
+  eigens gemessen.
+- **Die Ursache bei Vercel ist nicht gefunden**, nur eingegrenzt (siehe oben). Firefox weiterhin nicht gesehen.
+- **Die Messungen heute haben onefam.ch von einem Anschluss stark belastet** (über 40 Schwälle zu je rund 260
+  Abrufen, dazu die acht Prüfungen). Es kann sein, dass Vercel diesen Anschluss deshalb strenger behandelt als einen
+  gewöhnlichen Besucher. Der erste Abriss kam aber schon in der zweiten Prüfung, vor allen Schwällen.
+
+**Fallen**
+- **`loading="lazy"` gilt ohne JavaScript nicht.** Wer viele Bilder „für später“ ins HTML legt, lässt sie ohne
+  JavaScript alle sofort holen. Ausgeblendetes gehört ohne Bild ins HTML.
+- **`ohne-js-gut` gegen die Live-Seite kann an der Verbindung scheitern, nicht am Code.** „fehlt ohne JavaScript“ erst
+  glauben, wenn in `liste.json` unter `gescheitert` nichts steht.
+- **Ein Abruf kann scheitern, obwohl die Antwort 200 schon da ist** (die Datei kommt nie fertig an). Wer nur die
+  Antworten zählt, sieht das nicht; `abriss-probe.mjs` zählt „fertig“.
+- **Der erste Aufruf in einem frisch geöffneten Chrome-Fenster taugt nicht als Zeit:** Am 26.12. meldete er das
+  Hauptbild nach 10 748 ms, obwohl die Seite nach 3183 ms fertig geladen war; die zwei Aufrufe danach 876 und 736 ms.
+  Vermutlich zeichnete das neue Fenster noch nicht (nicht geprüft). Erst ab dem zweiten Aufruf werten.
+- **`curl --parallel-immediate` öffnet je Datei eine eigene Verbindung** — das ist nicht, was ein Browser tut. Ohne
+  den Schalter gehen alle Dateien über eine Verbindung.
+
+**Nach dem Push nachmessen**
+1. `wand-probe.mjs --basis https://onefam.ch` → 30 von 30.
+2. `abriss-probe.mjs <datei> --laeufe 20 --rollen` (ohne JavaScript, Übersicht) → Abrisse zählen; erwartet 36 Abrufe je Aufruf.
+3. `ohne-js-gut.mjs <ordner> --basis https://onefam.ch --seiten uebersicht` → fehlt 0.
+4. `fehlbild-pixel.mjs <ordner> --modus ohne-skripte --basis https://onefam.ch --seiten uebersicht` → 0.
+5. `html-zaehlen.mjs https://onefam.ch` → 0 ohne Baustein; rund 888 Bilder weniger als 6688.
+
+### Stand 25.12.2026, 23:45 — Bilder: auch ohne JavaScript kein Fehlbild, und jedes Bild der öffentlichen Seiten unter der Bildwache (**live seit 26.12.2026, 11:15**; nachgemessen im Abschnitt darüber)
 
 Labis Auftrag im neuen Chat (25.12.2026): (1) auch ohne JavaScript kein Fehlbild, Messlatte 0 abweichende Bildpunkte;
 (2) alle Bilder ausserhalb des Shops unter dieselbe Lösung, alle suchen, keine Stichproben; (3) zwei Vorfälle klären,
 so weit es geht. Das sind die „Nächsten Schritte“ 1 bis 3 des Abschnitts darunter; Schritt 4 (echtes iPhone) macht Labi.
 
-**Stand des Codes:** Commit `493f531` (Code und Test) und der Commit mit diesem Stand liegen lokal, dazu `d0b6d9e` von vorher. **Nicht gepusht — Labi ist gefragt.** Nach dem Push live nachmessen (Liste am Ende).
+**Stand des Codes:** Commit `493f531` (Code und Test), `396f82e` (dieser Stand) und `d0b6d9e` von vorher sind **am 26.12.2026 um 11:14 gepusht** (Labis Ja) und live. Die Liste „Nach dem Push nachmessen“ am Ende ist abgearbeitet — Ergebnisse im Abschnitt vom 26.12.2026 darüber.
 
 **Was gebaut ist**
 - **Ohne JavaScript zeichnet ein Bild sich nicht selbst.** Läuft das Skript der Bildwache nicht, gibt die Regel in
@@ -116,16 +245,17 @@ abwechselnd, Chrome, je sieben Läufe, Mitte; `alt-neu-zeit-lokal-25122026.txt`)
 **Aufgabe 3 — die zwei Vorfälle. Beide sind nicht bewiesen, aber eingegrenzt.**
 - **Messreihe** (`messreihe-vorfaelle.mjs`, vier Stunden ab 21:01 gegen die Live-Seite, alle 15 s ein Aufruf, abwechselnd
   Chrome-Handy `/de/logo-white` und iPhone-Umgebung Produktseite Logo White Hoodie; je Aufruf jede Datei mit Zeiten,
-  Antwort und Fehler; `messreihe-25122026.jsonl`, Auswertung `messreihe-auswerten.py`): Stand 23:38 nach 2 h 37 min:
-  **625 Aufrufe, 26 995 Dateien, 1 gescheiterter Abruf, 1 Datei über 3 s, 0 Fehlantworten, kein Bild geladen und
-  unsichtbar.** Chrome-Handy (313 Aufrufe): Hauptbild gezeichnet kleinster 1252, Mitte 1688, 90 % unter 2200, 99 % unter
-  2596, grösster 2756 ms; Hauptbild geladen Mitte 1396, grösster 2453; „Seite fertig“ kleinster 3066, Mitte 4055, 90 %
-  unter 4842, grösster 6037 (Mess-Browser, siehe Fallen; in der ersten Stunde, bevor meine lokalen Prüfungen den Rechner
-  belegten, 114 Aufrufe: Mitte 3383); Warten auf das HTML kleinster 211, Mitte 235, 90 % unter 283, grösster 614 ms; HTML 313 × `MISS`, 313 ×
-  gerechnet in `iad1`. iPhone-Umgebung (312 Aufrufe): „Seite fertig“ kleinster 522, Mitte 854, 90 % unter 1123, 99 %
-  unter 1860, grösster 3166; Warten auf das HTML Mitte 236, grösster 606; Shop-Bilder (1872) Mitte 231, 90 % unter 437,
-  99 % unter 1285, längstes 5310 ms; feste Bilder von Vercel (7488) Mitte 89, 99 % unter 742, längstes 2307 ms.
-  Die Reihe läuft bis etwa 01:01; danach `python3 -I messreihe-auswerten.py messreihe-25122026.jsonl --einzeln`.
+  Antwort und Fehler; `messreihe-25122026.jsonl`, Auswertung `messreihe-auswerten.py`): Endstand: 21:01 bis
+  23:52, 2 h 52 min (die Reihe sollte vier Stunden laufen; sie endete, als die Sitzung endete):
+  **685 Aufrufe, 29 610 Dateien, 1 gescheiterter Abruf, 1 Datei über 3 s, 0 Fehlantworten, kein Bild geladen und
+  unsichtbar.** Chrome-Handy (343 Aufrufe): Hauptbild gezeichnet kleinster 1252, Mitte 1652, 90 % unter 2180, 99 % unter
+  2596, grösster 2756 ms; Hauptbild geladen Mitte 1382, grösster 2453; „Seite fertig“ kleinster 3008, Mitte 3938, 90 %
+  unter 4820, grösster 6037 (Mess-Browser, siehe Fallen; in der ersten Stunde, bevor meine lokalen Prüfungen den Rechner
+  belegten, 114 Aufrufe: Mitte 3383); Warten auf das HTML kleinster 204, Mitte 234, 90 % unter 284, grösster 614 ms;
+  HTML 343 × `MISS`, 343 × gerechnet in `iad1`. iPhone-Umgebung (342 Aufrufe): „Seite fertig“ kleinster 522, Mitte 857,
+  90 % unter 1129, 99 % unter 2149, grösster 3166; Warten auf das HTML Mitte 237, grösster 606; Shop-Bilder (2052) Mitte
+  233, 90 % unter 438, 99 % unter 1274, längstes 5310 ms; feste Bilder von Vercel (8208) Mitte 89, 99 % unter 779,
+  längstes 2307 ms. Nach 21:52 kam keine Auffälligkeit mehr dazu.
 - **Drei Auffälligkeiten, alle zwischen 21:47 und 21:52, genau während meiner Gegenprobe gegen die Live-Seite**
   (45 Ansichten in drei Browsern von derselben Leitung), sonst keine: Nr. 187 (21:47:35) Wortmarke beim Nachsehen noch
   nicht geladen (6 von 7); Nr. 196 (21:49:51, iPhone-Umgebung) Nahbild des Logo White Hoodie Red vom Shop 5310 ms

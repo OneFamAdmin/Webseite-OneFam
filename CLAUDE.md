@@ -191,7 +191,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
 | Bild-Tests (freistehende Bilder: Namen des Shops, Liste gegen Dateien; Galerie je Farbe) | `node --experimental-strip-types lib/shop/schwebebilder.test.ts` · `… lib/shop/farbbilder.test.ts` |
 | Grössentabellen-Test (Tabelle des Shops wird hochkant gedreht) | `node --experimental-strip-types lib/shop/masstabelle.test.ts` |
-| Bildwache-Test (Skript, Stilblatt und Baustein tragen dieselben Merkmale; Bild erst sichtbar, wenn geladen; ohne JavaScript Hintergrund statt Bild; kein Bild am Baustein vorbei) | `node --experimental-strip-types lib/shop/bildwache.test.ts` |
+| Bildwache-Test (Skript, Stilblatt und Baustein tragen dieselben Merkmale; Bild erst sichtbar, wenn geladen; ohne JavaScript Hintergrund statt Bild; kein Bild am Baustein vorbei; ausgeblendete Kachel der Länderwand ohne Bild) | `node --experimental-strip-types lib/shop/bildwache.test.ts` |
 | Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
 
 `*.test.ts` ist aus `tsconfig.json` ausgeschlossen, weil es mit expliziter
@@ -286,13 +286,17 @@ Teile, die nur zusammen wirken: das Skript aus `lib/shop/bildwache.ts` (steht in
 `<body>`), die Regeln in `app/globals.css` und das Merkmal `data-shopbild` am Bild. Für ein schlichtes `<img>` gibt es
 `ShopBildSchlicht`. **Ohne JavaScript zeichnet das Bild sich nicht selbst:** Es bekommt einen leeren Inhalt, und die
 Datei liegt als Hintergrund darunter (Adresse in `--bild`, gerechnet in `lib/shop/ersatzbild.ts`); scheitert der Abruf,
-ist dort nichts. Daraus folgen vier Regeln, über die `bildwache.test.ts` wacht:
+ist dort nichts. Daraus folgen fünf Regeln, über die `bildwache.test.ts` wacht:
 **(1)** Kein `<img>`, `<picture>` oder `next/image` ausserhalb von `ShopBild.tsx` (ausgenommen die geparkte
 `VotingDesignMap.tsx`). **(2)** Am Bild stehen nur `object-contain`, `object-cover`, `object-top`; eine andere
 `object-`Klasse braucht ihre Regel in `globals.css`. **(3)** Ein Bild mit `w-auto` oder `h-auto` trägt `width` und
 `height`; die Wortmarke dazu ihr genaues Seitenverhältnis (`aspect-[1312/273]`), weil ihre Angaben es nur fast treffen. **(4)** Ein Bild trägt keinen eigenen Hintergrund (`bg-…`): Mit JavaScript wäre er vor dem Laden mit
 versteckt, ohne JavaScript gehört der Hintergrund der Datei (das Vorschaubild im Fenster der Länderwand liegt deshalb
-auf dem Feld um das Bild). Dazu gehören zwei Dinge der Startseite, die ohne JavaScript sonst leer oder falsch
+auf dem Feld um das Bild). **(5)** Was ausgeblendet ist, trägt kein Bild im HTML (Länderwand, seit 26.12.2026): Ohne
+JavaScript gilt `loading="lazy"` nicht, der Browser holt jedes `<img>` sofort. Die Länderübersicht holte so 259 Bilder
+auf einmal (12,3 MB), und die Verbindung zu Vercel riss dabei in 6 von 23 Aufrufen mitten im Laden ab; ohne JavaScript
+holt niemand ein Bild neu. **Keine Seite soll deutlich mehr als 40 Bilder auf einmal holen** (heute höchstens 37).
+Dazu gehören zwei Dinge der Startseite, die ohne JavaScript sonst leer oder falsch
 dastünden: Abschnitte aus `Reveal.tsx` tragen `data-reveal` (sonst blieben sie durchsichtig), und der Film steht in
 einem Feld mit `data-film` (ohne JavaScript zeigt es das Standbild, weil der Browser sonst eine Bedienleiste über den
 Film zeichnet). Wer daran etwas ändert, misst mit den Skripten nach, die der Kopfkommentar von `ShopBild.tsx` nennt.
