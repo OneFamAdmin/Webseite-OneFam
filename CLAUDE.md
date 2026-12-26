@@ -96,6 +96,10 @@ Beschreibung meldete das als richtig, Labis iPhone im Swisscom-Netz zeigte EUR.
    um ein Vielfaches langsamer als ein echter Browser und kommt unter Last allein auf zweistellige Sekunden
    (gemessen 25.12.2026, `docs/stand.md`). Zwei Stände damit vergleichen: ja, mit gleich langem Messfenster.
    Aussagen über die Seite: im echten Chrome nachmessen.
+   **Jede Messung gegen onefam.ch zählt auf das Monatskontingent von Vercel** (Tarif Hobby: 1 000 000 Abrufe und
+   100 GB; wer darüber kommt, dem kann Vercel das Team anhalten, und es läuft nicht von selbst wieder an). Am
+   26.12.2026 kamen rund 94 000 von 97 000 Abrufen eines Tages aus den Messungen. Lange Reihen und Schwälle lokal
+   fahren (Produktionsbau), live nur nachmessen; vorher den Verbrauch ansehen (vercel.com → Team → „Usage“).
 3. **Bei „alle" auch alle prüfen**, nicht drei Stichproben. Und nie zweimal dieselbe.
 4. **Ein Suchmuster ist erst ein Befund, wenn geprüft ist, dass es das Richtige trifft.**
 5. **Bei einem Fehler, den ich nicht sehe, zuerst fragen: gibt es eine Seite, auf der

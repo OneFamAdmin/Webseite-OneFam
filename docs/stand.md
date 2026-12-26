@@ -2,7 +2,101 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
 
-### Stand 26.12.2026, 13:45 — Bilder ohne JavaScript sind live und nachgemessen; die Länderübersicht holte ohne JavaScript 259 Bilder auf einmal, und die Verbindung riss dabei oft ab — Abhilfe lokal fertig, **noch nicht gepusht**
+### Stand 26.12.2026, 14:30 — Abhilfe für die Länderübersicht ist live und nachgemessen; im Vercel-Konto selbst nachgesehen: Vercel hat keinen Abruf dieses Anschlusses abgewiesen. **Neu und wichtig: Die Messungen haben in 24 Stunden rund 94 000 Abrufe verbraucht — das Monatskontingent ist nicht geprüft**
+
+**Push:** 26.12.2026, 13:49:27, `396f82e..1782f2a` (`337b828`, `1782f2a`), nach Labis Ja. Vercel-Deployment
+`dpl_jeKFQXK24FJxPReRH3b7ceUTsy6o`, Zustand READY; seit 13:50:48 liefert `/de/shop-by-country` 35 statt 257 `<img>`.
+
+**Live nachgemessen (13:51:58 bis 14:27:45, eine Prüfung nach der anderen)**
+
+| Prüfung | Ergebnis live | Ablage |
+|---|---|---|
+| `wand-probe.mjs --basis https://onefam.ch` | **30 von 30 gut.** Ohne JavaScript 36–37 Bild-Abrufe (vorher 259), 24 Kacheln zu sehen, jede mit Bild, 246 Länder mit Link, kein Abruf gescheitert. Mit JavaScript eingeklappt 24 / 24 / 24. Nach „Alle zeigen“ **246 von 246 geladen und sichtbar** (drei Umgebungen). Suche „Zypern“: 1 Treffer, gut | Scratchpad `n-wand.log` |
+| `abriss-probe.mjs` ohne JavaScript, 20 Aufrufe (13:55:45 bis 14:00:13) | je Aufruf **37 Bild-Abrufe, 45 Anfragen**; **19 ohne Fehler, 1 mit Abriss** (Aufruf 12, 13:58:20: 6 von 37 Abrufen `net::ERR_CONNECTION_RESET`, **5 sichtbare Bilder fehlten**; die Verbindung endete rund 1380 ms nach Seitenstart, alle sechs Antworten waren mit 200 begonnen). Längster Abruf: Mitte 240 ms, grösster 1118 ms (vorher Mitte 3651 ms) | `abriss-nachher-26122026.jsonl` |
+| `fehlbild-pixel --modus ohne-skripte` (Messlatte) | **0 abweichende Bildpunkte in 45 von 45** | `ohne-js-live-nachher-2` |
+| `ohne-js-gut` | 333 Bilder, **fehlt ohne JavaScript 0**, Feld anders 0, Hintergrund fehlt 0, ohne Wache 0, stark anders 5 (die bekannten: „Warum“-Bild 2 × 3,3 %, Fusszeilen-Wortmarke 7,8 %, zwei Farbbildchen 2,1 / 2,4 %), grösste Abweichung 0,49; kein Abruf gescheitert | `gut-live-2` |
+| `bildwache-normal` (mit JavaScript) | **58 von 58 gut**; Hauptbild im Mess-Browser: Computer Produktseite 1104 ms (geladen 960), `/de/logo-white` 1236 (1119); Handy 1324 (1079) und 1484 (1153) — vor dem Push 1604 / 1276 / 1316 / 1536 | `bildwache-normal-live-3` |
+| `html-zaehlen https://onefam.ch` | 1169 Adressen (1162 × 200, 2 × 307, 5 × 404), **5800 Bilder** (vorher 6688: 888 weniger), 0 ohne Baustein, 0 ohne `--bild`, 0 fremde Bildelemente, 0 Filme ohne Feld; HTML 121,89 MB (122,21), `--bild` 0,783 MB (0,92) | `html-zaehlen-live-26122026-nachher.json` |
+
+**Echter Chrome, `/de/shop-by-country`, vorher gegen nachher** (je zwei Aufrufe, Dateien schon im Speicher des Browsers)
+
+| | vor der Abhilfe (13:45) | nach der Abhilfe (13:51) |
+|---|---|---|
+| Seite aufgebaut | 777 / 613 ms | 539 / 514 ms |
+| fertig geladen | 816 / 713 ms | 588 / 588 ms |
+| erstes Zeichnen | 768 / 624 ms | 564 / 540 ms |
+| Hauptbild | 876 / 736 ms | **656 / 632 ms** |
+| lange Rechenaufgaben | je eine, 57 ms | keine / eine, 52 ms |
+| Elemente im Dokument | 2029 | 1799 / 1807 |
+| Bilder in der Wand | 246 | 24 |
+| HTML (entpackt) | 364 777 Bytes | 283 105 Bytes |
+
+„Alle 246 Länder anzeigen“ im echten Chrome: 65 ms nach dem Klick sind die ersten Bilder gezeichnet, sofort stehen 246
+Kacheln mit 246 Bildern da; nach dem Durchrollen **246 von 246 geladen und sichtbar**, keine weitere lange
+Rechenaufgabe. Mit JavaScript ist die Übersicht also schneller geworden, nicht langsamer.
+
+**Im Vercel-Konto gelesen** (Labi am 26.12.: „ich bin in vercel eingeloggt, bitte schau selber nach“ — Chrome, 13:53
+bis 14:00, **nur gelesen**, nichts geändert; Adressen und Einzelheiten nur lokal in
+`docs/privat/shop-snippets/logo-bilder-24122026/vercel-konto-26122026.md`)
+
+- **Firewall, letzte 24 Stunden:** rund 97 000 Abrufe zugelassen, **356 abgewiesen, 802 mit einer Prüfung belegt**.
+  Firewall aktiv, keine eigenen Regeln, Bot-Schutz aus.
+- **Rund 94 400 der 97 000 Abrufe kamen von dem Anschluss dieses Macs** — das sind die Messungen (Kennungen:
+  Mess-Chrome 46 700, iPhone-Umgebung 33 500, `curl` 9 600, `node` 2 300). Echte Besucher und Suchmaschinen zusammen:
+  rund 3 000.
+- **Auf diesen Anschluss gefiltert: zugelassen 94 400, abgewiesen 0, geprüft 0**, keine Regel hat gegriffen. Das
+  Fenster reicht bis 25.12., 13:45 zurück und deckt damit alle Vorfälle (25.12. 14:16–14:19, 20:00–20:10,
+  21:45–21:52; 26.12. 11:20–11:35, 12:17–12:40).
+- **Die 356 abgewiesenen Abrufe gehören fremden Suchrobotern aus Rechenzentren** (346 aus einem Netz, Regel „DDoS
+  Mitigation“, Pfade sind Angriffsmuster). Eine fremde Adresse steht seit 13:51:45 unter Dauerprüfung. Nichts davon
+  betrifft Besucher.
+- **Ein Bild der Länderwand im Abrufprotokoll** (13:54:05): Antwort 200, aus dem Zwischenspeicher, **ausgeliefert vom
+  Standort Frankfurt**, Firewall „Allowed“. Die Bilder kommen also aus Europa; in den USA wird nur die Seite selbst
+  berechnet.
+- **Auswertung der letzten 12 Stunden** (Stand 13:55): 33 000 Abrufe, 1 GB hinaus, 50 MB herein; Funktionen: 0 %
+  Fehler, 0 % Zeitüberschreitung; 2 Minuten Rechenzeit. Am meisten abgerufen: Kollektionsseiten 2500, die vier
+  Schriften und das Stilblatt je 365–370, Produktseiten 342, `/assets/logo-white.png` 331, Übersicht 320,
+  Sprachstartseite 314.
+- **Was das Konto nicht hergibt:** Im Tarif Hobby reicht die Auswertung 12 Stunden zurück, das Laufzeitprotokoll eine
+  Stunde. Einen Verbindungsabriss zeigt keine dieser Ansichten — er ist keine Antwort, die Vercel zählt.
+
+**Was das für den Abriss heisst**
+- Die Vermutung „Vercel bremst einen Anschluss mit sehr vielen Abrufen“ ist durch die Firewall-Zahlen **nicht gedeckt**.
+- Übrig bleiben zwei Erklärungen, die ich nicht trennen kann: Vercels Netz beendet die Verbindung, ohne dass es in der
+  Firewall zählt — oder die Strecke zwischen diesem **Mobilfunkanschluss** und Vercel. Für das Erste spricht nur die
+  Gegenprobe mit GitHub über dieselbe Leitung (0 von 22). Von einem zweiten Anschluss aus ist nichts gemessen.
+- **Die Abhilfe wirkt, der Abriss ist nicht weg:** Ohne JavaScript riss die Verbindung vorher in 6 von 23 Aufrufen ab
+  (dazu einer, der hängen blieb), jetzt in 1 von 20; mit `curl` und 36 Dateien 1 von 24. Rund einer von zwanzig
+  Aufrufen ohne JavaScript zeigte von hier aus also Lücken. Mit JavaScript holt der Baustein neu: In der Messreihe vom
+  25.12. scheiterte 1 von 29 610 Abrufen.
+
+**⚠️ Verbrauch bei Vercel — vor der nächsten langen Messung lesen**
+- Der Tarif **Hobby** enthält je Monat **1 000 000 Abrufe und 100 GB** Datenverkehr (dazu 1 000 000 Funktionsaufrufe,
+  4 Stunden Rechenzeit, 5 000 Bildumwandlungen). Wer darüber kommt, dem **kann Vercel das Team anhalten**; die
+  betroffene Funktion ist dann 30 Tage gesperrt, und ein angehaltenes Team läuft laut Vercel **nicht von selbst wieder
+  an**. Quellen: `vercel.com/docs/plans/hobby` (Stand 12.11.2026), `vercel.com/docs/limits/fair-use-guidelines`
+  (15.12.2026). Ob nach Kalendermonat oder über 30 Tage gezählt wird, steht dort nicht.
+- **Allein die letzten 24 Stunden kosteten rund 94 000 Abrufe und gut 1 GB** — knapp ein Zehntel des Monats an Abrufen,
+  rund ein Hundertstel an Daten. Dazu kommen die Messungen vom 24. und 25.12.
+- **Wie viel vom Monat verbraucht ist, ist nicht gelesen** (vercel.com → Team → „Usage“). Bis das feststeht: keine
+  langen Reihen und keine Schwälle mehr gegen die Live-Seite. Lokal messen, live nur nachmessen.
+
+**Nicht mehr gelesen**
+- Den zweiten Blick ins Abrufprotokoll hat die Sicherheitsprüfung meines Werkzeugs gesperrt: Die Firewall-Seite zeigte
+  die Angriffspfade der fremden Suchroboter als Text, und danach waren weitere Schritte im Browser gesperrt, bis Labi
+  zustimmt. Offen sind damit zwei Dinge: der Verbrauch des Monats („Usage“) und die Frage, ob Vercel die sechs
+  abgerissenen Abrufe von 13:58:20 als ausgeliefert verbucht hat (das Protokoll reicht nur eine Stunde zurück; die
+  Probe lässt sich wiederholen).
+
+**Fallen**
+- **Messungen gegen onefam.ch zählen auf das Monatskontingent.** `html-zaehlen` allein sind 1169 Seitenaufrufe, ein
+  Schwall ohne JavaScript war 260 Abrufe, die Messreihe vom 25.12. rund 30 000.
+- **Vercels Firewall zeigt nur, was sie selbst abweist.** Ein Abriss der Verbindung steht dort nicht. „Nichts
+  abgewiesen“ heisst deshalb nicht „nichts passiert“.
+- **`html-zaehlen` lokal und live unterscheiden sich um ein Bild** (5801 gegen 5800). Die Ablage zählt nur die Summe,
+  nicht je Seite; welche Seite es ist, habe ich nicht gesucht (dafür wären noch einmal 1169 Aufrufe nötig).
+
+### Stand 26.12.2026, 13:45 — Bilder ohne JavaScript sind live und nachgemessen; die Länderübersicht holte ohne JavaScript 259 Bilder auf einmal, und die Verbindung riss dabei oft ab — Abhilfe **gepusht um 13:49, live seit 13:50:48** (nachgemessen im Abschnitt darüber)
 
 **Push:** 26.12.2026, 11:14:06, `67a0a1e..396f82e` (`d0b6d9e`, `493f531`, `396f82e`), nach Labis Ja. Vercel-Deployment
 `dpl_5jt462F3rW2Lg4ZDdpM42Zbzcobk`, um 11:15:43 lieferte `/de` den neuen Stand (Feld `data-film`), Zustand READY.
@@ -48,24 +142,28 @@
 - **Nicht mein Mess-Browser:** `curl` (anderes Programm, eine Verbindung, dieselben 254 Dateien, 12,05 MB): **Vercel 4
   von 20 Versuchen mit Abriss** („Recv failure: Connection reset by peer“ nach 1,15–1,80 s, je 82–92 Dateien nicht
   fertig).
-- **Nicht die Leitung hier:** dieselben 254 Dateien von GitHub (`raw.githubusercontent.com`, das öffentliche Repo),
+- **Nicht die Leitung allein:** dieselben 254 Dateien von GitHub (`raw.githubusercontent.com`, das öffentliche Repo),
   gleiche Menge, gleiche Leitung: **0 von 22** (12 hintereinander, 10 abwechselnd mit Vercel; in den 10 abwechselnden
-  Versuchen Vercel 2, GitHub 0).
+  Versuchen Vercel 2, GitHub 0). **Nachtrag 14:30:** Die Leitung hier ist ein **Mobilfunkanschluss**, kein Festnetz —
+  im Vercel-Konto gesehen. Die Gegenprobe sagt deshalb nur: Zu GitHub hält dieselbe Leitung, zu Vercel nicht immer. Ob
+  es an Vercel liegt oder an der Strecke zwischen diesem Anschluss und Vercel, trennt sie nicht; von einem zweiten
+  Anschluss aus ist nichts gemessen.
 - **Wie gross der Schwall sein muss** (curl gegen Vercel): 36 Dateien (2,41 MB): **1 von 24**; 160 Dateien (7,90 MB):
   0 von 12; 254 Dateien: 4 von 20. Zu wenige Versuche für eine Schwelle — sicher ist nur: Mit 259 Abrufen auf einmal
   geschieht es oft, mit wenigen selten. Ein erster Versuch mit 254 **getrennten** Verbindungen: 6 von 6 ohne Fehler.
 - **Mit JavaScript ist die Übersicht unauffällig:** 15 von 15 Aufrufen ohne Abriss (36 Bild-Abrufe, 71 Anfragen,
   längster Abruf Mitte 388 ms, grösster 1061; `abriss-mit-js-26122026.jsonl`).
 - **Wer bei Vercel die Verbindung beendet, sehe ich von aussen nicht.** Die Messdaten und die Firewall von Vercel sind
-  für mein Werkzeug gesperrt (nicht umgangen). Labi kann nachsehen: vercel.com → Projekt „webseite-one-fam“ →
-  **Firewall** (Verkehr, der abgewiesen wurde; dort auch „System Mitigations“) für 26.12.2026, 11:20–11:35 und
-  12:17–12:40. Vermutung, nicht belegt: ein Schutz von Vercel gegen sehr viele Abrufe von einem Anschluss.
+  für mein Werkzeug gesperrt (nicht umgangen). ~~Vermutung: ein Schutz von Vercel gegen sehr viele Abrufe von einem
+  Anschluss.~~ **Nachtrag 14:30:** Labi hat erlaubt, im Vercel-Konto selbst nachzusehen (Chrome, nur gelesen). Die
+  Firewall hat **keinen** Abruf dieses Anschlusses abgewiesen oder geprüft — die Vermutung ist damit nicht gedeckt.
+  Alles dazu im Abschnitt darüber.
 - **Zu den zwei Vorfällen vom 25.12.:** Der eine Abriss in der Messreihe (Nr. 201) trug dieselbe Meldung
   (`ERR_CONNECTION_RESET`) — die Verbindung zu Vercel reisst gelegentlich ab, auch bei wenigen Abrufen. Der gescheiterte
   Bildabruf vom Mittag passt dazu; belegen lässt es sich nicht mehr. Mit JavaScript holt der Baustein das Bild dann neu
   (dafür gibt es ihn); ohne JavaScript bleibt die Fläche leer. Zu den 17,7 Sekunden gibt es nichts Neues.
 
-**Die Abhilfe (lokal, Code und Test; nicht gepusht)**
+**Die Abhilfe (Code und Test; gepusht 26.12.2026, 13:49 — `337b828`)**
 - `components/shop/LaenderWand.tsx`: **Eine ausgeblendete Kachel trägt kein Bild mehr.** Name und Link stehen weiter für
   alle 246 Länder im HTML (Suchmaschinen); das Bild kommt dazu, sobald die Kachel zu sehen ist („Alle zeigen“ oder
   Suche). Mit JavaScript ändert sich nichts: Das Bild einer ausgeblendeten Kachel wurde auch vorher nie geholt.
@@ -124,7 +222,7 @@ des Browsers; zum Vergleichen nach dem Push): zwei Aufrufe — Seite aufgebaut n
 - **`curl --parallel-immediate` öffnet je Datei eine eigene Verbindung** — das ist nicht, was ein Browser tut. Ohne
   den Schalter gehen alle Dateien über eine Verbindung.
 
-**Nach dem Push nachmessen**
+**Nach dem Push nachmessen** — erledigt am 26.12.2026, 13:51 bis 14:28, Ergebnisse im Abschnitt darüber
 1. `wand-probe.mjs --basis https://onefam.ch` → 30 von 30.
 2. `abriss-probe.mjs <datei> --laeufe 20 --rollen` (ohne JavaScript, Übersicht) → Abrisse zählen; erwartet 36 Abrufe je Aufruf.
 3. `ohne-js-gut.mjs <ordner> --basis https://onefam.ch --seiten uebersicht` → fehlt 0.
