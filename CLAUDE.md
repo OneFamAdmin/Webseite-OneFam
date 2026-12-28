@@ -536,7 +536,9 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   hängen an `logo_white`, **nicht** an `logo_weiss`: Der alte Schlüssel gehörte den drei alten privaten Produkten
   „OneFam White Logo“ (69, 365, 466); sie liegen seit 25.12.2026 im Papierkorb des Shops (Labi), ihre Bilder
   bleiben in der Mediathek. **Logo Silver ist gestrichen** (Labi, 25.12.2026: „lassen wir komplett weg“) — nicht
-  anlegen; die Bilder sind aus dem Repo entfernt, die Vorlagen liegen im Material-Ordner.
+  anlegen; die Bilder sind aus dem Repo entfernt, die Vorlagen liegen im Material-Ordner. **Seit 29.12.2026 sind 87
+  Bilder getauscht** (26 neue Köpfe, 61 ohne Wandreste; gleiche Namen, im Shop mit `-1`). **Logo Gold** liegt als
+  Material bereit, ist aber nicht angelegt: Labi entscheidet (`UEBERGABE-web.md` im Material-Ordner, 27.12.2026).
   → `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,

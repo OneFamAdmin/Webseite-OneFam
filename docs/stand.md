@@ -1,6 +1,39 @@
-# Stand — 26.12.2026
+# Stand — 29.12.2026
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
+
+### Stand 29.12.2026, 00:15 — 87 Logo-Bilder getauscht (26 neue Köpfe, 61 ohne helle Wandreste), Website und Shop, live geprüft
+
+**Auftrag (Labi, 28.12.2026):** die geänderten Logo-Bilder nach `UEBERGABE-web.md`, Abschnitt „Nachtrag 28.12.2026“
+(Material-Ordner `mockups/schwebend-logo-24122026/`) tauschen. Push und Shop von Labi freigegeben. Alle Namen sind
+gleich geblieben: keine Regel, keine Liste, kein Text geändert.
+
+- **Website:** 174 Dateien in `public/shop/schwebend/` (87 Bilder, gross und klein), Commit `dd1d014`, Push
+  `aa490be..dd1d014` um 00:00:49, live nach 97 s. Vorher: 174 von 174 im Repo gleich der alten Fassung, 240 unveränderte
+  gleich der Liste, Material gegen `shop_reihenfolge.json` 0 falsch. Live gleich dem Repo: um 00:02:34 172 von 174 (die
+  zwei ersten Abrufe trafen noch den alten Bau), um 00:02:53 **174 von 174**.
+- **Shop:** 26 Originale einzeln über die REST-Schnittstelle hochgeladen (00:04:08 bis 00:07:29, 0 Fehler), **IDs 9315
+  bis 9340**, WordPress hat `-1` angehängt. Von aussen geprüft: 26 von 26 (md5, 3712 × 4608, Titel, Alt-Text, je 20
+  Zwischengrössen); `stamm()` 546 von 546 Adressen. Umgehängt 00:08:23 bis 00:08:44: 26 Plätze in zwölf Galerien, sonst
+  jede Stelle gleich. **Vorher gleich nachher:** alle 896 Varianten (Status, CHF, EUR-Festpreis, Bild, Reihenfolge), Namen,
+  Eigenschaften. Die 26 alten Bilder liegen weiter in der Mediathek (276 → 302 `OneFam_Logo…`). Snippet 94 war 00:04:07
+  bis 00:07:39 an und ist wieder aus (nachgelesen: 59 Zeichen, unverändert).
+- **Drei neue Hauptbilder:** Logo Black Sweater 9319, OneFam Logo Shirt 9326, Logo White Sweater 9340. `og-jpg` gleich nach
+  dem Umhängen erzeugt (200 `image/jpeg`); auf onefam.ch in vier Sprachen 12 von 12 Produktseiten mit dem neuen
+  Vorschaubild (00:14:16).
+- **Geprüft:** Bild-Tests, `tsc`, Lint, Bau mit und ohne Schalter. Lokal alle 67 Farben an Computer und Handy: 134 von 134,
+  804 von 804 Dateien gleich dem Repo, CHF 75 / 65 / 40. Katalog in vier Sprachen 48 von 48. Live, nur die 26 neuen Köpfe:
+  iPhone-Umgebung (WebKit) 26 von 26; Computer 23 von 26, die drei übrigen scheiterten am Klick unter Last (sechs Browser
+  gleichzeitig) und waren einzeln wiederholt in Ordnung. Alle 26 alt gegen neu und live angesehen.
+- **Bewusst nicht gemacht:** `alle-seiten.py` und die Farbprüfung aller Produkte gegen die Live-Seite, wegen der knappen
+  Rechenzeit bei Vercel.
+- **Nicht dabei: Logo Gold** (7 der 94 geänderten Bilder). Die Linie gibt es weder auf der Website noch im Shop; was Labi
+  dazu entscheiden muss, steht in `UEBERGABE-web.md`, „Nachtrag 27.12.2026“.
+- **Fallen:** Der Katalog des Shops antwortet ohne das Cookie `ofl=<sprache>` mit 409. Das `og-jpg` muss stehen, bevor
+  onefam.ch die Seite neu rechnet: `vorschauBildVorhanden` merkt sich „fehlt“ einen Tag lang.
+- **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-tausch-28122026/` (`plan.json` mit Platz, alter ID und md5,
+  `neue-ids.json`, `hochgeladen.json`, Katalog vorher und nachher, Skripte, Aufnahmen). **Rückgängig:** je Platz die alte ID
+  aus `plan.json` wieder einhängen und `dd1d014` zurücknehmen.
 
 ### Stand 26.12.2026, 14:50 — ⚠️ Verbrauch bei Vercel gelesen: **Rechenzeit 3 h 16 min von 4 h** (letzte 30 Tage). Geht sie über 4 h, kann Vercel die Seite anhalten — und die erste Vorbestellrunde beginnt am 04.01.2027
 
