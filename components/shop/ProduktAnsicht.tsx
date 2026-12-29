@@ -465,11 +465,16 @@ export default function ProduktAnsicht({
             <div ref={reiterRef} className="mt-6 scroll-mt-24">
               {/* Am Handy enger und eine Stufe kleiner: Bei 412 px waren die vier Namen
                   27 px breiter als die Spalte, der letzte Reiter war angeschnitten.
-                  overflow-y-hidden seit 29.12.2026: Die Knöpfe ragen mit -mb-px 1 px über das Feld
-                  hinaus (53 statt 52 px), und overflow-x-auto macht auch die Senkrechte rollbar. Wo der
-                  Browser Bildlaufleisten dauernd zeigt (Maus am Mac, Windows), stand deshalb rechts
-                  neben „Versand & Rückgabe“ ein heller Balken. */}
-              <div role="tablist" className="flex gap-4 overflow-x-auto overflow-y-hidden border-b border-white/10 sm:gap-6">
+                  Der graue Grundstrich ist seit 29.12.2026 ein Schatten nach innen, kein Rand: So liegt der
+                  goldene Strich des gewählten Reiters darüber. Vorher ragten die Knöpfe mit -mb-px 1 px aus
+                  dem Feld (53 statt 52 px). Genau dieser Pixel war der goldene Strich, er war deshalb nie
+                  zu sehen; und overflow-x-auto machte die Zeile auch senkrecht rollbar, mit einem hellen
+                  Balken neben „Versand & Rückgabe“, wo der Browser Leisten dauernd zeigt. overflow-y-hidden
+                  bleibt als Absicherung gegen Rundung beim Vergrössern der Seite. */}
+              <div
+                role="tablist"
+                className="flex gap-4 overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0] shadow-white/10 sm:gap-6"
+              >
                 {reiter.map((r) => (
                   <button
                     key={r.id}
@@ -480,7 +485,7 @@ export default function ProduktAnsicht({
                     aria-controls={`feld-${r.id}`}
                     onClick={() => setAktiv(r.id)}
                     className={clsx(
-                      '-mb-px flex-none whitespace-nowrap border-b py-3 font-serif text-base transition-colors sm:text-lg',
+                      'flex-none whitespace-nowrap border-b py-3 font-serif text-base transition-colors sm:text-lg',
                       r.id === aktiv ? 'border-gold text-primary' : 'border-transparent text-faint hover:text-secondary',
                     )}
                   >
