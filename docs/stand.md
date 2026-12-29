@@ -2,6 +2,33 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
+### Stand 29.12.2026, 23:00 — Nachzug Logoform: drei Shirt-Bilder mit gestauchtem Logo getauscht, Website und Shop, live geprüft
+
+**Auftrag (Labi, 29.12.2026):** `PROMPT-onefam-web-logoform-nachzug-29122026.txt` im Material-Ordner. Labi bekam alt neben neu und
+sagte: „ja, committen und pushen, dann im Shop tauschen“. Betroffen ist je die Frau; Person, Pose und Umriss sind gleich.
+
+| Bild | Platz in der Galerie | alte ID | neue ID | Zähler |
+|---|---|---|---|---|
+| OneFam_LogoWhite_Shirt_GlazedGreen_Frau | 9 von 20 (Produkt 9051) | 9656 | 9752 | `-2` |
+| OneFam_LogoGold_Shirt_GlazedGreen_Frau | 9 von 20 (Produkt 9503) | 9581 | 9753 | `-2` |
+| OneFam_LogoMain_Shirt_Stargazer_Frau | 22 von 24 (Produkt 665) | 8821 | 9754 | `-1` |
+
+- **Website:** 6 Dateien, Commit `d4e551d`, Push `6916d1a..d4e551d` um 22:52:32, live gleich dem Repo 6 von 6 nach 77 s. Vorher: neun
+  Prüfsummen wie in der Liste, Repo gleich der vorherigen Fassung, Umriss aller sechs Dateien bitgleich; lokal 48 von 48 Farben.
+- **Shop:** 3 Originale (5,9 MB), von aussen 3 von 3 (md5, Masse, Titel, Alt-Text), 60 Zwischengrössen ohne Ausfall. Snippet 94 war
+  22:54:13 bis 22:54:48 an und ist aus. Umgehängt 22:55:09 bis 22:55:16: drei Galerieplätze, kein Hauptbild, kein
+  Variantenbild; 180 von 180 Varianten und alle Produktfelder gleich. Cache geleert. Katalog 108 von 108 (22:55:29).
+- **Live:** 16 von 16 Seiten (22:55:31); alle 16 Farben der drei Shirts an Computer, Handy und iPhone-Umgebung 48 von 48, 192 von 192
+  Dateien gleich dem Repo, 0 Fehler. Aufnahmen angesehen.
+- **Vercel:** Rechenzeit 3 h 28 min von 4 h, Abrufe 275 000 (22:57; Anzeige kann nachlaufen).
+- **Davor am selben Abend:** der helle Balken neben den Reitern (`be0e757`) und die Notizen (`6916d1a`), Push um 22:48:07, live geprüft.
+- **Danach: goldener Strich unter dem gewählten Reiter** (`ProduktAnsicht.tsx`). Der graue Grundstrich ist jetzt ein Schatten nach
+  innen statt ein Rand, die Knöpfe ragen nicht mehr aus der Zeile (`-mb-px` entfernt). Lokal gemessen an drei Produkten
+  (1440, 800, 390 px und iPhone-Umgebung, jeder Reiter angeklickt): Strich `rgb(201, 168, 76)`, 1 px, 0,00 px zur
+  Unterkante, innen gleich hoch wie das Feld (53/53, am Handy 49/49), keine Leiste, Zeile gleich hoch wie vorher.
+- **Rückgängig** (Ablage nur lokal, `docs/privat/shop-snippets/logoform-nachzug-29122026/`): alte ID einhängen, `d4e551d`
+  zurücknehmen, Cache leeren. Im Plan des grossen Tauschs steht beim White-Bild jetzt der Nachzug dabei.
+
 ### Stand 29.12.2026, 22:45 — Logo Black, White und Pink berichtigt: Sweater und Shirt als Stick, Models gerade; dazu Logo Gold in Worker Blue; Website und Shop, live geprüft
 
 **Auftrag (Labi, 29.12.2026):** `PROMPT-onefam-web-black-white-pink-tausch-29122026.txt` im Material-Ordner
@@ -45,11 +72,10 @@ neu angelegt. OneFam Logo (Verlauf) und Logo Silver nicht angefasst; Anthracite 
   bei 48), `overflow-x-auto` machte sie deshalb auch senkrecht rollbar. Jetzt mit `overflow-y-hidden`. Gemessen mit dauernd
   sichtbaren Leisten: vorher 15 px breite Leiste bei 1440, 800, 390 und 360 px, nachher 0 bei 1440 und 360 px an drei
   Produkten (White Sweater, Black Sweater, Albanien-Hoodie). „zzgl. Versand“ holt den letzten Reiter bei 320 px weiter ins Bild.
-  **Dabei gesehen, nicht geändert:** Der goldene Strich unter dem gewählten Reiter (`border-gold`) liegt genau auf dem einen
-  Pixel, der abgeschnitten wird, und war deshalb nie zu sehen.
-- **Nachzug offen:** Auf drei Bildern war das Logo gestaucht (White Shirt Glazed Green Frau, Gold Shirt Glazed Green Frau, OneFam
-  Logo Shirt Stargazer Frau); Material um 22:15 berichtigt, Liste `geaendert_29122026_logoform_pruefsummen.tsv`. Live ist
-  bei allen dreien noch die vorherige Fassung.
+  **Dabei gesehen:** Der goldene Strich unter dem gewählten Reiter (`border-gold`) lag genau auf dem einen Pixel, der
+  abgeschnitten wurde, und war deshalb nie zu sehen. Seit dem Abend sichtbar (Labi: „ja, goldenen Strich sichtbar machen“), siehe
+  Abschnitt darüber.
+- **Nachzug erledigt (22:52 bis 22:57):** drei Bilder mit gestauchtem Logo, siehe Abschnitt darüber.
 - **Für das nächste Mal:** Das Hochladewerkzeug nimmt höchstens 10 MB **je Aufruf, auch über einen Sammelaufruf gerechnet**; Pakete
   als eine tar-Datei schicken und im Browser auspacken ging am schnellsten. Die Produktseite nennt **keine Bild-IDs**, nur
   Adressen: Prüfen lässt sich der Zähler der Nahbilder, nicht die ID (`live-seiten.py` meldete deshalb zuerst 20 von 64).
