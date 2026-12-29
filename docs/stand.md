@@ -1,6 +1,54 @@
 # Stand — 29.12.2026
 
-## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), alles live geprüft
+## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
+
+### Stand 29.12.2026, 13:20 — Logo Gold ist öffentlich: drei Produkte, 15 Farben ohne Rot, nur Warteliste, live geprüft
+
+**Auftrag (Labi, 29.12.2026):** `docs/privat/PROMPT-logo-gold-29122026.md` (nur lokal). Labi sah die Vorschau in Chrome und
+die Handy-Aufnahme, gab die Texte in vier Sprachen frei und sagte dann: „du kannst alles pushen was nötig ist damit alles
+live ist“. Darauf stützt sich auch das Veröffentlichen im Shop.
+
+- **Website:** 45 Namen in `schwebebilder.ts`, 90 Dateien in `public/shop/schwebend/` (jetzt 1040), `logo-gold` in
+  `LINIEN_WARTELISTE`, `shop_kategorien.logo-gold` in vier Sprachen. Push `dd1d014..b886e37` (acht Commits), Bau in 72 s.
+  Live gleich dem Repo: 90 von 90.
+- **Mediathek:** 60 Originale (106,0 MB) einzeln über REST, 12:55:59 bis 13:02:56, 0 Fehler, **IDs 9341 bis 9400**, Namen
+  ohne Zähler. Von aussen: 60 von 60 (md5, Masse, Titel, Alt-Text), 1185 Zwischengrössen ohne Ausfall, `stamm()` 945 von
+  945, Nahbilder 300 von 300 unverändert. Snippet 94 war 12:55:59 bis 13:03:03 an und ist aus (59 Zeichen, unverändert).
+- **Texte:** Schlüssel `logo_gold` in Snippet 70 (23279 → 24430 Zeichen) und 68 (78171 → 81278), nur Einfügungen,
+  Prüfsummen `bdc982f82f1d` und `da1eb03858c4`. **Snippet 119 nicht angefasst** (`f921d51e181b`).
+
+| Produkt | ID | Bilder | Varianten (IDs) | Hauptbild | CHF / EUR |
+|---|---|---|---|---|---|
+| logo-gold-hoodie | 9401 | 9341–9360 | 50 (9402–9451), XXS–5XL | Black, Frau | 75 / 69.99 |
+| logo-gold-sweater | 9452 | 9361–9380 | 50 (9453–9502), 2XS–5XL | Stargazer, Mann | 65 / 59.99 |
+| logo-gold-shirt | 9503 | 9381–9400 | 40 (9504–9543), 2XS–3XL | Anthracite, Frau | 40 / 34.95 |
+
+- Kategorie **68 `logo-gold`**. Veröffentlicht 13:06:11 bis 13:06:14, gleich danach `og-jpg` 9341, 9361, 9381 (je 200) und
+  Cache geleert 13:06:19. Produkte im Shop: 24 → 27 öffentlich, 21 privat, 3 im Papierkorb.
+- **Geprüft im wp-admin (`wc/v3`):** 140 von 140 Varianten mit CHF und EUR-Festpreis wie Soll, Bild = freihängend, Bestand
+  10000. **Katalog** in vier Sprachen: 12 von 12 Produkten, 4 von 4 Kollektionen.
+- **Live:** 20 von 20 Seiten in vier Sprachen (13:12:06; die Produktseiten standen schon um 13:07:02, Kollektion und
+  Übersicht erst nach dem Zwischenspeicher), Produktdaten nur `OutOfStock`, Sitemap mit Logo Gold um 13:18. Alle 15 Farben
+  an Computer und Handy (Deutsch) und in der iPhone-Umgebung (WebKit, 15 von 15, 0 gescheiterte Abrufe).
+  **Mit sechs Browsern gleichzeitig wichen zwei von sechs Läufen ab** (Shirt am Computer: Abbruch beim ersten Klick; Hoodie
+  am Handy: Nahbild Black noch nicht geladen); einzeln wiederholt je 5 von 5.
+- **Nicht bestellbar:** Varianten 9402, 9453, 9504 lokal und 9402 live je 409 `gesperrt`; die Seiten zeigen die Warteliste.
+- **EUR** lokal gegen den echten Shop, nachgestelltes deutsches Gerät: 69,99 / 59,99 / 34,95 €, „zzgl. Versand“.
+- **Vorher lokal:** en, fr, es je 30 von 30 Farbansichten, Deutsch ebenso, iPhone-Umgebung 15 von 15.
+- **Vercel:** Rechenzeit 3 h 25 min von 4 h vor dem Push und nach der Prüfung (13:17); am 26.12. waren es 3 h 16 min.
+
+**Offen / aufgefallen**
+- **Rollbalken bei den Reitern (alle Produktseiten, nicht nur Gold):** Am Computer mit fester Rollleiste (Maus am Mac,
+  Windows) steht rechts neben „Versand & Rückgabe“ ein weisser Balken. Ursache: `overflow-x-auto` an der Reiterleiste in
+  `ProduktAnsicht.tsx`, der Inhalt ist mit 53 px einen Punkt höher als das Feld (52), also rollt der Browser auch
+  senkrecht. Nicht geändert, Labi gefragt.
+- **Fünf Linien in vier Spalten:** In der Reihe „Signature“ steht OneFam Logo allein in der zweiten Zeile (Handy: zwei
+  Spalten, auch dort eine allein). `KARTEN_RASTER` in `LaenderWand.tsx`. Nicht geändert, Labi gefragt.
+- **Bing (IndexNow):** 16 neue Adressen noch nicht gemeldet, wartet auf Labis Ja.
+- **Goldton:** im Bild matt, eher gelb. Druckstoff ist nicht gefragt, was auf Stoff möglich ist.
+- **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-gold-29122026/` (`plan.json`, `ids.json`, `nachher.json`,
+  `hochgeladen.json`, Snippets vor und neu, Skripte, Aufnahmen). **Rückgängig:** die drei Produkte auf Entwurf stellen und
+  den Cache leeren; Snippets aus `snippet-68-vor.php` und `snippet-70-vor.php`.
 
 ### Stand 29.12.2026, 00:15 — 87 Logo-Bilder getauscht (26 neue Köpfe, 61 ohne helle Wandreste), Website und Shop, live geprüft
 
@@ -27,7 +75,7 @@ gleich geblieben: keine Regel, keine Liste, kein Text geändert.
   gleichzeitig) und waren einzeln wiederholt in Ordnung. Alle 26 alt gegen neu und live angesehen.
 - **Bewusst nicht gemacht:** `alle-seiten.py` und die Farbprüfung aller Produkte gegen die Live-Seite, wegen der knappen
   Rechenzeit bei Vercel.
-- **Nicht dabei: Logo Gold** (7 der 94 geänderten Bilder). Die Linie gibt es weder auf der Website noch im Shop.
+- **Nicht dabei: Logo Gold** (7 der 94 geänderten Bilder). Die Linie gab es da weder auf der Website noch im Shop; seit 13:06 ist sie öffentlich (oben).
   **Entschieden (Labi, 29.12.2026): Sie kommt, Name „Logo Gold“.** „Wenn Gold auf Rot schwach, dann komplett raus“: Rot
   fällt beim Hoodie (3,13 : 1) und beim Sweater (2,64 : 1) weg, es bleiben 15 Farben. Preise wie überall.
   **Zuerst nur mit Warteliste** (Labi, 29.12.2026), wie die anderen Logo-Linien; vorbestellbar ist ab 04.01.2027 nur

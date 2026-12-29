@@ -537,9 +537,10 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   „OneFam White Logo“ (69, 365, 466); sie liegen seit 25.12.2026 im Papierkorb des Shops (Labi), ihre Bilder
   bleiben in der Mediathek. **Logo Silver ist gestrichen** (Labi, 25.12.2026: „lassen wir komplett weg“) — nicht
   anlegen; die Bilder sind aus dem Repo entfernt, die Vorlagen liegen im Material-Ordner. **Seit 29.12.2026 sind 87
-  Bilder getauscht** (26 neue Köpfe, 61 ohne Wandreste; gleiche Namen, im Shop mit `-1`). **Logo Gold kommt**
-  (Labi, 29.12.2026; ohne Rot, 15 Farben, Preise wie überall), ist aber noch nicht angelegt; Material: `UEBERGABE-web.md`
-  im Material-Ordner, 27.12.2026. Zuerst nur mit Warteliste, nicht vorbestellbar (Labi, 29.12.2026).
+  Bilder getauscht** (26 neue Köpfe, 61 ohne Wandreste; gleiche Namen, im Shop mit `-1`). **Logo Gold ist seit
+  29.12.2026 öffentlich** (Labi; drei Produkte 9401, 9452, 9503, Kategorie `logo-gold`, je fünf Farben, **ohne Rot** —
+  Gold auf Rot war zu schwach), nur mit Warteliste. Texte im Shop unter `logo_gold` (Snippet 68 und 70). Gold ist im
+  Bild matt, eher gelb: **keinen Metallglanz versprechen**, Druckstoff ist dazu nicht gefragt.
   → `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,
