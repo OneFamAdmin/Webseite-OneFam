@@ -375,6 +375,11 @@
       "name": "Logo Pink",
       "motiv": "The laugh in pink.",
       "fuer": "For everyone who does not keep a good mood to themselves."
+    },
+    "logo-gold": {
+      "name": "Logo Gold",
+      "motiv": "The laugh in gold.",
+      "fuer": "For everyone who does not wait for the special day."
     }
   },
   "shop_laender": {
