@@ -371,6 +371,11 @@
       "name": "Logo Pink",
       "motiv": "Le rire en rose.",
       "fuer": "Pour celles et ceux qui ne gardent pas leur bonne humeur pour eux."
+    },
+    "logo-gold": {
+      "name": "Logo Gold",
+      "motiv": "Le rire en doré.",
+      "fuer": "Pour celles et ceux qui n’attendent pas le jour spécial."
     }
   },
   "shop_laender": {
