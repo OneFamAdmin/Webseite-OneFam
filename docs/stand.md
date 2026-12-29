@@ -2,6 +2,62 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
+### Stand 29.12.2026, 22:45 — Logo Black, White und Pink berichtigt: Sweater und Shirt als Stick, Models gerade; dazu Logo Gold in Worker Blue; Website und Shop, live geprüft
+
+**Auftrag (Labi, 29.12.2026):** `PROMPT-onefam-web-black-white-pink-tausch-29122026.txt` im Material-Ordner
+(`mockups/schwebend-logo-24122026/`), dazu `UEBERGABE-web.md`, „Nachtrag 29.12.2026, abends“. Labi bekam alt neben neu und
+die lokale Seite und sagte: „ja, committen und pushen, dann im Shop tauschen“. Alle Namen sind gleich geblieben, nichts ist
+neu angelegt. OneFam Logo (Verlauf) und Logo Silver nicht angefasst; Anthracite bei Pink Sweater und Shirt bleibt aus.
+
+- **Website:** 256 Dateien (128 Bilder, gross und klein), Commit `cb7ab12`, Push `4f74183..cb7ab12` um 22:18:00, live nach
+  72 s; 256 von 256 gleich dem Repo (22:19:33). Vorher: 256 von 256 im Repo gleich der alten Fassung, Material gegen die
+  Liste 0 falsch, sechs Tests, `tsc`, Lint, Bau mit und ohne Schalter (`/de/irgendwas` in beiden 404); lokal 177 von 177
+  Farbansichten (59 Farben an Computer, Handy, iPhone-Umgebung), 708 von 708 Dateien gleich dem Repo, 0 Fehler.
+- **Mediathek:** 159 Originale (260,1 MB) über REST in 551 s, 0 Fehler, **IDs 9593 bis 9751** (334 → 493 Logo-Bilder, die
+  alten liegen weiter dort). WordPress hat bei 136 `-1` angehängt, bei 23 schon einmal getauschten `-2`. Von aussen 159 von
+  159 (md5, Masse, Titel, Alt-Text), 3149 Zwischengrössen ohne Ausfall, `stamm()` 2688 von 2688, Nahbilder 620 von 620
+  unverändert. Snippet 94 war 22:20:11 bis 22:29:40 an und ist aus (59 Zeichen, unverändert).
+- **Umgehängt 22:32:14 bis 22:32:46:** 159 Galerieplätze in elf Produkten, 278 Variantenbilder (Black Sweater 54, Shirt 34;
+  White 60 und 40; Pink 50 und 40), Alt-Texte der 31 Nahbilder „Stick Nahaufnahme“. Vorher gegen nachher: 688 von 688
+  Varianten (Status, CHF, EUR-Festpreis, Bestand, Reihenfolge) und alle Produktfelder gleich.
+- **Hauptbilder neu (acht), `og-jpg` gleich danach erzeugt und angesehen:** Black Sweater 9644, Black Shirt 9696, White Hoodie
+  9596, White Sweater 9669, White Shirt 9686, Pink Hoodie 9640, Pink Sweater 9736, Pink Shirt 9650. Der Black Hoodie (8624),
+  Gold Hoodie (9545) und Gold Sweater (9553) behalten ihres.
+- **Cache geleert 22:33:02. Katalog, 27 Produkte in vier Sprachen: 108 von 108** (22:33:19), nur Bilder, Alt-Texte und
+  Variantenbilder anders als vorher.
+- **Live:** 64 von 64 Seiten (elf Produkte, vier Kollektionen, Übersicht, je vier Sprachen; 22:35:12). iPhone-Umgebung 59 von
+  59 Farben, Computer und Handy 118 von 118, 708 von 708 Dateien
+  gleich dem Repo, 0 Fehler, keine Überbreite bei 360 und 430 px, CHF 75 / 65 / 40. Ein Lauf (Pink Shirt, Computer) blieb im
+  Mess-Browser vor dem ersten Seitenaufruf hängen; beendet, allein wiederholt, in Ordnung.
+- **Vercel:** Rechenzeit 3 h 27 min von 4 h vor dem Push, 3 h 28 min um 22:42 (Anzeige kann nachlaufen); Abrufe 270 000 → 274 000.
+
+**Was nicht stimmt oder auffällt**
+- **Drei Männer schauen nach unten** auf ihr Shirt statt in die Kamera: Black Shirt Aloe, White Shirt Anthracite, Pink Shirt
+  Glazed Green. Vergrössert angesehen: kein Bildfehler, Geschmackssache; Labi gemeldet.
+- **Sweater in Rot:** Das Rot am Model weicht etwas vom freihängenden Teil ab (Farbtonabstand a/b, alt → neu): White Frau
+  4,1 → 5,8 · Black Frau 7,8 → 5,4 · Black Mann 5,0 → 5,2. Mittel über alle Bilder 1,49 → 1,08. Nur im direkten Vergleich zu sehen.
+- **Behoben:** Worker Blue bei Logo Gold (Hoodie Frau 6,1 → 0,3, Hoodie Mann 4,6 → 0,3, Sweater Frau 7,0 → 0,1, selbst
+  nachgemessen) und der Widerspruch zwischen Bild (Druck) und Pflegesatz (Stickerei) bei Black, White und Pink.
+- **Aus der Übergabe, kein Fehler:** Stick am Model 5,73 bis 5,83 cm statt 5,9 cm; ähnliche grosse Falten bei Black Shirt
+  Aloe, Green Bay und Heather Grey (Mann).
+- **Heller Balken neben „Versand & Rückgabe“ behoben** (Labi, 29.12.2026: „ja, Kästchen beheben“; älter als dieser Auftrag, schon
+  am 29.12. um 13:20 notiert). Die Reiterzeile in `ProduktAnsicht.tsx` war innen 53 px hoch bei 52 px Platz (Handybreite 49
+  bei 48), `overflow-x-auto` machte sie deshalb auch senkrecht rollbar. Jetzt mit `overflow-y-hidden`. Gemessen mit dauernd
+  sichtbaren Leisten: vorher 15 px breite Leiste bei 1440, 800, 390 und 360 px, nachher 0 bei 1440 und 360 px an drei
+  Produkten (White Sweater, Black Sweater, Albanien-Hoodie). „zzgl. Versand“ holt den letzten Reiter bei 320 px weiter ins Bild.
+  **Dabei gesehen, nicht geändert:** Der goldene Strich unter dem gewählten Reiter (`border-gold`) liegt genau auf dem einen
+  Pixel, der abgeschnitten wird, und war deshalb nie zu sehen.
+- **Nachzug offen:** Auf drei Bildern war das Logo gestaucht (White Shirt Glazed Green Frau, Gold Shirt Glazed Green Frau, OneFam
+  Logo Shirt Stargazer Frau); Material um 22:15 berichtigt, Liste `geaendert_29122026_logoform_pruefsummen.tsv`. Live ist
+  bei allen dreien noch die vorherige Fassung.
+- **Für das nächste Mal:** Das Hochladewerkzeug nimmt höchstens 10 MB **je Aufruf, auch über einen Sammelaufruf gerechnet**; Pakete
+  als eine tar-Datei schicken und im Browser auspacken ging am schnellsten. Die Produktseite nennt **keine Bild-IDs**, nur
+  Adressen: Prüfen lässt sich der Zähler der Nahbilder, nicht die ID (`live-seiten.py` meldete deshalb zuerst 20 von 64).
+- **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-bwp-tausch-29122026/` (`plan.json` mit Platz, alter ID, md5;
+  `neue-ids.json`, `alt-schwebend/`, Katalog vorher und nachher, Skripte, Aufnahmen, `vergleich/`).
+  **Rückgängig:** je Platz die alte ID aus `plan.json` einhängen (Variantenbild = freihängend), `cb7ab12` zurücknehmen,
+  Cache leeren.
+
 ### Stand 29.12.2026, 16:20 — Logo Gold berichtigt: Sweater und Shirt als Stick, Models gerade, neuer Pflegesatz, live geprüft
 
 **Auftrag (Labi, 29.12.2026):** `PROMPT-onefam-web-gold-tausch-29122026.txt` im Material-Ordner
@@ -31,10 +87,10 @@ neu und sagte: „ja pushen, Pflegesatz passt, auch bei den acht Länder-Teilen�
 - **Vercel:** Rechenzeit 3 h 26 min von 4 h vor dem Push, ebenso danach (Anzeige kann nachlaufen); Abrufe 268 000 → 269 000.
 
 **Was nicht stimmt**
-- **Worker Blue ist auf drei neuen Bildern grauer** als auf dem freihängenden Teil (Farbtonabstand a/b, alt → neu): Sweater
+- *(behoben am selben Abend, Abschnitt darüber)* **Worker Blue ist auf drei neuen Bildern grauer** als auf dem freihängenden Teil (Farbtonabstand a/b, alt → neu): Sweater
   Frau 1,0 → 6,1 · Hoodie Frau 3,9 → 6,8 · Hoodie Mann 0,6 → 5,2. Sweater Mann 0,3, zum Vergleich. Nur im direkten Vergleich
   zu sehen; nachbessern im Mockup-Chat.
-- **Logo Black, White und Pink:** Bilder von Sweater und Shirt zeigen noch Druck (Alt-Text „Druck Nahaufnahme“ passt zum Bild),
+- *(behoben am selben Abend, Abschnitt darüber)* **Logo Black, White und Pink:** Bilder von Sweater und Shirt zeigen noch Druck (Alt-Text „Druck Nahaufnahme“ passt zum Bild),
   der Pflegesatz sagt schon Stickerei. Löst sich mit den neuen Bildern; die macht der Mockup-Chat erst nach Labis Ja.
   Ausgezählt: 31 Farben, 124 Bilder; über 5° gedreht sind 40 von 62 Modellbildern bei Sweater und Shirt und 23 von 36 beim
   Hoodie. Liste für den Mockup-Chat: `docs/privat/PROMPT-mockup-rest-logo-29122026.md` (nur lokal).
@@ -91,7 +147,7 @@ live ist“. Darauf stützt sich auch das Veröffentlichen im Shop.
 - **Vercel:** Rechenzeit 3 h 25 min von 4 h vor dem Push und nach der Prüfung (13:17); am 26.12. waren es 3 h 16 min.
 
 **Offen / aufgefallen**
-- **Rollbalken bei den Reitern (alle Produktseiten, nicht nur Gold):** Am Computer mit fester Rollleiste (Maus am Mac,
+- *(behoben am selben Abend, oberster Abschnitt)* **Rollbalken bei den Reitern (alle Produktseiten, nicht nur Gold):** Am Computer mit fester Rollleiste (Maus am Mac,
   Windows) steht rechts neben „Versand & Rückgabe“ ein weisser Balken. Ursache: `overflow-x-auto` an der Reiterleiste in
   `ProduktAnsicht.tsx`, der Inhalt ist mit 53 px einen Punkt höher als das Feld (52), also rollt der Browser auch
   senkrecht. Nicht geändert, Labi gefragt.

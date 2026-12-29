@@ -542,8 +542,8 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   Gold auf Rot war zu schwach), nur mit Warteliste. Texte im Shop unter `logo_gold` (Snippet 68 und 70). Gold ist im
   Bild matt, eher gelb: **keinen Metallglanz versprechen**, Druckstoff ist dazu nicht gefragt.
   **Verfahren der Logo-Linie (Labi, 29.12.2026): Sweater und Shirt sind Stick, nur der Hoodie ist Siebdruck;** beim OneFam
-  Logo (Verlauf) ist es für Sweater und Shirt offen. Die Bilder von Logo Gold zeigen das seit 29.12.2026 richtig, **Logo
-  Black, White und Pink zeigen bei Sweater und Shirt noch Druck** (neue Bilder erst nach Labis Ja, Mockup-Chat).
+  Logo (Verlauf) ist es für Sweater und Shirt offen. **Die Bilder von Logo Black, White, Pink und
+  Gold zeigen das seit 29.12.2026 richtig** (Nahbilder mit Alt-Text „Stick Nahaufnahme“; im Shop mit `-1` oder `-2`).
   **Der Pflegesatz hat seither zwei Fassungen** (Snippet 62): „Nicht über die Stickerei bügeln“ bei jedem Sweater und
   Shirt (Länder und Logo), „Nicht über den Druck bügeln“ bei Hoodies und beim OneFam Logo. Die Zuordnung läuft über den
   Produktnamen: Wer ein Produkt mit „OneFam“ oder „Hoodie“ im Namen anlegt, bekommt den Satz für Druck.
