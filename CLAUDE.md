@@ -539,7 +539,7 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   anlegen; die Bilder sind aus dem Repo entfernt, die Vorlagen liegen im Material-Ordner. **Seit 29.12.2026 sind 87
   Bilder getauscht** (26 neue Köpfe, 61 ohne Wandreste; gleiche Namen, im Shop mit `-1`). **Logo Gold kommt**
   (Labi, 29.12.2026; ohne Rot, 15 Farben, Preise wie überall), ist aber noch nicht angelegt; Material: `UEBERGABE-web.md`
-  im Material-Ordner, 27.12.2026. Ob es ab 04.01. vorbestellbar wird oder auf die Warteliste kommt, ist offen.
+  im Material-Ordner, 27.12.2026. Zuerst nur mit Warteliste, nicht vorbestellbar (Labi, 29.12.2026).
   → `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,

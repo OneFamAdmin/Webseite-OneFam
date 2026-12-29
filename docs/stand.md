@@ -30,8 +30,9 @@ gleich geblieben: keine Regel, keine Liste, kein Text geändert.
 - **Nicht dabei: Logo Gold** (7 der 94 geänderten Bilder). Die Linie gibt es weder auf der Website noch im Shop.
   **Entschieden (Labi, 29.12.2026): Sie kommt, Name „Logo Gold“.** „Wenn Gold auf Rot schwach, dann komplett raus“: Rot
   fällt beim Hoodie (3,13 : 1) und beim Sweater (2,64 : 1) weg, es bleiben 15 Farben. Preise wie überall.
-  **Offen: die Vorbestellung.** Labi möchte sie ab 04.01.2027 „wie die anderen“; vorbestellbar ist in Snippet 119 aber
-  nur Albanien (2681, 2722, 3168), die Logo-Linien zeigen die Warteliste. Vor dem Öffnen mit Labi klären.
+  **Zuerst nur mit Warteliste** (Labi, 29.12.2026), wie die anderen Logo-Linien; vorbestellbar ist ab 04.01.2027 nur
+  Albanien (Snippet 119: 2681, 2722, 3168). Druckstoff verlangt 25 Stück je Motiv. Auftrag für den neuen Chat (nur
+  lokal): `docs/privat/PROMPT-logo-gold-29122026.md`.
 - **Fallen:** Der Katalog des Shops antwortet ohne das Cookie `ofl=<sprache>` mit 409. Das `og-jpg` muss stehen, bevor
   onefam.ch die Seite neu rechnet: `vorschauBildVorhanden` merkt sich „fehlt“ einen Tag lang.
 - **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-tausch-28122026/` (`plan.json` mit Platz, alter ID und md5,
