@@ -464,8 +464,12 @@ export default function ProduktAnsicht({
           {reiter.length > 0 && (
             <div ref={reiterRef} className="mt-6 scroll-mt-24">
               {/* Am Handy enger und eine Stufe kleiner: Bei 412 px waren die vier Namen
-                  27 px breiter als die Spalte, der letzte Reiter war angeschnitten. */}
-              <div role="tablist" className="flex gap-4 overflow-x-auto border-b border-white/10 sm:gap-6">
+                  27 px breiter als die Spalte, der letzte Reiter war angeschnitten.
+                  overflow-y-hidden seit 29.12.2026: Die Knöpfe ragen mit -mb-px 1 px über das Feld
+                  hinaus (53 statt 52 px), und overflow-x-auto macht auch die Senkrechte rollbar. Wo der
+                  Browser Bildlaufleisten dauernd zeigt (Maus am Mac, Windows), stand deshalb rechts
+                  neben „Versand & Rückgabe“ ein heller Balken. */}
+              <div role="tablist" className="flex gap-4 overflow-x-auto overflow-y-hidden border-b border-white/10 sm:gap-6">
                 {reiter.map((r) => (
                   <button
                     key={r.id}
