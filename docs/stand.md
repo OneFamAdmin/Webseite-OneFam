@@ -27,8 +27,11 @@ gleich geblieben: keine Regel, keine Liste, kein Text geändert.
   gleichzeitig) und waren einzeln wiederholt in Ordnung. Alle 26 alt gegen neu und live angesehen.
 - **Bewusst nicht gemacht:** `alle-seiten.py` und die Farbprüfung aller Produkte gegen die Live-Seite, wegen der knappen
   Rechenzeit bei Vercel.
-- **Nicht dabei: Logo Gold** (7 der 94 geänderten Bilder). Die Linie gibt es weder auf der Website noch im Shop; was Labi
-  dazu entscheiden muss, steht in `UEBERGABE-web.md`, „Nachtrag 27.12.2026“.
+- **Nicht dabei: Logo Gold** (7 der 94 geänderten Bilder). Die Linie gibt es weder auf der Website noch im Shop.
+  **Entschieden (Labi, 29.12.2026): Sie kommt, Name „Logo Gold“.** „Wenn Gold auf Rot schwach, dann komplett raus“: Rot
+  fällt beim Hoodie (3,13 : 1) und beim Sweater (2,64 : 1) weg, es bleiben 15 Farben. Preise wie überall.
+  **Offen: die Vorbestellung.** Labi möchte sie ab 04.01.2027 „wie die anderen“; vorbestellbar ist in Snippet 119 aber
+  nur Albanien (2681, 2722, 3168), die Logo-Linien zeigen die Warteliste. Vor dem Öffnen mit Labi klären.
 - **Fallen:** Der Katalog des Shops antwortet ohne das Cookie `ofl=<sprache>` mit 409. Das `og-jpg` muss stehen, bevor
   onefam.ch die Seite neu rechnet: `vorschauBildVorhanden` merkt sich „fehlt“ einen Tag lang.
 - **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-tausch-28122026/` (`plan.json` mit Platz, alter ID und md5,
