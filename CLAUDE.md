@@ -541,6 +541,12 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   29.12.2026 öffentlich** (Labi; drei Produkte 9401, 9452, 9503, Kategorie `logo-gold`, je fünf Farben, **ohne Rot** —
   Gold auf Rot war zu schwach), nur mit Warteliste. Texte im Shop unter `logo_gold` (Snippet 68 und 70). Gold ist im
   Bild matt, eher gelb: **keinen Metallglanz versprechen**, Druckstoff ist dazu nicht gefragt.
+  **Verfahren der Logo-Linie (Labi, 29.12.2026): Sweater und Shirt sind Stick, nur der Hoodie ist Siebdruck;** beim OneFam
+  Logo (Verlauf) ist es für Sweater und Shirt offen. Die Bilder von Logo Gold zeigen das seit 29.12.2026 richtig, **Logo
+  Black, White und Pink zeigen bei Sweater und Shirt noch Druck** (neue Bilder erst nach Labis Ja, Mockup-Chat).
+  **Der Pflegesatz hat seither zwei Fassungen** (Snippet 62): „Nicht über die Stickerei bügeln“ bei jedem Sweater und
+  Shirt (Länder und Logo), „Nicht über den Druck bügeln“ bei Hoodies und beim OneFam Logo. Die Zuordnung läuft über den
+  Produktnamen: Wer ein Produkt mit „OneFam“ oder „Hoodie“ im Namen anlegt, bekommt den Satz für Druck.
   → `docs/stand.md`, oberster Abschnitt.
 - Footer-Branding-Zeile untergräbt die Premium-Wirkung
 - ~~Tote Links~~ — der einzige öffentlich erreichbare (`/mein-bereich` → `/reiseziel`,

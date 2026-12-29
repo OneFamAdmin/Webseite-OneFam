@@ -2,6 +2,50 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
+### Stand 29.12.2026, 16:20 — Logo Gold berichtigt: Sweater und Shirt als Stick, Models gerade, neuer Pflegesatz, live geprüft
+
+**Auftrag (Labi, 29.12.2026):** `PROMPT-onefam-web-gold-tausch-29122026.txt` im Material-Ordner
+(`mockups/schwebend-logo-24122026/`), dazu `UEBERGABE-web.md`, „Nachtrag 29.12.2026“. Labi sah lokale Seite und alt neben
+neu und sagte: „ja pushen, Pflegesatz passt, auch bei den acht Länder-Teilen“. Alle Namen sind gleich geblieben.
+
+- **Website:** 78 Dateien (39 Bilder, gross und klein), Commit `fa2aa7e`, Push `b886e37..fa2aa7e` um 16:00:14, live nach
+  79 s; 90 von 90 Gold-Dateien gleich dem Repo (16:01:37). Vorher: 78 von 78 im Repo gleich der alten Fassung, Material gegen
+  die Liste 0 falsch, Tests, `tsc`, Lint, Bau mit und ohne Schalter; lokal 30 von 30 Farbansichten, iPhone-Umgebung 15 von 15.
+- **Mediathek:** 49 Originale (79,5 MB) über REST, zwei nebeneinander, 181 s, 0 Fehler, **IDs 9544 bis 9592**, WordPress hat
+  `-1` angehängt. Von aussen 49 von 49 (md5, Masse, Titel, Alt-Text), 970 Zwischengrössen ohne Ausfall, `stamm()` 819 von
+  819, Nahbilder 200 von 200 unverändert. Snippet 94 war 16:02:26 bis 16:06:07 an und ist aus (59 Zeichen, unverändert).
+- **Umgehängt 16:07:19 bis 16:07:28:** 49 Galerieplätze, 90 Variantenbilder (Sweater 50, Shirt 40), Alt-Texte der zehn
+  Nahbilder „Stick Nahaufnahme“. **Unverändert:** Hoodie Anthracite Mann, die fünf Nahbilder und fünf freihängenden Bilder
+  des Hoodies samt seinen 50 Variantenbildern. Vorher gegen nachher: 140 von 140 Varianten (Status, CHF, EUR-Festpreis,
+  Bestand, Reihenfolge) und alle Produktfelder gleich. Die 49 alten Bilder liegen weiter in der Mediathek (60 → 109).
+- **Hauptbilder:** Hoodie 9545, Sweater 9553, Shirt 9573; `og-jpg` gleich danach erzeugt (je 200 `image/jpeg`, angesehen).
+- **Pflegesatz (Snippet 62, 10341 → 11507 Zeichen, Prüfsumme `825aa5d737c2`, vorher `342b9da7c0bc`):** bei bestickten
+  Teilen „Nicht über die Stickerei bügeln.“ · „Do not iron on the embroidery.“ · „Ne pas repasser sur la broderie.“ ·
+  „No planchar sobre el bordado.“ Gilt für 16 Teile: Sweater und Shirt von Logo Black, White, Pink, Gold **und der vier Länder**
+  (dort war der Satz seit dem 20.12. falsch). Hoodies und OneFam Logo behalten „Nicht über den Druck bügeln“.
+- **Cache geleert 16:07:51. Katalog, 27 Produkte in vier Sprachen: 108 von 108** — neuer Satz in 64, alter in 44, sonst
+  kein Feld anders als vorher.
+- **Live (16:13:32):** 86 von 86 Seiten (die 16 bestickten Teile und Logo Gold in vier Sprachen, die übrigen elf Produkte
+  deutsch, Kollektion und Übersicht in vier Sprachen); im ersten Abruf um 16:13:14 waren es 18, der Rest kam noch aus dem
+  Zwischenspeicher. Alle 15 Farben: iPhone-Umgebung 15 von 15, Computer und Handy 30 von 30, 0 Fehler, CHF 75 / 65 / 40.
+- **Vercel:** Rechenzeit 3 h 26 min von 4 h vor dem Push, ebenso danach (Anzeige kann nachlaufen); Abrufe 268 000 → 269 000.
+
+**Was nicht stimmt**
+- **Worker Blue ist auf drei neuen Bildern grauer** als auf dem freihängenden Teil (Farbtonabstand a/b, alt → neu): Sweater
+  Frau 1,0 → 6,1 · Hoodie Frau 3,9 → 6,8 · Hoodie Mann 0,6 → 5,2. Sweater Mann 0,3, zum Vergleich. Nur im direkten Vergleich
+  zu sehen; nachbessern im Mockup-Chat.
+- **Logo Black, White und Pink:** Bilder von Sweater und Shirt zeigen noch Druck (Alt-Text „Druck Nahaufnahme“ passt zum Bild),
+  der Pflegesatz sagt schon Stickerei. Löst sich mit den neuen Bildern; die macht der Mockup-Chat erst nach Labis Ja.
+- **Rückgabetext, alle 27 Produkte (Snippet 69):** „… falsch bedruckt …“ passt bei bestickten Teilen nicht genau. Nicht
+  geändert, weil es der Text zur Reklamation ist.
+- **Garnton:** im Bild #E2BF18, mit Druckstoff offen.
+- **iPhone-Prüfung:** `playwright-core` in `~/.local/webshot` ist zu alt für das geladene WebKit; im Zwischenordner
+  `npm i playwright-core@1.66.1` und `PW_ORT` darauf setzen.
+- **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-gold-tausch-29122026/` (`plan.json` mit Platz, alter ID und md5,
+  `neue-ids.json`, `alt-schwebend/`, Katalog vorher und nachher, Snippet 62 vor und neu, Skripte, Aufnahmen).
+  **Rückgängig:** je Platz die alte ID aus `plan.json` einhängen (Variantenbild = freihängend), Snippet 62 aus
+  `snippet-62-vor.php`, `fa2aa7e` zurücknehmen, Cache leeren.
+
 ### Stand 29.12.2026, 13:20 — Logo Gold ist öffentlich: drei Produkte, 15 Farben ohne Rot, nur Warteliste, live geprüft
 
 **Auftrag (Labi, 29.12.2026):** `docs/privat/PROMPT-logo-gold-29122026.md` (nur lokal). Labi sah die Vorschau in Chrome und
@@ -46,7 +90,7 @@ live ist“. Darauf stützt sich auch das Veröffentlichen im Shop.
   Spalten, auch dort eine allein). `KARTEN_RASTER` in `LaenderWand.tsx`. Nicht geändert, Labi gefragt.
 - **Bing (IndexNow):** 16 neue Adressen noch nicht gemeldet, wartet auf Labis Ja.
 - **Goldton:** im Bild matt, eher gelb. Druckstoff ist nicht gefragt, was auf Stoff möglich ist.
-- **Verfahren und Posen der Logo-Bilder falsch (Labi, 29.12.2026, nach dem Livegang):** Sweater und Shirt sind **Stick**, nur
+- **Für Logo Gold seit 16:20 behoben (Abschnitt oben), für Black, White und Pink offen.** Verfahren und Posen der Logo-Bilder falsch (Labi, 29.12.2026, nach dem Livegang): Sweater und Shirt sind **Stick**, nur
   der Hoodie ist Siebdruck; die Bilder zeigen überall Siebdruck. Dazu sind Models weggedreht (Gold: 21 von 34 über 5°) und das
   Logo sitzt dort bis 8,7 mm neben der Kragenmitte. Berichtigt wird im Mockup-Chat (Prompt nur lokal:
   `docs/privat/PROMPT-logo-stick-und-posen-29122026.md`), zuerst Gold; danach hier die Bilder tauschen. Dann auch den
