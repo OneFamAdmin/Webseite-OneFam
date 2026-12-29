@@ -323,7 +323,7 @@ export const LOGO_BALD: { en: string; bild: string }[] = [
  * Kategorie, die Produkte hat? Gebraucht seit 06.12.2026: Was gerade nicht zur
  * Vorbestellung offen ist, zeigt auf der Produktseite statt des Kaufknopfs den
  * Eintrag in die Warteliste (lib/shop/vorbestellung.ts).
- * Länder: der englische Name, wie auf der Wunschwand. Die beiden Logo-Linien heissen
+ * Länder: der englische Name, wie auf der Wunschwand. Die Logo-Linien heissen
  * dort wie ihre Produkte — dieselbe Schreibweise wie "Logo White" und "Logo Pink" oben.
  */
 const LINIEN_WARTELISTE: Record<string, string> = {
@@ -334,6 +334,9 @@ const LINIEN_WARTELISTE: Record<string, string> = {
   // Kacheln "Bald verfügbar" (LOGO_BALD) — wer sich dort eingetragen hat, steht auf derselben Liste.
   'logo-white': 'Logo White',
   'logo-pink': 'Logo Pink',
+  // Seit 29.12.2026: Logo Gold (Labi). Eine Kachel "Bald verfügbar" gab es dafür nie; auch dieser Eintrag
+  // wirkt erst, wenn die Linie im Katalog steht. Ohne ihn stünde auf den drei Produktseiten keine Warteliste.
+  'logo-gold': 'Logo Gold',
 };
 
 export function wartelistenSchluessel(kategorie: string | null | undefined): string | null {

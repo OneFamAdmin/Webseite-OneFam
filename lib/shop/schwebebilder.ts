@@ -47,6 +47,12 @@
 // Labi hat es am 25.12.2026 gestrichen ("lassen wir komplett weg"): Dateien und Namen sind entfernt.
 // Die Vorlagen liegen weiter im Material-Ordner; wer es doch braucht, findet den Stand in Git vor diesem Commit.
 //
+// STAND 29.12.2026: dazu Logo Gold — 45 Bilder, je Farbe Frau, Mann und das freihängende Teil, in 15 Farben
+// (Hoodie, Sweater und Shirt je Anthracite, Black, Glazed Green, Stargazer, Worker Blue; UEBERGABE-web.md im
+// selben Material-Ordner, Nachtrag vom 27.12.2026). Kein neues Muster nötig, die Regel LOGO_NEU trifft die Namen.
+// Im Material liegt auch Rot (Hoodie und Sweater, sechs Bilder). Labi hat es am 29.12.2026 gestrichen, weil Gold
+// auf Rot zu schwach steht (3,13 : 1 und 2,64 : 1) — die roten Gold-Bilder gehören nicht hierher.
+//
 // EIN BILD DAZU: Datei <Name>.webp (1200 x 1490) und <Name>_k.webp (240 x 298) nach
 // public/shop/schwebend/ legen und den Namen hier eintragen. <Name> = Dateiname im Shop ohne
 // Grössenanhang und ohne ".webp" (bei den Stick-, den neuen Hoodie- und den Logo-Bildern auch
@@ -377,6 +383,51 @@ const FREISTEHEND = new Set<string>([
   'OneFam_LogoBlack_Sweater_White_Frau',
   'OneFam_LogoBlack_Sweater_White_Freihaengend',
   'OneFam_LogoBlack_Sweater_White_Mann',
+  'OneFam_LogoGold_Hoodie_Anthracite_Frau',
+  'OneFam_LogoGold_Hoodie_Anthracite_Freihaengend',
+  'OneFam_LogoGold_Hoodie_Anthracite_Mann',
+  'OneFam_LogoGold_Hoodie_Black_Frau',
+  'OneFam_LogoGold_Hoodie_Black_Freihaengend',
+  'OneFam_LogoGold_Hoodie_Black_Mann',
+  'OneFam_LogoGold_Hoodie_GlazedGreen_Frau',
+  'OneFam_LogoGold_Hoodie_GlazedGreen_Freihaengend',
+  'OneFam_LogoGold_Hoodie_GlazedGreen_Mann',
+  'OneFam_LogoGold_Hoodie_Stargazer_Frau',
+  'OneFam_LogoGold_Hoodie_Stargazer_Freihaengend',
+  'OneFam_LogoGold_Hoodie_Stargazer_Mann',
+  'OneFam_LogoGold_Hoodie_WorkerBlue_Frau',
+  'OneFam_LogoGold_Hoodie_WorkerBlue_Freihaengend',
+  'OneFam_LogoGold_Hoodie_WorkerBlue_Mann',
+  'OneFam_LogoGold_Shirt_Anthracite_Frau',
+  'OneFam_LogoGold_Shirt_Anthracite_Freihaengend',
+  'OneFam_LogoGold_Shirt_Anthracite_Mann',
+  'OneFam_LogoGold_Shirt_Black_Frau',
+  'OneFam_LogoGold_Shirt_Black_Freihaengend',
+  'OneFam_LogoGold_Shirt_Black_Mann',
+  'OneFam_LogoGold_Shirt_GlazedGreen_Frau',
+  'OneFam_LogoGold_Shirt_GlazedGreen_Freihaengend',
+  'OneFam_LogoGold_Shirt_GlazedGreen_Mann',
+  'OneFam_LogoGold_Shirt_Stargazer_Frau',
+  'OneFam_LogoGold_Shirt_Stargazer_Freihaengend',
+  'OneFam_LogoGold_Shirt_Stargazer_Mann',
+  'OneFam_LogoGold_Shirt_WorkerBlue_Frau',
+  'OneFam_LogoGold_Shirt_WorkerBlue_Freihaengend',
+  'OneFam_LogoGold_Shirt_WorkerBlue_Mann',
+  'OneFam_LogoGold_Sweater_Anthracite_Frau',
+  'OneFam_LogoGold_Sweater_Anthracite_Freihaengend',
+  'OneFam_LogoGold_Sweater_Anthracite_Mann',
+  'OneFam_LogoGold_Sweater_Black_Frau',
+  'OneFam_LogoGold_Sweater_Black_Freihaengend',
+  'OneFam_LogoGold_Sweater_Black_Mann',
+  'OneFam_LogoGold_Sweater_GlazedGreen_Frau',
+  'OneFam_LogoGold_Sweater_GlazedGreen_Freihaengend',
+  'OneFam_LogoGold_Sweater_GlazedGreen_Mann',
+  'OneFam_LogoGold_Sweater_Stargazer_Frau',
+  'OneFam_LogoGold_Sweater_Stargazer_Freihaengend',
+  'OneFam_LogoGold_Sweater_Stargazer_Mann',
+  'OneFam_LogoGold_Sweater_WorkerBlue_Frau',
+  'OneFam_LogoGold_Sweater_WorkerBlue_Freihaengend',
+  'OneFam_LogoGold_Sweater_WorkerBlue_Mann',
   'OneFam_LogoMain_Hoodie_Anthracite_Frau',
   'OneFam_LogoMain_Hoodie_Anthracite_Freihaengend',
   'OneFam_LogoMain_Hoodie_Anthracite_Mann',

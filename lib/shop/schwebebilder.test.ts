@@ -135,8 +135,15 @@ pruefe(
 pruefe(
   schwebeBild(`${SHOP}/2026/12/OneFam_LogoPink_Shirt_Black_Frau-1-scaled.webp`),
   '/shop/schwebend/OneFam_LogoPink_Shirt_Black_Frau.webp',
-  'Logo Pink (Produkt gibt es im Shop noch nicht, die Seite kennt den Namen schon)',
+  'Logo Pink',
 );
+pruefe(
+  schwebeBild(`${SHOP}/2026/12/OneFam_LogoGold_Sweater_GlazedGreen_Mann-825x1024.webp`),
+  '/shop/schwebend/OneFam_LogoGold_Sweater_GlazedGreen_Mann.webp',
+  'Logo Gold',
+);
+// Gold auf Rot ist gestrichen (Labi, 29.12.2026: zu schwach) — kein Bild davon in Liste oder Ordner.
+pruefe(FREISTEHENDE_NAMEN.filter((n) => /^OneFam_LogoGold_[A-Za-z]+_Red_/.test(n)).length, 0, 'Logo Gold: kein Bild auf Rot');
 // Das Nahbild bleibt rechteckig.
 const lNah = `${SHOP}/2026/12/OneFam_LogoBlack_Sweater_Aloe_Nah-819x1024.webp`;
 pruefe(schwebeBild(lNah), lNah, 'Logo: Nahbild bleibt Shop-Bild');
@@ -196,21 +203,22 @@ for (const n of hoodieNeu) {
 }
 pruefe(jeFarbe.size, 32, '32 Hoodie-Farben');
 pruefe([...jeFarbe.values()].every((z) => z === 3), true, 'je Hoodie-Farbe Frau, Mann und freihängend');
-// Logo-Linie: 207 Bilder, 69 Farben, je Farbe Frau, Mann und freihängend (bis 25.12.2026 mit Logo Silber 258).
+// Logo-Linie: 252 Bilder, 84 Farben, je Farbe Frau, Mann und freihängend (bis 25.12.2026 mit Logo Silber 258,
+// danach 207, seit 29.12.2026 mit Logo Gold 252).
 const logoNeu = FREISTEHENDE_NAMEN.filter((n) => /^OneFam_Logo[A-Za-z]+_(Hoodie|Sweater|Shirt)_[A-Za-z]+_(Frau|Mann|Freihaengend)$/.test(n));
-pruefe(logoNeu.length, 207, '207 Bilder der Logo-Linie');
-pruefe(FREISTEHENDE_NAMEN.filter((n) => n.startsWith('OneFam_Logo')).length, 207, 'kein Logo-Name ausserhalb des Musters');
+pruefe(logoNeu.length, 252, '252 Bilder der Logo-Linie');
+pruefe(FREISTEHENDE_NAMEN.filter((n) => n.startsWith('OneFam_Logo')).length, 252, 'kein Logo-Name ausserhalb des Musters');
 pruefe(
   ['Hoodie', 'Sweater', 'Shirt'].map((teil) => logoNeu.filter((n) => n.includes(`_${teil}_`)).length).join(' / '),
-  '72 / 72 / 63',
-  'Logo-Linie: 72 Hoodie-, 72 Sweater-, 63 Shirt-Bilder',
+  '87 / 87 / 78',
+  'Logo-Linie: 87 Hoodie-, 87 Sweater-, 78 Shirt-Bilder',
 );
 pruefe(
-  ['LogoBlack', 'LogoMain', 'LogoWhite', 'LogoPink'].map((l) => logoNeu.filter((n) => n.startsWith(`OneFam_${l}_`)).length).join(' / '),
-  '48 / 54 / 51 / 54',
-  'Logo-Linie: Bilder je Logo (Black, OneFam Logo, White, Pink)',
+  ['LogoBlack', 'LogoMain', 'LogoWhite', 'LogoPink', 'LogoGold'].map((l) => logoNeu.filter((n) => n.startsWith(`OneFam_${l}_`)).length).join(' / '),
+  '48 / 54 / 51 / 54 / 45',
+  'Logo-Linie: Bilder je Logo (Black, OneFam Logo, White, Pink, Gold)',
 );
-// Jeder der 207 Namen muss über stamm() auf sich selbst führen — in jeder Schreibweise, die WordPress erzeugt.
+// Jeder der 252 Namen muss über stamm() auf sich selbst führen — in jeder Schreibweise, die WordPress erzeugt.
 const ANHAENGE = ['', '-1', '-scaled', '-1-scaled', '-825x1024', '-300x300', '-2-600x745', '-1-scaled-300x300'];
 pruefe(
   logoNeu.filter((n) => ANHAENGE.some((a) => schwebeBild(`${SHOP}/2026/12/${n}${a}.webp`) !== `/shop/schwebend/${n}.webp`)).join(', '),
@@ -223,9 +231,9 @@ for (const n of logoNeu) {
   const farbe = n.replace(/_(Frau|Mann|Freihaengend)$/, '');
   jeLogoFarbe.set(farbe, (jeLogoFarbe.get(farbe) ?? 0) + 1);
 }
-pruefe(jeLogoFarbe.size, 69, '69 Logo-Farben');
+pruefe(jeLogoFarbe.size, 84, '84 Logo-Farben');
 pruefe([...jeLogoFarbe.values()].every((z) => z === 3), true, 'je Logo-Farbe Frau, Mann und freihängend');
-pruefe(FREISTEHENDE_NAMEN.length, 475, '475 Bilder im Ganzen');
+pruefe(FREISTEHENDE_NAMEN.length, 520, '520 Bilder im Ganzen');
 
 console.log(fehler === 0 ? '\nAlle Prüfungen bestanden.' : `\n${fehler} Prüfung(en) fehlgeschlagen.`);
 process.exit(fehler === 0 ? 0 : 1);
