@@ -371,6 +371,11 @@
       "name": "Logo Pink",
       "motiv": "La risa en rosa.",
       "fuer": "Para quienes no se guardan el buen humor."
+    },
+    "logo-gold": {
+      "name": "Logo Gold",
+      "motiv": "La risa en dorado.",
+      "fuer": "Para quienes no esperan al día especial."
     }
   },
   "shop_laender": {
