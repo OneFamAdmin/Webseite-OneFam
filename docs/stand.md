@@ -46,6 +46,11 @@ live ist“. Darauf stützt sich auch das Veröffentlichen im Shop.
   Spalten, auch dort eine allein). `KARTEN_RASTER` in `LaenderWand.tsx`. Nicht geändert, Labi gefragt.
 - **Bing (IndexNow):** 16 neue Adressen noch nicht gemeldet, wartet auf Labis Ja.
 - **Goldton:** im Bild matt, eher gelb. Druckstoff ist nicht gefragt, was auf Stoff möglich ist.
+- **Verfahren und Posen der Logo-Bilder falsch (Labi, 29.12.2026, nach dem Livegang):** Sweater und Shirt sind **Stick**, nur
+  der Hoodie ist Siebdruck; die Bilder zeigen überall Siebdruck. Dazu sind Models weggedreht (Gold: 21 von 34 über 5°) und das
+  Logo sitzt dort bis 8,7 mm neben der Kragenmitte. Berichtigt wird im Mockup-Chat (Prompt nur lokal:
+  `docs/privat/PROMPT-logo-stick-und-posen-29122026.md`), zuerst Gold; danach hier die Bilder tauschen. Dann auch den
+  Pflegesatz „Nicht über den Druck bügeln“ bei Logo-Sweater und -Shirt anpassen.
 - **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-gold-29122026/` (`plan.json`, `ids.json`, `nachher.json`,
   `hochgeladen.json`, Snippets vor und neu, Skripte, Aufnahmen). **Rückgängig:** die drei Produkte auf Entwurf stellen und
   den Cache leeren; Snippets aus `snippet-68-vor.php` und `snippet-70-vor.php`.
