@@ -36,8 +36,17 @@ neu und sagte: „ja pushen, Pflegesatz passt, auch bei den acht Länder-Teilen�
   zu sehen; nachbessern im Mockup-Chat.
 - **Logo Black, White und Pink:** Bilder von Sweater und Shirt zeigen noch Druck (Alt-Text „Druck Nahaufnahme“ passt zum Bild),
   der Pflegesatz sagt schon Stickerei. Löst sich mit den neuen Bildern; die macht der Mockup-Chat erst nach Labis Ja.
-- **Rückgabetext, alle 27 Produkte (Snippet 69):** „… falsch bedruckt …“ passt bei bestickten Teilen nicht genau. Nicht
-  geändert, weil es der Text zur Reklamation ist.
+  Ausgezählt: 31 Farben, 124 Bilder; über 5° gedreht sind 40 von 62 Modellbildern bei Sweater und Shirt und 23 von 36 beim
+  Hoodie. Liste für den Mockup-Chat: `docs/privat/PROMPT-mockup-rest-logo-29122026.md` (nur lokal).
+- ~~Rückgabetext „falsch bedruckt“~~ — **seit 29.12.2026, 16:51:19 heisst es „fehlerhaft“** (Labi; Snippet 69, je einmal in
+  vier Sprachen: fehlerhaft · faulty · défectueux · defectuoso; 12062 → 12051 Zeichen, Prüfsumme `de4d66f6b347`, vorher
+  `68395c29f58d`). Katalog vorher gegen nachher: nur dieser Austausch, 108 von 108 (17:01:05). Live: 107 von 108 Seiten um 16:57:12,
+  die letzte (`/fr/produkt/logo-white-shirt`) um 17:03:01.
+  Der Shop behält jede Produktantwort **zehn Minuten** (Transient im Katalog-Snippet), „Cache leeren“ räumt das nicht:
+  Eine Antwort von 16:50:35 zeigte deshalb bis 17:00:35 den alten Text. Eine Änderung an Produkttexten ist erst nach
+  höchstens 15 Minuten überall zu sehen (10 im Shop, 5 auf onefam.ch).
+- **Offen, Rechtstexte:** Rückgaberichtlinie Ziffer 3 und AGB Ziffer 6 sagen weiter „beschädigt, mangelhaft oder fehlerhaft
+  bedruckt“ (Snippet 11 und 42). Sachlich richtig, weil „mangelhaft“ den Stick abdeckt; nur mit Labis Ja ändern.
 - **Garnton:** im Bild #E2BF18, mit Druckstoff offen.
 - **iPhone-Prüfung:** `playwright-core` in `~/.local/webshot` ist zu alt für das geladene WebKit; im Zwischenordner
   `npm i playwright-core@1.66.1` und `PW_ORT` darauf setzen.
