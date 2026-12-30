@@ -1,6 +1,63 @@
-# Stand — 29.12.2026
+# Stand — 30.12.2026
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
+
+### Stand 30.12.2026, 22:40 — Logo Gold: Zeichen gold statt gelb (60 Bilder), dazu zwei neue Personen auf der Startseite; Website und Shop, live geprüft
+
+**Auftrag (Labi, 30.12.2026):** `PROMPT-onefam-web-gold-und-startseite-30122026.txt` im Material-Ordner
+(`mockups/schwebend-logo-24122026/`): „alles auf gold ändern und anthrazit behalten“ und zur Startseite „die zwei müssen eigentlich
+auch ersetzt werden“. Labi bekam die lokale Seite und alt neben neu und sagte „ja“ zu Push und Shop-Tausch.
+
+- **Logo Gold, Website:** 90 Dateien (45 Bilder, gross und klein), Commit `25320d3`. Vorher: 150 Prüfsummen wie in der Liste, Repo
+  90 von 90 gleich der alten Fassung, Umriss aller 90 bitgleich; auf dem Seitengrund ausserhalb des Logos nichts sichtbar anders
+  (an 45 grossen Dateien gemessen, zwei Punkte über 24 von 255 Stufen).
+- **Startseite, Abschnitt „stuecke“:** `traeger-logo.webp` (OneFam Logo Shirt White, Frau) und `traeger-albanien.webp` (Albanien
+  Shirt White, Mann, Stick), gleiche Namen, Person 66,5 % der Breite, Kopf bei 3,9 und 4,1 %; Bildbeschreibungen in vier Sprachen
+  neu (kein Doppeladler: das Motiv zeigt keinen). Commits `d1d1fa7`, `1d0e8e8`, `558cb45`, `d280560`. Die Dateien tragen
+  `max-age=0, must-revalidate`, ein neuer Name war nicht nötig.
+- **Push** `a9253af..add808c` um 18:14:41, live nach 78 s, 92 von 92 Dateien gleich dem Repo (18:16:13). Vorher `tsc`, Lint, sechs
+  Tests, Bau mit und ohne Schalter (ohne Schalter `/de/irgendwas` und `/de/logo-gold` 404); lokal 45 von 45 Farbansichten,
+  Startseite 15 von 15 (vier Sprachen, Computer, Handy, iPhone-Umgebung, dazu ohne JavaScript).
+- **Mediathek:** 60 Originale (93,7 MB) über REST in 346 s, 0 Fehler, **IDs 9758 bis 9817** (113 → 173 Gold-Bilder, die alten
+  liegen weiter dort). Zähler `-1` (11 Bilder), `-2` (45) und `-3` (4). Von aussen 60 von 60 (md5, Masse, Titel, Alt-Text),
+  1185 Zwischengrössen ohne Ausfall, `stamm()` 945 von 945, Nahbilder 300 von 300 unverändert. Snippet 94 war 18:21:09 bis
+  18:27:24 an und ist aus (59 Zeichen, unverändert).
+- **Umgehängt 18:28:21 bis 18:28:32:** 60 Galerieplätze, 140 Variantenbilder (50, 50, 40). Vorher gegen nachher: 140 von 140
+  Varianten (Status, CHF, EUR-Festpreis, Bestand, Reihenfolge) und alle Produktfelder gleich. Alt-Texte und Pflegesätze unverändert.
+- **Hauptbilder neu, `og-jpg` gleich danach erzeugt und angesehen:** Hoodie 9776, Sweater 9785, Shirt 9765. Cache geleert 18:28:36.
+- **Katalog, 27 Produkte in vier Sprachen: 108 von 108** (18:29:01), nur Bilder und Variantenbilder von Logo Gold anders.
+- **Live:** 20 von 20 Seiten (18:29:04; drei Produkte, Kollektion, Übersicht, je vier Sprachen). Alle 15
+  Farben an Computer, Handy und iPhone-Umgebung **45 von 45**, 180 von 180 Dateien gleich dem Repo, 0 Fehler, keine Überbreite bei
+  360 und 430 px, CHF 75 / 65 / 40 (22:33 bis 22:35). Aufnahmen angesehen.
+  Startseite 15 von 15. Je ein erster Lauf (Startseite 18:18, Farben gegen 18:31) brach ab, weil der Mac am Handy-Hotspot hing und
+  die Verbindung wegfiel; die fehlenden Ansichten der Startseite nachgeholt, die Farben vollständig wiederholt.
+- **Vercel:** Rechenzeit **3 h 33 min von 4 h**, Abrufe 282 000 (22:35, nach allen Prüfungen; Anzeige kann nachlaufen).
+  Gestern 3 h 29 min.
+
+**Was nicht stimmt oder auffällt**
+- **Gold ist schwächer zu sehen als das Gelb vorher.** Kontrast Zeichen gegen Stoff (Median; Reihenfolge Frau, Mann, freihängend, beim
+  Sweater Mann, Frau, freihängend):
+
+  | | Hoodie alt → neu | Sweater alt → neu | Shirt alt → neu |
+  |---|---|---|---|
+  | Anthracite | 4,27 4,16 3,62 → 2,83 2,76 2,58 | 3,45 3,21 3,92 → 2,37 1,97 2,62 | 4,09 3,75 3,72 → 2,82 2,57 2,71 |
+  | Stargazer | 4,27 3,98 4,01 → 2,81 2,69 2,86 | 4,29 4,08 4,27 → 2,94 2,71 3,11 | 4,42 3,73 4,06 → 2,96 2,54 2,94 |
+  | Glazed Green | 5,05 5,35 4,48 → 3,32 3,69 3,11 | 4,18 4,48 4,96 → 2,85 3,03 3,53 | 5,04 5,14 4,88 → 3,54 3,68 3,63 |
+  | Worker Blue | 4,84 5,03 5,10 → 3,23 3,32 3,55 | 4,24 4,91 5,75 → 2,93 3,40 3,89 | 5,21 4,23 5,43 → 3,66 2,96 3,65 |
+  | Black | 7,46 7,12 6,60 → 5,11 4,79 4,58 | 6,16 6,31 7,35 → 4,23 4,62 5,19 | 6,56 7,09 7,49 → 4,83 5,29 5,23 |
+
+  Rot fiel am 29.12. bei 3,13 (Hoodie) und 2,64 (Sweater) weg, damals im Mockup-Chat gemessen, vielleicht anders. Anthracite behält
+  Labi ausdrücklich; Stargazer liegt ähnlich tief, Labi gemeldet.
+- **Das Gold am Hoodie läuft von hell nach dunkel** und wirkt dadurch leicht metallisch. Ob Druckstoff das im Siebdruck so kann, ist offen.
+- **Mann auf der Startseite:** rechts neben dem Zeichen ein kaum sichtbarer heller Fleck im Stoff (2 bis 3 von 255 Stufen). Er steckt
+  im Shopbild `OneFam_Albanien_Shirt_White_Mann_Stick`, also auch auf der Produktseite. Nicht geändert.
+- **Vercel verlangt bis 20.01.2027 eine zweite Anmeldestufe** (Authenticator-App). Das richtet Labi selbst ein.
+- **Für das nächste Mal:** Playwrights `scrollIntoViewIfNeeded` wartet ewig auf Bilder, die die Bildwache noch versteckt;
+  `scrollIntoView` im Browser nehmen.
+- **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-goldton-30122026/` (`plan.json` mit Platz, alter ID, md5; `neue-ids.json`,
+  `alt-schwebend/`, Katalog vorher und nachher, Skripte, Aufnahmen, `vergleich/`) und `docs/privat/startseite-traeger-30122026/`
+  (alte Dateien in `alt/`, Prüfskript, Aufnahmen). **Rückgängig:** je Platz die alte ID aus `plan.json` einhängen (Variantenbild =
+  freihängend), `25320d3` und die vier Startseiten-Commits zurücknehmen, Cache leeren.
 
 ### Stand 29.12.2026, 23:50 — Nachzug Blick: drei Männer schauen in die Kamera statt nach unten, Website und Shop, live geprüft
 
@@ -155,7 +212,7 @@ neu und sagte: „ja pushen, Pflegesatz passt, auch bei den acht Länder-Teilen�
   höchstens 15 Minuten überall zu sehen (10 im Shop, 5 auf onefam.ch).
 - **Offen, Rechtstexte:** Rückgaberichtlinie Ziffer 3 und AGB Ziffer 6 sagen weiter „beschädigt, mangelhaft oder fehlerhaft
   bedruckt“ (Snippet 11 und 42). Sachlich richtig, weil „mangelhaft“ den Stick abdeckt; nur mit Labis Ja ändern.
-- **Garnton:** im Bild #E2BF18, mit Druckstoff offen.
+- **Garnton:** seit 30.12.2026 im Bild Gold, Mitte #C79C3C (vorher #E2BF18, wirkte gelb). Garnnummer mit Druckstoff weiter offen.
 - **iPhone-Prüfung:** `playwright-core` in `~/.local/webshot` ist zu alt für das geladene WebKit; im Zwischenordner
   `npm i playwright-core@1.66.1` und `PW_ORT` darauf setzen.
 - **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-gold-tausch-29122026/` (`plan.json` mit Platz, alter ID und md5,
@@ -206,7 +263,8 @@ live ist“. Darauf stützt sich auch das Veröffentlichen im Shop.
 - **Fünf Linien in vier Spalten:** In der Reihe „Signature“ steht OneFam Logo allein in der zweiten Zeile (Handy: zwei
   Spalten, auch dort eine allein). `KARTEN_RASTER` in `LaenderWand.tsx`. Nicht geändert, Labi gefragt.
 - **Bing (IndexNow):** 16 neue Adressen noch nicht gemeldet, wartet auf Labis Ja.
-- **Goldton:** im Bild matt, eher gelb. Druckstoff ist nicht gefragt, was auf Stoff möglich ist.
+- **Goldton:** ~~im Bild matt, eher gelb~~ — seit 30.12.2026 im Bild Gold, Mitte #C79C3C (oberster Abschnitt). Garnnummer (Stick) und
+  Goldfarbe (Siebdruck Hoodie) sind mit Druckstoff weiter offen.
 - **Für Logo Gold seit 16:20 behoben (Abschnitt oben), für Black, White und Pink offen.** Verfahren und Posen der Logo-Bilder falsch (Labi, 29.12.2026, nach dem Livegang): Sweater und Shirt sind **Stick**, nur
   der Hoodie ist Siebdruck; die Bilder zeigen überall Siebdruck. Dazu sind Models weggedreht (Gold: 21 von 34 über 5°) und das
   Logo sitzt dort bis 8,7 mm neben der Kragenmitte. Berichtigt wird im Mockup-Chat (Prompt nur lokal:

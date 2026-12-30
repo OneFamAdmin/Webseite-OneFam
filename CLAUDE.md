@@ -539,11 +539,12 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   anlegen; die Bilder sind aus dem Repo entfernt, die Vorlagen liegen im Material-Ordner. **Seit 29.12.2026 sind 87
   Bilder getauscht** (26 neue Köpfe, 61 ohne Wandreste; gleiche Namen, im Shop mit `-1`). **Logo Gold ist seit
   29.12.2026 öffentlich** (Labi; drei Produkte 9401, 9452, 9503, Kategorie `logo-gold`, je fünf Farben, **ohne Rot** —
-  Gold auf Rot war zu schwach), nur mit Warteliste. Texte im Shop unter `logo_gold` (Snippet 68 und 70). Gold ist im
-  Bild matt, eher gelb: **keinen Metallglanz versprechen**, Druckstoff ist dazu nicht gefragt.
+  Gold auf Rot war zu schwach), nur mit Warteliste. Texte im Shop unter `logo_gold` (Snippet 68 und 70). **Seit
+  30.12.2026 zeigen alle Gold-Bilder Gold (Mitte #C79C3C) statt Gelb**, auch auf Anthracite (Labi). **Keinen Metallglanz
+  versprechen:** Garnnummer und Druckfarbe sind mit Druckstoff offen.
   **Verfahren der Logo-Linie (Labi, 29.12.2026): Sweater und Shirt sind Stick, nur der Hoodie ist Siebdruck;** beim OneFam
   Logo (Verlauf) ist es für Sweater und Shirt offen. **Die Bilder von Logo Black, White, Pink und
-  Gold zeigen das seit 29.12.2026 richtig** (Nahbilder mit Alt-Text „Stick Nahaufnahme“; im Shop mit `-1` oder `-2`).
+  Gold zeigen das seit 29.12.2026 richtig** (Nahbilder mit Alt-Text „Stick Nahaufnahme“; im Shop mit `-1`, `-2` oder `-3`).
   **Der Pflegesatz hat seither zwei Fassungen** (Snippet 62): „Nicht über die Stickerei bügeln“ bei jedem Sweater und
   Shirt (Länder und Logo), „Nicht über den Druck bügeln“ bei Hoodies und beim OneFam Logo. Die Zuordnung läuft über den
   Produktnamen: Wer ein Produkt mit „OneFam“ oder „Hoodie“ im Namen anlegt, bekommt den Satz für Druck.
