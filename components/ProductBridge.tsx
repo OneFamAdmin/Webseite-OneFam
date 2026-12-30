@@ -22,7 +22,7 @@ import Button from './Button';
 //   - Laender-Linie: Albania Shirt, White, Mann, mit Stick (OneFam_Albanien_Shirt_White_Mann_Stick)
 // Die Fassung vom 24.09.2026 zeigte aeltere Modellfotos aus dem Shop, die dort inzwischen
 // ausgetauscht sind, und das Albanien-Shirt noch mit Druck. Gerechnet werden die zwei Dateien von
-// bauen.py im Material-Ordner mockups/startseite-traeger-30122026.
+// bauen.py im Material-Ordner mockups/startseite-massstab-30122026/fassung-2.
 // Am selben Abend beide nachgebessert (Labi): Bei der Frau stand das Zeichen 2,8 Grad schief, weil es
 // dem gedrehten Koerper folgte; jetzt steht es gerade und mittig unter dem Kragen. Beim Mann ist ein
 // heller Fleck im Stoff neben dem Zeichen entfernt. Dieselben Fassungen liegen in public/shop/schwebend/.
@@ -31,9 +31,13 @@ import Button from './Button';
 // erste Drop und steht auch im Text der Laender-Linie an erster Stelle.
 //
 // Die beiden Fotos sind aneinander ausgemessen, nicht nach Augenmass beschnitten: das
-// Albanien-Modell stand am 24.09.2026 1,45x groesser im Bild. Seither beide auf Subjektbreite
-// 66-67 % der Bildbreite und Kopfoberkante bei 4 % der Hoehe. Wer die Bilder tauscht, misst
-// nach — ungleicher Massstab faellt nebeneinander sofort auf.
+// Albanien-Modell stand am 24.09.2026 1,45x groesser im Bild. Danach waren beide auf gleiche
+// Breite gebracht (66-67 % der Bildbreite, Kopf bei 4 % der Hoehe). Das war falsch gedacht: Die
+// Frau ist schmaler als der Mann und wirkte dadurch herangezoomt, ihr Zeichen zu gross (Labi,
+// 30.12.2026). Seither sind beide gleich nah gezeigt, und ihr Zeichen ist so gross, wie es am
+// Kleidungsstueck wirkt: Zeichen 72 px (Frau) und 78 px (Mann) breit, Oberkante bei beiden auf
+// y 755, Kopf oben bei 149 und 59 px. Wer die Bilder tauscht, misst das nach und bringt die
+// Personen NICHT auf gleiche Breite.
 //
 // Die Bildbeschreibungen stehen im Namensraum 'alt' der Uebersetzungsdateien,
 // damit sie wie jeder andere Text in allen vier Sprachen vorliegen.
