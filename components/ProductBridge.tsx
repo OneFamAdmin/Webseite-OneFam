@@ -16,17 +16,20 @@ import Button from './Button';
 // Am 24.09.2026 von freigestellten Mockups auf getragene Stuecke gewechselt. Vorher
 // schwebten zwei leere Shirts auf dem schwarzen Grund; bei einer Marke ueber
 // Zugehoerigkeit war auf der ganzen Startseite kein einziger Mensch zu sehen.
-// Beide Fotos stammen aus dem Shop, es wurde nichts neu erzeugt:
-//   - Logo-Linie: das Modellfoto des OneFam Logo Shirt (freigestellt geliefert, hier
-//     auf denselben Studiohintergrund gesetzt wie das zweite Bild)
-//   - Laender-Linie: das Modellfoto des Albania Shirt
+// Seit 30.12.2026 stammen beide Fotos aus den neuen, freigestellten Shopbildern (Labi: „die
+// zwei müssen eigentlich auch ersetzt werden“), hier wurde nichts eigens erzeugt:
+//   - Logo-Linie: OneFam Logo Shirt, White, Frau (OneFam_LogoMain_Shirt_White_Frau)
+//   - Laender-Linie: Albania Shirt, White, Mann, mit Stick (OneFam_Albanien_Shirt_White_Mann_Stick)
+// Die Fassung vom 24.09.2026 zeigte aeltere Modellfotos aus dem Shop, die dort inzwischen
+// ausgetauscht sind, und das Albanien-Shirt noch mit Druck. Gerechnet werden die zwei Dateien von
+// bauen.py im Material-Ordner mockups/startseite-traeger-30122026.
 // Albanien und nicht mehr Mexiko: /mexico/ ist im Shop pausiert und leitet mit 302 um,
 // die Startseite warb also fuer ein Stueck, das niemand kaufen kann. Albanien ist der
 // erste Drop und steht auch im Text der Laender-Linie an erster Stelle.
 //
 // Die beiden Fotos sind aneinander ausgemessen, nicht nach Augenmass beschnitten: das
-// Albanien-Modell stand 1,45x groesser im Bild. Beide jetzt auf Subjektbreite 66-67 %
-// der Bildbreite und Kopfoberkante bei 4 % der Hoehe. Wer die Bilder tauscht, misst
+// Albanien-Modell stand am 24.09.2026 1,45x groesser im Bild. Seither beide auf Subjektbreite
+// 66-67 % der Bildbreite und Kopfoberkante bei 4 % der Hoehe. Wer die Bilder tauscht, misst
 // nach — ungleicher Massstab faellt nebeneinander sofort auf.
 //
 // Die Bildbeschreibungen stehen im Namensraum 'alt' der Uebersetzungsdateien,
@@ -83,7 +86,7 @@ const ProductBridge = () => {
                     rgb(10,10,10) auf rgb(0,0,0) — ein leicht dunklerer Kasten im Abschnitt.
                     Ohne Optimierung kommt die Datei zeichengenau an. Sie ist mit 1200 px
                     bereits die richtige Groesse fuer den 420-px-Platz auf 2x-Bildschirmen
-                    und wiegt nur rund 60 KB. */}
+                    und wiegt nur rund 50 KB. */}
                 <ShopBild
                   src={LINE_IMAGES[i].src}
                   alt={tAlt(LINE_IMAGES[i].altKey)}
