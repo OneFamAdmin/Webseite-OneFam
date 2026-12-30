@@ -1,6 +1,32 @@
-# Stand — 30.12.2026
+# Stand — 31.12.2026
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
+
+### Stand 31.12.2026, 00:35 — Logo auf den 53 Frauen-Bildern der Logo-Linie kleiner, Startseite in gleichem Abstand; Website gepusht, Shop-Tausch offen
+
+**Auftrag (Labi, 30.12.2026):** Auf den Frauen-Bildern (Sweater und Shirt) von OneFam Logo, Logo Black, White, Pink und Gold war das Logo rund
+20 % zu gross, auch auf der Startseite. Nachgemessen im Material-Ordner an 112 Bildern gegen die 100 Modellbilder der Länder-Linie (Soll 5,9 cm):
+Frau Shirt 6,8 bis 7,7 cm, Frau Sweater 6,7 bis 7,5 cm; neu 5,75 bis 6,04 cm, Oberkante 89 bis 92 mm.
+
+- **Website:** 106 Dateien in `public/shop/schwebend/` (53 Bilder, gross und `_k`), gleiche Namen und Masse, dazu `traeger-logo.webp`. Umriss gleich
+  (Deckkraft-Unterschied 0 bei allen 53 grossen, höchstens 4 von 255 bei einem kleinen), geändert nur die Brust (x 528 bis 675, y 608 bis 797).
+  Reste des grösseren alten Logos: auf dem Bogen mit stark erhöhtem Kontrast keine zu sehen.
+- **Startseite:** beide Personen gleich nah statt gleich breit. Frau 59,4 % der Bildbreite (vorher 66,4), Mann 66,5 %; Kopf oben 149 und 59 px,
+  Logo 72 px (Frau, vorher 98) und 78 px (Mann) breit, Oberkante bei beiden y 755. Steht auch im Kommentar von `ProductBridge.tsx`.
+- **Lokal geprüft:** 53 von 53 Farbansichten je an Computer, Handy und iPhone-Umgebung, Startseite 15 von 15. Lint, sechs Tests, Bau, `tsc` in Ordnung; Bau
+  ohne Shop-Schalter: `/de/irgendwas` 404.
+- **⚠️ Shop noch nicht getauscht:** In der Mediathek hängen weiter die alten 53 Originale (md5 gleich der Spalte „alt“ der Liste). Auf onefam.ch
+  sieht man das nicht, weil dort die Dateien aus dem Repo stehen; betroffen ist das Teilen-Bild der fünf Produkte, bei denen die Frau das
+  Hauptbild ist: Logo Black Shirt, OneFam Logo Sweater, Logo White Shirt, Logo Pink Shirt, Logo Gold Shirt. Alles liegt bereit: `plan.json`
+  (Bild-IDs, Plätze), `pakete.json` (12 Pakete unter 9,5 MB), Prüfskripte.
+- **Rückgängig:** den Bild-Commit zurücknehmen; die alten Dateien liegen auch in `alt-schwebend/`.
+- **Falle, gemessen:** Mehr als fünf Prüfläufe nebeneinander überlasten den Mac (zehn liefen in die Zeitgrenze). Und `next start` zeigt nach einem Bau
+  mit altem `.next/cache/fetch-cache` einen alten Katalogstand: vor dem Zeigen löschen und neu bauen.
+- **Geneigte Zeichen:** Labi am 30.12.2026 zu den neun Bildern aus dem Abschnitt unten: „nein. nichts machen“. Wer die vier Frauen-Bilder darunter (Sweater Glazed
+  Green, Anthracite, Black und Shirt Anthracite) später doch gerade stellt, muss die neue Grösse nehmen: `px_pro_mm` geteilt durch den Faktor in
+  `~/Projekte/onefam-material/mockups/logo-groesse-nachmessung-30122026/faktoren.json`, Oberkante 9 cm flach im Bild.
+- **Nicht geändert:** Bei den Männern (Shirt und Sweater) ist das Logo laut derselben Messung im Median 7 bis 8 % zu gross, grösster Wert 12 %. Hoodies sind nicht gemessen.
+- **Ablage** (nur lokal): `docs/privat/shop-snippets/logo-groesse-30122026/`.
 
 ### Stand 30.12.2026, 23:05 — Startseite und zwei Shopbilder nachgebessert: Fleck beim Mann entfernt, Zeichen der Frau gerade gestellt
 
