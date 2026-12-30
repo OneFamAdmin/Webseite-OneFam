@@ -2,6 +2,26 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
+### Stand 30.12.2026, 23:10 — Startseite und zwei Shopbilder nachgebessert: Fleck beim Mann entfernt, Zeichen der Frau gerade gestellt
+
+**Auftrag (Labi, 30.12.2026):** zum Fleck „also entferne ihn“; zum OneFam Logo daneben „ist irgendwie das zeichen schieff oder wirkt
+das nur obptisch so“. Labi sah alt neben neu und sagte „ja“ zu Push und Tausch der zwei Bilder im Shop.
+
+- **Fleck** (`OneFam_Albanien_Shirt_White_Mann_Stick`): Im grossen Original war der Stoff rechts neben dem Zeichen etwas heller
+  (243 bis 244 statt 242 von 255) und gröber gezeichnet (Streuung 0,7 bis 0,9 statt 0,4 bis 0,5); beim Verkleinern wurde daraus eine sichtbare Form.
+  Grundhelligkeit aus dem Rand fortgesetzt, Struktur gedämpft, grösste Änderung 4 Stufen. Von 40 Modellbildern auf Weiss hatte nur
+  dieses den Fleck (Kontrastbogen angesehen).
+- **Zeichen der Frau** (`OneFam_LogoMain_Shirt_White_Frau`): gegen die Logo-Vorlage gemessen **2,75° geneigt (rechts höher)**,
+  Mitte 3,8 mm neben der Kragenmitte, Breite zu Höhe 1,106 (Vorlage 1). Grund ist die Haltung, nicht der Stoff: Oberkörper 7,8° gedreht,
+  Schultern 4,7°, Saum 8,7° geneigt. Neu gerechnet mit `druck.py`, `flach` und `oben_mm` 78: 0,04° und 0,997, unter der Kragenmitte.
+  Dass die linke Braue tiefer endet als die rechte, gehört zum Logo.
+- **Bauweg:** Mit den alten Originalen ergeben die Werkzeuge bitgleich die alten Website-Dateien; getauscht ist nur die Stelle, der
+  Umriss ist unverändert (Deckkraft-Unterschied 0 bei allen sechs Dateien).
+- **Offen:** Bei neun weiteren Bildern der OneFam-Logo-Shirts und -Sweater ist das Zeichen über 2° geneigt: Sweater Black Mann 3,7 ·
+  Sweater Glazed Green Frau 2,5 · Shirt Anthracite Frau und Heather Grey Mann je 2,4 · Sweater Anthracite Frau 2,3, Stargazer Mann 2,3,
+  Black Frau 2,2, Heather Grey Mann 2,2, Glazed Green Mann 2,1. Labi angeboten, nicht geändert. Hoodies nicht gemessen.
+- **Ablage** (nur lokal): `docs/privat/fleck-und-logo-30122026/` (`alt/`, `neu/`, Skripte, Vergleichsbild).
+
 ### Stand 30.12.2026, 22:40 — Logo Gold: Zeichen gold statt gelb (60 Bilder), dazu zwei neue Personen auf der Startseite; Website und Shop, live geprüft
 
 **Auftrag (Labi, 30.12.2026):** `PROMPT-onefam-web-gold-und-startseite-30122026.txt` im Material-Ordner
@@ -49,8 +69,7 @@ auch ersetzt werden“. Labi bekam die lokale Seite und alt neben neu und sagte 
   Rot fiel am 29.12. bei 3,13 (Hoodie) und 2,64 (Sweater) weg, damals im Mockup-Chat gemessen, vielleicht anders. Anthracite behält
   Labi ausdrücklich; Stargazer liegt ähnlich tief, Labi gemeldet.
 - **Das Gold am Hoodie läuft von hell nach dunkel** und wirkt dadurch leicht metallisch. Ob Druckstoff das im Siebdruck so kann, ist offen.
-- **Mann auf der Startseite:** rechts neben dem Zeichen ein kaum sichtbarer heller Fleck im Stoff (2 bis 3 von 255 Stufen). Er steckt
-  im Shopbild `OneFam_Albanien_Shirt_White_Mann_Stick`, also auch auf der Produktseite. Nicht geändert.
+- ~~Mann auf der Startseite: heller Fleck im Stoff neben dem Zeichen~~ — am selben Abend entfernt (Abschnitt darüber).
 - **Vercel verlangt bis 20.01.2027 eine zweite Anmeldestufe** (Authenticator-App). Das richtet Labi selbst ein.
 - **Für das nächste Mal:** Playwrights `scrollIntoViewIfNeeded` wartet ewig auf Bilder, die die Bildwache noch versteckt;
   `scrollIntoView` im Browser nehmen.
