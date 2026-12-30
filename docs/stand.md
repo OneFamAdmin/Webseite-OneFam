@@ -24,6 +24,9 @@ Frau Shirt 6,8 bis 7,7 cm, Frau Sweater 6,7 bis 7,5 cm; neu 5,75 bis 6,04 cm, Ob
 - **Live nach dem Tausch geprüft** (00:47 bis 00:53): alle 53 Farbansichten je an Computer, Handy und iPhone-Umgebung, 159 von 159, 0 Fehler; die Website-Dateien gleich dem Repo.
 - **Vorschaubild beim Verschicken eines Links** neu bei den fünf Produkten, bei denen die Frau das Hauptbild ist: Logo Black Shirt 9863, OneFam Logo Sweater
   9865, Logo White Shirt 9862, Logo Pink Shirt 9842, Logo Gold Shirt 9832; onefam.ch nennt sie. Dienste wie WhatsApp können ihr altes Bild noch behalten.
+- **Vercel** (31.12.2026, 00:57, nach allen Prüfungen): Rechenzeit **3 h 34 min von 4 h**, Abrufe 289 000 von 1 000 000, Daten 11 GB von 100 GB. Die Seite nennt als Zeitraum
+  30.11., 16:00 bis 30.12., 16:00; die Prüfungen dieser Nacht sind also womöglich noch nicht drin. Hochgerechnet auf den 04.01. (fünf neue Tage, fünf
+  leichte Tage zu rund 3,5 min fallen heraus): 3 h 42 min bei 5 min je Tag, 3 h 55 min beim Mittel von 7,6 min.
 - **Falle beim Hochladen:** Die Chrome-Erweiterung nimmt nur Dateien aus freigegebenen Ordnern (`/add-dir <Ordner>`, tippt Labi). Die Grenze von rund 10 MB
   gilt je Aufruf, auch für einen Sammelaufruf: je Aufruf ein Paket.
 - **Rückgängig:** den Bild-Commit `07efeb3` zurücknehmen und im Shop die alten Bild-IDs aus `plan.json` (`alt_id`, `platz`) wieder einhängen, Cache leeren. Die alten Bilder liegen
