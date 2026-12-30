@@ -15,6 +15,8 @@ Frau Shirt 6,8 bis 7,7 cm, Frau Sweater 6,7 bis 7,5 cm; neu 5,75 bis 6,04 cm, Ob
   Logo 72 px (Frau, vorher 98) und 78 px (Mann) breit, Oberkante bei beiden y 755. Steht auch im Kommentar von `ProductBridge.tsx`.
 - **Lokal geprüft:** 53 von 53 Farbansichten je an Computer, Handy und iPhone-Umgebung, Startseite 15 von 15. Lint, sechs Tests, Bau, `tsc` in Ordnung; Bau
   ohne Shop-Schalter: `/de/irgendwas` 404.
+- **Push** `6b3bc61..a84b856` am 31.12.2026 um 00:30:49 (Labi: „comitten un auf main pushen“), live nach 74 s, 108 von 108 Dateien gleich dem Repo (00:32:16).
+  Live geprüft: Startseite je 5 von 5 an Computer, Handy und iPhone-Umgebung, alle 53 Farbansichten in der iPhone-Umgebung, 0 Fehler.
 - **⚠️ Shop noch nicht getauscht:** In der Mediathek hängen weiter die alten 53 Originale (md5 gleich der Spalte „alt“ der Liste). Auf onefam.ch
   sieht man das nicht, weil dort die Dateien aus dem Repo stehen; betroffen ist das Teilen-Bild der fünf Produkte, bei denen die Frau das
   Hauptbild ist: Logo Black Shirt, OneFam Logo Sweater, Logo White Shirt, Logo Pink Shirt, Logo Gold Shirt. Alles liegt bereit: `plan.json`
