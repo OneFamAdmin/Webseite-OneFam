@@ -2,6 +2,32 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
+### Stand 29.12.2026, 23:50 — Nachzug Blick: drei Männer schauen in die Kamera statt nach unten, Website und Shop, live geprüft
+
+**Auftrag (Labi, 29.12.2026):** `PROMPT-onefam-web-blick-nachzug-29122026.txt` im Material-Ordner; die neuen Köpfe kamen auf Labis
+Wunsch aus dem Mockup-Chat (`docs/privat/PROMPT-mockup-drei-maenner-blick-29122026.md`). Labi bekam alt neben neu und sagte:
+„ja, committen und pushen, dann im Shop tauschen“. Nur der Kopf ist neu. **Für neue Bilder gilt: Blick in die Kamera, Augen offen.**
+
+| Bild | Platz in der Galerie | alte ID | neue ID | Zähler |
+|---|---|---|---|---|
+| OneFam_LogoBlack_Shirt_Aloe_Mann | 6 von 16 (Produkt 928) | 9604 | 9755 | `-2` |
+| OneFam_LogoWhite_Shirt_Anthracite_Mann | 6 von 20 (Produkt 9051) | 9684 | 9756 | `-2` |
+| OneFam_LogoPink_Shirt_GlazedGreen_Mann | 2 von 20 (Produkt 9265) | 9695 | 9757 | `-3` |
+
+- **Website:** 6 Dateien, Commit `a9253af`, Push `fd87e1a..a9253af` um 23:43:32, live gleich dem Repo 6 von 6 nach 84 s. Vorher: neun
+  Prüfsummen wie in der Liste, Repo gleich der vorherigen Fassung; von der Brust abwärts (ab y = 540) Deckkraft höchstens 1 und
+  Farbe höchstens 19 von 255 Stufen anders (Speicherrauschen). `tsc`, Lint, sechs Tests, Bau mit und ohne Schalter in Ordnung
+  (ohne Schalter `/de/irgendwas` und `/de/logo-black` 404); lokal 42 von 42 Farbansichten.
+- **Shop:** 3 Originale (5,1 MB), von aussen 3 von 3 (md5, Masse, Titel, Alt-Text), 60 Zwischengrössen ohne Ausfall. Snippet 94 war
+  23:45:26 bis 23:46:02 an und ist aus. Umgehängt 23:46:19 bis 23:46:25: drei Galerieplätze, kein Hauptbild, kein
+  Variantenbild; 166 von 166 Varianten und alle Produktfelder gleich. Cache geleert. Katalog 108 von 108 (23:46:49).
+- **Live:** 16 von 16 Seiten (23:46:52); alle 14 Farben der drei Shirts an Computer, Handy und iPhone-Umgebung 42 von 42, 168 von 168
+  Dateien gleich dem Repo, 0 Fehler. Aufnahmen angesehen.
+- **Alle 168 Modellbilder der Logo-Linie angesehen** (Black, White, Pink, Gold, OneFam Logo): Nur diese drei schauten nach unten.
+- **Vercel:** Rechenzeit 3 h 29 min von 4 h, Abrufe 277 000 (23:49; Anzeige kann nachlaufen).
+- **Rückgängig** (Ablage nur lokal, `docs/privat/shop-snippets/blick-nachzug-29122026/`): alte ID einhängen, `a9253af`
+  zurücknehmen, Cache leeren. Im Plan des grossen Tauschs steht bei den drei Bildern jetzt der Nachzug dabei.
+
 ### Stand 29.12.2026, 23:00 — Nachzug Logoform: drei Shirt-Bilder mit gestauchtem Logo getauscht, Website und Shop, live geprüft
 
 **Auftrag (Labi, 29.12.2026):** `PROMPT-onefam-web-logoform-nachzug-29122026.txt` im Material-Ordner. Labi bekam alt neben neu und
@@ -59,8 +85,8 @@ neu angelegt. OneFam Logo (Verlauf) und Logo Silver nicht angefasst; Anthracite 
 - **Vercel:** Rechenzeit 3 h 27 min von 4 h vor dem Push, 3 h 28 min um 22:42 (Anzeige kann nachlaufen); Abrufe 270 000 → 274 000.
 
 **Was nicht stimmt oder auffällt**
-- **Drei Männer schauen nach unten** auf ihr Shirt statt in die Kamera: Black Shirt Aloe, White Shirt Anthracite, Pink Shirt
-  Glazed Green. Vergrössert angesehen: kein Bildfehler, Geschmackssache; Labi gemeldet.
+- ~~Drei Männer schauen nach unten~~ (Black Shirt Aloe, White Shirt Anthracite, Pink Shirt Glazed Green) — seit 29.12.2026, 23:46
+  behoben, siehe „Nachzug Blick“ oben.
 - **Sweater in Rot:** Das Rot am Model weicht etwas vom freihängenden Teil ab (Farbtonabstand a/b, alt → neu): White Frau
   4,1 → 5,8 · Black Frau 7,8 → 5,4 · Black Mann 5,0 → 5,2. Mittel über alle Bilder 1,49 → 1,08. Nur im direkten Vergleich zu sehen.
 - **Behoben:** Worker Blue bei Logo Gold (Hoodie Frau 6,1 → 0,3, Hoodie Mann 4,6 → 0,3, Sweater Frau 7,0 → 0,1, selbst
