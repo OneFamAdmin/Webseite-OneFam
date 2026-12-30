@@ -2,7 +2,7 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
-### Stand 30.12.2026, 23:10 — Startseite und zwei Shopbilder nachgebessert: Fleck beim Mann entfernt, Zeichen der Frau gerade gestellt
+### Stand 30.12.2026, 23:05 — Startseite und zwei Shopbilder nachgebessert: Fleck beim Mann entfernt, Zeichen der Frau gerade gestellt
 
 **Auftrag (Labi, 30.12.2026):** zum Fleck „also entferne ihn“; zum OneFam Logo daneben „ist irgendwie das zeichen schieff oder wirkt
 das nur obptisch so“. Labi sah alt neben neu und sagte „ja“ zu Push und Tausch der zwei Bilder im Shop.
@@ -17,10 +17,20 @@ das nur obptisch so“. Labi sah alt neben neu und sagte „ja“ zu Push und Ta
   Dass die linke Braue tiefer endet als die rechte, gehört zum Logo.
 - **Bauweg:** Mit den alten Originalen ergeben die Werkzeuge bitgleich die alten Website-Dateien; getauscht ist nur die Stelle, der
   Umriss ist unverändert (Deckkraft-Unterschied 0 bei allen sechs Dateien).
+- **Website:** Push `add808c..6b3bc61` um 22:56, live nach 90 s, sechs von sechs Dateien gleich dem Repo (22:58:24). Vorher `tsc`, Lint, sechs
+  Tests und Bau in Ordnung (`tsc` nicht gleichzeitig mit dem Bau laufen lassen: der schreibt `.next/types` neu).
+- **Shop:** neue Bilder **9818** (Albanien, vorher 8299) und **9819** (OneFam Logo, vorher 8791), beide `-1`, md5 von aussen gleich. Umgehängt
+  22:59:41 auf Galerieplatz 1 (Zählung ab 0) der Produkte 3168 und 665; keine Variante und kein Hauptbild hing daran, 182 Varianten und alle
+  Produktfelder unverändert, 0 Abweichungen. Cache geleert, Snippet 94 wieder aus (59 Zeichen). Die alten Bilder liegen weiter in der Mediathek.
+- **Live geprüft:** Katalog 108 von 108; beide Produktseiten an Computer und iPhone-Umgebung; Startseite Computer 5 von 5, iPhone 5 von 5, Handy im
+  ersten Lauf 4 von 5 („ungleich gross“), danach zweimal ohne Befund. Ursache ist die Prüfung: beide Bilder messen 358 × 447,5 px, die halbe Stelle
+  rundet während des Einblendens verschieden.
+- **Rückgängig:** 8299 und 8791 wieder einhängen, `ccf897a` und `0a7c7d3` zurücknehmen, Cache leeren.
 - **Offen:** Bei neun weiteren Bildern der OneFam-Logo-Shirts und -Sweater ist das Zeichen über 2° geneigt: Sweater Black Mann 3,7 ·
   Sweater Glazed Green Frau 2,5 · Shirt Anthracite Frau und Heather Grey Mann je 2,4 · Sweater Anthracite Frau 2,3, Stargazer Mann 2,3,
   Black Frau 2,2, Heather Grey Mann 2,2, Glazed Green Mann 2,1. Labi angeboten, nicht geändert. Hoodies nicht gemessen.
-- **Ablage** (nur lokal): `docs/privat/fleck-und-logo-30122026/` (`alt/`, `neu/`, Skripte, Vergleichsbild).
+- **Ablage** (nur lokal): `docs/privat/fleck-und-logo-30122026/` (`alt/`, `neu/`, Skripte, Vergleichsbild). Die neuen grossen Originale liegen auch im Material-Ordner, `mockups/korrektur-fleck-und-logo-30122026/`;
+  die alten dort sind nicht überschrieben. Wer die zwei Bilder neu baut, nimmt die neuen.
 
 ### Stand 30.12.2026, 22:40 — Logo Gold: Zeichen gold statt gelb (60 Bilder), dazu zwei neue Personen auf der Startseite; Website und Shop, live geprüft
 
