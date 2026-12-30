@@ -540,7 +540,8 @@ in `middleware.ts` ein — sonst antworten sie mit 404.
   Bilder getauscht** (26 neue Köpfe, 61 ohne Wandreste; gleiche Namen, im Shop mit `-1`). **Logo Gold ist seit
   29.12.2026 öffentlich** (Labi; drei Produkte 9401, 9452, 9503, Kategorie `logo-gold`, je fünf Farben, **ohne Rot** —
   Gold auf Rot war zu schwach), nur mit Warteliste. Texte im Shop unter `logo_gold` (Snippet 68 und 70). **Seit
-  30.12.2026 zeigen alle Gold-Bilder Gold (Mitte #C79C3C) statt Gelb**, auch auf Anthracite (Labi). **Keinen Metallglanz
+  30.12.2026 zeigen alle Gold-Bilder Gold (Mitte #C79C3C) statt Gelb**, auch auf Anthracite (Labi). **Seit 31.12.2026 ist das Logo auf
+  den 53 Frauen-Bildern (Sweater und Shirt) rund ein Sechstel kleiner**, im Shop unter 9820 bis 9872; die alten Fassungen nicht wieder einhängen. **Keinen Metallglanz
   versprechen:** Garnnummer und Druckfarbe sind mit Druckstoff offen.
   **Verfahren der Logo-Linie (Labi, 29.12.2026): Sweater und Shirt sind Stick, nur der Hoodie ist Siebdruck;** beim OneFam
   Logo (Verlauf) ist es für Sweater und Shirt offen. **Die Bilder von Logo Black, White, Pink und

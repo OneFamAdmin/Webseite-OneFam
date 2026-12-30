@@ -2,7 +2,7 @@
 
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
-### Stand 31.12.2026, 00:35 — Logo auf den 53 Frauen-Bildern der Logo-Linie kleiner, Startseite in gleichem Abstand; Website gepusht, Shop-Tausch offen
+### Stand 31.12.2026, 00:50 — Logo auf den 53 Frauen-Bildern der Logo-Linie kleiner, Startseite in gleichem Abstand; Website und Shop, live geprüft
 
 **Auftrag (Labi, 30.12.2026):** Auf den Frauen-Bildern (Sweater und Shirt) von OneFam Logo, Logo Black, White, Pink und Gold war das Logo rund
 20 % zu gross, auch auf der Startseite. Nachgemessen im Material-Ordner an 112 Bildern gegen die 100 Modellbilder der Länder-Linie (Soll 5,9 cm):
@@ -17,11 +17,17 @@ Frau Shirt 6,8 bis 7,7 cm, Frau Sweater 6,7 bis 7,5 cm; neu 5,75 bis 6,04 cm, Ob
   ohne Shop-Schalter: `/de/irgendwas` 404.
 - **Push** `6b3bc61..a84b856` am 31.12.2026 um 00:30:49 (Labi: „comitten un auf main pushen“), live nach 74 s, 108 von 108 Dateien gleich dem Repo (00:32:16).
   Live geprüft: Startseite je 5 von 5 an Computer, Handy und iPhone-Umgebung, alle 53 Farbansichten in der iPhone-Umgebung, 0 Fehler.
-- **⚠️ Shop noch nicht getauscht:** In der Mediathek hängen weiter die alten 53 Originale (md5 gleich der Spalte „alt“ der Liste). Auf onefam.ch
-  sieht man das nicht, weil dort die Dateien aus dem Repo stehen; betroffen ist das Teilen-Bild der fünf Produkte, bei denen die Frau das
-  Hauptbild ist: Logo Black Shirt, OneFam Logo Sweater, Logo White Shirt, Logo Pink Shirt, Logo Gold Shirt. Alles liegt bereit: `plan.json`
-  (Bild-IDs, Plätze), `pakete.json` (12 Pakete unter 9,5 MB), Prüfskripte.
-- **Rückgängig:** den Bild-Commit zurücknehmen; die alten Dateien liegen auch in `alt-schwebend/`.
+- **Shop** (Labi, 31.12.2026: „ja, alle 53 im shop ersetzen“): neue Bilder **9820 bis 9872**, hochgeladen in 148 s mit drei gleichzeitig, kein Fehler. Von
+  aussen geprüft: 53 von 53 (md5, Name mit Zähler, Titel, Alt-Text), 1060 Zwischengrössen. Umgehängt 00:45:26 bis 00:45:48, 53 Galerieplätze an zehn
+  Produkten; 668 Varianten und alle Produktfelder unverändert, 0 Abweichungen, Cache geleert 00:45:56, Snippet 94 wieder aus (59 Zeichen). Keine
+  Variante hing an den alten Bildern. Katalog 108 von 108 (00:46:20).
+- **Live nach dem Tausch geprüft** (00:47 bis 00:53): alle 53 Farbansichten je an Computer, Handy und iPhone-Umgebung, 159 von 159, 0 Fehler; die Website-Dateien gleich dem Repo.
+- **Vorschaubild beim Verschicken eines Links** neu bei den fünf Produkten, bei denen die Frau das Hauptbild ist: Logo Black Shirt 9863, OneFam Logo Sweater
+  9865, Logo White Shirt 9862, Logo Pink Shirt 9842, Logo Gold Shirt 9832; onefam.ch nennt sie. Dienste wie WhatsApp können ihr altes Bild noch behalten.
+- **Falle beim Hochladen:** Die Chrome-Erweiterung nimmt nur Dateien aus freigegebenen Ordnern (`/add-dir <Ordner>`, tippt Labi). Die Grenze von rund 10 MB
+  gilt je Aufruf, auch für einen Sammelaufruf: je Aufruf ein Paket.
+- **Rückgängig:** den Bild-Commit `07efeb3` zurücknehmen und im Shop die alten Bild-IDs aus `plan.json` (`alt_id`, `platz`) wieder einhängen, Cache leeren. Die alten Bilder liegen
+  weiter in der Mediathek, die alten Website-Dateien in `alt-schwebend/`.
 - **Falle, gemessen:** Mehr als fünf Prüfläufe nebeneinander überlasten den Mac (zehn liefen in die Zeitgrenze). Und `next start` zeigt nach einem Bau
   mit altem `.next/cache/fetch-cache` einen alten Katalogstand: vor dem Zeigen löschen und neu bauen.
 - **Geneigte Zeichen:** Labi am 30.12.2026 zu den neun Bildern aus dem Abschnitt unten: „nein. nichts machen“. Wer die vier Frauen-Bilder darunter (Sweater Glazed
