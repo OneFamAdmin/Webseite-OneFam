@@ -23,6 +23,9 @@ import Button from './Button';
 // Die Fassung vom 24.09.2026 zeigte aeltere Modellfotos aus dem Shop, die dort inzwischen
 // ausgetauscht sind, und das Albanien-Shirt noch mit Druck. Gerechnet werden die zwei Dateien von
 // bauen.py im Material-Ordner mockups/startseite-traeger-30122026.
+// Am selben Abend beide nachgebessert (Labi): Bei der Frau stand das Zeichen 2,8 Grad schief, weil es
+// dem gedrehten Koerper folgte; jetzt steht es gerade und mittig unter dem Kragen. Beim Mann ist ein
+// heller Fleck im Stoff neben dem Zeichen entfernt. Dieselben Fassungen liegen in public/shop/schwebend/.
 // Albanien und nicht mehr Mexiko: /mexico/ ist im Shop pausiert und leitet mit 302 um,
 // die Startseite warb also fuer ein Stueck, das niemand kaufen kann. Albanien ist der
 // erste Drop und steht auch im Text der Laender-Linie an erster Stelle.
