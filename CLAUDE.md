@@ -181,8 +181,9 @@ Betreff der Widerrufsbestätigung (116); die Bestätigung (119) und die Kundenma
 **Wer im Shop einen Text schreibt, schreibt ihn ohne Gedankenstrich. Wer in Snippet 11 einen englischen Satz der
 Rechtstexte ändert, ändert im Wörterbuch `recht` von Snippet 42 den Schlüssel und alle vier Sprachen mit** (und in
 117, wenn der Satz zur Widerrufsbelehrung gehört), sonst bleibt der Satz für Besucher englisch.
-**Mit Absicht geblieben:** die sieben Zeilen des Muster-Widerrufsformulars (11, 42, 117; dort ist der Strich das
-Aufzählungszeichen des gesetzlichen Musters, Entscheid bei Labi), die abgeschalteten alten Seiten in Snippet 11 und
+**Die sieben Zeilen des Muster-Widerrufsformulars beginnen seit 31.12.2026 mit einem Punkt („• “) statt mit dem Strich**
+(Labis Entscheid; Snippet 11, 42 und 117, wortgleich, denn die englische Zeile ist der Schlüssel im Wörterbuch).
+**Mit Absicht geblieben:** die abgeschalteten alten Seiten in Snippet 11 und
 ihre Wörterbuch-Einträge, Snippet 44 und 101, der Adminbereich. Die Bildbeschreibungen der Mediathek tragen den Strich
 weiter („… – Frau“); `lib/shop/katalog.ts` macht beim Lesen ein Komma daraus.
 

@@ -114,6 +114,32 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
+### Im Shop eingespielt: Muster-Widerrufsformular mit Punkten statt Strichen (31.12.2026, spät)
+
+**Labi (31.12.2026):** „wiederrufsreformular punkte statt striche“; dazu: Film der Startseite lassen, Vercel-Tarif vorerst lassen.
+
+- **Geändert ist nur das Aufzählungszeichen** der sieben Formularzeilen („— An OneFam …“ → „• An OneFam …“), kein Wort. Drei Snippets, die
+  zusammenpassen müssen, weil die englische Zeile der Schlüssel im Wörterbuch ist: 11 (englische Quelle, 7 Stellen), 42 (Wörterbuch `recht`,
+  7 Schlüssel × 5 = 35 Stellen), 117 (Bestellmail, 7 Stellen). Paket: `docs/privat/shop-snippets/striche-31122026/paket_bauen_5.py`,
+  `einspielen-5.json`, `snippet-<nr>-neu-5.php` (nur lokal).
+
+  | Snippet | SHA-256 (12) vorher → nachher | Zeichen | lange Striche vorher → nachher |
+  |---|---|---|---|
+  | 42 | `df828248cf52` → `0b60e3691374` | 239 026 | 45 → 10 |
+  | 117 | `3cad9429c7d2` → `92896b2b70b7` | 10 467 | 7 → 0 |
+  | 11 | `6595861b7a68` → `5fe36ce0d0a8` | 2 561 834 (2 562 334 UTF-16) | 1061 → 1054 |
+
+  Reihenfolge 42, 117, dann 11. Alle POST 200; Snippet 11 wieder mit leerem Rumpf (0 Zeichen, 4,1 s), nach dem Neuladen Prüfsumme = Paket.
+  Alle drei aktiv, Bereich und Priorität unverändert, `code_error` leer.
+- **Nachgemessen, ausgeloggt:** 16 Rechtsseiten des Shops (4 Seiten × 4 Sprachen), alle 200: lange Striche im sichtbaren Text **28 → 0**,
+  halblange 0. Rückgaberichtlinie im Browser in vier Sprachen: 7 von 7 Formularzeilen mit Punkt, übersetzt, englischer Rest 0.
+  Bestellmail-Vorschau (`/wp-json/onefam/v1/widerruf-mailvorschau`, eingeloggt, vier Sprachen): 200, 7 von 7 Zeilen mit Punkt, lange
+  Striche 0, englischer Rest 0. Katalog und Zähler der Warteliste antworten mit 200, Albanien-Seite auf onefam.ch 200.
+- **Damit trägt im Shop kein Text mehr einen Gedankenstrich, den ein Besucher sieht oder als Mail bekommt.** Die 10 Striche in Snippet 42
+  und die 1054 in Snippet 11 gehören zu den abgeschalteten alten Seiten und zu Kommentaren.
+- **Labis Entscheide vom 31.12.2026, spät:** Startfilm bleibt (4,4 MB am Handy), Vercel bleibt vorerst auf „Hobby“. Offen: `/join/bestaetigen`
+  (erklärt, Antwort steht aus). **Nur lokal:** dieser Abschnitt und die Zeile in `CLAUDE.md`, geht beim nächsten Push mit.
+
 ### Live seit 31.12.2026 abends: Abschnitte zweispaltig, Hero-Knopf zum Shop, Warteliste ab 25, 404-Seite ohne Textsatz
 
 **Labi (31.12.2026) zu den vier Vorschlägen:** „alles umsetzen bis auf Philosophie und Kollektion. Das bleibt so, wie es heute ist.“ Also
