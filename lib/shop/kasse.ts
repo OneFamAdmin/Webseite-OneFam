@@ -1,4 +1,5 @@
 import { legalPath, type Locale } from '@/i18n/routing';
+import { holeVomShop } from './abruf';
 
 // lib/shop/kasse.ts — die Kasse auf onefam.ch (21.11.2026).
 //
@@ -32,7 +33,7 @@ export type LandRegel = {
 };
 
 export async function holeKassenDaten(locale: Locale): Promise<LandRegel[]> {
-  const antwort = await fetch(`${SHOP}/wp-json/onefam/v1/kasse?lang=${locale}`, {
+  const antwort = await holeVomShop(`${SHOP}/wp-json/onefam/v1/kasse?lang=${locale}`, {
     headers: { Cookie: `ofl=${locale}` },
     next: { revalidate: 300 },
   });

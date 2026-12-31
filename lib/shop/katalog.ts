@@ -1,3 +1,4 @@
+import { holeVomShop } from './abruf';
 import { bilderJeFarbe } from './farbbilder';
 import { KACHELBILD } from './kachelbilder';
 import { istHoodieBild, istLogoBild, istStickBild, schwebeBild } from './schwebebilder';
@@ -118,7 +119,7 @@ function teileInhalt(html: string): Produkt['abschnitte'] {
 
 export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt | null> {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const antwort = await fetch(`${SHOP}/wp-json/onefam/v1/katalog/${slug}?lang=${locale}`, {
+  const antwort = await holeVomShop(`${SHOP}/wp-json/onefam/v1/katalog/${slug}?lang=${locale}`, {
     headers: { Cookie: `ofl=${locale}` },
     // Fünf Minuten wie der Zwischenspeicher im Shop selbst.
     next: { revalidate: 300 },
@@ -134,7 +135,7 @@ export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt
   const alsBild = (b: KatalogBild, name: string) => ({
     src: schwebeBild(b.gross),
     klein: schwebeBild(b.klein, true),
-    alt: b.alt || `${p.name} – ${name}`,
+    alt: b.alt || `${p.name}, ${name}`,
   });
 
   const farben: Farbe[] = p.farben.map((name) => {
@@ -186,7 +187,7 @@ export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt
  */
 export async function vorschauBildVorhanden(adresse: string): Promise<boolean> {
   try {
-    const antwort = await fetch(adresse, { method: 'HEAD', next: { revalidate: 86400 } });
+    const antwort = await holeVomShop(adresse, { method: 'HEAD', next: { revalidate: 86400 } });
     return antwort.ok && (antwort.headers.get('content-type') ?? '').startsWith('image/jpeg');
   } catch {
     return false;
@@ -194,12 +195,12 @@ export async function vorschauBildVorhanden(adresse: string): Promise<boolean> {
 }
 
 async function holeUebersicht(): Promise<KatalogUebersicht> {
-  const antwort = await fetch(`${SHOP}/wp-json/onefam/v1/katalog`, { next: { revalidate: 300 } });
+  const antwort = await holeVomShop(`${SHOP}/wp-json/onefam/v1/katalog`, { next: { revalidate: 300 } });
   if (!antwort.ok) throw new Error(`Katalog-Übersicht: ${antwort.status}`);
   return antwort.json() as Promise<KatalogUebersicht>;
 }
 
-/** Alle öffentlichen Produkte (am 20.11.2026: 18) — für die Liste der vorzubauenden Seiten. */
+/** Alle öffentlichen Produkte (am 20.11.2026: 18), für Sitemap und llms.txt. */
 export async function holeProduktSlugs(): Promise<string[]> {
   return (await holeUebersicht()).produkte.map((p) => p.slug);
 }
@@ -233,7 +234,7 @@ type KategorieAntwort = {
  */
 export async function holeKategorie(slug: string, locale: Locale): Promise<Kategorie | null> {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const antwort = await fetch(`${SHOP}/wp-json/onefam/v1/katalog/kategorie/${slug}?lang=${locale}`, {
+  const antwort = await holeVomShop(`${SHOP}/wp-json/onefam/v1/katalog/kategorie/${slug}?lang=${locale}`, {
     headers: { Cookie: `ofl=${locale}` },
     next: { revalidate: 300 },
   });

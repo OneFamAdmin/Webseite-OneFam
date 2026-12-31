@@ -67,6 +67,20 @@ export type Absender = {
 
 export type StoreAntwort = { status: number; daten: unknown; token: string | null };
 
+/**
+ * Zeitgrenze für Anfragen an den Shop (seit 31.12.2026). Vorher gab es keine: Hing der Shop,
+ * drehte sich der Knopf „In den Warenkorb“, bis Vercel die Funktion beendete. Jetzt scheitert
+ * die Anfrage nach 20 Sekunden, und der Besucher bekommt die Meldung, die er auch sonst bei
+ * einem Fehler sieht.
+ *
+ * AUSGENOMMEN ist der Abschluss der Bestellung (/checkout), mit Absicht: Bräche onefam.ch dort
+ * ab, während der Shop die Bestellung noch anlegt, sähe der Kunde einen Fehler zu einer
+ * Bestellung, die es gibt, und bestellte womöglich ein zweites Mal.
+ */
+function zeitgrenze(pfad: string): AbortSignal | undefined {
+  return pfad.startsWith('/checkout') ? undefined : AbortSignal.timeout(20_000);
+}
+
 export async function store(
   pfad: string,
   absender: Absender,
@@ -87,6 +101,7 @@ export async function store(
     headers: kopf,
     body: koerper ? JSON.stringify(koerper) : undefined,
     cache: 'no-store',
+    signal: zeitgrenze(pfad),
   });
   return {
     status: antwort.status,
