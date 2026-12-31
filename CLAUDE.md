@@ -212,6 +212,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Datenbank sichern (läuft täglich von selbst über launchd; Protokoll `docs/privat/sicherungen/protokoll.log`) | `node tools/datenbank-sichern.mjs`; prüfen mit `--pruefen <datei>` |
 | Währungs- und Lieferland-Tests | `node --experimental-strip-types lib/shop/waehrung.test.ts` |
 | Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
+| Wartelisten-Test (Ziel 25 Einträge seit 31.12.2026, dieselbe Zahl wie die Mindestmenge einer Runde; welcher Satz bei welchem Stand) | `node --experimental-strip-types lib/shop/warteliste.test.ts` |
 | Bild-Tests (freistehende Bilder: Namen des Shops, Liste gegen Dateien; Galerie je Farbe) | `node --experimental-strip-types lib/shop/schwebebilder.test.ts` · `… lib/shop/farbbilder.test.ts` |
 | Grössentabellen-Test (Tabelle des Shops wird hochkant gedreht) | `node --experimental-strip-types lib/shop/masstabelle.test.ts` |
 | Bildwache-Test (Skript, Stilblatt und Baustein tragen dieselben Merkmale; Bild erst sichtbar, wenn geladen; ohne JavaScript Hintergrund statt Bild; kein Bild am Baustein vorbei; ausgeblendete Kachel der Länderwand ohne Bild) | `node --experimental-strip-types lib/shop/bildwache.test.ts` |
@@ -275,6 +276,10 @@ Seite bei jedem Aufruf neu rechnen** — so war es bis 31.12.2026: Die Bauausgab
   stehen in `lib/fehlertexte.ts`.
 - **Die Rechtstexte gehen nicht an den Browser** (`app/geruest.tsx` gibt nur `legal.layout` weiter). Wer in einer
   `'use client'`-Datei einen anderen Teil von `legal` braucht, nimmt ihn dort dazu.
+- **Die 404-Seite der Wurzel reist mit jeder Seite mit** (Next.js legt sie als Rückfall bei). Deshalb bekommt sie das
+  Gerüst mit `ohneTexte`: Mit dem vollen deutschen Textsatz trug jede englische, französische und spanische Seite
+  26 536 Zeichen deutsche Texte zusätzlich im HTML (gemessen 31.12.2026 an `/fr/kosovo`). Was in `app/not-found.tsx`
+  steht, darf im Browser keinen Text aus `messages/` brauchen. `bildwache.test.ts` wacht darüber.
 
 Nachmessen nach einem Eingriff: `npm run build`, dann muss `.next/prerender-manifest.json` rund 50 Seiten nennen,
 und `curl -sI` auf eine Länderseite des gebauten Stands zeigt `s-maxage=300` statt `no-store`.
@@ -422,6 +427,9 @@ muss selbst prüfen.
 
 - `lib/brand.ts` hält den Marken-Verlauf — einzige Quelle für Gesichtsmarke,
   Pool-Zahl und jeden „Join the Fam"-Knopf. Die Stufen nicht einbetten.
+  **Eine Ausnahme seit 31.12.2026 (Labi):** Oben auf der Startseite ist der erste Knopf Gold und führt zum Shop;
+  „Join the Fam“ steht dort daneben nur mit Rahmen (`components/Hero.tsx`). Den Verlauf tragen weiter der Knopf der
+  Kopfzeile und der Abschluss der Seite.
 - `app/globals.css` definiert Palette und Schriften als CSS-Variablen, für Tailwind
   über `@theme inline` (`bg-bg`, `text-secondary`, `text-gold`, `font-display`,
   `font-body`, `font-serif`). **Tokens benutzen, keine rohen Hex-Werte.**
@@ -447,7 +455,9 @@ muss selbst prüfen.
   sie 16–24 px hoch, das sind 2,1–3,1 px Strich; der Verlauf zerfällt in bunte Buchstaben
   und der Kontrast fällt am violetten Ende von 16,03:1 auf 3,56:1. Begründung in der Datei.
 - Bausteine: `MaxWidth` (1680 px), `Nav` (`ueberHero` nur auf der Startseite),
-  `SectionBg`, `Reveal`.
+  `SectionBg`, `Reveal`, `Zweispalter` (seit 31.12.2026: ab 1024 px Etikett und Überschrift links, Inhalt rechts;
+  zwei gleiche Spalten mit 40 px Abstand, dieselbe Mitte wie die zwei Fotos der Stücke; darunter einspaltig).
+  Ein neuer Text-Abschnitt der Startseite nimmt ihn, statt am linken Rand zu stehen.
 
 ### SEO
 

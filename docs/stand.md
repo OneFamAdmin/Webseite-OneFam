@@ -114,6 +114,64 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
+### Eingebaut, nur lokal: Abschnitte zweispaltig, Hero-Knopf zum Shop, Warteliste ab 25, 404-Seite ohne Textsatz (31.12.2026, abends)
+
+**Labi (31.12.2026) zu den vier Vorschlägen:** „alles umsetzen bis auf Philosophie und Kollektion. Das bleibt so, wie es heute ist.“ Also
+eingebaut: 01 (Abschnitte am Computer) und 04 (Knopf oben). **Nicht eingebaut und nicht wieder vorschlagen: 02 (Philosophie) und 03
+(Länderübersicht).** Dazu Labi: bei der Warteliste „immer schreiben ab 25“ statt 100. **Nichts gepusht** (Labi will einen einzigen Push).
+
+- **Abschnitte zweispaltig ab 1024 px** (`components/Zweispalter.tsx`; `WhatIsOneFam`, `ProductBridge`, `Values`, `Faq`): links Etikett und
+  Überschrift, rechts der Text; zwei gleiche Spalten, 40 px Abstand. Bei Family Code und Fragen bleibt der Kopf beim Rollen stehen. Kein Wort
+  geändert. Gemessen am lokalen Bau, Chrome, 7 Breiten × 4 Sprachen (28 Läufe): zweispaltig bei 1920, 1440, 1280, 1024; einspaltig bei 1023,
+  768, 390; nirgends breiter als das Fenster; jede Überschrift passt in ihre Spalte; **die rechte Spalte beginnt auf derselben Linie wie das
+  zweite Foto der Stücke** (980/980, 740/740, 660/660, 532/532 px). Höhe bei 1440 px (de): about 424 → 298, stuecke 1456 → 1331, werte
+  1826 → 1536, faq 858 → 725. Haftprobe: Überschrift „The Family Code“ steht bei y = 144, während die dritte Regel bei y = 300 steht.
+  Safari-Kern (WebKit über Playwright 1.66.1, 1440 px und iPhone 14): kein Fehler, Kopf haftet. Echter Chrome (1512 × 861): zweispaltig,
+  rechte Spalte ab 769 px, Seite in 239 ms geladen.
+- **Hero:** erster Knopf „Zum Shop“ in Gold, daneben „Join the Fam“ mit Rahmen (vorher umgekehrt, „Join the Fam“ im Verlauf). In allen 28
+  Läufen: zuerst der Shop (`/…/shop-by-country`, rgb(201,168,76)), dann `/…/join` ohne Füllung, kein Verlauf. Die eine Ausnahme von der Regel
+  „jeder Join-the-Fam-Knopf trägt den Verlauf“ steht jetzt in `CLAUDE.md`.
+- **Warteliste: Ziel 25 statt 100** (`lib/shop/warteliste.ts`, eine Quelle für `LaenderWand` und `WunschLand`). Die 100 kam vom 17.10.2026
+  („Siebdruck ab 100 Stück je Motiv“); seit 06.12.2026 gilt die Mindestmenge 25 je Gruppe einer Vorbestell-Runde. Neu ein dritter Satz ab
+  erreichtem Ziel (`shop_laender.stand_erreicht`, vier Sprachen), sonst stünde dort „31 von 25“. Gemessen: Länderseite Kosovo in vier
+  Sprachen „Ab 25 …“, 0-mal „100“; Fenster der Länderübersicht mit vorgespieltem Zähler, 7 Stände (0, 9, 10, 12, 24, 25, 31) × 4 Sprachen =
+  28 Sätze richtig. **Der echte Zähler stand am 31.12.2026 bei 0 bestätigten Einträgen** (alle Länder zusammen). **Im Shop steht die 100
+  nur noch in Snippet 11 (`WZIEL`), der abgeschalteten alten Länderübersicht: nicht geändert.** Snippet 18 kennt kein Ziel.
+- **Fund beim Nachmessen, behoben: Jede nicht deutsche Seite trug den deutschen Textsatz zusätzlich mit.** Ursache: Next.js legt die 404-Seite
+  der Wurzel jeder Seite als Rückfall bei, und seit dem Umbau vom Mittag gab sie den vollen deutschen Textsatz an den Browser. Jetzt bekommt sie
+  das Gerüst mit `ohneTexte` (`app/geruest.tsx`, `app/not-found.tsx`; Wächter in `bildwache.test.ts`). HTML vorher → nachher, roh / gepackt:
+
+  | Seite | vorher | nachher |
+  |---|---|---|
+  | `/` (en) | 145 041 / 33 790 | 119 190 / 25 442 |
+  | `/fr` | 149 989 / 35 451 | 124 138 / 26 780 |
+  | `/es` | 146 317 / 34 734 | 120 466 / 26 099 |
+  | `/de` | 122 352 / 26 462 | 121 156 / 26 270 |
+  | `/shop-by-country` (en) | 282 990 / 39 019 | 257 146 / 31 377 |
+  | `/fr/shop-by-country` | 284 512 / 40 112 | 258 650 / 32 396 |
+  | `/es/shop-by-country` | 281 964 / 39 508 | 256 113 / 31 596 |
+  | `/de/shop-by-country` | 258 268 / 31 988 | 257 104 / 31 646 |
+  | `/kosovo` (en) | 96 843 / 26 024 | 70 992 / 18 183 |
+  | `/fr/kosovo` | 99 989 / 27 248 | 74 138 / 19 380 |
+  | `/es/kosovo` | 97 825 / 26 794 | 71 974 / 18 826 |
+  | `/de/kosovo` | 73 555 / 19 072 | 72 402 / 18 932 |
+  | `/fr/agb` | 93 415 / 25 277 | 67 564 / 17 499 |
+  | `/de/agb` | 66 529 / 17 069 | 65 376 / 16 820 |
+
+- **404-Seiten nach der Änderung im Browser geprüft:** `/de/irgendwas` → 404, Titel „Seite nicht gefunden | OneFam“, deutsch;
+  `/fr/nexistepas` → 404, „Page introuvable | OneFam“; `/archiv/gibtesnicht` → 404, deutscher Text, `noindex`, keine Fehlermeldung.
+  **Bekannt und nicht angefasst:** Next.js liefert jede 404-Seite als leere Hülle (`<html id="__next_error__">`), der Text entsteht erst
+  im Browser; das ist live seit mindestens 14:30 so. Und die 404-Seite der Wurzel (`/archiv/…`, `/admin/…`) trägt als Titel den
+  englischen Rückfall „OneFam | For souls …“ statt „Seite nicht gefunden“.
+- **Prüfungen:** zehn Testdateien Exit 0 (neu `lib/shop/warteliste.test.ts`), `tsc` sauber, Lint 3 bekannte Warnungen, Bau Exit 0 mit 50
+  vorgebauten Routen, Länderseite `s-maxage=300`. Bau ohne Shop-Schalter: `/de/irgendwas`, `/irgendwas`, `/de/albania`,
+  `/de/shop-by-country`, `/de/warenkorb` → 404; `/de`, `/de/agb`, `/de/widerruf` → 200.
+- **Falle beim Messen (kostete eine Stunde):** Der Mess-Browser braucht rund 16 Sekunden, bis die Startseite bedienbar ist (dreimal gemessen,
+  lokal 16,1 bis 16,3 s; der alte Live-Stand ebenso 16,2 bis 16,6 s). Wer in dieser Zeit an einem Abschnitt vorbeirollt, misst ihn als
+  „unsichtbar“, weil seine Einblendung (`Reveal`) nie ausgelöst wurde. Im echten Chrome stand „Was ist OneFam?“ 973 ms nach dem Hinrollen.
+  Vor dem Rollen warten, bis die Seite bedienbar ist, und vor dem Messen jeden Abschnitt ins Fenster holen.
+- **Offen:** Labis Ja zum einen Push (dann gehen alle lokalen Commits mit); danach Deploy prüfen und live nachmessen.
+
 ### Vier Vorschläge zur Gestaltung liegen bei Labi, NICHT eingebaut (31.12.2026, 16:30)
 
 - **Labi (31.12.2026):** vor dem nächsten Push erst die vier Gestaltungspunkte ansehen, „dann müssen wir später wirklich alles nur einmal pushen“; und:
