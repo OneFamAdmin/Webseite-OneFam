@@ -170,6 +170,13 @@ Der gesamte Launch-Text muss vor dem Livegang gegengelesen werden.
 Wenn dir eine Formulierung einfällt, die in diese Richtung geht: nicht schreiben,
 sondern nachfragen.
 
+**Keine Gedankenstriche in Texten, die Besucher lesen** (Labi, 31.12.2026: „diese langen Bindestriche, das ist
+typisch KI-like“). Weder der lange Strich noch der halblange mit Leerzeichen davor und danach; die Schrift Satoshi
+zeichnet beide gleich breit. Stattdessen Punkt, Komma, Doppelpunkt oder Klammer; in Seitentiteln ` | `. Bereiche
+wie „85–99a“ bleiben. Seit 31.12.2026 sind `messages/`, `messages/legal/`, `content/laendertexte/` und die fest
+eingebauten Texte frei davon (je Sprache nachgezählt: 0). **Offen: die Texte, die der Shop liefert** (Snippet 68
+Erzähltext und „Wie es sich trägt“, 69 Versandklappe, 62, 70, Rechtstexte 11 und 42, Bestätigung 119).
+
 ---
 
 ## Befehle
@@ -199,6 +206,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Bild-Tests (freistehende Bilder: Namen des Shops, Liste gegen Dateien; Galerie je Farbe) | `node --experimental-strip-types lib/shop/schwebebilder.test.ts` · `… lib/shop/farbbilder.test.ts` |
 | Grössentabellen-Test (Tabelle des Shops wird hochkant gedreht) | `node --experimental-strip-types lib/shop/masstabelle.test.ts` |
 | Bildwache-Test (Skript, Stilblatt und Baustein tragen dieselben Merkmale; Bild erst sichtbar, wenn geladen; ohne JavaScript Hintergrund statt Bild; kein Bild am Baustein vorbei; ausgeblendete Kachel der Länderwand ohne Bild) | `node --experimental-strip-types lib/shop/bildwache.test.ts` |
+| Vorbestell-Runde und Fusszeile mit vorgestellter Uhr prüfen (lokaler Bau, bestellt nichts) | `PW_ORT=~/.local/webshot node tools/uhr-probe.mjs http://localhost:3111` |
 | Währungsanzeige mit nachgestelltem Gerät prüfen (bestellt nichts) | `node tools/waehrung-probe.mjs --zeitzone Europe/Berlin --browsersprache de-DE --seite de --land DE` — das IP-Land lässt sich nur lokal vorspielen: `--basis http://localhost:3001 --ip-land CH` |
 
 `*.test.ts` ist aus `tsconfig.json` ausgeschlossen, weil es mit expliziter
@@ -230,7 +238,37 @@ Zwei Fallen:
    `/dev`, `/design`) plus `DATEIEN_OHNE_SPRACHE` (`/sitemap.xml`, `/robots.txt`).
    Sie laufen weiter *durch* die Middleware (sie brauchen die Session), umgehen aber
    next-intl. Eine Seite übersetzen = unter `app/[locale]/` verschieben, Texte
-   ergänzen **und** aus dieser Liste nehmen — sonst 404 oder unübersetzt.
+   ergänzen **und** aus dieser Liste nehmen — sonst 404 oder unübersetzt (und ihr
+   eigenes `layout.tsx` löschen, siehe nächster Abschnitt).
+
+### Seiten sind vorgebaut — das Wurzel-Layout liest die Anfrage nicht (seit 31.12.2026)
+
+`app/layout.tsx` **reicht nur durch.** `<html>`, Schriften, Bildwache und Texte stehen in `app/geruest.tsx`; die
+Sprache bekommt das Gerüst gesagt: von `app/[locale]/layout.tsx` (aus der Adresse) und von den Layouts der
+deutschen Seiten ohne Sprachpräfix (`/login`, `/mein-bereich`, `/join/bestaetigen`, `/admin`). **Wer in
+`app/layout.tsx` oder `app/geruest.tsx` `headers()`, `cookies()` oder `getLocale()` aufruft, lässt wieder jede
+Seite bei jedem Aufruf neu rechnen** — so war es bis 31.12.2026: Die Bauausgabe zeigte „●“, vorgebaut war nichts
+(`.next/prerender-manifest.json`: 8 Dateien; jede Antwort `no-store`; bei Vercel 210 000 Funktionsaufrufe auf
+290 000 Abrufe in 30 Tagen). `bildwache.test.ts` wacht darüber. Daraus folgt:
+
+- **Eine neue Seite ausserhalb von `app/[locale]/` braucht ein eigenes `layout.tsx` mit dem Gerüst**, sonst hat
+  sie kein `<html>`.
+- **Länder- und Produktseiten werden beim ersten Aufruf gebaut** und fünf Minuten gespeichert
+  (`generateStaticParams` gibt mit Schalter eine leere Liste zurück). Alle beim Bauen vorzubauen überlastet den
+  Shop: Am 31.12.2026 antwortete er dabei mit 503, der Bau brach ab.
+- **Lesende Abrufe beim Shop laufen über `lib/shop/abruf.ts`** (höchstens vier gleichzeitig, Zeitgrenze,
+  Wiederholung), nie über blosses `fetch`.
+- **Eine gespeicherte Seite kann älter sein als der Tag.** Was vom Datum abhängt, entscheidet der Browser:
+  die Vorbestell-Runde (`kaufstandMitWechseln` in `lib/shop/vorbestellung.ts`; die Regel „ab wann offen“ steht
+  dort ein zweites Mal neben Snippet 119) und das Jahr der Fusszeile (`components/Jahr.tsx`).
+- **Es gibt zwei 404-Seiten** (`app/[locale]/not-found.tsx` in der Sprache der Adresse, `app/not-found.tsx`
+  deutsch für den Rest) **und zwei Fehlerseiten** (`app/[locale]/error.tsx`, `app/global-error.tsx`); die Texte
+  stehen in `lib/fehlertexte.ts`.
+- **Die Rechtstexte gehen nicht an den Browser** (`app/geruest.tsx` gibt nur `legal.layout` weiter). Wer in einer
+  `'use client'`-Datei einen anderen Teil von `legal` braucht, nimmt ihn dort dazu.
+
+Nachmessen nach einem Eingriff: `npm run build`, dann muss `.next/prerender-manifest.json` rund 50 Seiten nennen,
+und `curl -sI` auf eine Länderseite des gebauten Stands zeigt `s-maxage=300` statt `no-store`.
 
 ### i18n
 
@@ -245,7 +283,8 @@ Produkte, Warenkorb, Kasse). Der alte Shop auf shop.onefam.ch liefert im Hinterg
 **Derselbe Schalter sperrt die Shop-Seiten selbst:** Ohne ihn antworten Länderseiten, Produktseiten,
 Warenkorb, Kasse und `/api/shop/*` mit 404; nur `/widerruf` ist immer erreichbar. Vor einem Push den
 Bau ohne Schalter prüfen (`NEXT_PUBLIC_SHOP_AUF_ONEFAM=0 npm run build`, dann `/de/irgendwas` → 404):
-Am 21.11.2026 machte eine leere Liste in `generateStaticParams` aus jeder unbekannten Adresse einen 500.
+Am 21.11.2026 machte eine leere Liste in `generateStaticParams` aus jeder unbekannten Adresse einen 500
+(Ursache war das Wurzel-Layout, das die Anfrage las; seit 31.12.2026 nicht mehr, ohne Schalter bleibt trotzdem der Platzhalter).
 
 Es gibt **kein `app/page.tsx`**. Die präfixlose englische Seite kommt aus
 `app/[locale]/page.tsx` über die interne Umschreibung `/` → `/en`.
@@ -289,7 +328,7 @@ alle Seiten nach, in allen vier Sprachen.
 direkt** (Shop seit 25.12.2026, Startseite, `/join` und Rechtstexte seit dem Umbau vom 25.12.2026 nachts): Der Baustein
 wiederholt einen gescheiterten Abruf, und ein Bild ist **unsichtbar, bis es geladen ist** („Bildwache“) — so zeichnet
 der Browser nie ein Fehlbild, auch nicht für einen Augenblick (Labi: „das darf nicht sein“). Die Bildwache hat drei
-Teile, die nur zusammen wirken: das Skript aus `lib/shop/bildwache.ts` (steht in `app/layout.tsx` als Erstes im
+Teile, die nur zusammen wirken: das Skript aus `lib/shop/bildwache.ts` (steht in `app/geruest.tsx` als Erstes im
 `<body>`), die Regeln in `app/globals.css` und das Merkmal `data-shopbild` am Bild. Für ein schlichtes `<img>` gibt es
 `ShopBildSchlicht`. **Ohne JavaScript zeichnet das Bild sich nicht selbst:** Es bekommt einen leeren Inhalt, und die
 Datei liegt als Hintergrund darunter (Adresse in `--bild`, gerechnet in `lib/shop/ersatzbild.ts`); scheitert der Abruf,
@@ -384,7 +423,7 @@ muss selbst prüfen.
   Fusszeilen-Claim und die Erzählung bei „Warum“; Satoshi (`font-body`) für allen
   sachlichen Fliesstext (Zeilenabstand 1,75, Laufweite 0.012em). **Zwei Schriften, nicht
   drei:** Cabinet Grotesk (`font-display`) steckt nur noch in den geparkten
-  Voting-Bausteinen; die Wortmarke ist ein Bild, keine Schrift. Textspalten
+  Voting-Bausteinen und im Adminbereich und wird seit 31.12.2026 nicht mehr vorgeladen (`app/schriften.ts`); die Wortmarke ist ein Bild, keine Schrift. Textspalten
   höchstens 31rem (≈ 50–55 Zeichen). Mobile-first.
 - **Nicht erwünscht:** Countdown-Timer, dekorative Verläufe, Glow, Orbs, Stockfotos.
   Der eine Marken-Verlauf ist die Ausnahme — Hintergrund in

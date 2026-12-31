@@ -1,5 +1,132 @@
 # Stand — 31.12.2026
 
+## 🔎 31.12.2026 (Tag): Gesamtprüfung vor dem Start der Werbung — Texte ohne Gedankenstriche, Seiten vorgebaut; lokal, NICHT gepusht
+
+**Auftrag (Labi, 31.12.2026):** vor dem Start der Werbung die ganze Website prüfen: Texte „menschlicher“ („diese langen Bindestriche, das ist
+typisch KI-like“), Gestaltung, Technik im Hintergrund, Grösse und Ladezeit. Alles lokal am Produktionsbau gemessen (Port 3111), live nur ein
+einziger Abruf (404-Probe). **Elf Commits `51f4b7c` bis zum Stand-Commit liegen lokal auf `main`; gepusht ist nichts.**
+
+### Der Hauptbefund: keine Seite war vorgebaut
+
+- **Vorher (gemessen am Bau von `4a7f8ec`):** Die Bauausgabe zeigte die Seiten als „●“, aber `.next/prerender-manifest.json` enthielt nur 8 Dateien
+  (Icons, `llms.txt`, Sitemap, robots), 0 HTML-Dateien, und `/de`, `/de/albania`, `/de/produkt/albania-hoodie`, `/de/shop-by-country`, `/de/agb`,
+  `/de/join` antworteten alle mit `Cache-Control: private, no-cache, no-store`. Ursache: `app/layout.tsx` rief `headers()` und `getLocale()` auf.
+  `revalidate = 300` und `generateStaticParams` der Seiten waren wirkungslos.
+- **Bei Vercel sichtbar** (Usage, 01.12. 06:00 bis 31.12. 06:00, abgelesen am 31.12.2026): **210 000 Funktionsaufrufe auf 290 000 Abrufe**,
+  Rechenzeit (Fluid Active CPU) **3 h 36 min von 4 h**, Fast Origin Transfer **3,75 GB von 10 GB**, Fast Data Transfer 10,99 GB von 100 GB,
+  ISR Reads 34 600, ISR Writes 30 700, Fluid Provisioned Memory 16,5 GB-Std., Build CPU 4 h 8 min, Bild-Umrechnungen 90 (kein Engpass),
+  Web-Analytics-Ereignisse 790.
+- **Nachher (lokal):** 50 Seiten vorgebaut (Startseite, Join, Rechtstexte, Widerruf, Warenkorb, Danke je vier Sprachen ohne Ablauf; Länderübersicht
+  und Kasse mit fünf Minuten). Länder- und Produktseiten: erster Aufruf `x-nextjs-cache: MISS`, danach `s-maxage=300, stale-while-revalidate`.
+  Dynamisch bleiben mit Absicht `/mein-bereich`, `/admin`, `/join/bestaetigen`, `/de/join/bestaetigt`, `/de/join/abmelden`, die API-Routen und
+  die Auffangseite `/[locale]/[...rest]`.
+- **Umbau:** `app/layout.tsx` reicht nur durch; `<html>`, Schriften, Bildwache, Texte in `app/geruest.tsx`; Sprache aus der Adresse
+  (`app/[locale]/layout.tsx`); eigene Layouts für `/login`, `/mein-bereich`, `/join/bestaetigen`, `/admin`. Regeln dazu in `CLAUDE.md`,
+  Abschnitt „Seiten sind vorgebaut“.
+- **Falle, gemessen:** Der erste Bau, der wirklich alle Shop-Seiten vorbaute (rund 580), schickte mehrere hundert Abrufe auf einmal an den Shop;
+  der antwortete mit **503** („Kategorie andorra: 503“, „Kassendaten: 503“, „Kategorie logo-gold: 503“), der Bau brach nach 17 s ab. Darum:
+  Länder- und Produktseiten werden beim ersten Aufruf gebaut (leere Liste in `generateStaticParams`), und lesende Abrufe laufen über
+  `lib/shop/abruf.ts` (höchstens vier gleichzeitig, 10 s Zeitgrenze, zwei Wiederholungen bei 429/502/503/504). Bau danach: 21 bis 23 s, kein Fehler.
+- **Falle, gemessen:** Eine gespeicherte Seite rechnet den Kaufstand nur neu, wenn jemand sie aufruft. Am 31.12.2026 meldete der Shop beide Gruppen
+  als „geplant“ (Start 04.01.2027, Ende 28.02.2027, Liefertermin 25.04.2027); „offen“ meldet er erst ab dem Starttag. Die Produktseite trägt deshalb
+  mit, was ab wann gilt (`kaufstandMitWechseln`), der Browser wählt. Mit vorgestellter Uhr geprüft (`tools/uhr-probe.mjs`): 02.01. und 03.01. 23:59
+  gesperrt; 04.01. 00:01 „Jetzt vorbestellen“ auf Albanien Hoodie (de), Shirt (fr), Sweater; Argentinien und Logo Gold weiter gesperrt; 28.02. 23:00
+  offen; 01.03. 00:01 gesperrt. Konsole ohne Fehler.
+- **Falle, gemessen:** Die Uhr von Playwright (`clock.install`, `setFixedTime`) griff erst nach dem Aufbau der Seite: Die Seite zeigte weiter 2026.
+  Die Uhr muss vor jedem Skript gestellt werden (`addInitScript`), und der Mess-Browser braucht 4 bis 8 s, bis die Seite auf Eingaben reagiert.
+- **Jahr der Fusszeile:** läuft mit (`components/Jahr.tsx`); mit Uhr auf 02.01.2027 zeigen `/`, `/de`, `/fr`, `/es` „© 2027 OneFam“, `/de/agb`
+  „© 2027 OneFam (Einzelfirma, Schweiz)“. Als Text übergeben, sonst schriebe Englisch „2,027“.
+
+### Gewicht je Seite, vorher und nachher (übertragene KB, lokaler Bau, Chrome über Playwright; Computer 1440 px / Handy 390 px)
+
+| Seite | erstes Laden vorher | nachher | nach Durchscrollen vorher | nachher |
+|---|---|---|---|---|
+| Startseite Computer | 602 | 550 | 773 | 813 |
+| Startseite Handy | 582 | 530 | 5081 | 5121 |
+| Länderübersicht Computer | 1631 | 1587 | 2690 | 2869 |
+| Länderübersicht Handy | 1558 | 1513 | 2690 | 2869 |
+| Albanien | 792 | 745 | 793 | 923 (Handy 907) |
+| Produkt Albanien Hoodie | 648 | 600 | 649 | 739 |
+| Logo Gold | 749 | 703 | 751 | 878 (Handy 863) |
+| Wunschland Kosovo | 596 | 550 | 598 | 673 |
+| Warenkorb | 416 | 370 | 417 | 478 |
+| Kasse | 419 | 373 | 421 | 495 |
+| Join | 413 | 367 | 414 | 485 |
+| Widerruf | 415 | 369 | 416 | 478 |
+| AGB | 418 | 370 | 418 | 404 |
+| 404-Seite | 385 | 339 | 385 | 339 |
+
+- **Erstes Laden rund 46 bis 52 KB leichter:** Cabinet Grotesk nicht mehr vorgeladen (Schriften 173 → 132 KB, 4 → 3 Dateien), die Rechtstexte reisen
+  nicht mehr mit (Dokument der Startseite 43 → 26 KB; `messages/legal/de.json`: agb 6541, datenschutz 22 565, impressum 628 Zeichen).
+- **Nach dem Durchscrollen 60 bis 180 KB mehr:** Next.js lädt jetzt die verlinkten Seiten im Voraus (Startseite Handy: „fetch“ 1 → 77 KB, Skripte
+  172 → 194 KB). Das war vorher nicht möglich, weil nichts vorgebaut war; dafür öffnet ein Klick ohne Wartezeit.
+- **Überbreite 0** auf allen 30 Ansichten, vorher und nachher. HTML (unkomprimiert / gzip) nachher: `/de` 121 331 / 26 292, `/de/join` 60 091 / 15 857
+  (vorher 88 411), `/de/shop-by-country` 258 110 / 32 197, `/de/produkt/albania-hoodie` 126 663 / 26 329, `/de/agb` 66 425 / 17 095.
+- **Der Film der Startseite ist das Schwerste:** `hero-mobil.mp4` 4,4 MB (960 × 540, **64 s**, 554 kbit/s), `hero.webm` 9,1 MB, `hero.mp4` 17 MB.
+  Er läuft von selbst und in Schleife. Bei 100 GB Daten im Monat reichen 4,4 MB für rund 22 000 Aufrufe der Startseite. Nicht geändert, Entscheid bei Labi.
+- **Die vier Karten der bestellbaren Länder** auf der Länderübersicht laden das grosse Zeichen (`/shop/zeichen/<land>.webp`, 800 × 1000, 172 bis
+  198 KB); die kleine Fassung (400 × 500, im Mittel 44 KB) gibt es schon. Nicht geändert: `ShopBildSchlicht` kennt kein `srcSet` (Wiederholung und
+  Hintergrund ohne JavaScript rechnen nur mit `src`).
+- `public/`: 219 MB, davon `public/shop/zeichen` 58 MB (250 Dateien, im Mittel 189 KB). Erste Lade-JS laut Bau: Startseite 173 kB, Shop 135 bis 139 kB.
+
+### Texte
+
+- **Gedankenstriche vorher:** `messages/*.json` lange Striche de 17 / en 21 / es 20 / fr 21, halblange de 37 / en 32 / es 23 / fr 31;
+  `messages/legal/*.json` 38 / 39 / 37 / 29 in 34 / 34 / 34 / 26 Feldern; `content/laendertexte` de 323 in 318 Feldern, en 324 / 319, fr 327 / 321,
+  es 321 / 317. **Nachher 0** in allen zwölf Dateien; je Datei bleibt ein Bereich („85–99a“, `{von}–{bis}`).
+- **Ersetzt wurde nur das Satzzeichen**, geprüft je Feld (Wortfolge gleich). Ländertexte: de Punkt 139, Doppelpunkt 147, Komma 36; en 122 / 159 / 43;
+  fr 213 / 74 / 39; es 184 / 100 / 37. Von Hand: „blether“ in Klammern (vier Sprachen), Kommafehler en Iran und Bahamas, fr Island.
+- Seitentitel mit ` | ` statt Strich; Firma „OneFam (Einzelfirma, Schweiz)“ (`lib/schema.ts`, Fusszeile, Impressum).
+- **Offen:** die Texte, die der Shop liefert, tragen weiter Striche: „Wie es sich trägt … Bangladesch — GOTS-zertifiziert“ und der Erzähltext der
+  Logo-Linie (Snippet 68), die Versandklappe (69). Dazu die Rechtstexte des Shops (11, 42) und die Bestellbestätigung (119).
+- Nicht umgesetzt, nur gemeldet: es Honduras, Venezuela, Bahamas (zwei Hauptsätze mit Komma), de Schweden, Albanien, Brasilien (unterbrochene „Dass“-Reihe).
+
+### Sonst behoben
+
+- Englischer Fusslink „Archive / Transparency“ führte auf `/archiv` (404): entfernt.
+- **Fehlerseite** in vier Sprachen (`app/[locale]/error.tsx`, `app/global-error.tsx`); vorher die nackte Meldung von Next.js.
+- **404:** in der Sprache der Adresse; Titel „Seite nicht gefunden | OneFam“ (im Browser gesetzt). Live vor dem Umbau gemessen:
+  `/de/<unbekannt>` antwortete mit 404, `<html id="__next_error__">` und **`<link rel="canonical" href="https://onefam.ch">`**. Der Rückfall trägt jetzt
+  keine kanonische Adresse mehr; damit auch nicht mehr Warenkorb, Kasse, Danke. Geprüft an 24 Adressen: Sprache, eine `h1`, eigene kanonische
+  Adresse auf jeder Seite für den Index, fünf Sprachverweise.
+- Warenkorb-Anfragen an den Shop scheitern nach 20 s statt zu hängen (`lib/shop/storeApi.ts`); der Abschluss der Bestellung ist ausgenommen.
+- Warteliste: Köderfeld gegen Formular-Roboter (`of_feld`).
+- Middleware fragt Supabase nur noch mit Anmelde-Cookie (`sb-…`).
+- Konsolenwarnung „Unrecognized feature: 'interest-cohort'“ weg; kein `X-Powered-By`; weiches Rollen nur ohne „Bewegung reduzieren“.
+- Pfeil im Hero in vier Sprachen beschriftet (vorher fest deutsch).
+
+### Geprüft
+
+- Lint (nur die drei bekannten Warnungen der geparkten `VotingDesignMap`), `tsc` ohne Meldung. Tests (Prüfzeilen, alle grün): Ziehung 12, Pool 24, Abrechnung 25,
+  Währung 50, Vorbestellung 63 (neu: gespeicherte Seite), Schwebebilder 90, Farbbilder 28, Grössentabelle 14, Bildwache 78 (neu: Layout und Gerüst
+  lesen die Anfrage nicht).
+- **Bau ohne Shop-Schalter:** `/de` 200, `/de/irgendwas` 404, `/irgendwas` 404, `/de/albania` 404, `/de/produkt/albania-hoodie` 404,
+  `/de/shop-by-country` 404, `/de/warenkorb` 404, `/de/kasse` 404, `/de/widerruf` 200, `/de/a/b` 404, `/api/shop/warenkorb` 404, kein 500.
+- Aufnahmen vorher und nachher (30 Ansichten je Lauf), angesehen: Startseite, Produkt, 404.
+
+### Offen, Entscheid bei Labi
+
+- **Push** der elf Commits. Danach live: eine Länderseite zweimal abrufen (zweiter Abruf muss aus dem Speicher kommen) und den Verbrauch ansehen.
+- **`/join/bestaetigen` ist weiter erreichbar:** Wer angemeldet ist und die Adresse aufruft, bekommt einen Eintrag in `entries` und die
+  Willkommensmail mit „deine Teilnahme für <Jahr> ist bestätigt“ (`lib/email/send.ts`). Kein öffentlicher Link führt dorthin; die Anmeldung
+  leitet auf `/mein-bereich`. Rechtlich heikel (geparkter Trichter), nicht angefasst.
+- **Vercel Hobby:** Rechenzeit bleibt bis zum Push knapp. Ob der Tarif für einen Shop mit Werbung erlaubt ist, steht in den Bedingungen von
+  Vercel („Fair use“, Hobby nur nicht-kommerziell): nachlesen. Web Analytics zählt auf Hobby nur begrenzt viele Ereignisse im Monat.
+- Film der Startseite kürzen oder Werbung auf `/de/albania` landen lassen; Striche in den Shop-Texten; Gestaltung am Computer (linksbündige
+  Abschnitte mit leerer rechter Hälfte, Zitat über der Steinbüste), Albanien in der Länderübersicht nicht hervorgehoben.
+- Nicht selbst nachgeprüft, vom Helfer gemeldet: `lib/supabase/admin.ts` ohne `import 'server-only'`; ~70 MB unbenutzte Dateien in `public/assets`
+  (z. B. `vision_bg.svg` 16 MB); keine Content-Security-Policy.
+
+**Geänderte Dateien:** `messages/{de,en,fr,es}.json`, `messages/legal/{de,en,fr,es}.json`, `content/laendertexte/{de,en,fr,es}.json`,
+`app/layout.tsx`, `app/not-found.tsx`, `app/admin/layout.tsx`, `app/login/page.tsx`, `app/mein-bereich/page.tsx`, `app/join/bestaetigen/page.tsx`,
+`app/[locale]/[kategorie]/page.tsx`, `app/[locale]/produkt/[slug]/page.tsx`, `app/actions/join.ts`, `app/globals.css`, `middleware.ts`,
+`next.config.ts`, `i18n/routing.ts`, `components/{Hero,LegalLayout,LoginForm,Nav,SiteFooter,WaitlistForm}.tsx`,
+`components/shop/{KassenKopf,ProduktAnsicht}.tsx`, `lib/{llms,schema,seo}.ts`, `lib/shop/{katalog,kasse,storeApi,vorbestellung}.ts`,
+`lib/shop/{vorbestellung,bildwache}.test.ts`, `CLAUDE.md`, `docs/stand.md`.
+**Neu:** `app/geruest.tsx`, `app/schriften.ts`, `app/global-error.tsx`, `app/[locale]/{layout,error,not-found}.tsx`, `app/[locale]/[...rest]/page.tsx`,
+`app/{login,mein-bereich}/layout.tsx`, `app/join/bestaetigen/layout.tsx`, `components/{Jahr,NichtGefunden}.tsx`, `lib/fehlertexte.ts`,
+`lib/shop/abruf.ts`, `tools/uhr-probe.mjs`.
+
 ## 🎨 24./25.12.2026: Neue Bilder der Logo-Linie — sechs Produkte umgestellt (34 Farben), Logo White und Logo Pink seit 25.12. öffentlich (33 Farben, zuerst 35), Logo Gold seit 29.12. (15 Farben), alles live geprüft
 
 ### Stand 31.12.2026, 00:50 — Logo auf den 53 Frauen-Bildern der Logo-Linie kleiner, Startseite in gleichem Abstand; Website und Shop, live geprüft
