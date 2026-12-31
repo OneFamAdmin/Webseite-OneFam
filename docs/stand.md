@@ -114,7 +114,7 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
-### Nur lokal: Produktseite am Computer, kleine Bilder links, grosses Bild passt ins Fenster (31.12.2026, nachts)
+### Live seit 31.12.2026, nachts: Produktseite am Computer, kleine Bilder links, grosses Bild passt ins Fenster
 
 **Labi (31.12.2026):** Vorschlag als Bilderpaare gesehen (`docs/privat/vorschlaege-produktbild-31122026/index.html`), Antwort „ja“.
 
@@ -148,7 +148,11 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Nebenbei gesehen, nicht geprüft:** Im WebKit-Testbrowser scheint beim Rollen der Text scharf durch die Kopfzeile (`bg-bg/85
   backdrop-blur-md`), in Chrome nicht. Vermutlich zeichnet der Testbrowser den Weichzeichner nicht; am echten Safari nicht nachgesehen.
 - Skripte und Belegfotos nur lokal: `docs/privat/vorschlaege-produktbild-31122026/` (`entwurf.mjs`, `galerie.mjs`, `eingebaut/`).
-  **Offen:** Push (Labis Ja), danach live im echten Chrome nachsehen.
+- **Gepusht mit Labis Ja (drei Commits, `1fb70fd..933a152`).** Bau bei Vercel `dpl_86anNbpnTss63UaW8RRTKGzz8KdH`: READY, in der Stunde
+  danach kein Laufzeitfehler. **Live nachgemessen (drei Seitenaufrufe, Albanien Hoodie, `galerie.mjs`):** Chrome 1512 × 827 Bild
+  546 × 683 von y 128 bis 811, Bildchen senkrecht links bis y 472, gerollt y 96 bis 779; Chrome 390 × 844 Bild 358 × 448, Bildchen
+  waagrecht darunter; WebKit 1440 × 900 Bild 605 × 756, gerollt y 96 bis 852. Überall vier Bildchen, vier Bilder, kein Fehler.
+  Albanien-Seite und Startseite 200. **Dieser Nachtrag liegt nur lokal** und geht beim nächsten Push mit.
 
 ### Live seit 31.12.2026, spät: goldener Rahmen der kleinen Produktbilder ist ganz zu sehen
 
