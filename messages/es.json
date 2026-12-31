@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "OneFam — ropa para quienes pertenecen a más de un lugar",
-    "description": "Ropa y una comunidad para quienes responden a «¿De dónde eres?» con una coma. No es para todo el mundo – y ese es justamente el punto."
+    "title": "OneFam | Ropa para quienes pertenecen a más de un lugar",
+    "description": "Ropa y una comunidad para quienes responden a «¿De dónde eres?» con una coma. No es para todo el mundo, y ese es justamente el punto."
   },
   "nav": {
     "about": "Sobre nosotros",
@@ -18,27 +18,28 @@
     "claim": "Para quienes pertenecen a más de un lugar",
     "subline": "Ropa y una comunidad para personas cuya respuesta lleva una coma.",
     "cta_primary": "Join the Fam",
-    "cta_secondary": "Ir a la tienda"
+    "cta_secondary": "Ir a la tienda",
+    "scroll": "Desplazarse hacia abajo"
   },
   "what_is_onefam": {
     "label": "¿Qué es OneFam?",
     "title": "Un espacio donde no tienes que explicarte.",
-    "intro": "OneFam es un espacio para personas que se toman en serio – también los sueños que no le cuentas a nadie más. Aquí nadie habla del tiempo – hablamos de lo que de verdad te mueve."
+    "intro": "OneFam es un espacio para personas que se toman en serio, también los sueños que no le cuentas a nadie más. Aquí nadie habla del tiempo. Hablamos de lo que de verdad te mueve."
   },
   "how_it_works": {
     "title": "Así funciona OneFam",
     "steps": [
       {
         "number": "01",
-        "text": "OneFam es una marca con tienda – diseñamos y vendemos ropa para personas que pertenecen a más de un lugar."
+        "text": "OneFam es una marca con tienda. Diseñamos y vendemos ropa para personas que pertenecen a más de un lugar."
       },
       {
         "number": "02",
-        "text": "Una parte fija de nuestro beneficio queda reservada – para lo que tenemos planeado con la comunidad. Es una promesa que nos hacemos a nosotros mismos, no una contrapartida por una compra."
+        "text": "Una parte fija de nuestro beneficio queda reservada para lo que tenemos planeado con la comunidad. Es una promesa que nos hacemos a nosotros mismos, no una contrapartida por una compra."
       },
       {
         "number": "03",
-        "text": "Nuestro objetivo: algún día viajaremos juntos. Lo construimos con calma y bien hecho – y avisaremos cuando llegue el momento."
+        "text": "Nuestro objetivo: algún día viajaremos juntos. Lo construimos con calma y bien hecho, y avisaremos cuando llegue el momento."
       },
       {
         "number": "04",
@@ -54,9 +55,9 @@
   "travel_pool": {
     "label": "Nuestra visión",
     "title": "Algún día viajaremos juntos.",
-    "description": "Una parte de nuestro beneficio queda reservada para la Fam – para el día en que no nos encontremos solo en línea. Todavía no es una oferta. Es la dirección en la que vamos.",
+    "description": "Una parte de nuestro beneficio queda reservada para la Fam, para el día en que no nos encontremos solo en línea. Todavía no es una oferta. Es la dirección en la que vamos.",
     "points": [
-      "Empezamos desde cero – y te llevamos con nosotros desde el principio.",
+      "Empezamos desde cero y te llevamos con nosotros desde el principio.",
       "Nada de esto se vende, se promete ni se sortea.",
       "Cuando llegue el momento, serás el primero en saberlo."
     ],
@@ -65,16 +66,16 @@
   "product_bridge": {
     "label": "Las piezas",
     "title": "Una señal discreta de reconocimiento.",
-    "intro": "No es un artículo de catálogo ni un logotipo para presumir. Una señal que las personas adecuadas reconocen – y el resto pasa por alto. Así debe ser.",
+    "intro": "No es un artículo de catálogo ni un logotipo para presumir. Una señal que las personas adecuadas reconocen y el resto pasa por alto. Así debe ser.",
     "haltung": "Tu ropa muestra lo que defiendes. Lo más importante no lo llevas puesto.",
     "lines": [
       {
         "name": "La línea del logotipo",
-        "text": "La señal básica y discreta. Para quienes forman parte – sin que nadie tenga que decirlo. Lo bastante sobria para cada día, lo bastante clara para quienes saben."
+        "text": "La señal básica y discreta. Para quienes forman parte, sin que nadie tenga que decirlo. Lo bastante sobria para cada día, lo bastante clara para quienes saben."
       },
       {
         "name": "Las líneas de país",
-        "text": "Albania. Afganistán. Andorra. Argentina. Para ese hogar que solo se puede sentir – vengas de allí o simplemente nunca te haya soltado."
+        "text": "Albania. Afganistán. Andorra. Argentina. Para ese hogar que solo se puede sentir, vengas de allí o simplemente nunca te haya soltado."
       }
     ],
     "cta": "Ver las piezas"
@@ -82,11 +83,11 @@
   "values": {
     "label": "Code of Conduct",
     "title": "The Family Code",
-    "intro": "No es un reglamento. Es una puerta. Cuatro cosas — si asientes a las cuatro, ya eres de los nuestros. Si alguna te incomoda, este no es tu sitio. Ambas cosas están bien.",
+    "intro": "No es un reglamento. Es una puerta. Cuatro cosas. Si asientes a las cuatro, ya eres de los nuestros. Si alguna te incomoda, este no es tu sitio. Ambas cosas están bien.",
     "items": [
       {
         "title": "Nos tomamos en serio",
-        "text": "No en la versión de charla ligera. Preguntamos en qué estás trabajando — y esperamos la respuesta. Quien solo quiere que lo vean se ha equivocado de sala."
+        "text": "No en la versión de charla ligera. Preguntamos en qué estás trabajando, y esperamos la respuesta. Quien solo quiere que lo vean se ha equivocado de sala."
       },
       {
         "title": "Te lo decimos a la cara",
@@ -98,17 +99,17 @@
       },
       {
         "title": "Protegemos la sala",
-        "text": "Sin dramas, sin público, sin capturas de pantalla. Lo que se dice aquí se queda aquí — por eso aquí se habla de verdad."
+        "text": "Sin dramas, sin público, sin capturas de pantalla. Lo que se dice aquí se queda aquí. Por eso aquí se habla de verdad."
       }
     ],
     "long_label": "La versión larga",
     "long": [
       "Las cuatro frases de arriba son el resultado, no el principio. Aquí está de dónde vienen.",
-      "Nos tomamos en serio — OneFam no empezó como una marca de moda, sino con una sensación: estar en la sala correcta, con la gente correcta, donde no había que explicarse. Quien tiene una respuesta con coma conoce de sobra la otra versión — la repregunta, la pausa breve, la explicación. Aquí eso desaparece. Queda la única pregunta que cuenta: en qué estás trabajando. Y esperamos la respuesta.",
-      "Te lo decimos a la cara — En una sala donde nadie tiene que explicarse, también se puede decir lo incómodo. No alcanza a quién eres, solo a lo que estás haciendo ahora. Eso es justo lo que hace posible la honestidad aquí. Y por eso hablar de alguien en lugar de hablar con él es lo único que no encaja: le quita la posibilidad de responder.",
-      "Nos hacemos útiles — No es una declaración de intenciones, ya está en marcha. Qué país se hace a continuación lo decide la fam — fabricamos aquello para lo que se apunta suficiente gente. En pequeño es lo mismo: ves la señal en alguien y empieza una conversación que si no no habría ocurrido. No llevamos ninguna lista de esto. Quien solo toma acaba notando que vuelve menos.",
-      "Protegemos la sala — Es la más incómoda de las cuatro, y aquella de la que dependen las otras tres. «No hay que explicarse» solo se sostiene mientras nada salga de aquí. Una sala de la que se sacan cosas se convierte enseguida en una sala donde ya nadie dice nada. Sin dramas, sin público, sin capturas de pantalla — no por secretismo, sino para que aquí pueda decirse algo de verdad.",
-      "Aquí no hay más. No es un lugar al que se va — es una sensación que se lleva."
+      "Nos tomamos en serio. OneFam no empezó como una marca de moda, sino con una sensación: estar en la sala correcta, con la gente correcta, donde no había que explicarse. Quien tiene una respuesta con coma conoce de sobra la otra versión: la repregunta, la pausa breve, la explicación. Aquí eso desaparece. Queda la única pregunta que cuenta: en qué estás trabajando. Y esperamos la respuesta.",
+      "Te lo decimos a la cara. En una sala donde nadie tiene que explicarse, también se puede decir lo incómodo. No alcanza a quién eres, solo a lo que estás haciendo ahora. Eso es justo lo que hace posible la honestidad aquí. Y por eso hablar de alguien en lugar de hablar con él es lo único que no encaja: le quita la posibilidad de responder.",
+      "Nos hacemos útiles. No es una declaración de intenciones, ya está en marcha. Qué país se hace a continuación lo decide la fam: fabricamos aquello para lo que se apunta suficiente gente. En pequeño es lo mismo: ves la señal en alguien y empieza una conversación que si no no habría ocurrido. No llevamos ninguna lista de esto. Quien solo toma acaba notando que vuelve menos.",
+      "Protegemos la sala. Es la más incómoda de las cuatro, y aquella de la que dependen las otras tres. «No hay que explicarse» solo se sostiene mientras nada salga de aquí. Una sala de la que se sacan cosas se convierte enseguida en una sala donde ya nadie dice nada. Sin dramas, sin público, sin capturas de pantalla. No por secretismo, sino para que aquí pueda decirse algo de verdad.",
+      "Aquí no hay más. No es un lugar al que se va. Es una sensación que se lleva."
     ]
   },
   "philosophy": {
@@ -119,9 +120,9 @@
     "label": "Por qué hacemos esto",
     "title": "Un sentimiento que te acompaña a todas partes.",
     "paragraphs": [
-      "OneFam nació en una época silenciosa – cuando la cercanía pasó durante un tiempo solo por las pantallas.",
-      "Empezó en voz baja: encuentros pequeños y escogidos, para personas que querían volver a verse de verdad. El lugar adecuado, la gente adecuada – y conversaciones de las que salías con más valor del que habías traído.",
-      "En algún momento llegó la pregunta: ¿y si ese sentimiento pudiera acompañarte a todas partes – da igual en cuántos lugares te sientas en casa? De ahí nació OneFam.",
+      "OneFam nació en una época silenciosa, cuando la cercanía pasó durante un tiempo solo por las pantallas.",
+      "Empezó en voz baja: encuentros pequeños y escogidos, para personas que querían volver a verse de verdad. El lugar adecuado, la gente adecuada y conversaciones de las que salías con más valor del que habías traído.",
+      "En algún momento llegó la pregunta: ¿y si ese sentimiento pudiera acompañarte a todas partes, da igual en cuántos lugares te sientas en casa? De ahí nació OneFam.",
       "No más alto. Más de verdad."
     ]
   },
@@ -131,7 +132,7 @@
     "items": [
       {
         "question": "¿Ya existe el viaje conjunto?",
-        "answer": "No. El viaje conjunto es nuestro objetivo, no nuestra oferta actual. Lo construimos con calma y bien hecho – revisión legal incluida – y lo diremos abiertamente cuando llegue el momento. Hasta entonces no le prometemos un viaje a nadie."
+        "answer": "No. El viaje conjunto es nuestro objetivo, no nuestra oferta actual. Lo construimos con calma y bien hecho, revisión legal incluida, y lo diremos abiertamente cuando llegue el momento. Hasta entonces no le prometemos un viaje a nadie."
       },
       {
         "question": "¿Es esto un concurso o una lotería?",
@@ -143,11 +144,11 @@
       },
       {
         "question": "¿Comprar me da alguna ventaja?",
-        "answer": "No – al menos ninguna que se pueda ganar. Cuando llegue el momento, quienes compran podrán participar en la decisión del destino."
+        "answer": "No, al menos ninguna que se pueda ganar. Cuando llegue el momento, quienes compran podrán participar en la decisión del destino."
       },
       {
         "question": "¿Qué pasa con la parte del beneficio que queda reservada?",
-        "answer": "Se queda apartada dentro de la empresa – para lo que tenemos planeado con la comunidad. Nadie aporta dinero y nadie tiene derecho sobre ello. En cuanto se convierta en una oferta concreta, explicaremos abiertamente cómo funciona."
+        "answer": "Se queda apartada dentro de la empresa, para lo que tenemos planeado con la comunidad. Nadie aporta dinero y nadie tiene derecho sobre ello. En cuanto se convierta en una oferta concreta, explicaremos abiertamente cómo funciona."
       },
       {
         "question": "¿Quién está detrás de OneFam?",
@@ -157,7 +158,7 @@
   },
   "final_cta": {
     "title": "Join the Fam",
-    "text": "Si esto va contigo, ya formas parte. Apúntate – no hace falta comprar nada.",
+    "text": "Si esto va contigo, ya formas parte. Apúntate. No hace falta comprar nada.",
     "cta_primary": "Join the Fam"
   },
   "footer": {
@@ -198,12 +199,12 @@
       }
     ],
     "imprint": "Aviso legal",
-    "imprint_company": "OneFam — empresa individual, Suiza",
+    "imprint_company": "OneFam (empresa individual, Suiza)",
     "imprint_owner": "Labinot Bajrami",
     "imprint_address": "Riehenstrasse 236, 4058 Basilea",
     "imprint_email": "info@onefam.ch",
     "imprint_phone": "+41 76 225 80 58",
-    "copyright": "© 2026 OneFam"
+    "copyright": "© {jahr} OneFam"
   },
   "alt": {
     "why": "Foto instantánea de una de las noches: dos amigos, abrazados",
@@ -211,7 +212,7 @@
     "traeger_albanien": "Hombre con camiseta OneFam blanca, el símbolo bordado en rojo y negro en el pecho, mirando con calma a la cámara"
   },
   "join": {
-    "meta_titel": "Join the Fam — OneFam",
+    "meta_titel": "Join the Fam | OneFam",
     "meta_beschreibung": "Apúntate y forma parte desde el principio. Gratis, sin obligación de compra, puedes darte de baja cuando quieras.",
     "kicker": "Join the Fam",
     "titel": "Forma parte desde el principio.",
@@ -254,8 +255,8 @@
     "fuss": "Recibes este correo porque esta dirección se introdujo en onefam.ch."
   },
   "waitlist_seiten": {
-    "bestaetigt_meta": "Registro confirmado — OneFam",
-    "abmelden_meta": "Darse de baja — OneFam",
+    "bestaetigt_meta": "Registro confirmado | OneFam",
+    "abmelden_meta": "Darse de baja | OneFam",
     "ok_titel": "Te damos la bienvenida a la Fam.",
     "ok_text": "Ya estás en la lista. Cuando demos el siguiente paso, serás de los primeros en saberlo.",
     "schon_titel": "Ya formas parte.",
@@ -283,7 +284,7 @@
     "hinzugefuegt": "En tu carrito.",
     "zum_warenkorb": "Ver carrito",
     "nicht_lieferbar": "No disponible",
-    "preis_fehlt": "Falta el precio en esta moneda — escríbenos a info@onefam.ch.",
+    "preis_fehlt": "Falta el precio en esta moneda. Escríbenos a info@onefam.ch.",
     "warenkorb": "Carrito",
     "leer": "Tu carrito está vacío.",
     "weiter": "Seguir mirando",
@@ -309,7 +310,7 @@
     "groessentabelle": "Guía de tallas",
     "vb_knopf": "Reservar ahora",
     "vb_hinweis": "Reserva anticipada: solo se fabrica la cantidad pedida",
-    "vb_titel": "Reserva – como muy tarde hasta el {ende}",
+    "vb_titel": "Reserva, como muy tarde hasta el {ende}",
     "vb_ablauf": "La fabricación se encarga en cuanto haya {schwelle} unidades reservadas.",
     "vb_ablauf_hoodie": "Los hoodies se fabrican en cuanto haya {schwelle} unidades reservadas de esta colección.",
     "vb_ablauf_shirt_sweater": "Los shirts y los sweaters se fabrican en cuanto haya {schwelle} unidades reservadas de esta colección en total.",
@@ -383,22 +384,22 @@
     "intro": "Sudadera con capucha, sudadera y camiseta con la risa de tu país. Encuentra el país que sientes como tu hogar.",
     "suche": "Busca tu país…",
     "jetzt": "Las colecciones",
-    "signature_titel": "Signature — el signo en sí",
-    "signature_text": "Un signo, no un país. Quien lo lleva sabe por qué — quien lo reconoce pertenece.",
+    "signature_titel": "Signature: el signo en sí",
+    "signature_text": "Un signo, no un país. Quien lo lleva sabe por qué. Quien lo reconoce pertenece.",
     "ansehen": "Ver",
     "farben_bis": "hasta {n} colores",
     "alle": "Todos los países",
-    "alle_text": "Tú ayudas a decidir qué país llega después. Apúntate al tuyo — cuantos más seáis, antes llegará.",
+    "alle_text": "Tú ayudas a decidir qué país llega después. Apúntate al tuyo. Cuantos más seáis, antes llegará.",
     "mehr": "Ver los {n} países",
     "kein_treffer": "Aún no hay ningún país que coincida con tu búsqueda.",
     "mitentscheiden": "Participa",
     "bald": "Próximamente",
     "email": "Correo electrónico",
-    "dialog_intro": "Apúntate y dinos que quieres {land}. Cuantos más seáis, antes llegará — y tú te enterarás primero.",
+    "dialog_intro": "Apúntate y dinos que quieres {land}. Cuantos más seáis, antes llegará, y tú te enterarás primero.",
     "ziel": "A partir de {ziel} inscripciones, planificamos la producción.",
-    "stand": "{n} de {ziel} — a partir de {ziel}, planificamos la producción.",
+    "stand": "{n} de {ziel}. A partir de {ziel}, planificamos la producción.",
     "knopf": "Quiero {land}",
-    "ok": "Casi listo — mira tu bandeja de entrada y confirma tu registro con un clic.",
+    "ok": "Casi listo. Mira tu bandeja de entrada y confirma tu registro con un clic.",
     "fehler": "No ha funcionado. Inténtalo de nuevo más tarde.",
     "teilen_titel": "Ayuda a que OneFam para {land} se haga realidad:",
     "whatsapp": "Compartir por WhatsApp",
@@ -490,13 +491,13 @@
     "kategorie_titel": "{name}: sudadera con capucha y camiseta",
     "kategorie_beschreibung": "Sudadera con capucha, sudadera y camiseta de {name} en algodón orgánico, unisex. {motiv} {fuer}",
     "kategorie_beschreibung_kurz": "Sudaderas y camiseta de {name} en algodón orgánico.",
-    "produkt_titel_hoodie": "{name} – sudadera con capucha unisex",
-    "produkt_titel_sweater": "{name} – sudadera de cuello redondo unisex",
-    "produkt_titel_shirt": "{name} – camiseta unisex",
+    "produkt_titel_hoodie": "{name}: sudadera con capucha unisex",
+    "produkt_titel_sweater": "{name}: sudadera de cuello redondo unisex",
+    "produkt_titel_shirt": "{name}: camiseta unisex",
     "produkt_beschreibung": "{name} en algodón orgánico, unisex, tallas {von} a {bis}, {n} colores. {motiv} {fuer}",
     "produkt_beschreibung_kurz": "{name}, algodón orgánico, {von}–{bis}, {n} colores.",
     "bild_alt": "{name} en {farbe}",
-    "wunsch_titel": "{name}: sudadera con capucha y camiseta – lista de espera",
+    "wunsch_titel": "{name}: sudadera con capucha y camiseta (lista de espera)",
     "wunsch_beschreibung": "{name} en sudadera con capucha y camiseta: aún no se puede pedir. Apúntate y entérate antes que nadie.",
     "wunsch_beschreibung_kurz": "{name} en sudadera con capucha y camiseta: aún no se puede pedir, lista de espera abierta."
   }

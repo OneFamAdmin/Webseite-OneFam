@@ -7,7 +7,7 @@
     "fuss_agb": "Condiciones"
   },
   "agb": {
-    "meta_titel": "Condiciones de uso — OneFam",
+    "meta_titel": "Condiciones de uso | OneFam",
     "meta_beschreibung": "Condiciones de uso del sitio de OneFam, la lista de espera y la cuenta de miembro.",
     "eyebrow": "Aviso legal",
     "titel": "Condiciones de uso",
@@ -25,7 +25,7 @@
       },
       {
         "nr": "2",
-        "titel": "Qué es OneFam – y qué no es por ahora",
+        "titel": "Qué es OneFam y qué no es por ahora",
         "bloecke": [
           { "art": "absatz", "text": "OneFam es una marca de ropa con tienda en línea propia y una comunidad para personas que pertenecen a más de un lugar. Lo que nos importa es la unión y los valores compartidos (véase «The Family Code»)." },
           { "art": "absatz", "text": "Nuestro objetivo a largo plazo es hacer posible algún día viajes en común. Se trata de una <b>declaración de intenciones, no de una oferta</b>: actualmente no existe ningún programa de fondo de viaje, ninguna adjudicación de plazas y ningún derecho a un viaje ni a ninguna otra prestación. Las afirmaciones sobre este objetivo en nuestro sitio no son vinculantes y no constituyen garantía alguna." }
@@ -41,7 +41,7 @@
               "La inscripción es gratuita y no requiere ninguna compra.",
               "Recogemos tu dirección de correo electrónico; indicar un nombre es voluntario.",
               "Al inscribirte consientes recibir de nuestra parte correos sobre OneFam.",
-              "Puedes retirar ese consentimiento en cualquier momento y sin dar motivos – mediante el enlace de baja de cada correo o simplemente escribiendo a info@onefam.ch.",
+              "Puedes retirar ese consentimiento en cualquier momento y sin dar motivos, mediante el enlace de baja de cada correo o simplemente escribiendo a info@onefam.ch.",
               "La inscripción no crea condición de miembro, ni participación en ninguna selección, ni derecho a prestación alguna."
             ]
           },
@@ -59,7 +59,7 @@
         "nr": "5",
         "titel": "Posibles funciones adicionales futuras para quienes compran",
         "bloecke": [
-          { "art": "absatz", "text": "En el futuro queremos ofrecer a las personas que hayan pedido en nuestra tienda funciones adicionales – por ejemplo una votación sin compromiso sobre un posible destino futuro y un mapa del mundo. Actualmente estas funciones no están disponibles. Si las ofrecemos, son un agradecimiento voluntario sin valor patrimonial. No generan derecho a un viaje, a la ejecución de un resultado de votación ni a ninguna otra prestación, y podemos modificarlas o suspenderlas en cualquier momento." }
+          { "art": "absatz", "text": "En el futuro queremos ofrecer a las personas que hayan pedido en nuestra tienda funciones adicionales, por ejemplo una votación sin compromiso sobre un posible destino futuro y un mapa del mundo. Actualmente estas funciones no están disponibles. Si las ofrecemos, son un agradecimiento voluntario sin valor patrimonial. No generan derecho a un viaje, a la ejecución de un resultado de votación ni a ninguna otra prestación, y podemos modificarlas o suspenderlas en cualquier momento." }
         ]
       },
       {
@@ -81,7 +81,7 @@
         "nr": "8",
         "titel": "Obligaciones de las personas usuarias",
         "bloecke": [
-          { "art": "absatz", "text": "Te comprometes a respetar los valores de la comunidad («The Family Code»), a facilitar datos correctos y a no manipular nuestros servicios – en particular no mediante inscripciones múltiples o en nombre de terceros, el registro de direcciones de correo ajenas o accesos automatizados. En caso de infracción podemos eliminar inscripciones y cuentas." }
+          { "art": "absatz", "text": "Te comprometes a respetar los valores de la comunidad («The Family Code»), a facilitar datos correctos y a no manipular nuestros servicios, en particular no mediante inscripciones múltiples o en nombre de terceros, el registro de direcciones de correo ajenas o accesos automatizados. En caso de infracción podemos eliminar inscripciones y cuentas." }
         ]
       },
       {
@@ -95,7 +95,7 @@
         "nr": "10",
         "titel": "Derechos sobre los contenidos",
         "bloecke": [
-          { "art": "absatz", "text": "Todos los contenidos de este sitio – en particular textos, imágenes, gráficos, logotipo y diseños – están protegidos y no pueden utilizarse fuera del uso privado habitual sin nuestro consentimiento previo por escrito." }
+          { "art": "absatz", "text": "Todos los contenidos de este sitio, en particular textos, imágenes, gráficos, logotipo y diseños, están protegidos y no pueden utilizarse fuera del uso privado habitual sin nuestro consentimiento previo por escrito." }
         ]
       },
       {
@@ -109,7 +109,7 @@
         "nr": "12",
         "titel": "Protección de datos",
         "bloecke": [
-          { "art": "absatz", "text": "Encontrarás información sobre el tratamiento de tus datos – también los de la lista de espera – en nuestra <ds>política de privacidad</ds>." }
+          { "art": "absatz", "text": "Encontrarás información sobre el tratamiento de tus datos, también los de la lista de espera, en nuestra <ds>política de privacidad</ds>." }
         ]
       },
       {
@@ -123,14 +123,14 @@
         "nr": "14",
         "titel": "Derecho aplicable y fuero",
         "bloecke": [
-          { "art": "absatz", "text": "Se aplica exclusivamente el derecho suizo. El fuero exclusivo es – en la medida en que la ley lo permita – el domicilio del prestador en Basilea." }
+          { "art": "absatz", "text": "Se aplica exclusivamente el derecho suizo. El fuero exclusivo es, en la medida en que la ley lo permita, el domicilio del prestador en Basilea." }
         ]
       }
     ]
   },
   "datenschutz": {
-    "meta_titel": "Política de privacidad — OneFam",
-    "meta_beschreibung": "Cómo trata OneFam tus datos – declaración de privacidad del sitio y de la tienda en línea conforme a la LPD suiza y al RGPD.",
+    "meta_titel": "Política de privacidad | OneFam",
+    "meta_beschreibung": "Cómo trata OneFam tus datos: declaración de privacidad del sitio y de la tienda en línea conforme a la LPD suiza y al RGPD.",
     "eyebrow": "Aviso legal",
     "titel": "Política de privacidad",
     "stand": "Diciembre de 2026",
@@ -159,7 +159,7 @@
         "nr": "3",
         "titel": "Principios",
         "bloecke": [
-          { "art": "absatz", "text": "Son datos personales todas las informaciones referidas a una persona identificada o identificable. Tratamos los datos conforme a los principios de buena fe, proporcionalidad y limitación de la finalidad – y solo en la medida necesaria para el funcionamiento de este sitio y de nuestra tienda." }
+          { "art": "absatz", "text": "Son datos personales todas las informaciones referidas a una persona identificada o identificable. Tratamos los datos conforme a los principios de buena fe, proporcionalidad y limitación de la finalidad, y solo en la medida necesaria para el funcionamiento de este sitio y de nuestra tienda." }
         ]
       },
       {
@@ -192,15 +192,15 @@
           {
             "art": "liste",
             "punkte": [
-              "<b>NEXT_LOCALE</b> – el idioma en el que ves el sitio. Si eliges tú el idioma, la elección se conserva un año; si no, la cookie solo vale para la sesión en curso.",
-              "<b>of_ip</b> y <b>of_geo</b> – indican si tu dispositivo se asigna a Suiza o Liechtenstein (valor «ch») o no (valor «x»). De ello depende si ves los precios en CHF o en EUR, igual en la página de producto, en el carrito y en la caja. Duración: un año.",
-              "<b>of_warenkorb</b> – una clave con la que el sistema de tienda vuelve a encontrar tu carrito. Se establece en cuanto abres el carrito o añades algo. Duración: 48 horas.",
-              "<b>of_bestellt</b> – recuerda durante dos horas como máximo que acabas de hacer un pedido, para que el carrito se vacíe tras el pago.",
-              "<b>Cookies de sesión del acceso</b> – solo si inicias sesión en el área de miembros. Sin ellas el acceso no funciona.",
-              "<b>of_korb_anzahl</b> (almacenamiento local, no es una cookie) – el número de artículos de tu carrito, para mostrarlo en la cabecera."
+              "<b>NEXT_LOCALE</b>: el idioma en el que ves el sitio. Si eliges tú el idioma, la elección se conserva un año; si no, la cookie solo vale para la sesión en curso.",
+              "<b>of_ip</b> y <b>of_geo</b>: indican si tu dispositivo se asigna a Suiza o Liechtenstein (valor «ch») o no (valor «x»). De ello depende si ves los precios en CHF o en EUR, igual en la página de producto, en el carrito y en la caja. Duración: un año.",
+              "<b>of_warenkorb</b>: una clave con la que el sistema de tienda vuelve a encontrar tu carrito. Se establece en cuanto abres el carrito o añades algo. Duración: 48 horas.",
+              "<b>of_bestellt</b>: recuerda durante dos horas como máximo que acabas de hacer un pedido, para que el carrito se vacíe tras el pago.",
+              "<b>Cookies de sesión del acceso</b>: solo si inicias sesión en el área de miembros. Sin ellas el acceso no funciona.",
+              "<b>of_korb_anzahl</b> (almacenamiento local, no es una cookie): el número de artículos de tu carrito, para mostrarlo en la cabecera."
             ]
           },
-          { "art": "absatz", "text": "Si abres una página en shop.onefam.ch – por ejemplo las condiciones de venta o el enlace de confirmación de la lista de espera por países –, el sistema de tienda establece allí tres cookies propias, también técnicamente necesarias: <b>ofl</b> (idioma, seis meses), <b>of_geo</b> (CHF o EUR, un año) y <b>wmc_current_currency</b> (moneda, 30 días)." },
+          { "art": "absatz", "text": "Si abres una página en shop.onefam.ch, por ejemplo las condiciones de venta o el enlace de confirmación de la lista de espera por países, el sistema de tienda establece allí tres cookies propias, también técnicamente necesarias: <b>ofl</b> (idioma, seis meses), <b>of_geo</b> (CHF o EUR, un año) y <b>wmc_current_currency</b> (moneda, 30 días)." },
           { "art": "absatz", "text": "En la página de pago de nuestro proveedor de pagos (punto 6) se aplican sus propias cookies y normas de privacidad. Si en el futuro utilizáramos cookies que no sean técnicamente necesarias, adaptaremos esta declaración y recabaremos antes tu consentimiento." }
         ]
       },
@@ -217,7 +217,7 @@
             "punkte": [
               "nombre y apellidos",
               "dirección de entrega y de facturación",
-              "dirección de correo electrónico y – de forma opcional – número de teléfono",
+              "dirección de correo electrónico y (de forma opcional) número de teléfono",
               "los artículos pedidos, el importe, la moneda y el momento del pedido",
               "el medio de pago elegido (p. ej. TWINT o la marca de la tarjeta) y el número de la transacción, pero ningún número de tarjeta ni de cuenta",
               "la dirección IP desde la que se envió el pedido"
@@ -244,8 +244,8 @@
         "bloecke": [
           { "art": "absatz", "text": "Si te inscribes en nuestra lista de espera, tratamos tu dirección de correo electrónico, un nombre si decides indicarlo y el momento de la inscripción. La única finalidad es informarte sobre OneFam. La base es tu consentimiento." },
           { "art": "absatz", "text": "Tras inscribirte, te enviamos un correo con un enlace de confirmación. Solo cuando haces clic en él estás en la lista (doble confirmación); así nadie puede inscribir la dirección de otra persona. Para ello guardamos además el idioma de la página y las fechas de envío y de confirmación. El enlace es válido durante 30 días; después borramos las inscripciones no confirmadas. Las inscripciones confirmadas se conservan hasta que te des de baja." },
-          { "art": "absatz", "text": "Puedes darte de baja en cualquier momento – mediante el enlace de baja de cada correo o simplemente escribiendo a info@onefam.ch. Después eliminamos tu inscripción. No cedemos estos datos a terceros ni los usamos para publicidad de otras empresas." },
-          { "art": "absatz", "text": "<b>Lista de espera por países en la tienda.</b> En la vista general de países de la tienda puedes inscribirte para un país que todavía no está disponible. Para ello tratamos tu dirección de correo electrónico, el país elegido, el idioma de la página y los momentos de la inscripción y de la confirmación. La única finalidad es informarte sobre ese país – si habrá una colección para él y cuándo – y ver qué país se pide cuántas veces. La base es tu consentimiento." },
+          { "art": "absatz", "text": "Puedes darte de baja en cualquier momento, mediante el enlace de baja de cada correo o simplemente escribiendo a info@onefam.ch. Después eliminamos tu inscripción. No cedemos estos datos a terceros ni los usamos para publicidad de otras empresas." },
+          { "art": "absatz", "text": "<b>Lista de espera por países en la tienda.</b> En la vista general de países de la tienda puedes inscribirte para un país que todavía no está disponible. Para ello tratamos tu dirección de correo electrónico, el país elegido, el idioma de la página y los momentos de la inscripción y de la confirmación. La única finalidad es informarte sobre ese país, si habrá una colección para él y cuándo, y ver qué país se pide cuántas veces. La base es tu consentimiento." },
           { "art": "absatz", "text": "También aquí solo figuras en la lista cuando confirmas el enlace de nuestro correo. El enlace es válido 30 días; después eliminamos las inscripciones no confirmadas. Las inscripciones confirmadas permanecen guardadas hasta que te des de baja. Para evitar inscripciones masivas, guardamos tu dirección IP durante una hora como valor hash. Esta lista está en la base de datos del sistema de tienda, que también envía sus correos (punto 6); puedes darte de baja con el enlace de cada correo o escribiendo a info@onefam.ch." }
         ]
       },
@@ -254,7 +254,7 @@
         "titel": "Cuenta de miembro y base de datos",
         "bloecke": [
           { "art": "absatz", "text": "Para el acceso tratamos tu dirección de correo electrónico y datos técnicos sobre la sesión. El acceso se realiza mediante un enlace enviado por correo; no guardamos ninguna contraseña. Si has pedido en nuestra tienda, almacenamos además la información de que existe un pedido, para desbloquearte funciones adicionales." },
-          { "art": "absatz", "text": "La lista de espera y los datos de cuenta se almacenan en Supabase (región de Zúrich, Suiza). Los correos de onefam.ch – por ejemplo el enlace de confirmación de la lista de espera y el enlace de acceso – se envían a través de Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, EE. UU.) y de Supabase. Ambos tratan las direcciones exclusivamente por encargo nuestro; Resend conserva los correos enviados durante 30 días (véase el punto 12)." }
+          { "art": "absatz", "text": "La lista de espera y los datos de cuenta se almacenan en Supabase (región de Zúrich, Suiza). Los correos de onefam.ch, por ejemplo el enlace de confirmación de la lista de espera y el enlace de acceso, se envían a través de Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, EE. UU.) y de Supabase. Ambos tratan las direcciones exclusivamente por encargo nuestro; Resend conserva los correos enviados durante 30 días (véase el punto 12)." }
         ]
       },
       {
@@ -268,7 +268,7 @@
         "nr": "10",
         "titel": "Mensajería y redes sociales",
         "bloecke": [
-          { "art": "absatz", "text": "En este sitio enlazamos a plataformas externas y servicios de mensajería (entre otros Instagram, Facebook, WhatsApp, Telegram, Threema). Estos enlaces son meras referencias – la simple consulta de nuestro sitio no transmite datos a esos proveedores. Solo al hacer clic en un enlace llegas a la plataforma correspondiente, donde rigen sus propias disposiciones de protección de datos y sobre cuyo tratamiento no tenemos influencia. Si nos contactas por mensajería, tus datos se procesan además a través de los servidores de ese proveedor." }
+          { "art": "absatz", "text": "En este sitio enlazamos a plataformas externas y servicios de mensajería (entre otros Instagram, Facebook, WhatsApp, Telegram, Threema). Estos enlaces son meras referencias. La simple consulta de nuestro sitio no transmite datos a esos proveedores. Solo al hacer clic en un enlace llegas a la plataforma correspondiente, donde rigen sus propias disposiciones de protección de datos y sobre cuyo tratamiento no tenemos influencia. Si nos contactas por mensajería, tus datos se procesan además a través de los servidores de ese proveedor." }
         ]
       },
       {
@@ -302,7 +302,7 @@
               "<b>Mensajería y redes sociales</b> (punto 10): según el proveedor, EE. UU. y otros países, solo si utilizas esos servicios."
             ]
           },
-          { "art": "absatz", "text": "Suiza y los Estados de la UE y del EEE se reconocen mutuamente un nivel adecuado de protección de datos. Para EE. UU. esto solo vale para las empresas certificadas conforme al Data Privacy Framework; Vercel está certificada conforme al Swiss-U.S. y al EU-U.S. Data Privacy Framework. En lo demás – en particular en el caso de Resend – la transferencia se basa en las cláusulas contractuales tipo de la Comisión Europea, con las adaptaciones necesarias para Suiza. Puedes pedirnos una copia de estas garantías." }
+          { "art": "absatz", "text": "Suiza y los Estados de la UE y del EEE se reconocen mutuamente un nivel adecuado de protección de datos. Para EE. UU. esto solo vale para las empresas certificadas conforme al Data Privacy Framework; Vercel está certificada conforme al Swiss-U.S. y al EU-U.S. Data Privacy Framework. En lo demás, en particular en el caso de Resend, la transferencia se basa en las cláusulas contractuales tipo de la Comisión Europea, con las adaptaciones necesarias para Suiza. Puedes pedirnos una copia de estas garantías." }
         ]
       },
       {
@@ -371,7 +371,7 @@
     ]
   },
   "impressum": {
-    "meta_titel": "Aviso legal — OneFam",
+    "meta_titel": "Aviso legal | OneFam",
     "meta_beschreibung": "Datos del prestador de OneFam: empresa, titular, dirección y contacto.",
     "titel": "Aviso legal",
     "einleitung": "Datos del prestador de este sitio web y de la tienda en línea en onefam.ch (sistema de tienda: shop.onefam.ch).",
