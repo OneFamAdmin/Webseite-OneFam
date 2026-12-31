@@ -300,7 +300,18 @@ export default function ProduktAnsicht({
               />
             )}
           </div>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          {/* Der goldene Rahmen des gewählten Bildchens liegt 1 px AUSSERHALB des Bildchens (ring-1). Eine
+              rollbare Zeile schneidet alles ab, was über ihre Innenkante ragt, und zwar in beide
+              Richtungen: Wer overflow-x setzt, bekommt vom Browser overflow-y dazu. Bis 31.12.2026 hatte
+              die Zeile oben und links keinen Rand, der Rahmen war deshalb oben bei jedem Bildchen
+              abgeschnitten und beim ersten auch links (Labi: „es ergibt beim Durchklicken nie einen
+              ganzen goldenen Rahmen“). Jetzt hat die Zeile ringsum 4 px Innenrand, und die Aussenränder
+              ziehen sie um dieselben 4 px zurück (-mx-1, mt-2 statt mt-3): Die Bildchen stehen auf den
+              Pixel dort, wo sie standen, der Rahmen hat Platz. 4 px und nicht 1 px, damit auch der
+              Rahmen, den der Browser beim Bedienen mit der Tastatur zeichnet, ganz zu sehen ist.
+              Wer den Innenrand wegnimmt oder den Rahmen dicker macht, schneidet ihn wieder ab;
+              bildwache.test.ts wacht darüber. */}
+          <div className="-mx-1 mt-2 flex gap-2 overflow-x-auto p-1">
             {bilder.map((b, i) => (
               <button
                 key={b.src}

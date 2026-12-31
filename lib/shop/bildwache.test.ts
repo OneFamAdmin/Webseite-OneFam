@@ -272,6 +272,20 @@ pruefe(/\{!versteckt && \(\s*<ShopBild\b/.test(kachel), true, 'LaenderWand.tsx: 
 pruefe((kachel.match(/<ShopBild\b/g) ?? []).length, 1, 'LaenderWand.tsx: die Kachel hat genau dieses eine Bild (kein zweites an der Bedingung vorbei)');
 pruefe(/\{\.\.\.\(l\.seite \? \{ href: kategoriePfad\(locale, l\.id\) \}/.test(kachel), true, 'LaenderWand.tsx: der Link auf die Seite des Landes steht in jeder Kachel, auch in der ausgeblendeten');
 
+// Der goldene Rahmen des gewählten Bildchens (31.12.2026): Er liegt ausserhalb des Bildchens, und eine rollbare Zeile
+// schneidet ab, was über ihre Innenkante ragt, auch nach oben. Ohne Innenrand war der Rahmen oben bei jedem Bildchen
+// abgeschnitten und beim ersten auch links. Gilt für jede rollbare Zeile der Bausteine, in der ein Rahmen (ring-) steht.
+for (const datei of readdirSync(new URL('../../components/shop/', import.meta.url)).filter((d) => d.endsWith('.tsx'))) {
+  const quelle = lies(`../../components/shop/${datei}`);
+  for (const zeile of quelle.matchAll(/<(?:div|ul) className="([^"]*\boverflow-x-auto\b[^"]*)">([\s\S]*?)<\/(?:div|ul)>/g)) {
+    const breite = Math.max(0, ...[...zeile[2].matchAll(/'[^']*\bring-(\d)\b[^']*'/g)].map((r) => Number(r[1]) + (/\bring-offset-(\d)\b/.exec(r[0]) ? Number(/\bring-offset-(\d)\b/.exec(r[0])![1]) : 0)));
+    if (!breite) continue;
+    // p-1 sind 4 px ringsum. Reicht das für den Rahmen samt Abstand?
+    const rand = /(?:^|\s)p-(\d)(?:\s|$)/.exec(zeile[1]);
+    pruefe(!!rand && Number(rand[1]) * 4 >= breite, true, `${datei}: die rollbare Zeile lässt dem Rahmen (${breite} px) ringsum Platz`);
+  }
+}
+
 if (fehler) {
   console.log(`\n${fehler} Prüfung(en) fehlgeschlagen.`);
   process.exit(1);
