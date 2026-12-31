@@ -398,6 +398,7 @@
     "dialog_intro": "Apúntate y dinos que quieres {land}. Cuantos más seáis, antes llegará, y tú te enterarás primero.",
     "ziel": "A partir de {ziel} inscripciones, planificamos la producción.",
     "stand": "{n} de {ziel}. A partir de {ziel}, planificamos la producción.",
+    "stand_erreicht": "{n} inscripciones. A partir de {ziel}, planificamos la producción.",
     "knopf": "Quiero {land}",
     "ok": "Casi listo. Mira tu bandeja de entrada y confirma tu registro con un clic.",
     "fehler": "No ha funcionado. Inténtalo de nuevo más tarde.",
