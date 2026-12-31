@@ -227,6 +227,9 @@ pruefe(/<html lang=\{HTML_LANG\[locale\]\} suppressHydrationWarning>/.test(layou
 // Das Wurzel-Layout darf die Anfrage nicht lesen: Sonst wird jede Seite bei jedem Aufruf neu gerechnet.
 const wurzelLayout = lies('../../app/layout.tsx').replace(/^\s*\/\/.*$/gm, '');
 pruefe(/headers\(|cookies\(|getLocale\(/.test(wurzelLayout + layout.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '')), false, 'layout.tsx und geruest.tsx: lesen die Anfrage nicht (Seiten bleiben vorgebaut)');
+// Die 404-Seite der Wurzel reist als Rückfall mit JEDER Seite mit. Gibt sie den deutschen Textsatz an den Browser,
+// trägt ihn jede englische, französische und spanische Seite zusätzlich (31.12.2026: 26 536 Zeichen je Seite).
+pruefe(/<Geruest locale=\{SPRACHE_OHNE_PRAEFIX\} ohneTexte>/.test(lies('../../app/not-found.tsx')), true, 'not-found.tsx der Wurzel: gibt keine Texte an den Browser');
 
 // --- Kein Bild läuft am Baustein vorbei ----------------------------------------------------------
 // Geparkte Bausteine bleiben, wie sie sind (CLAUDE.md, „Aktueller Stand“): die Karte des Votings.

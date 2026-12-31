@@ -18,13 +18,17 @@ import { SPRACHE_OHNE_PRAEFIX } from '@/i18n/routing';
 //     ihre 404-Seite. Sie bringt ihr Gerüst selbst mit, weil app/layout.tsx nur durchreicht.
 //     Vorher las sie die Sprache aus der Anfrage; das geht nicht mehr, ohne dass jede Seite
 //     wieder bei jedem Aufruf neu gerechnet wird (app/layout.tsx).
+//
+// `ohneTexte`: Next.js legt diese Seite jeder anderen als Rückfall bei. Mit dem vollen Textsatz
+// trug jede nicht deutsche Seite die deutschen Texte doppelt mit (Messung in app/geruest.tsx).
+// Was hier steht, kommt aus lib/fehlertexte.ts und braucht im Browser keinen Text.
 export const metadata: Metadata = {
   title: `${NICHT_GEFUNDEN[SPRACHE_OHNE_PRAEFIX].meta} | OneFam`,
 };
 
 export default function NichtGefundenOhneSprache() {
   return (
-    <Geruest locale={SPRACHE_OHNE_PRAEFIX}>
+    <Geruest locale={SPRACHE_OHNE_PRAEFIX} ohneTexte>
       <NichtGefunden locale={SPRACHE_OHNE_PRAEFIX} />
     </Geruest>
   );
