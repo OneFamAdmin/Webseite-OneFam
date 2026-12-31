@@ -114,6 +114,42 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
+### Nur lokal: Produktseite am Computer, kleine Bilder links, grosses Bild passt ins Fenster (31.12.2026, nachts)
+
+**Labi (31.12.2026):** Vorschlag als Bilderpaare gesehen (`docs/privat/vorschlaege-produktbild-31122026/index.html`), Antwort „ja“.
+
+- **Was vorher war** (gemessen am lokalen Bau, Albanien Hoodie, Seitenanfang): Das grosse Bild füllte die Spalte und war im Format 4:5
+  höher als das Fenster; die kleinen Bilder standen darunter. Weil die Spalte haftet (`lg:sticky lg:top-24`), blieb das beim Rollen so.
+
+  | Fenster | Bild vorher | davon unter dem Rand | kleine Bilder unter dem Rand | Bild jetzt | Abstand Bild zum Text jetzt |
+  |---|---|---|---|---|---|
+  | 1920 × 1080 | 822 × 1027 | 75 | 167 | 746 × 932 | 64 |
+  | 1512 × 827 | 732 × 915 | 216 | 308 | 546 × 683 | 173 |
+  | 1440 × 900 | 693 × 867 | 95 | 187 | 605 × 756 | 76 |
+  | 1366 × 768 | 654 × 817 | 177 | 269 | 499 × 624 | 142 |
+  | 1280 × 720 | 608 × 760 | 168 | 260 | 461 × 576 | 135 |
+  | 1024 × 768 | 488 × 610 | 0 | 62 | 412 × 515 | 64 |
+
+- **Eingebaut in `components/shop/ProduktAnsicht.tsx`** (nur ab 1024 px): Die Galerie ist ein Raster `4rem | Rest`, die kleinen Bilder
+  stehen senkrecht in der ersten Spalte, das grosse Bild in der zweiten mit der Breite
+  `min(100%, max(20rem, (100vh − 9rem) × 0,8))`. Die Breite und nicht eine Höchst-Höhe, sonst ginge das Format 4:5 verloren. Reihenfolge
+  im HTML unverändert. Drei neue Prüfungen in `lib/shop/bildwache.test.ts`.
+- **Geprüft am lokalen Bau, `galerie.mjs`** (Format 0,800, Bildchen 64 × 80 am linken Rand der Spalte, 12 px Abstand zum Bild, alles im
+  Fenster am Seitenanfang und nach 500 px Rollen, Galerie haftet bei y = 96, jeder Klick zeigt ein anderes Bild, Seite nicht breiter als
+  das Fenster, keine Seitenfehler):
+  - Chrome, Albanien Hoodie, 9 Grössen: 1920 × 1080, 1512 × 827, 1440 × 900, 1366 × 768, 1280 × 720, 1024 × 768 (neu), 1023 × 768,
+    768 × 1024, 390 × 844 (wie vorher: Bild in voller Breite, Bildchen waagrecht darunter, 12 px Abstand). **Kein Fehler.**
+  - WebKit (Safari-Kern) 1440 × 900, 1280 × 720, 1024 × 768: kein Fehler, dieselben Masse wie Chrome.
+  - Albanien Shirt, Albanien Sweater, Logo Black Hoodie, Logo Gold Shirt je 1512 × 827, 1024 × 768, 390 × 844: kein Fehler. Englische
+    Seite 1512 × 827: gleich.
+  - Goldene Rahmen nach dem Umbau ausgezählt: Chrome 1512 × 827 und WebKit als iPhone 14, Bildchen 1 bis 4 und Farbe 1, 2, 9 je alle
+    vier Seiten 100 %. Am Handy unverändert (0 px links, 12 px unter dem Bild, Zeile 88 px).
+  - Elf Testdateien Exit 0, `tsc` sauber, Lint 3 bekannte Warnungen, Bau Exit 0, 51 vorgebaute Routen.
+- **Nebenbei gesehen, nicht geprüft:** Im WebKit-Testbrowser scheint beim Rollen der Text scharf durch die Kopfzeile (`bg-bg/85
+  backdrop-blur-md`), in Chrome nicht. Vermutlich zeichnet der Testbrowser den Weichzeichner nicht; am echten Safari nicht nachgesehen.
+- Skripte und Belegfotos nur lokal: `docs/privat/vorschlaege-produktbild-31122026/` (`entwurf.mjs`, `galerie.mjs`, `eingebaut/`).
+  **Offen:** Push (Labis Ja), danach live im echten Chrome nachsehen.
+
 ### Live seit 31.12.2026, spät: goldener Rahmen der kleinen Produktbilder ist ganz zu sehen
 
 **Labi (31.12.2026):** Auf der Produktseite ergebe der goldene Rahmen um die kleinen Bilder „beim Durchklicken nie einen ganzen goldenen
@@ -147,7 +183,7 @@ Rahmen“ (oben offen, beim ersten links weg); bei den Farben sei er ganz. „is
   danach kein Laufzeitfehler. **Live nachgemessen (zwei Seitenaufrufe, Albanien Hoodie):** WebKit als iPhone 14 und Chrome 1512 × 1400
   (höheres Fenster, damit auch das erste Bildchen im Fenster steht): Bildchen 1 bis 4 und Farbe 1, 2, 9 je alle vier Rahmenseiten
   100 %. Lage unverändert (0 px links, 12 px unter dem Bild, 64 × 80, Innenrand 4 px), keine Seitenfehler.
-- **Offen bei Labi:** Vorschlag zur Höhe des Produktbilds am Computer (angeboten, keine Antwort). **Dieser Nachtrag liegt nur lokal.**
+- Der Vorschlag zur Höhe des Produktbilds am Computer ist gezeigt, freigegeben und eingebaut (Abschnitt darüber).
 
 ### Live seit 31.12.2026, spät: `/join/bestaetigen` leitet auf die Warteliste um
 
