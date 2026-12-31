@@ -44,6 +44,12 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
     return { status: 'error', message: t('fehler_adresse') };
   }
 
+  // Köderfeld ausgefüllt: ein Formular-Roboter (components/WaitlistForm.tsx). Dieselbe Antwort wie
+  // bei Erfolg, aber kein Eintrag und keine Mail.
+  if (String(formData.get('of_feld') ?? '') !== '') {
+    return { status: 'ok', message: email };
+  }
+
   try {
     const db = createAdminClient();
 

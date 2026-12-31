@@ -62,6 +62,18 @@ export default function WaitlistForm({ compact = false }: { compact?: boolean })
   return (
     <form action={formAction} noValidate className="space-y-4">
       <input type="hidden" name="sprache" value={locale} />
+      {/* Köder für Formular-Roboter (seit 31.12.2026). Ein Mensch sieht dieses Feld nicht und kommt
+          mit der Tastatur nicht hinein; ein Roboter, der alle Felder ausfüllt, füllt auch dieses.
+          Dann tut app/actions/join.ts so, als sei alles gut, verschickt aber nichts. Ohne den Köder
+          konnte ein Roboter über dieses Formular Bestätigungsmails an beliebige fremde Adressen
+          auslösen, in OneFams Namen. Der Name des Feldes ist mit Absicht nichtssagend: Auf
+          „website“ oder „url“ springt das automatische Ausfüllen mancher Browser an. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label>
+          Bitte leer lassen
+          <input type="text" name="of_feld" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
       {!compact && (
         <div>
           <label htmlFor="wl-name" className="mb-2 block font-body text-sm text-secondary">
