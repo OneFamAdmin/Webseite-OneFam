@@ -6,6 +6,8 @@ import { createClient } from '@/lib/supabase/server';
 import { sendWelcomeEmail } from '@/lib/email/send';
 import { promotePendingBuyer } from '@/lib/woo/promote';
 import { pageMetadata } from '@/lib/seo';
+import { AUSWAHL_FREIGEGEBEN } from '@/lib/auswahl';
+import { DEFAULT_LOCALE, joinPath } from '@/i18n/routing';
 import Lockup from '@/components/Lockup';
 
 // noindex: Diese Seite wird nur über den Bestätigungslink aus der E-Mail erreicht
@@ -26,6 +28,14 @@ export default async function BestaetigenPage({
 }: {
   searchParams: Promise<{ g?: string; n?: string }>;
 }) {
+  // GEPARKT SEIT 31.12.2026: Solange die Auswahl nicht freigegeben ist, führt diese Adresse auf die
+  // Warteliste (Schalter und Begründung in lib/auswahl.ts). Die Umleitung steht mit Absicht VOR allem
+  // anderen: keine Anmeldung, kein Eintrag in `entries`, keine Willkommensmail. Vorher wurde jeder
+  // Angemeldete, der die Adresse aufrief, eingetragen und bekam „deine Teilnahme ist bestätigt“.
+  // Ziel ist /join ohne Sprachpräfix: Die Middleware schickt jeden von dort in seine Sprache.
+  // Alles darunter bleibt stehen, es ist der Weg zurück. lib/auswahl.test.ts wacht über die Reihenfolge.
+  if (!AUSWAHL_FREIGEGEBEN) redirect(joinPath(DEFAULT_LOCALE));
+
   const { g, n } = await searchParams;
   const supabase = await createClient();
   const {
