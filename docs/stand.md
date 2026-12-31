@@ -4,7 +4,18 @@
 
 **Auftrag (Labi, 31.12.2026):** vor dem Start der Werbung die ganze Website prüfen: Texte „menschlicher“ („diese langen Bindestriche, das ist
 typisch KI-like“), Gestaltung, Technik im Hintergrund, Grösse und Ladezeit. Alles lokal am Produktionsbau gemessen (Port 3111), live nur ein
-einziger Abruf (404-Probe). **Elf Commits `51f4b7c` bis zum Stand-Commit liegen lokal auf `main`; gepusht ist nichts.**
+einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Commits `51f4b7c` bis `6a15a7a`, dazu drei ältere zum Stand).
+
+### Gepusht und live nachgemessen (31.12.2026, 14:30)
+
+- **Push mit Labis Ja:** 14 Commits (`a84b856..6a15a7a`), Bau bei Vercel 73 s, Zustand READY, auf `onefam.ch`. Laufzeitfehler in der Stunde danach: keine.
+- **Acht Abrufe live:** `/de`, `/de/agb`, `/de/shop-by-country` → `x-vercel-cache: PRERENDER`; `/de/albania` und `/de/produkt/albania-hoodie` → erster
+  Abruf `MISS`, zweiter nach 2 s `HIT`; `/de/gibt-es-nicht-pruefung` → 404, `noindex`, keine kanonische Adresse. Kein `X-Powered-By`.
+- **Gedankenstriche live:** Startseite, AGB, Länderübersicht 0. Albanien 1, Produktseite 2, alle drei aus dem Shop: „… info@onefam.ch — du bekommst
+  Ersatz …“ (Versandklappe, Snippet 69) und „… Bangladesch — GOTS-zertifiziert“ (Snippet 68).
+- **Im echten Chrome** (`/de/produkt/albania-hoodie`): erste Antwort nach 168 ms, fertig geladen nach 2171 ms, 17 Bilder, kein Fehlbild, Seite reagiert,
+  „Zurzeit nicht bestellbar“ mit „Bescheid geben“ (richtig bis 03.01.), Konsole ohne Meldung der Seite.
+- **Aufgefallen:** Die Funktionen laufen in der Region `iad1` (Washington). Shop und Besucher sitzen in Europa. Nicht geändert (Einstellung bei Vercel).
 
 ### Der Hauptbefund: keine Seite war vorgebaut
 
@@ -106,7 +117,7 @@ einziger Abruf (404-Probe). **Elf Commits `51f4b7c` bis zum Stand-Commit liegen 
 
 ### Offen, Entscheid bei Labi
 
-- **Push** der elf Commits. Danach live: eine Länderseite zweimal abrufen (zweiter Abruf muss aus dem Speicher kommen) und den Verbrauch ansehen.
+- **Verbrauch bei Vercel in einigen Tagen ansehen:** Die Rechenzeit je Tag muss deutlich unter den bisherigen 7,6 Minuten liegen.
 - **`/join/bestaetigen` ist weiter erreichbar:** Wer angemeldet ist und die Adresse aufruft, bekommt einen Eintrag in `entries` und die
   Willkommensmail mit „deine Teilnahme für <Jahr> ist bestätigt“ (`lib/email/send.ts`). Kein öffentlicher Link führt dorthin; die Anmeldung
   leitet auf `/mein-bereich`. Rechtlich heikel (geparkter Trichter), nicht angefasst.
