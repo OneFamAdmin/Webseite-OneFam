@@ -2,6 +2,10 @@ import { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
+  // Keine Kopfzeile „X-Powered-By: Next.js“ (seit 31.12.2026): Sie nützt keinem Besucher und
+  // sagt jedem, der nach Schwachstellen sucht, womit die Seite gebaut ist.
+  poweredByHeader: false,
+
   async redirects() {
     return [
       {
@@ -43,7 +47,9 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+          // Ohne `interest-cohort=()` (seit 31.12.2026): Chrome kennt die Angabe nicht mehr und schrieb auf
+          // jeder Seite eine Warnung in die Konsole („Unrecognized feature: 'interest-cohort'“).
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
       {

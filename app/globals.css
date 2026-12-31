@@ -71,8 +71,16 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
+}
+
+/* Weiches Rollen zu den Sprungmarken (#about, #faq …) nur für Besucher, die Bewegung nicht
+   abgestellt haben (seit 31.12.2026). Vorher galt es für alle, auch wenn im Gerät „Bewegung
+   reduzieren“ eingeschaltet war; die Animationen der Seite achten schon darauf (layout/index.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Bildwache (25.12.2026): Ein Bild des Shops ist unsichtbar, bis es geladen ist. So zeichnet der
