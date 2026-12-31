@@ -9,7 +9,7 @@ import type { KachelProdukt } from '@/lib/shop/typen';
 import { kategoriePfad, type Locale } from '@/i18n/routing';
 import { preisText } from '@/lib/shop/waehrung';
 import { useWaehrung } from './useWaehrung';
-import { WARTELISTE_ZIEL } from '@/lib/shop/warteliste';
+import { WARTELISTE_ZIEL, wartelisteSatz } from '@/lib/shop/warteliste';
 import { WARTELISTE } from './WartelisteEintrag';
 
 // "Nach Land shoppen" auf onefam.ch (21.11.2026): Suche, die Länder und Linien,
@@ -140,10 +140,8 @@ import { WARTELISTE } from './WartelisteEintrag';
  */
 const ZEICHEN_KLEIN = '/shop/zeichen/klein';
 
-/** Ab so vielen Einträgen plant OneFam die Auflage — derselbe Wert wie im Shop (WZIEL). */
+/** Ab so vielen Einträgen plant OneFam die Auflage. Zahl, Schwelle für den Stand und die Wahl des Satzes: lib/shop/warteliste.ts. */
 const ZIEL = WARTELISTE_ZIEL;
-/** Erst ab so vielen bestätigten Einträgen wird der Stand gezeigt — wie im Shop. */
-const STAND_AB = 10;
 /**
  * Eingeklappt zeigt die Wand so viele Länder. Muss durch 3, 4 und 6 teilbar sein
  * (das Raster steht in drei, vier oder sechs Spalten), sonst bleibt in der letzten
@@ -623,9 +621,7 @@ export default function LaenderWand({
                 </p>
               )}
               <p className="mt-3 font-body text-sm text-faint" aria-live="polite">
-                {bestaetigt != null && bestaetigt >= STAND_AB
-                  ? t('stand', { n: bestaetigt, ziel: ZIEL })
-                  : t('ziel', { ziel: ZIEL })}
+                {t(wartelisteSatz(bestaetigt), { n: bestaetigt ?? 0, ziel: ZIEL })}
               </p>
 
               {zustand !== 'ok' ? (
