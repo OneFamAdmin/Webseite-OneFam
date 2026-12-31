@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "OneFam | Ropa para quienes pertenecen a más de un lugar",
-    "description": "Ropa y una comunidad para quienes responden a «¿De dónde eres?» con una coma. No es para todo el mundo, y ese es justamente el punto."
+    "description": "Ropa y una comunidad para quienes responden a «¿De dónde eres?» con una coma. Muchos países, una sola familia."
   },
   "nav": {
     "about": "Sobre nosotros",
@@ -18,13 +18,13 @@
     "claim": "Para quienes pertenecen a más de un lugar",
     "subline": "Ropa y una comunidad para personas cuya respuesta lleva una coma.",
     "cta_primary": "Join the Fam",
-    "cta_secondary": "Ir a la tienda",
+    "cta_secondary": "Ver las piezas",
     "scroll": "Desplazarse hacia abajo"
   },
   "what_is_onefam": {
     "label": "¿Qué es OneFam?",
     "title": "Un espacio donde no tienes que explicarte.",
-    "intro": "OneFam es un espacio para personas que se toman en serio, también los sueños que no le cuentas a nadie más. Aquí nadie habla del tiempo. Hablamos de lo que de verdad te mueve."
+    "intro": "Queremos saber de dónde eres. Nos interesa más quién eres: cómo piensas, qué defiendes, cómo miras la vida. OneFam es una familia para personas que se tratan con honestidad y no fingen nada. Hoy nos reconocemos por una señal. La meta son encuentros de verdad."
   },
   "how_it_works": {
     "title": "Así funciona OneFam",
@@ -55,7 +55,7 @@
   "travel_pool": {
     "label": "Nuestra visión",
     "title": "Algún día viajaremos juntos.",
-    "description": "Una parte de nuestro beneficio queda reservada para la Fam, para el día en que no nos encontremos solo en línea. Todavía no es una oferta. Es la dirección en la que vamos.",
+    "description": "Una parte de nuestro beneficio queda reservada para la Fam, para el día en que nos sentemos a la misma mesa en vez de frente a pantallas. Todavía no es una oferta. Es la dirección en la que vamos. Y si antes te cruzas con alguien de la Fam en tu ciudad: mejor todavía.",
     "points": [
       "Empezamos desde cero y te llevamos con nosotros desde el principio.",
       "Nada de esto se vende, se promete ni se sortea.",
@@ -66,64 +66,64 @@
   "product_bridge": {
     "label": "Las piezas",
     "title": "Una señal discreta de reconocimiento.",
-    "intro": "No es un artículo de catálogo ni un logotipo para presumir. Una señal que las personas adecuadas reconocen y el resto pasa por alto. Así debe ser.",
+    "intro": "Una risa en el pecho. La cara es la misma en todas partes, solo cambian los colores según el país. Quien la conoce, la reconoce.",
     "haltung": "Tu ropa muestra lo que defiendes. Lo más importante no lo llevas puesto.",
     "lines": [
       {
         "name": "La línea del logotipo",
-        "text": "La señal básica y discreta. Para quienes forman parte, sin que nadie tenga que decirlo. Lo bastante sobria para cada día, lo bastante clara para quienes saben."
+        "text": "La señal por sí sola. Para quienes forman parte, sin que nadie tenga que decirlo. Lo bastante sobria para cada día, lo bastante clara para quienes la conocen."
       },
       {
         "name": "Las líneas de país",
-        "text": "Albania. Afganistán. Andorra. Argentina. Para ese hogar que solo se puede sentir, vengas de allí o simplemente nunca te haya soltado."
+        "text": "La misma risa con los colores de tu país. Para la parte de tu respuesta que viene después de la coma. Vengas de allí o simplemente nunca te haya soltado. Albania abre el camino. Qué país viene después, lo decides tú también."
       }
     ],
     "cta": "Ver las piezas"
   },
   "values": {
-    "label": "Code of Conduct",
+    "label": "Nuestro código",
     "title": "The Family Code",
-    "intro": "No es un reglamento. Es una puerta. Cuatro cosas. Si asientes a las cuatro, ya eres de los nuestros. Si alguna te incomoda, este no es tu sitio. Ambas cosas están bien.",
+    "intro": "Cuatro cosas a las que nos atenemos. Si asientes a las cuatro, ya eres de los nuestros.",
     "items": [
       {
         "title": "Nos tomamos en serio",
-        "text": "No en la versión de charla ligera. Preguntamos en qué estás trabajando, y esperamos la respuesta. Quien solo quiere que lo vean se ha equivocado de sala."
+        "text": "Preguntamos en qué estás trabajando, y esperamos la respuesta. Nos interesa quién eres, no lo que aparentas."
       },
       {
         "title": "Te lo decimos a la cara",
         "text": "Con honestidad, aunque incomode. Hablar de alguien en lugar de hablar con él: es lo único que aquí no funciona."
       },
       {
-        "title": "Nos hacemos útiles",
-        "text": "Alguien de aquí puede abrir la puerta ante la que estás. Pregúntalo. Y cuando sea al revés, ábrela tú."
+        "title": "Nos abrimos puertas",
+        "text": "Alguien de aquí puede abrir la puerta ante la que estás. Pregúntalo. Y cuando sea al revés, ábrela tú. Sin esperar nada a cambio."
       },
       {
-        "title": "Protegemos la sala",
-        "text": "Sin dramas, sin público, sin capturas de pantalla. Lo que se dice aquí se queda aquí. Por eso aquí se habla de verdad."
+        "title": "Lo que te confían se queda contigo",
+        "text": "Quien habla con franqueza confía en ti. Lo que alguien te confía, no lo cuentas. No hace falta más para que se hable con honestidad."
       }
     ],
     "long_label": "La versión larga",
     "long": [
       "Las cuatro frases de arriba son el resultado, no el principio. Aquí está de dónde vienen.",
-      "Nos tomamos en serio. OneFam no empezó como una marca de moda, sino con una sensación: estar en la sala correcta, con la gente correcta, donde no había que explicarse. Quien tiene una respuesta con coma conoce de sobra la otra versión: la repregunta, la pausa breve, la explicación. Aquí eso desaparece. Queda la única pregunta que cuenta: en qué estás trabajando. Y esperamos la respuesta.",
+      "Nos tomamos en serio. OneFam no empezó como una marca de moda, sino con una sensación: estar entre personas ante las que no hay que fingir. De dónde eres, aquí se cuenta rápido y nunca da igual. Después se trata de ti: cómo piensas, qué te ocupa, qué tienes entre manos. Queda la pregunta que cuenta: ¿en qué estás trabajando? Y esperamos la respuesta.",
       "Te lo decimos a la cara. En una sala donde nadie tiene que explicarse, también se puede decir lo incómodo. No alcanza a quién eres, solo a lo que estás haciendo ahora. Eso es justo lo que hace posible la honestidad aquí. Y por eso hablar de alguien en lugar de hablar con él es lo único que no encaja: le quita la posibilidad de responder.",
-      "Nos hacemos útiles. No es una declaración de intenciones, ya está en marcha. Qué país se hace a continuación lo decide la fam: fabricamos aquello para lo que se apunta suficiente gente. En pequeño es lo mismo: ves la señal en alguien y empieza una conversación que si no no habría ocurrido. No llevamos ninguna lista de esto. Quien solo toma acaba notando que vuelve menos.",
-      "Protegemos la sala. Es la más incómoda de las cuatro, y aquella de la que dependen las otras tres. «No hay que explicarse» solo se sostiene mientras nada salga de aquí. Una sala de la que se sacan cosas se convierte enseguida en una sala donde ya nadie dice nada. Sin dramas, sin público, sin capturas de pantalla. No por secretismo, sino para que aquí pueda decirse algo de verdad.",
+      "Nos abrimos puertas. No es una declaración de intenciones, ya está en marcha. Qué país se hace a continuación lo decide la fam: fabricamos aquello para lo que se apunta suficiente gente. En pequeño es lo mismo: ves la señal en alguien y empieza una conversación que si no no habría ocurrido. No llevamos ninguna lista de esto. Quien ayuda no espera nada a cambio.",
+      "Lo que te confían se queda contigo. Sin esto, las otras tres no se sostienen. Quien habla con honestidad de sí mismo confía en que no vaya de boca en boca. No tiene nada que ver con secretos. En una familia, eso se da por hecho.",
       "Aquí no hay más. No es un lugar al que se va. Es una sensación que se lleva."
     ]
   },
   "philosophy": {
     "label": "Filosofía",
-    "quote": "Rodéate de personas que ven en ti más de lo que tú ves en ti. Mantén la distancia de quienes necesitan empequeñecerte para sentirse grandes. Quien cree en ti antes que tú es familia."
+    "quote": "Camina con quienes te ven más grande de lo que tú te ves. Con quienes te dicen la verdad a la cara y hablan bien de ti a tus espaldas. Con quienes te levantan cuando caes y se alegran cuando subes. Quien está así a tu lado es familia."
   },
   "why_we_do_this": {
     "label": "Por qué hacemos esto",
     "title": "Un sentimiento que te acompaña a todas partes.",
     "paragraphs": [
-      "OneFam nació en una época silenciosa, cuando la cercanía pasó durante un tiempo solo por las pantallas.",
-      "Empezó en voz baja: encuentros pequeños y escogidos, para personas que querían volver a verse de verdad. El lugar adecuado, la gente adecuada y conversaciones de las que salías con más valor del que habías traído.",
-      "En algún momento llegó la pregunta: ¿y si ese sentimiento pudiera acompañarte a todas partes, da igual en cuántos lugares te sientas en casa? De ahí nació OneFam.",
-      "No más alto. Más de verdad."
+      "OneFam nació en la época en que solo nos veíamos a través de pantallas.",
+      "Empezó en voz baja: pequeñas veladas para personas que querían volver a verse de verdad. Orígenes muy distintos, la misma actitud: hablar con honestidad, escuchar con honestidad, no fingir nada. Salías con más valor del que habías traído.",
+      "En algún momento llegó la pregunta: ¿y si pudieras llevarte eso a cada lugar donde te sientes en casa? De ahí nació OneFam.",
+      "Muchos países. Una sola familia."
     ]
   },
   "faq": {
