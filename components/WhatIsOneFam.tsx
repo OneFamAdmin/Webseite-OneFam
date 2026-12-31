@@ -44,7 +44,12 @@ const WhatIsOneFam = () => {
             die Small-Talk-Variante"); sein Satz hängt jetzt am Intro. „Haltung statt
             Fassade" erklärt, warum das Zeichen still ist, und steht deshalb bei den
             Stücken (product_bridge.haltung). Labis Vorschlag, in der Vorschau
-            „Roter Faden" angesehen. Nichts gestrichen, nur umgezogen. */}
+            „Roter Faden" angesehen. Nichts gestrichen, nur umgezogen.
+            Seit 31.12.2026 ist der Absatz neu: Er sagt jetzt in Labis Worten, worum es geht
+            („Woher du kommst, wollen wir wissen. Wer du bist, interessiert uns mehr“), und nennt
+            ehrlich den Stand: Heute erkennt man sich am Zeichen, das Ziel sind echte Treffen. Der
+            Satz vom Wetter ist damit weg. Vorher sprach die Seite in der Gegenwart von einem Raum,
+            in dem geredet wird; wer sich eintrug, bekam eine Mail. */}
       </MaxWidth>
     </section>
   );

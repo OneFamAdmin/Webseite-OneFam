@@ -33,8 +33,11 @@ const TravelPool = () => {
       <MarbleBg opacity={0.5} />
       <MaxWidth className="relative z-10 flex flex-col items-center text-center">
         {/* Ansichtskarte seit 18.10.2026: ein gedeckter Tisch am Hafen, die Stühle warten
-            auf Gäste — das Bild zum Satz „für den Tag, an dem wir uns nicht mehr nur online
-            begegnen“. Labi hat sie gegen drei Karten (mehrere Orte) gewählt: OneFam handelt
+            auf Gäste — das Bild zum Satz „für den Tag, an dem wir an einem Tisch sitzen statt vor
+            Bildschirmen“ (so seit 31.12.2026; vorher „an dem wir uns nicht mehr nur online
+            begegnen“. Am selben Tag kam der Satz mit der eigenen Stadt dazu: Labi wünscht sich, dass
+            sich Leute auch vorher schon treffen. Beides verspricht nichts, alle Einschränkungen
+            stehen wortgleich da). Labi hat sie gegen drei Karten (mehrere Orte) gewählt: OneFam handelt
             von Menschen, nicht von Orten. Keine Schrift, kein Ortsname, weil die Vision kein
             Reiseziel verspricht. Rein schmückend, daher alt="". Gedämpft auf Sättigung 0,35
             wie das Foto „Warum“ — das Original war das bunteste Bild der Seite. Herkunft und

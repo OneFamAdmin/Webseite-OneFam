@@ -37,6 +37,16 @@ import Zweispalter from './Zweispalter';
  * lief der ganze Abschnitt als eine Spalte am linken Rand, 1826 px hoch bei 1440 px Breite,
  * die rechte Haelfte leer. Der Kopf bleibt beim Scrollen stehen. Die Ziffer 01 steht auf der
  * Hoehe des Etiketts, deshalb rechts kein Abstand nach oben. Handy und Tablet unveraendert.
+ *
+ * SEIT 31.12.2026 (ABENDS) OHNE SCHWEIGEREGEL, NUR TEXTE: Labi fand „Kein Drama, kein Publikum,
+ * keine Screenshots“ „voellig uebertrieben“, es klinge „mega sektenmaessig“. Sein Ziel ist das
+ * Gegenteil eines geschlossenen Kreises: so viele Menschen wie moeglich, echte Treffen. Regel 4
+ * heisst seither „Was man dir anvertraut, bleibt bei dir“ (Anstand statt Schweigegeluebde),
+ * Regel 3 „Wir oeffnen einander Tueren“ mit dem Zusatz „Ohne etwas dafuer zu erwarten“ (so lebt
+ * er es). Aus der Einleitung sind „Kein Regelwerk. Eine Tuer.“ und „Wen eines davon stoert, der
+ * ist hier falsch“ gestrichen, aus Regel 1 „ist im falschen Raum“. Das Etikett heisst „Unser
+ * Kodex“ statt „Code of Conduct“ (en: „What we live by“). Wer hier wieder aussperrt oder
+ * Geheimhaltung verlangt, holt den Ton zurueck, den Labi nicht will.
  */
 const Values = () => {
   const t = useTranslations('values');

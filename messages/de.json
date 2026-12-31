@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "OneFam | Mode für alle, die zu mehr als einem Ort gehören",
-    "description": "Kleidung und eine Community für alle, deren Antwort auf «Woher kommst du?» ein Komma hat. Nicht für alle, und genau das ist der Punkt."
+    "description": "Kleidung und eine Community für alle, deren Antwort auf «Woher kommst du?» ein Komma hat. Viele Länder, eine Familie."
   },
   "nav": {
     "about": "Über uns",
@@ -18,13 +18,13 @@
     "claim": "Für alle, die zu mehr als einem Ort gehören",
     "subline": "Kleidung und eine Community für Menschen, deren Antwort ein Komma hat.",
     "cta_primary": "Join the Fam",
-    "cta_secondary": "Zum Shop",
+    "cta_secondary": "Stücke ansehen",
     "scroll": "Nach unten scrollen"
   },
   "what_is_onefam": {
     "label": "Was ist OneFam?",
     "title": "Ein Raum, in dem man sich nicht erklären muss.",
-    "intro": "OneFam ist ein Raum für Menschen, die einander ernst nehmen. Auch die Träume, die man sonst niemandem erzählt. Hier redet niemand übers Wetter, sondern über das, was dich wirklich bewegt."
+    "intro": "Woher du kommst, wollen wir wissen. Wer du bist, interessiert uns mehr: wie du denkst, wofür du stehst, wie du auf das Leben schaust. OneFam ist eine Familie für Menschen, die einander ehrlich begegnen und nichts vorspielen. Heute erkennt man sich an einem Zeichen. Das Ziel sind echte Treffen."
   },
   "how_it_works": {
     "title": "So funktioniert OneFam",
@@ -55,7 +55,7 @@
   "travel_pool": {
     "label": "Unsere Vision",
     "title": "Irgendwann reisen wir gemeinsam.",
-    "description": "Ein Teil unseres Gewinns bleibt für die Fam reserviert. Für den Tag, an dem wir uns nicht mehr nur online begegnen. Das ist noch kein Angebot. Es ist die Richtung, in die wir gehen.",
+    "description": "Ein Teil unseres Gewinns bleibt für die Fam reserviert. Für den Tag, an dem wir an einem Tisch sitzen statt vor Bildschirmen. Das ist noch kein Angebot. Es ist die Richtung, in die wir gehen. Und wenn du vorher schon jemanden aus der Fam in deiner Stadt triffst: umso besser.",
     "points": [
       "Wir starten bei null und nehmen dich von Anfang an mit.",
       "Nichts davon wird verkauft, versprochen oder verlost.",
@@ -66,64 +66,64 @@
   "product_bridge": {
     "label": "Die Stücke",
     "title": "Ein stilles Erkennungszeichen.",
-    "intro": "Kein Katalogartikel, kein Logo zum Angeben. Ein Zeichen, das die richtigen Menschen erkennen und der Rest übersieht. Genau so soll es sein.",
+    "intro": "Ein Lachen auf der Brust. Das Gesicht ist überall dasselbe, nur die Farben wechseln mit dem Land. Wer es kennt, erkennt es.",
     "haltung": "Die Kleidung zeigt, wofür du stehst. Das Wichtigste trägst du nicht am Körper.",
     "lines": [
       {
         "name": "Die Logo-Linie",
-        "text": "Das stille Grundzeichen. Für alle, die dazugehören, ohne dass es jemand ausspricht. Zurückhaltend genug für jeden Tag, deutlich genug für die, die wissen."
+        "text": "Das Zeichen für sich allein. Für alle, die dazugehören, ohne dass es jemand ausspricht. Zurückhaltend genug für jeden Tag, deutlich genug für alle, die es kennen."
       },
       {
         "name": "Die Länder-Linien",
-        "text": "Albanien. Afghanistan. Andorra. Argentinien. Für das Zuhause, das du nur fühlen kannst. Ob du von dort kommst oder es dich nie mehr losgelassen hat."
+        "text": "Dasselbe Lachen in den Farben deines Landes. Für den Teil deiner Antwort, der nach dem Komma kommt. Ob du von dort kommst oder es dich nie mehr losgelassen hat. Den Anfang macht Albanien. Welches Land folgt, entscheidest du mit."
       }
     ],
     "cta": "Stücke ansehen"
   },
   "values": {
-    "label": "Code of Conduct",
+    "label": "Unser Kodex",
     "title": "The Family Code",
-    "intro": "Kein Regelwerk. Eine Tür. Vier Dinge. Wer bei allen vier nickt, gehört längst dazu. Wen eines davon stört, der ist hier falsch. Beides ist in Ordnung.",
+    "intro": "Vier Dinge, an die wir uns halten. Wer bei allen vier nickt, gehört längst dazu.",
     "items": [
       {
         "title": "Wir nehmen einander ernst",
-        "text": "Nicht die Small-Talk-Variante. Wir fragen, woran du arbeitest, und warten die Antwort ab. Wer nur gesehen werden will, ist im falschen Raum."
+        "text": "Wir fragen, woran du arbeitest, und warten die Antwort ab. Uns interessiert, wer du bist, nicht, was du darstellst."
       },
       {
         "title": "Wir sagen es dir ins Gesicht",
         "text": "Ehrlich, auch wenn es unangenehm ist. Über jemanden reden statt mit ihm, das ist das Einzige, was hier wirklich nicht geht."
       },
       {
-        "title": "Wir machen uns nützlich",
-        "text": "Irgendwer hier kann die Tür öffnen, vor der du gerade stehst. Frag. Und wenn es umgekehrt ist, öffne sie."
+        "title": "Wir öffnen einander Türen",
+        "text": "Irgendwer hier kann die Tür öffnen, vor der du gerade stehst. Frag. Und wenn es umgekehrt ist, öffne sie. Ohne etwas dafür zu erwarten."
       },
       {
-        "title": "Wir schützen den Raum",
-        "text": "Kein Drama, kein Publikum, keine Screenshots. Was hier gesagt wird, bleibt hier. Deshalb wird hier auch wirklich geredet."
+        "title": "Was man dir anvertraut, bleibt bei dir",
+        "text": "Wer offen redet, verlässt sich auf dich. Was dir jemand anvertraut, erzählst du nicht weiter. Mehr braucht es nicht, damit ehrlich geredet wird."
       }
     ],
     "long_label": "Die lange Fassung",
     "long": [
       "Die vier Sätze oben sind das Ergebnis, nicht der Anfang. Hier steht, woher sie kommen.",
-      "Wir nehmen einander ernst. OneFam begann nicht als Modemarke, sondern mit einem Gefühl: im richtigen Raum zu sein, mit den richtigen Menschen, wo man sich nicht erklären musste. Wer eine Antwort mit Komma hat, kennt die andere Variante zur Genüge: die Nachfrage, die kurze Pause, das Erklären. Hier fällt das weg. Übrig bleibt die einzige Frage, die zählt: woran arbeitest du gerade. Und wir warten die Antwort ab.",
+      "Wir nehmen einander ernst. OneFam begann nicht als Modemarke, sondern mit einem Gefühl: unter Menschen zu sein, denen man nichts vorspielen muss. Woher du kommst, ist bei uns schnell erzählt und nie egal. Dann geht es um dich: wie du denkst, was dich beschäftigt, was du vorhast. Übrig bleibt die Frage, die zählt: Woran arbeitest du gerade? Und wir warten die Antwort ab.",
       "Wir sagen es dir ins Gesicht. In einem Raum, in dem sich niemand erklären muss, kann man auch das Unangenehme sagen. Es trifft dann nicht, wer du bist, sondern nur, was du gerade tust. Genau deshalb ist Ehrlichkeit hier überhaupt möglich. Und deshalb ist über jemanden reden statt mit ihm das Einzige, was wirklich nicht passt: es nimmt dem anderen die Möglichkeit zu antworten.",
-      "Wir machen uns nützlich. Das ist keine Absichtserklärung, das läuft schon. Welches Land als Nächstes gemacht wird, entscheidet die Fam mit: Gebaut wird, wofür sich genug Leute eintragen. Im Kleinen ist es dasselbe: du siehst das Zeichen bei jemandem, und es fängt ein Gespräch an, das sonst nicht stattgefunden hätte. Wir führen darüber keine Liste. Wer nur nimmt, merkt irgendwann, dass weniger zurückkommt.",
-      "Wir schützen den Raum. Das ist die unbequemste der vier Regeln und die, ohne die die anderen drei nicht funktionieren. „Man muss sich nicht erklären“ hält nur, solange nichts nach draussen getragen wird. Ein Raum, aus dem Dinge herausgetragen werden, ist nach kurzer Zeit ein Raum, in dem niemand mehr etwas sagt. Kein Drama, kein Publikum, keine Screenshots. Nicht aus Geheimniskrämerei, sondern damit hier überhaupt etwas Echtes gesagt werden kann.",
+      "Wir öffnen einander Türen. Das ist keine Absichtserklärung, das läuft schon. Welches Land als Nächstes gemacht wird, entscheidet die Fam mit: Gebaut wird, wofür sich genug Leute eintragen. Im Kleinen ist es dasselbe: du siehst das Zeichen bei jemandem, und es fängt ein Gespräch an, das sonst nicht stattgefunden hätte. Wir führen darüber keine Liste. Wer hilft, erwartet nichts dafür.",
+      "Was man dir anvertraut, bleibt bei dir. Ohne das tragen die anderen drei nicht. Wer ehrlich über sich redet, verlässt sich darauf, dass es nicht die Runde macht. Mit Geheimnissen hat das nichts zu tun. In einer Familie versteht sich das von selbst.",
       "Mehr steht hier nicht. Kein Ort, zu dem man geht. Ein Gefühl, das man trägt."
     ]
   },
   "philosophy": {
     "label": "Philosophie",
-    "quote": "Umgib dich mit Menschen, die mehr in dir sehen, als du selbst in dir siehst. Halte Abstand von denen, die dich klein halten müssen, um sich selbst gross zu fühlen. Wer an dich glaubt, bevor du es selbst tust, ist Familie."
+    "quote": "Geh mit denen, die dich grösser sehen, als du dich selbst siehst. Die dir die Wahrheit ins Gesicht sagen und hinter deinem Rücken gut von dir reden. Die dich aufrichten, wenn du fällst, und sich freuen, wenn du steigst. Wer so an deiner Seite steht, ist Familie."
   },
   "why_we_do_this": {
     "label": "Warum wir das machen",
     "title": "Ein Gefühl, das überallhin mitkommt.",
     "paragraphs": [
-      "OneFam ist in einer stillen Zeit entstanden, als Nähe für eine Weile nur noch durch Bildschirme stattfand.",
-      "Es begann leise: kleine, handverlesene Treffen für Menschen, die sich wieder echt begegnen wollten. Der richtige Ort, die richtigen Leute und Gespräche, aus denen man mit mehr Mut herausging, als man hineingebracht hatte.",
-      "Irgendwann kam die Frage: Was, wenn dieses Gefühl dich überallhin begleiten könnte, egal, an wie vielen Orten du zuhause bist? Daraus wurde OneFam.",
-      "Nicht lauter. Echter."
+      "OneFam ist in der Zeit entstanden, in der man sich nur noch auf Bildschirmen sah.",
+      "Es begann leise: kleine Abende für Menschen, die sich wieder echt begegnen wollten. Verschiedenste Herkunft, dieselbe Haltung: ehrlich reden, ehrlich zuhören, nichts vorspielen. Man ging mit mehr Mut hinaus, als man hineingebracht hatte.",
+      "Irgendwann kam die Frage: Was, wenn man das mitnehmen könnte, an jeden Ort, an dem du zuhause bist? Daraus wurde OneFam.",
+      "Viele Länder. Eine Familie."
     ]
   },
   "faq": {
@@ -140,7 +140,7 @@
       },
       {
         "question": "Was bringt mir der Eintrag in die Warteliste?",
-        "answer": "Du erfährst als Erste:r, wenn wir den nächsten Schritt gehen. Kein Kauf nötig, keine Bedingungen, keine Verpflichtung."
+        "answer": "Du erfährst es zuerst, wenn wir den nächsten Schritt gehen. Kein Kauf nötig, keine Bedingungen, keine Verpflichtung."
       },
       {
         "question": "Bringt mir ein Kauf irgendeinen Vorteil?",

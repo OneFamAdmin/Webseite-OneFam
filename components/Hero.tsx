@@ -65,7 +65,10 @@ const Hero = () => {
             Knöpfe nebeneinander stritten um den ersten Blick. Der Verlauf bleibt am Knopf der
             Kopfzeile und am Abschluss der Seite (FinalCta).
             Die Schlüssel der Texte heissen noch nach der alten Reihenfolge (cta_secondary ist der
-            Shop, cta_primary die Warteliste); die Wörter selbst sind unverändert. */}
+            Shop, cta_primary die Warteliste).
+            Der Shop-Knopf heisst seit 31.12.2026 abends „Stücke ansehen“ wie der goldene Knopf bei
+            den Stücken weiter unten (vorher „Zum Shop“): „Shop“ war das kälteste Wort der Seite, und
+            zwei goldene Knöpfe mit demselben Ziel sollen dasselbe sagen. */}
         <Reveal delay={0.18} className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Button as="a" href={shopEinstieg(locale).href} variant="primary" className="w-full sm:w-auto">
             {t('cta_secondary')}

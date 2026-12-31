@@ -47,7 +47,12 @@ const Philosophy = () => {
             Ausgleich stand das Wort je nach Breite zufaellig allein in der letzten Zeile.
             EB Garamond kursiv seit 18.10.2026 (vorher Cabinet halbfett): hier entsteht
             am ehesten das "old fashion", das Labi wollte. Auf dem Handy 26 px statt der
-            31 px vom Desktop — die Vorschau hatte dort fest 31 px, das war zu gross. */}
+            31 px vom Desktop — die Vorschau hatte dort fest 31 px, das war zu gross.
+            Seit 31.12.2026 steht hier Labis eigenes Motto in neuer Fassung („Geh mit denen, die dich
+            grösser sehen …“). Er wollte es nicht „standard motivationsmässig“, sondern wie einen
+            alten Lehrsatz: kurze, gleich gebaute Sätze in Bildern, als Anweisung. Deshalb fehlen
+            Wörter wie „beste Version“, „Support“ oder „Negativität“, und der Satz „Halte Abstand von
+            denen, die dich klein halten müssen“ ist gestrichen. Das Schlusswort bleibt „Familie“. */}
         <Reveal delay={0.16}>
           <blockquote className="mx-auto max-w-[720px] text-balance font-serif text-[1.625rem] font-normal italic leading-[1.3] text-primary md:text-[1.95rem]">
             {t('quote')}

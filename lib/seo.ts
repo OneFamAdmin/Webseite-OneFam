@@ -20,7 +20,7 @@ export const SITE_NAME = 'OneFam';
 // Eine Link-Vorschau, die etwas anderes verspricht als die Seite, kostet Vertrauen.
 export const DEFAULT_TITLE = 'OneFam | For souls who belong to more than one place';
 export const DEFAULT_DESCRIPTION =
-  'Kleidung und eine Community für alle, deren Antwort auf «Woher kommst du?» ein Komma hat. Nicht für alle, und genau das ist der Punkt.';
+  'Kleidung und eine Community für alle, deren Antwort auf «Woher kommst du?» ein Komma hat. Viele Länder, eine Familie.';
 
 // 1200 × 630 ist das Format, das Facebook, WhatsApp, LinkedIn, X und iMessage
 // gleichermassen ohne Beschnitt anzeigen. Als JPEG, weil WhatsApp WebP-Vorschauen

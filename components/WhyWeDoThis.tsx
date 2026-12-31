@@ -30,6 +30,13 @@ const WhyWeDoThis = () => {
                 // Satoshi. Der Satz „Menschen vergessen, was sie gekauft haben. Aber nie, wo sie
                 // dazugehört haben.“ ist gestrichen (Labi: „wirkt so komisch generiert“) — die
                 // Pointe folgt jetzt direkt auf „Daraus wurde OneFam.“, ohne Extra-Abstand.
+                // Seit 31.12.2026 heisst die Pointe „Viele Länder. Eine Familie.“ (vorher „Nicht
+                // lauter. Echter.“): „lauter“ bezog sich auf nichts davor, und der neue Satz erklärt
+                // den Namen und verbindet die Antwort mit Komma (viele Länder) mit dem, worum es Labi
+                // geht (der Mensch vor der Herkunft, eine Familie). Aus der Erzählung sind am selben
+                // Tag „handverlesen“ und „die richtigen Leute“ gestrichen: Labi will viele Menschen
+                // erreichen, die Seite klang nach geschlossenem Kreis. „Verschiedenste Herkunft“
+                // hat er für die Abende von damals bestätigt.
                 const isPointe = i === paragraphs.length - 1;
                 return (
                   <Reveal key={i} delay={0.08 + i * 0.06}>
