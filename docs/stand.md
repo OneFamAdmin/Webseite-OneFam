@@ -114,7 +114,7 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
-### Nur lokal: goldener Rahmen der kleinen Produktbilder war abgeschnitten (31.12.2026, spät)
+### Live seit 31.12.2026, spät: goldener Rahmen der kleinen Produktbilder ist ganz zu sehen
 
 **Labi (31.12.2026):** Auf der Produktseite ergebe der goldene Rahmen um die kleinen Bilder „beim Durchklicken nie einen ganzen goldenen
 Rahmen“ (oben offen, beim ersten links weg); bei den Farben sei er ganz. „ist das gewollt so?“ Nein, ein Fehler.
@@ -142,7 +142,12 @@ Rahmen“ (oben offen, beim ersten links weg); bei den Farben sei er ganz. „is
   Bau: 1920 × 1080 Bild 822 × 1027, Bildchen 139 px unter dem Rand; 1512 × 827 Bild 732 × 915, 280 px darunter; 1440 × 900 Bild
   693 × 867, 159 px; 1366 × 768 Bild 654 × 817, 241 px; 1280 × 720 Bild 608 × 760, 232 px; 1024 × 768 Bild 488 × 610, 34 px. Ganz zu
   sehen sind die Bildchen erst auf den letzten rund 570 px der Seite (bei 1512 × 827 ab 800 px Rollweg von 1376).
-- Belege und Skripte nur lokal: `docs/privat/rahmen-31122026/`. **Offen:** Push (Labis Ja).
+- Belege und Skripte nur lokal: `docs/privat/rahmen-31122026/`.
+- **Gepusht mit Labis Ja (drei Commits, `49a52e1..1fb70fd`).** Bau bei Vercel `dpl_HRYZmqw3JvCoZEoskJLKvEEzTAhu`: READY, in der Stunde
+  danach kein Laufzeitfehler. **Live nachgemessen (zwei Seitenaufrufe, Albanien Hoodie):** WebKit als iPhone 14 und Chrome 1512 × 1400
+  (höheres Fenster, damit auch das erste Bildchen im Fenster steht): Bildchen 1 bis 4 und Farbe 1, 2, 9 je alle vier Rahmenseiten
+  100 %. Lage unverändert (0 px links, 12 px unter dem Bild, 64 × 80, Innenrand 4 px), keine Seitenfehler.
+- **Offen bei Labi:** Vorschlag zur Höhe des Produktbilds am Computer (angeboten, keine Antwort). **Dieser Nachtrag liegt nur lokal.**
 
 ### Live seit 31.12.2026, spät: `/join/bestaetigen` leitet auf die Warteliste um
 
