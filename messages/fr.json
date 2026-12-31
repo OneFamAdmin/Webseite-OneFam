@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "OneFam | Des vêtements pour celles et ceux qui appartiennent à plus d'un endroit",
-    "description": "Des vêtements et une communauté pour celles et ceux dont la réponse à « D'où viens-tu ? » contient une virgule. Pas pour tout le monde, et c'est précisément le principe."
+    "description": "Des vêtements et une communauté pour celles et ceux dont la réponse à « D'où viens-tu ? » contient une virgule. Tant de pays, une seule famille."
   },
   "nav": {
     "about": "À propos",
@@ -18,13 +18,13 @@
     "claim": "Pour celles et ceux qui appartiennent à plus d'un endroit",
     "subline": "Des vêtements et une communauté pour les personnes dont la réponse contient une virgule.",
     "cta_primary": "Join the Fam",
-    "cta_secondary": "Vers la boutique",
+    "cta_secondary": "Voir les pièces",
     "scroll": "Faire défiler vers le bas"
   },
   "what_is_onefam": {
     "label": "Qu'est-ce que OneFam ?",
     "title": "Un espace où l'on n'a pas à s'expliquer.",
-    "intro": "OneFam est un espace pour celles et ceux qui se prennent mutuellement au sérieux, y compris les rêves qu'on ne raconte à personne d'autre. Ici, personne ne parle de la météo. On parle de ce qui te touche vraiment."
+    "intro": "D'où tu viens, nous voulons le savoir. Qui tu es nous intéresse encore plus : ta façon de penser, ce que tu défends, ton regard sur la vie. OneFam est une famille pour celles et ceux qui sont sincères entre eux et ne jouent aucun rôle. Aujourd'hui, on se reconnaît à un signe. Le but : se rencontrer pour de vrai."
   },
   "how_it_works": {
     "title": "Comment fonctionne OneFam",
@@ -55,7 +55,7 @@
   "travel_pool": {
     "label": "Notre vision",
     "title": "Un jour, nous voyagerons ensemble.",
-    "description": "Une part de notre bénéfice reste réservée à la Fam, pour le jour où nous ne nous croiserons plus seulement en ligne. Ce n'est pas encore une offre. C'est la direction que nous prenons.",
+    "description": "Une part de notre bénéfice reste réservée à la Fam, pour le jour où nous serons assis à la même table plutôt que devant des écrans. Ce n'est pas encore une offre. C'est la direction que nous prenons. Et si d'ici là tu croises quelqu'un de la Fam dans ta ville : tant mieux.",
     "points": [
       "Nous partons de zéro et nous t'emmenons dès le début.",
       "Rien de tout cela n'est vendu, promis ou tiré au sort.",
@@ -66,64 +66,64 @@
   "product_bridge": {
     "label": "Les pièces",
     "title": "Un signe de reconnaissance discret.",
-    "intro": "Pas un article de catalogue, pas un logo pour frimer. Un signe que les bonnes personnes reconnaissent et que les autres ne voient pas. C'est exactement ce qu'on veut.",
+    "intro": "Un rire sur la poitrine. Le visage est partout le même, seules les couleurs changent avec le pays. Qui le connaît le reconnaît.",
     "haltung": "Tes vêtements montrent ce que tu défends. L'essentiel, tu ne le portes pas sur toi.",
     "lines": [
       {
         "name": "La ligne logo",
-        "text": "Le signe de base, discret. Pour celles et ceux qui en font partie, sans que personne ait besoin de le dire. Assez sobre pour tous les jours, assez net pour celles et ceux qui savent."
+        "text": "Le signe, tout seul. Pour celles et ceux qui en font partie, sans que personne ait besoin de le dire. Assez sobre pour tous les jours, assez net pour celles et ceux qui le connaissent."
       },
       {
         "name": "Les lignes pays",
-        "text": "Albanie. Afghanistan. Andorre. Argentine. Pour ce chez-soi qu'on ne peut que ressentir, que tu en viennes ou qu'il ne t'ait jamais lâché."
+        "text": "Le même rire aux couleurs de ton pays. Pour la partie de ta réponse qui vient après la virgule. Que tu en viennes ou qu'il ne t'ait jamais lâché. L'Albanie ouvre la marche. Le pays suivant, tu aides à le choisir."
       }
     ],
     "cta": "Voir les pièces"
   },
   "values": {
-    "label": "Code of Conduct",
+    "label": "Notre code",
     "title": "The Family Code",
-    "intro": "Pas un règlement. Une porte. Quatre choses. Si tu acquiesces aux quatre, tu en fais déjà partie. Si l'une d'elles te dérange, ce n'est pas ta place. Les deux se valent.",
+    "intro": "Quatre choses auxquelles nous nous tenons. Si tu acquiesces aux quatre, tu en fais déjà partie.",
     "items": [
       {
         "title": "Nous nous prenons au sérieux",
-        "text": "Pas la version bavardage. Nous demandons sur quoi tu travailles, et nous attendons la réponse. Celui qui veut seulement être vu s'est trompé de pièce."
+        "text": "Nous demandons sur quoi tu travailles, et nous attendons la réponse. Ce qui nous intéresse, c'est qui tu es, pas le rôle que tu joues."
       },
       {
         "title": "Nous te le disons en face",
         "text": "Honnêtement, même quand c'est désagréable. Parler de quelqu'un plutôt qu'avec lui : c'est la seule chose qui ne passe pas ici."
       },
       {
-        "title": "Nous nous rendons utiles",
-        "text": "Quelqu'un ici peut ouvrir la porte devant laquelle tu te tiens. Demande. Et quand c'est l'inverse, ouvre-la."
+        "title": "Nous nous ouvrons des portes",
+        "text": "Quelqu'un ici peut ouvrir la porte devant laquelle tu te tiens. Demande. Et quand c'est l'inverse, ouvre-la. Sans rien attendre en retour."
       },
       {
-        "title": "Nous protégeons la pièce",
-        "text": "Pas de drame, pas de public, pas de captures d'écran. Ce qui se dit ici reste ici. C'est pour cela qu'on y parle vraiment."
+        "title": "Ce qu'on te confie reste avec toi",
+        "text": "Qui parle ouvertement compte sur toi. Ce qu'on te confie, tu ne le répètes pas. Il n'en faut pas plus pour qu'on se parle franchement."
       }
     ],
     "long_label": "La version longue",
     "long": [
       "Les quatre phrases ci-dessus sont le résultat, pas le début. Voici d'où elles viennent.",
-      "Nous nous prenons au sérieux. OneFam n'a pas commencé comme une marque de mode, mais par un sentiment : être dans la bonne pièce, avec les bonnes personnes, là où l'on n'avait pas à s'expliquer. Qui a une réponse avec une virgule connaît assez l'autre version : la question de suivi, le petit silence, l'explication. Ici, cela disparaît. Reste la seule question qui compte : sur quoi travailles-tu. Et nous attendons la réponse.",
+      "Nous nous prenons au sérieux. OneFam n'a pas commencé comme une marque de mode, mais par un sentiment : être parmi des gens devant qui l'on n'a pas à jouer un rôle. D'où tu viens, chez nous, c'est vite raconté et jamais indifférent. Ensuite il s'agit de toi : ta façon de penser, ce qui t'occupe, ce que tu prépares. Reste la question qui compte : sur quoi travailles-tu en ce moment ? Et nous attendons la réponse.",
       "Nous te le disons en face. Dans une pièce où personne n'a à s'expliquer, on peut aussi dire ce qui dérange. Cela ne touche pas qui tu es, seulement ce que tu fais en ce moment. C'est précisément ce qui rend la franchise possible ici. Et c'est pourquoi parler de quelqu'un plutôt qu'avec lui est la seule chose qui ne passe pas : cela lui retire la possibilité de répondre.",
-      "Nous nous rendons utiles. Ce n'est pas une déclaration d'intention, cela fonctionne déjà. Le prochain pays, c'est la fam qui le décide : nous fabriquons ce pour quoi assez de gens s'inscrivent. À petite échelle, c'est pareil : tu vois le signe sur quelqu'un, et une conversation commence qui n'aurait pas eu lieu autrement. Nous n'en tenons aucun registre. Celui qui ne fait que prendre s'aperçoit un jour qu'il revient moins.",
-      "Nous protégeons la pièce. C'est la plus inconfortable des quatre, et celle dont les trois autres dépendent. « On n'a pas à s'expliquer » ne tient que tant que rien ne sort. Une pièce d'où les choses sortent devient vite une pièce où plus personne ne dit rien. Pas de drame, pas de public, pas de captures d'écran. Non par goût du secret, mais pour qu'on puisse y dire quelque chose de vrai.",
+      "Nous nous ouvrons des portes. Ce n'est pas une déclaration d'intention, cela fonctionne déjà. Le prochain pays, c'est la fam qui le décide : nous fabriquons ce pour quoi assez de gens s'inscrivent. À petite échelle, c'est pareil : tu vois le signe sur quelqu'un, et une conversation commence qui n'aurait pas eu lieu autrement. Nous n'en tenons aucun registre. Qui aide n'attend rien en retour.",
+      "Ce qu'on te confie reste avec toi. Sans cela, les trois autres ne tiennent pas. Qui parle honnêtement de soi compte sur toi pour que cela ne circule pas. Cela n'a rien à voir avec des secrets. Dans une famille, cela va de soi.",
       "Il n'y a rien de plus ici. Pas un lieu où l'on va. Un sentiment que l'on porte."
     ]
   },
   "philosophy": {
     "label": "Philosophie",
-    "quote": "Entoure-toi de personnes qui voient en toi plus que tu n'y vois toi-même. Garde tes distances avec ceux qui ont besoin de te rabaisser pour se sentir grands. Ceux qui croient en toi avant toi sont ta famille."
+    "quote": "Marche avec ceux qui voient en toi plus de grandeur que tu n'en vois toi-même. Qui te disent la vérité en face et disent du bien de toi dans ton dos. Qui te relèvent quand tu tombes et se réjouissent quand tu t'élèves. Qui se tient ainsi à tes côtés, c'est ta famille."
   },
   "why_we_do_this": {
     "label": "Pourquoi nous faisons cela",
     "title": "Un sentiment qui t'accompagne partout.",
     "paragraphs": [
-      "OneFam est né dans une période silencieuse, quand la proximité ne passait plus, pour un temps, que par des écrans.",
-      "Cela a commencé doucement : de petites rencontres choisies avec soin, pour des gens qui voulaient à nouveau se croiser pour de vrai. Le bon endroit, les bonnes personnes, et des conversations dont on repartait avec plus de courage qu'on n'en avait apporté.",
-      "Un jour la question est venue : et si ce sentiment pouvait t'accompagner partout, peu importe le nombre d'endroits où tu te sens chez toi ? OneFam est né de là.",
-      "Pas plus fort. Plus vrai."
+      "OneFam est né à l'époque où l'on ne se voyait plus que sur des écrans.",
+      "Cela a commencé doucement : de petites soirées pour des gens qui voulaient à nouveau se rencontrer pour de vrai. Des origines très diverses, la même attitude : parler franchement, écouter franchement, ne rien jouer. On repartait avec plus de courage qu'on n'en avait apporté.",
+      "Un jour la question est venue : et si tu pouvais emporter cela partout où tu te sens chez toi ? OneFam est né de là.",
+      "Tant de pays. Une seule famille."
     ]
   },
   "faq": {
