@@ -1,5 +1,53 @@
 # Stand — 31.12.2026
 
+## ✍️ 31.12.2026 (Abend): Texte der Startseite neu, in vier Sprachen — lokal, NICHT gepusht
+
+**Auftrag (Labi):** die Texte der Startseite „an sich und ihre Wirkung“ ansehen, zuerst nur Deutsch. Im Gespräch hat er erklärt, worum es bei
+OneFam geht: der Mensch vor der Herkunft („wir interessieren uns, woher du kommst, aber viel mehr für deine Persönlichkeit“), ehrlicher Umgang,
+Türen öffnen ohne etwas zu erwarten, so viele Menschen wie möglich, echte Treffen. „Keine Screenshots“ fand er „mega sektenmässig“.
+
+**Der Gedanke, der alles verbindet:** Woher du kommst, ist der Anfang des Gesprächs, wer du bist, der Rest. Das Komma oben bleibt der Einstieg,
+der Charakter ist das Herz, der Name löst es auf: „Viele Länder. Eine Familie.“
+
+**Geändert (23 Textstellen je Sprache, Schlüssel unverändert):**
+
+- **Was ist OneFam?** Absatz neu („Woher du kommst, wollen wir wissen. Wer du bist, interessiert uns mehr …“), nennt ehrlich den Stand:
+  „Heute erkennt man sich an einem Zeichen. Das Ziel sind echte Treffen.“
+- **Warum:** „handverlesen“ und „die richtigen Leute“ weg, „Verschiedenste Herkunft, dieselbe Haltung“ dazu (von Labi für die Abende
+  bestätigt). Pointe „Viele Länder. Eine Familie.“ statt „Nicht lauter. Echter.“
+- **Die Stücke:** das Wort des Shops, „ein Lachen auf der Brust“; Länder-Linie mit dem Komma („der Teil deiner Antwort, der nach dem Komma
+  kommt“), „Den Anfang macht Albanien. Welches Land folgt, entscheidest du mit.“ Die Aufzählung von vier Ländern ist weg.
+- **Philosophie:** Labis Motto in neuer Fassung („Geh mit denen, die dich grösser sehen, als du dich selbst siehst …“), auf seinen Wunsch
+  wie ein alter Lehrsatz statt „standard motivationsmässig“.
+- **Family Code:** Etikett „Unser Kodex“ (en „What we live by“, fr „Notre code“, es „Nuestro código“); Einleitung ohne „der ist hier
+  falsch“; Regel 3 heisst „Wir öffnen einander Türen“ (+ „Ohne etwas dafür zu erwarten“); Regel 4 „Was man dir anvertraut, bleibt bei dir“
+  statt „Wir schützen den Raum“; lange Fassung in drei Absätzen nachgezogen (Schluss von Regel 4: „In einer Familie versteht sich das von selbst.“).
+- **Vision (rechtlich heikel, nur das Bild getauscht):** „an einem Tisch sitzen statt vor Bildschirmen“, dazu der Satz mit der eigenen Stadt.
+  Alle Einschränkungen wortgleich.
+- **Sonst:** Knopf oben „Stücke ansehen“ statt „Zum Shop“; Beschreibung für Suchmaschinen endet auf „Viele Länder, eine Familie.“ statt
+  „Nicht für alle, und genau das ist der Punkt.“ (auch fest in `lib/seo.ts`, `DEFAULT_DESCRIPTION`); „Du erfährst es zuerst“ statt „als Erste:r“.
+
+**Bewusst nicht gemacht (Labi):** kein Name bei „Wer steht hinter OneFam?“; keine Fragen zum Kaufen auf der Startseite (gehört in den Shop).
+
+**Gemessen (deutsch, offen sichtbare Texte der Startseite):** vorher 514 Wörter mit 19 Verneinungen (3,7 je 100), nachher 566 mit 14 (2,5 je
+100). Lange Fassung: 295 Wörter/20 → 260/17. „Raum“ 4 → 1, „Komma“ 1 → 2, „Familie“ 1 → 3, „Lachen“ 0 → 2. Gedankenstriche in allen vier
+Sprachen 0. Schlüsselstruktur der vier Dateien gleich. Lint, `tsc`, Bau sauber; 51 vorgebaute Seiten. Am lokalen Bau (Port 3111) alle vier
+Sprachen aufgenommen, am Computer (1440 px) und am Handy (390 px): 43 Abschnitte eingeblendet, 10 Bilder geladen, kein Überlauf. Live nichts gemessen.
+
+**Vorschau für Labi (nur lokal):** `docs/privat/vorschau/` — deutsch Computer und Handy (`…-fassung3-…`), en/fr/es je am Computer, jeweils mit
+geöffneter langer Fassung.
+
+**Fallen:**
+- **Der Mess-Browser mit `locale: 'de-CH'` bekommt auf `/` die deutsche Seite** (die Spracherkennung leitet um, richtig so). Englisch misst man
+  mit englischer Browsersprache.
+- **Eine ganze Seite als ein Bild über 16 384 Gerätepixel Höhe zeichnet Chrome nicht verlässlich.** In Stücken von 2400 px aufnehmen (`clip`
+  mit `fullPage`) und zusammensetzen.
+- **Das Wort „screenshot“ steht weiter einmal im HTML:** `shop_widerruf.eingegangen_ohne_mail` („bitte Anzeige aufheben“). Das ist die
+  Widerrufsmeldung, nicht der Kodex.
+
+**Offen:** Push (Labi fragen, gebündelt). Danach `llms.txt` und `llms-full.txt` folgen von selbst (lesen aus `messages/`). Die Titelbilder für
+geteilte Links sind unberührt (sie tragen nur den Claim).
+
 ## 🔎 31.12.2026 (Tag): Gesamtprüfung vor dem Start der Werbung — Texte ohne Gedankenstriche, Seiten vorgebaut; gepusht 14:30, Nachträge vom Nachmittag lokal
 
 **Auftrag (Labi, 31.12.2026):** vor dem Start der Werbung die ganze Website prüfen: Texte „menschlicher“ („diese langen Bindestriche, das ist
