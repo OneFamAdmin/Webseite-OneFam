@@ -215,14 +215,18 @@ pruefe(/setAttribute\('data-da', ''\)/.test(baustein), true, 'ShopBild.tsx: setz
 pruefe(/el\.complete && el\.naturalWidth > 0/.test(baustein), true, 'ShopBild.tsx: ein schon fertiges Bild wird sofort sichtbar');
 pruefe(/addEventListener\('load'/.test(baustein), true, 'ShopBild.tsx: hört am Bild selbst auf „geladen“');
 
-const layout = lies('../../app/layout.tsx');
-pruefe(/dangerouslySetInnerHTML=\{\{ __html: BILDWACHE_SKRIPT \}\}/.test(layout), true, 'layout.tsx: schreibt das Skript in die Seite');
+// Seit 31.12.2026 steht <html> in app/geruest.tsx; app/layout.tsx reicht nur durch (Begründung dort).
+const layout = lies('../../app/geruest.tsx');
+pruefe(/dangerouslySetInnerHTML=\{\{ __html: BILDWACHE_SKRIPT \}\}/.test(layout), true, 'geruest.tsx: schreibt das Skript in die Seite');
 pruefe(
   layout.indexOf('BILDWACHE_SKRIPT }}') < layout.indexOf('<NextIntlClientProvider') && layout.indexOf('<body') < layout.indexOf('BILDWACHE_SKRIPT }}'),
   true,
-  'layout.tsx: das Skript steht im <body> vor dem Inhalt, also vor jedem Bild',
+  'geruest.tsx: das Skript steht im <body> vor dem Inhalt, also vor jedem Bild',
 );
-pruefe(/<html lang=\{htmlSprache\} suppressHydrationWarning>/.test(layout), true, 'layout.tsx: <html> duldet das Merkmal des Skripts');
+pruefe(/<html lang=\{HTML_LANG\[locale\]\} suppressHydrationWarning>/.test(layout), true, 'geruest.tsx: <html> duldet das Merkmal des Skripts');
+// Das Wurzel-Layout darf die Anfrage nicht lesen: Sonst wird jede Seite bei jedem Aufruf neu gerechnet.
+const wurzelLayout = lies('../../app/layout.tsx').replace(/^\s*\/\/.*$/gm, '');
+pruefe(/headers\(|cookies\(|getLocale\(/.test(wurzelLayout + layout.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '')), false, 'layout.tsx und geruest.tsx: lesen die Anfrage nicht (Seiten bleiben vorgebaut)');
 
 // --- Kein Bild läuft am Baustein vorbei ----------------------------------------------------------
 // Geparkte Bausteine bleiben, wie sie sind (CLAUDE.md, „Aktueller Stand“): die Karte des Votings.

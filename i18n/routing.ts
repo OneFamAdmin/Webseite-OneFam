@@ -279,20 +279,10 @@ export function istOhneSprache(pfad: string): boolean {
 }
 
 /**
- * Kopfzeile, mit der die Middleware dem Wurzel-Layout meldet: diese Anfrage
- * geht auf eine Seite ausserhalb der Sprachstruktur.
- *
- * Der Umweg ueber eine Kopfzeile ist noetig, weil app/layout.tsx eine
- * Server-Komponente ist und keinen Zugriff auf den Pfad hat — usePathname()
- * gibt es nur im Browser.
- */
-export const PFAD_OHNE_SPRACHE_HEADER = 'x-onefam-ohne-sprache';
-
-/**
  * Die Sprache der Seiten ausserhalb von app/[locale]/.
  *
  * Sie sind alle auf Deutsch geschrieben — /login, /mein-bereich, /archiv,
- * /join/bestaetigen. Wer eine davon uebersetzt, schiebt sie unter
+ * /join/bestaetigen. Ihre Layouts geben diese Sprache dem Geruest (app/geruest.tsx). Wer eine davon uebersetzt, schiebt sie unter
  * app/[locale]/ und nimmt sie aus OHNE_SPRACHE; dieser Wert wird dann fuer
  * sie nicht mehr gebraucht.
  */

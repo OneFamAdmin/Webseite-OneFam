@@ -15,7 +15,7 @@ import { LAENDER } from '@/lib/shop/laender';
 import { alsMotivText, laendertext, sprachenMitText } from '@/lib/shop/laendertexte';
 import { kategorieMetadata, wunschMetadata } from '@/lib/shop/seoTexte';
 import { brotkrumenSchema, jsonLd, kollektionSchema } from '@/lib/schema';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, ohneInhaltMetadata } from '@/lib/seo';
 import {
   SHOP_AUF_ONEFAM,
   LOCALES,
@@ -93,19 +93,29 @@ type Props = { params: Promise<{ locale: string; kategorie: string }> };
 
 export const revalidate = 300;
 
-export async function generateStaticParams() {
+export function generateStaticParams(): { locale: string; kategorie: string }[] {
   // Ohne den Schalter gibt es diese Seiten nicht — dann auch nichts beim Shop holen.
   // Zurück kommt trotzdem EIN Platzhalter je Sprache statt einer leeren Liste. Am
   // 21.11.2026 gemessen (Next.js 15.3.6): Bei leerer Liste antwortete JEDE Adresse
   // dieser Route mit 500 statt 404 (DYNAMIC_SERVER_USAGE; app/layout.tsx liest die
   // Kopfzeilen der Anfrage, und ohne eine einzige beim Bauen erzeugte Seite gilt die
   // Route als rein statisch). Mit einem Platzhalter: 404, kein Fehler im Protokoll.
+  // Seit 31.12.2026 liest app/layout.tsx keine Kopfzeilen mehr; der Platzhalter bleibt
+  // trotzdem, als Sicherung, falls das je wieder jemand einbaut.
   // Diese Route liegt direkt unter der Sprache: Es hätte jede unbekannte Adresse der
   // ganzen Website getroffen.
   // Der Platzhalter selbst antwortet mit 404 (Sperre in der Seite). Nicht entfernen.
   if (!SHOP_AUF_ONEFAM) return LOCALES.map((locale) => ({ locale, kategorie: 'gesperrt' }));
-  const slugs = await holeKategorieSlugs();
-  return LOCALES.flatMap((locale) => slugs.map((kategorie) => ({ locale, kategorie })));
+  // MIT dem Schalter: eine leere Liste (seit 31.12.2026). Jede Seite wird beim ERSTEN Aufruf
+  // gebaut, gespeichert und danach alle fünf Minuten im Hintergrund erneuert (revalidate oben).
+  // Vorgebaut wird beim Bauen keine. Zwei Gründe, beide am 31.12.2026 gemessen:
+  //   - Der erste Bau, der wirklich alle Seiten vorbaute (rund 580 in vier Sprachen), schickte
+  //     mehrere hundert Abrufe auf einmal an den Shop. Der antwortete mit 503, der Bau brach ab.
+  //   - Ein Bau soll nicht davon abhängen, dass der Shop gerade antwortet.
+  // Bis dahin stand hier die Liste aller Kategorien aus dem Katalog. Gewirkt hat sie nie: Das
+  // Wurzel-Layout las die Kopfzeilen der Anfrage, und damit wurde jede Seite bei jedem
+  // Aufruf neu gerechnet (app/layout.tsx).
+  return [];
 }
 
 async function lade(locale: Locale, slug: string) {
@@ -155,8 +165,10 @@ async function lade(locale: Locale, slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, kategorie } = await params;
   if (!isLocale(locale)) return {};
-  const seite = await lade(locale, kategorie).catch(() => null);
-  if (!seite) return {};
+  // Kein `{}`: Das erbte Titel und kanonische Adresse der Startseite (lib/seo.ts, ohneInhaltMetadata).
+  const seite = await lade(locale, kategorie).catch(() => 'stoerung' as const);
+  if (seite === 'stoerung') return ohneInhaltMetadata(locale, 'stoerung');
+  if (!seite) return ohneInhaltMetadata(locale, 'fehlt');
   if (seite.art === 'wunsch') {
     return wunschMetadata({
       locale,

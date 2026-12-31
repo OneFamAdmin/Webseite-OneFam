@@ -4,6 +4,7 @@ import de from '@/messages/de.json';
 import en from '@/messages/en.json';
 import es from '@/messages/es.json';
 import fr from '@/messages/fr.json';
+import { NICHT_GEFUNDEN } from '@/lib/fehlertexte';
 
 // Die kanonische Adresse ist bewusst fest verdrahtet und kommt NICHT aus
 // NEXT_PUBLIC_SITE_URL. Grund: Jede Vercel-Preview und jede *.vercel.app-Adresse
@@ -17,9 +18,9 @@ export const SITE_NAME = 'OneFam';
 
 // Claim und Beschreibung sind identisch mit dem Hero (messages/de.json → hero).
 // Eine Link-Vorschau, die etwas anderes verspricht als die Seite, kostet Vertrauen.
-export const DEFAULT_TITLE = 'OneFam — For souls who belong to more than one place';
+export const DEFAULT_TITLE = 'OneFam | For souls who belong to more than one place';
 export const DEFAULT_DESCRIPTION =
-  'Kleidung und eine Community für alle, deren Antwort auf «Woher kommst du?» ein Komma hat. Nicht für alle – und genau das ist der Punkt.';
+  'Kleidung und eine Community für alle, deren Antwort auf «Woher kommst du?» ein Komma hat. Nicht für alle, und genau das ist der Punkt.';
 
 // 1200 × 630 ist das Format, das Facebook, WhatsApp, LinkedIn, X und iMessage
 // gleichermassen ohne Beschnitt anzeigen. Als JPEG, weil WhatsApp WebP-Vorschauen
@@ -46,7 +47,7 @@ export function ogBild(locale: Locale) {
     url: `/og/onefam-og-${locale}.jpg`,
     width: 1200,
     height: 630,
-    alt: `OneFam — ${CLAIM[locale]}`,
+    alt: `OneFam: ${CLAIM[locale]}`,
   };
 }
 
@@ -133,6 +134,27 @@ export function pageMetadata({
       description,
       images: [bild.url],
     },
+  };
+}
+
+/**
+ * Metadaten für eine Adresse, die keine Seite zeigt: weil es sie nicht gibt ('fehlt', Status 404)
+ * oder weil der Shop gerade nicht antwortet ('stoerung').
+ *
+ * Seit 31.12.2026. Vorher gaben die Seiten in beiden Fällen `{}` zurück und erbten damit den
+ * Rückfall aus app/layout.tsx: den englischen Titel der Startseite.
+ * Das greift beim Wechsel innerhalb der Seite (ohne Neuladen). Wird eine solche Adresse direkt
+ * aufgerufen, nimmt Next.js die Kopfangaben nicht von hier, sondern aus der 404-Seite und den
+ * Layouts; den Titel setzt dann app/[locale]/not-found.tsx im Browser.
+ * Kein eigenes robots: noindex setzt Next.js bei 404 selbst (siehe app/not-found.tsx).
+ */
+export function ohneInhaltMetadata(locale: Locale, art: 'fehlt' | 'stoerung'): Metadata {
+  return {
+    title: art === 'fehlt' ? `${NICHT_GEFUNDEN[locale].meta} | ${SITE_NAME}` : SITE_NAME,
+    description: null,
+    alternates: { canonical: null },
+    openGraph: null,
+    twitter: null,
   };
 }
 

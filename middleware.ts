@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import createIntlMiddleware from 'next-intl/middleware';
-import { DEFAULT_LOCALE, LOCALES, PFAD_OHNE_SPRACHE_HEADER, istOhneSprache, routing } from '@/i18n/routing';
+import { DEFAULT_LOCALE, LOCALES, istOhneSprache, routing } from '@/i18n/routing';
 import { COUNTRY_HEADER, LOCALE_COOKIE, detectLocale } from '@/i18n/geo';
 import { IP_COOKIE, istSchweizerLand } from '@/lib/shop/waehrung';
 
@@ -119,27 +119,18 @@ export async function middleware(request: NextRequest) {
   const umleitung = spracheUmleiten(request);
   if (umleitung) return umleitung;
 
-  // Der Header sagt dem Wurzel-Layout, dass diese Seite ausserhalb der
-  // Sprachstruktur liegt und deutsch ist. Ohne ihn kann app/layout.tsx das nicht
-  // wissen: getLocale() von next-intl faellt dort auf Englisch zurueck, und
-  // <html lang> stand deshalb auf "en" ueber durchgehend deutschem Text —
-  // gemessen am 08.09.2026 auf /mein-bereich und /login. An dieser Angabe liest
-  // Google die Sprache ab, und Vorleseprogramme waehlen danach ihre Aussprache.
+  // Seiten ausserhalb der Sprachstruktur (OHNE_SPRACHE) laufen an next-intl vorbei.
   //
-  // Bewusst nur in DIESEM Zweig: hier wird ohnehin ein eigenes
-  // NextResponse.next() gebaut. Im intl-Zweig darf die Antwort nicht ersetzt
-  // werden — das wirft die Sprach-Umschreibung von next-intl weg, und die ganze
-  // Seite faellt ohne Fehlermeldung auf Englisch zurueck (siehe oben).
-  const ohneSprache = istOhneSprache(request.nextUrl.pathname);
-
-  let response: NextResponse;
-  if (ohneSprache) {
-    const kopfzeilen = new Headers(request.headers);
-    kopfzeilen.set(PFAD_OHNE_SPRACHE_HEADER, '1');
-    response = NextResponse.next({ request: { headers: kopfzeilen } });
-  } else {
-    response = intlMiddleware(request);
-  }
+  // Bis 31.12.2026 bekam die Anfrage hier eine Kopfzeile mit, an der app/layout.tsx
+  // die Sprache ablas (deutsch). Das Wurzel-Layout liest seither keine Kopfzeilen
+  // mehr, weil das jede Seite der Website bei jedem Aufruf neu rechnen liess; die
+  // deutschen Seiten bringen ihre Sprache jetzt im eigenen Layout mit
+  // (app/geruest.tsx, app/login/layout.tsx und die drei anderen).
+  //
+  // Im intl-Zweig darf die Antwort nicht ersetzt werden: Ein frisches
+  // NextResponse.next() wirft die Sprach-Umschreibung von next-intl weg, und die
+  // ganze Seite faellt ohne Fehlermeldung auf Englisch zurueck (siehe oben).
+  const response = istOhneSprache(request.nextUrl.pathname) ? NextResponse.next() : intlMiddleware(request);
 
   ipSignalSetzen(request, response);
 
@@ -149,6 +140,15 @@ export async function middleware(request: NextRequest) {
   // Without Supabase credentials there is no session to refresh — skip quietly
   // instead of letting createServerClient throw on every request.
   if (!supabaseUrl || !supabaseAnonKey) {
+    return response;
+  }
+
+  // Ohne Anmelde-Cookie gibt es keine Sitzung zu erneuern (seit 31.12.2026). Vorher baute
+  // die Middleware fuer JEDEN Besucher einen Supabase-Client und fragte nach dem Nutzer,
+  // obwohl oeffentlich niemand angemeldet ist: Rechenzeit bei jedem Seitenaufruf, fuer
+  // nichts. Alle Cookies von Supabase beginnen mit `sb-`, auch der Pruefwert, den die
+  // Anmeldung per Link vor dem Klick ablegt.
+  if (!request.cookies.getAll().some((c) => c.name.startsWith('sb-'))) {
     return response;
   }
 
