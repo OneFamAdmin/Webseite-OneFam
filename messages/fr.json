@@ -398,6 +398,7 @@
     "dialog_intro": "Inscris-toi et dis-nous que tu veux {land}. Plus vous êtes nombreux, plus vite ça arrive, et tu le sauras en premier.",
     "ziel": "À partir de {ziel} inscriptions, nous planifions la production.",
     "stand": "{n} sur {ziel}. À partir de {ziel}, nous planifions la production.",
+    "stand_erreicht": "{n} inscriptions. À partir de {ziel}, nous planifions la production.",
     "knopf": "Je veux {land}",
     "ok": "On y est presque. Regarde ta boîte mail et confirme ton inscription en un clic.",
     "fehler": "Cela n’a pas fonctionné. Merci de réessayer plus tard.",
