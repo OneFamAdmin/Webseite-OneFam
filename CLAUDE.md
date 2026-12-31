@@ -174,8 +174,10 @@ sondern nachfragen.
 typisch KI-like“). Weder der lange Strich noch der halblange mit Leerzeichen davor und danach; die Schrift Satoshi
 zeichnet beide gleich breit. Stattdessen Punkt, Komma, Doppelpunkt oder Klammer; in Seitentiteln ` | `. Bereiche
 wie „85–99a“ bleiben. Seit 31.12.2026 sind `messages/`, `messages/legal/`, `content/laendertexte/` und die fest
-eingebauten Texte frei davon (je Sprache nachgezählt: 0). **Offen: die Texte, die der Shop liefert** (Snippet 68
-Erzähltext und „Wie es sich trägt“, 69 Versandklappe, 62, 70, Rechtstexte 11 und 42, Bestätigung 119).
+eingebauten Texte frei davon (je Sprache nachgezählt: 0). Im Shop sind seit 31.12.2026 die Versandklappe (Snippet 69)
+und die Stoffangabe (Snippet 68, „Wie es sich trägt“) frei davon. **Offen im Shop:** die Erzähltexte in Snippet 68
+(sichtbar bei den Logo-Linien, acht Striche je Sprache), die Kollektionstexte in Snippet 70, die Alt-Texte der
+Bilder („… – Frau“), die Rechtstexte (11, 42) und die Bestellbestätigung (119).
 
 ---
 

@@ -17,6 +17,29 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
   „Zurzeit nicht bestellbar“ mit „Bescheid geben“ (richtig bis 03.01.), Konsole ohne Meldung der Seite.
 - **Aufgefallen:** Die Funktionen laufen in der Region `iad1` (Washington). Shop und Besucher sitzen in Europa. Nicht geändert (Einstellung bei Vercel).
 
+### Im Shop eingespielt: Versandklappe und Stoffangabe ohne Gedankenstrich (31.12.2026, 14:40, mit Labis Ja und Anmeldung)
+
+- **Auftrag (Labi):** die drei Striche, die onefam.ch aus dem Shop zeigt, in allen vier Sprachen ersetzen. Nur das Satzzeichen: Punkt statt Strich,
+  danach gross. Paket und Abzüge nur lokal: `docs/privat/shop-snippets/striche-31122026/` (`paket_bauen.py`, `einspielen.json`, Stand vorher und nachher).
+- **Snippet 69** (Klappe „Versand und Rückgabe“), 4 Stellen: „… mit Foto an info@onefam.ch. Du bekommst Ersatz …“ (en „… with a photo. You get …“,
+  fr „… avec une photo. Tu reçois …“, es „… con una foto. Recibes …“). SHA-256 `de4d66f6b347` → `84476153c3e8`, 12 051 → 12 047 Zeichen.
+- **Snippet 68** („Wie es sich trägt“), 12 Stellen (3 Teile × 4 Sprachen): „… konfektioniert in Bangladesch. GOTS-zertifiziert, Mitglied …“. Derselbe
+  Wortlaut stand in Snippet 62 schon mit Punkt. `da1eb03858c4` → `b9e0316ad265`, 81 278 → 81 266 Zeichen, lange Striche im Code 152 → 140.
+- **Geschrieben über die REST-Schnittstelle** (volles Objekt). Vor dem Schreiben stimmte der Ausgangsstand mit dem Abzug, danach die Prüfsumme mit dem
+  Paket; beide aktiv, Geltungsbereich („front-end“, „global“) und Priorität 10 unverändert, `code_error` leer. Katalog, Kasse und Runde antworten mit 200.
+- **Falle:** Der Abzug von Snippet 69 vom 06.12. war nicht mehr der Stand im Shop (12 062 gegen 12 051 Zeichen: „falsch bedruckt“ heisst dort inzwischen
+  „fehlerhaft“). Vor jedem Einspielen den Stand frisch holen. Snippet 68 stimmte mit `logo-gold-29122026/snippet-68-neu.php`.
+- **Falle:** Chrome war geschlossen gewesen, die Anmeldung im wp-admin war danach weg (zweimal frisch geprüft, Anmeldeformular). Labi hat sich neu angemeldet.
+- **Gemessen, Katalog des Shops, 27 Produkte × 4 Sprachen = 108 Texte** (`messen.py`; nachher nach Ablauf des Zwischenspeichers von 10 Minuten):
+  Striche in der Stoffangabe 108 → 0, in der Versandklappe 108 → 0 (vorher je Sprache 54, nachher 0). Unverändert: Erzähltext 216, Alt-Texte der Bilder 2624
+  („Afghanistan Hoodie Worker Blue – Frau“). Stichprobe der neuen Sätze: 3 Produkte × 4 Sprachen, alle vorhanden.
+- **Kategorien** (9 × 4 Sprachen, `messen2.py`): Versandklappe nachher 0. Übrig im Erzähltext je Sprache: Logo Black 1, Logo Gold 1, Logo Pink 2, Logo White 1,
+  OneFam Logo 3 (auf onefam.ch sichtbar); Afghanistan 3, Albanien 3, Andorra 2, Argentinien 2 (nicht sichtbar, die Seite nimmt die Texte aus dem Repo).
+  Kollektionstext (Snippet 70): Afghanistan 1, Logo Black 1 je Sprache. Kasse: 0.
+- **onefam.ch live** (14:55, nach Ablauf der fünf Minuten): `/de/produkt/albania-hoodie` lange Striche 2 → 0, `/de/albania` 1 → 0, neue Sätze vorhanden.
+  `/fr/produkt/logo-gold-hoodie`: 1 übrig („… bouche ouverte — pas un sourire, un rire“, Erzähltext der Logo-Linie).
+- **Offen, Entscheid bei Labi:** die Erzähltexte der Logo-Linien (Snippet 68) und die zwei Kollektionstexte (Snippet 70).
+
 ### Der Hauptbefund: keine Seite war vorgebaut
 
 - **Vorher (gemessen am Bau von `4a7f8ec`):** Die Bauausgabe zeigte die Seiten als „●“, aber `.next/prerender-manifest.json` enthielt nur 8 Dateien
