@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "OneFam — des vêtements pour celles et ceux qui appartiennent à plus d'un endroit",
-    "description": "Des vêtements et une communauté pour celles et ceux dont la réponse à « D'où viens-tu ? » contient une virgule. Pas pour tout le monde – et c'est précisément le principe."
+    "title": "OneFam | Des vêtements pour celles et ceux qui appartiennent à plus d'un endroit",
+    "description": "Des vêtements et une communauté pour celles et ceux dont la réponse à « D'où viens-tu ? » contient une virgule. Pas pour tout le monde, et c'est précisément le principe."
   },
   "nav": {
     "about": "À propos",
@@ -18,27 +18,28 @@
     "claim": "Pour celles et ceux qui appartiennent à plus d'un endroit",
     "subline": "Des vêtements et une communauté pour les personnes dont la réponse contient une virgule.",
     "cta_primary": "Join the Fam",
-    "cta_secondary": "Vers la boutique"
+    "cta_secondary": "Vers la boutique",
+    "scroll": "Faire défiler vers le bas"
   },
   "what_is_onefam": {
     "label": "Qu'est-ce que OneFam ?",
     "title": "Un espace où l'on n'a pas à s'expliquer.",
-    "intro": "OneFam est un espace pour celles et ceux qui se prennent mutuellement au sérieux – y compris les rêves qu'on ne raconte à personne d'autre. Ici, personne ne parle de la météo – on parle de ce qui te touche vraiment."
+    "intro": "OneFam est un espace pour celles et ceux qui se prennent mutuellement au sérieux, y compris les rêves qu'on ne raconte à personne d'autre. Ici, personne ne parle de la météo. On parle de ce qui te touche vraiment."
   },
   "how_it_works": {
     "title": "Comment fonctionne OneFam",
     "steps": [
       {
         "number": "01",
-        "text": "OneFam est une marque avec une boutique – nous créons et vendons des vêtements pour celles et ceux qui appartiennent à plus d'un endroit."
+        "text": "OneFam est une marque avec une boutique. Nous créons et vendons des vêtements pour celles et ceux qui appartiennent à plus d'un endroit."
       },
       {
         "number": "02",
-        "text": "Une part fixe de notre bénéfice reste réservée – pour ce que nous prévoyons avec la communauté. C'est une promesse que nous nous faisons à nous-mêmes, pas une contrepartie à un achat."
+        "text": "Une part fixe de notre bénéfice reste réservée pour ce que nous prévoyons avec la communauté. C'est une promesse que nous nous faisons à nous-mêmes, pas une contrepartie à un achat."
       },
       {
         "number": "03",
-        "text": "Notre objectif : voyager ensemble un jour. Nous le construisons calmement et proprement – et nous le dirons quand ce sera le moment."
+        "text": "Notre objectif : voyager ensemble un jour. Nous le construisons calmement et proprement, et nous le dirons quand ce sera le moment."
       },
       {
         "number": "04",
@@ -54,9 +55,9 @@
   "travel_pool": {
     "label": "Notre vision",
     "title": "Un jour, nous voyagerons ensemble.",
-    "description": "Une part de notre bénéfice reste réservée à la Fam – pour le jour où nous ne nous croiserons plus seulement en ligne. Ce n'est pas encore une offre. C'est la direction que nous prenons.",
+    "description": "Une part de notre bénéfice reste réservée à la Fam, pour le jour où nous ne nous croiserons plus seulement en ligne. Ce n'est pas encore une offre. C'est la direction que nous prenons.",
     "points": [
-      "Nous partons de zéro – et nous t'emmenons dès le début.",
+      "Nous partons de zéro et nous t'emmenons dès le début.",
       "Rien de tout cela n'est vendu, promis ou tiré au sort.",
       "Le moment venu, tu le sauras en premier."
     ],
@@ -65,16 +66,16 @@
   "product_bridge": {
     "label": "Les pièces",
     "title": "Un signe de reconnaissance discret.",
-    "intro": "Pas un article de catalogue, pas un logo pour frimer. Un signe que les bonnes personnes reconnaissent – et que les autres ne voient pas. C'est exactement ce qu'on veut.",
+    "intro": "Pas un article de catalogue, pas un logo pour frimer. Un signe que les bonnes personnes reconnaissent et que les autres ne voient pas. C'est exactement ce qu'on veut.",
     "haltung": "Tes vêtements montrent ce que tu défends. L'essentiel, tu ne le portes pas sur toi.",
     "lines": [
       {
         "name": "La ligne logo",
-        "text": "Le signe de base, discret. Pour celles et ceux qui en font partie – sans que personne ait besoin de le dire. Assez sobre pour tous les jours, assez net pour celles et ceux qui savent."
+        "text": "Le signe de base, discret. Pour celles et ceux qui en font partie, sans que personne ait besoin de le dire. Assez sobre pour tous les jours, assez net pour celles et ceux qui savent."
       },
       {
         "name": "Les lignes pays",
-        "text": "Albanie. Afghanistan. Andorre. Argentine. Pour ce chez-soi qu'on ne peut que ressentir – que tu en viennes ou qu'il ne t'ait jamais lâché."
+        "text": "Albanie. Afghanistan. Andorre. Argentine. Pour ce chez-soi qu'on ne peut que ressentir, que tu en viennes ou qu'il ne t'ait jamais lâché."
       }
     ],
     "cta": "Voir les pièces"
@@ -82,11 +83,11 @@
   "values": {
     "label": "Code of Conduct",
     "title": "The Family Code",
-    "intro": "Pas un règlement. Une porte. Quatre choses — si tu acquiesces aux quatre, tu en fais déjà partie. Si l'une d'elles te dérange, ce n'est pas ta place. Les deux se valent.",
+    "intro": "Pas un règlement. Une porte. Quatre choses. Si tu acquiesces aux quatre, tu en fais déjà partie. Si l'une d'elles te dérange, ce n'est pas ta place. Les deux se valent.",
     "items": [
       {
         "title": "Nous nous prenons au sérieux",
-        "text": "Pas la version bavardage. Nous demandons sur quoi tu travailles — et nous attendons la réponse. Celui qui veut seulement être vu s'est trompé de pièce."
+        "text": "Pas la version bavardage. Nous demandons sur quoi tu travailles, et nous attendons la réponse. Celui qui veut seulement être vu s'est trompé de pièce."
       },
       {
         "title": "Nous te le disons en face",
@@ -98,17 +99,17 @@
       },
       {
         "title": "Nous protégeons la pièce",
-        "text": "Pas de drame, pas de public, pas de captures d'écran. Ce qui se dit ici reste ici — c'est pour cela qu'on y parle vraiment."
+        "text": "Pas de drame, pas de public, pas de captures d'écran. Ce qui se dit ici reste ici. C'est pour cela qu'on y parle vraiment."
       }
     ],
     "long_label": "La version longue",
     "long": [
       "Les quatre phrases ci-dessus sont le résultat, pas le début. Voici d'où elles viennent.",
-      "Nous nous prenons au sérieux — OneFam n'a pas commencé comme une marque de mode, mais par un sentiment : être dans la bonne pièce, avec les bonnes personnes, là où l'on n'avait pas à s'expliquer. Qui a une réponse avec une virgule connaît assez l'autre version — la question de suivi, le petit silence, l'explication. Ici, cela disparaît. Reste la seule question qui compte : sur quoi travailles-tu. Et nous attendons la réponse.",
-      "Nous te le disons en face — Dans une pièce où personne n'a à s'expliquer, on peut aussi dire ce qui dérange. Cela ne touche pas qui tu es, seulement ce que tu fais en ce moment. C'est précisément ce qui rend la franchise possible ici. Et c'est pourquoi parler de quelqu'un plutôt qu'avec lui est la seule chose qui ne passe pas : cela lui retire la possibilité de répondre.",
-      "Nous nous rendons utiles — Ce n'est pas une déclaration d'intention, cela fonctionne déjà. Le prochain pays, c'est la fam qui le décide — nous fabriquons ce pour quoi assez de gens s'inscrivent. À petite échelle, c'est pareil : tu vois le signe sur quelqu'un, et une conversation commence qui n'aurait pas eu lieu autrement. Nous n'en tenons aucun registre. Celui qui ne fait que prendre s'aperçoit un jour qu'il revient moins.",
-      "Nous protégeons la pièce — C'est la plus inconfortable des quatre, et celle dont les trois autres dépendent. « On n'a pas à s'expliquer » ne tient que tant que rien ne sort. Une pièce d'où les choses sortent devient vite une pièce où plus personne ne dit rien. Pas de drame, pas de public, pas de captures d'écran — non par goût du secret, mais pour qu'on puisse y dire quelque chose de vrai.",
-      "Il n'y a rien de plus ici. Pas un lieu où l'on va — un sentiment que l'on porte."
+      "Nous nous prenons au sérieux. OneFam n'a pas commencé comme une marque de mode, mais par un sentiment : être dans la bonne pièce, avec les bonnes personnes, là où l'on n'avait pas à s'expliquer. Qui a une réponse avec une virgule connaît assez l'autre version : la question de suivi, le petit silence, l'explication. Ici, cela disparaît. Reste la seule question qui compte : sur quoi travailles-tu. Et nous attendons la réponse.",
+      "Nous te le disons en face. Dans une pièce où personne n'a à s'expliquer, on peut aussi dire ce qui dérange. Cela ne touche pas qui tu es, seulement ce que tu fais en ce moment. C'est précisément ce qui rend la franchise possible ici. Et c'est pourquoi parler de quelqu'un plutôt qu'avec lui est la seule chose qui ne passe pas : cela lui retire la possibilité de répondre.",
+      "Nous nous rendons utiles. Ce n'est pas une déclaration d'intention, cela fonctionne déjà. Le prochain pays, c'est la fam qui le décide : nous fabriquons ce pour quoi assez de gens s'inscrivent. À petite échelle, c'est pareil : tu vois le signe sur quelqu'un, et une conversation commence qui n'aurait pas eu lieu autrement. Nous n'en tenons aucun registre. Celui qui ne fait que prendre s'aperçoit un jour qu'il revient moins.",
+      "Nous protégeons la pièce. C'est la plus inconfortable des quatre, et celle dont les trois autres dépendent. « On n'a pas à s'expliquer » ne tient que tant que rien ne sort. Une pièce d'où les choses sortent devient vite une pièce où plus personne ne dit rien. Pas de drame, pas de public, pas de captures d'écran. Non par goût du secret, mais pour qu'on puisse y dire quelque chose de vrai.",
+      "Il n'y a rien de plus ici. Pas un lieu où l'on va. Un sentiment que l'on porte."
     ]
   },
   "philosophy": {
@@ -119,9 +120,9 @@
     "label": "Pourquoi nous faisons cela",
     "title": "Un sentiment qui t'accompagne partout.",
     "paragraphs": [
-      "OneFam est né dans une période silencieuse – quand la proximité ne passait plus, pour un temps, que par des écrans.",
-      "Cela a commencé doucement : de petites rencontres choisies avec soin, pour des gens qui voulaient à nouveau se croiser pour de vrai. Le bon endroit, les bonnes personnes – et des conversations dont on repartait avec plus de courage qu'on n'en avait apporté.",
-      "Un jour la question est venue : et si ce sentiment pouvait t'accompagner partout – peu importe le nombre d'endroits où tu te sens chez toi ? OneFam est né de là.",
+      "OneFam est né dans une période silencieuse, quand la proximité ne passait plus, pour un temps, que par des écrans.",
+      "Cela a commencé doucement : de petites rencontres choisies avec soin, pour des gens qui voulaient à nouveau se croiser pour de vrai. Le bon endroit, les bonnes personnes, et des conversations dont on repartait avec plus de courage qu'on n'en avait apporté.",
+      "Un jour la question est venue : et si ce sentiment pouvait t'accompagner partout, peu importe le nombre d'endroits où tu te sens chez toi ? OneFam est né de là.",
       "Pas plus fort. Plus vrai."
     ]
   },
@@ -131,7 +132,7 @@
     "items": [
       {
         "question": "Le voyage commun existe-t-il déjà ?",
-        "answer": "Non. Le voyage commun est notre objectif, pas notre offre actuelle. Nous le construisons calmement et proprement – vérification juridique comprise – et nous le dirons ouvertement le moment venu. D'ici là, nous ne promettons de voyage à personne."
+        "answer": "Non. Le voyage commun est notre objectif, pas notre offre actuelle. Nous le construisons calmement et proprement, vérification juridique comprise, et nous le dirons ouvertement le moment venu. D'ici là, nous ne promettons de voyage à personne."
       },
       {
         "question": "Est-ce un jeu-concours ou une loterie ?",
@@ -143,11 +144,11 @@
       },
       {
         "question": "Un achat me donne-t-il un avantage ?",
-        "answer": "Non – en tout cas aucun qui puisse se gagner. Le moment venu, les acheteurs pourront participer au choix de la destination."
+        "answer": "Non, en tout cas aucun qui puisse se gagner. Le moment venu, les acheteurs pourront participer au choix de la destination."
       },
       {
         "question": "Qu'advient-il de la part de bénéfice mise de côté ?",
-        "answer": "Elle reste mise de côté dans l'entreprise – pour ce que nous prévoyons avec la communauté. Personne n'y verse quoi que ce soit et personne n'y a droit. Dès que cela deviendra une offre concrète, nous expliquerons ouvertement comment elle fonctionne."
+        "answer": "Elle reste mise de côté dans l'entreprise, pour ce que nous prévoyons avec la communauté. Personne n'y verse quoi que ce soit et personne n'y a droit. Dès que cela deviendra une offre concrète, nous expliquerons ouvertement comment elle fonctionne."
       },
       {
         "question": "Qui est derrière OneFam ?",
@@ -157,7 +158,7 @@
   },
   "final_cta": {
     "title": "Join the Fam",
-    "text": "Si cela te ressemble, tu en fais déjà partie. Inscris-toi – aucun achat nécessaire.",
+    "text": "Si cela te ressemble, tu en fais déjà partie. Inscris-toi. Aucun achat nécessaire.",
     "cta_primary": "Join the Fam"
   },
   "footer": {
@@ -198,12 +199,12 @@
       }
     ],
     "imprint": "Mentions légales",
-    "imprint_company": "OneFam — entreprise individuelle, Suisse",
+    "imprint_company": "OneFam (entreprise individuelle, Suisse)",
     "imprint_owner": "Labinot Bajrami",
     "imprint_address": "Riehenstrasse 236, 4058 Bâle",
     "imprint_email": "info@onefam.ch",
     "imprint_phone": "+41 76 225 80 58",
-    "copyright": "© 2026 OneFam"
+    "copyright": "© {jahr} OneFam"
   },
   "alt": {
     "why": "Photo instantanée de l'une des soirées : deux amis, bras dessus bras dessous",
@@ -211,11 +212,11 @@
     "traeger_albanien": "Homme en t-shirt OneFam blanc, le signe brodé en rouge et noir sur la poitrine, le regard calme vers l'objectif"
   },
   "join": {
-    "meta_titel": "Join the Fam — OneFam",
+    "meta_titel": "Join the Fam | OneFam",
     "meta_beschreibung": "Inscris-toi et fais partie de l'aventure dès le début. Gratuit, sans obligation d'achat, désinscription à tout moment.",
     "kicker": "Join the Fam",
     "titel": "Fais partie de l'aventure dès le début.",
-    "text": "Tout commence ici. Inscris-toi et tu seras la première personne informée quand nous franchirons la prochaine étape — de nouvelles pièces, des nouvelles de la fam, et un jour le voyage que nous ferons ensemble.",
+    "text": "Tout commence ici. Inscris-toi et tu seras la première personne informée quand nous franchirons la prochaine étape : de nouvelles pièces, des nouvelles de la fam, et un jour le voyage que nous ferons ensemble.",
     "punkte": [
       "Gratuit et sans obligation d'achat",
       "Seul ton e-mail est obligatoire",
@@ -239,7 +240,7 @@
     "ok_nach": ". Clique sur le lien qu’il contient, et tu en fais partie. Rien reçu ? Regarde dans tes spams.",
     "fehler_adresse": "Merci d’indiquer une adresse e-mail valide.",
     "fehler_versand": "Nous n’avons pas pu t’envoyer d’e-mail pour le moment. Réessaie dans quelques minutes.",
-    "fehler_allgemein": "Oups – ça n’a pas marché. Réessaie tout de suite."
+    "fehler_allgemein": "Oups, ça n’a pas marché. Réessaie tout de suite."
   },
   "waitlist_mail": {
     "betreff": "Confirme ton inscription à OneFam",
@@ -254,14 +255,14 @@
     "fuss": "Tu reçois cet e-mail parce que cette adresse a été saisie sur onefam.ch."
   },
   "waitlist_seiten": {
-    "bestaetigt_meta": "Inscription confirmée — OneFam",
-    "abmelden_meta": "Désinscription — OneFam",
+    "bestaetigt_meta": "Inscription confirmée | OneFam",
+    "abmelden_meta": "Désinscription | OneFam",
     "ok_titel": "Bienvenue dans la Fam.",
     "ok_text": "Tu es maintenant sur la liste. Quand nous passerons à l’étape suivante, tu le sauras avant tout le monde.",
     "schon_titel": "Tu en fais déjà partie.",
     "schon_text": "Cette adresse est déjà confirmée. Tu n’as rien d’autre à faire.",
     "ungueltig_titel": "Ce lien ne fonctionne pas.",
-    "ungueltig_text": "Tu t’es peut-être réinscrit·e entre-temps – seul le lien du dernier e-mail est alors valable. Ou inscris-toi simplement à nouveau.",
+    "ungueltig_text": "Tu t’es peut-être réinscrit·e entre-temps. Seul le lien du dernier e-mail est alors valable. Ou inscris-toi simplement à nouveau.",
     "abgelaufen_titel": "Ce lien a expiré.",
     "abgelaufen_text": "Les liens de confirmation sont valables {tage} jours. Inscris-toi à nouveau, et nous t’en enverrons un nouveau.",
     "zur_startseite": "Retour à l’accueil",
@@ -269,7 +270,7 @@
     "abmelden_titel": "Se désinscrire",
     "abmelden_frage": "Veux-tu quitter la liste d’attente OneFam ? Nous supprimerons alors entièrement ton adresse.",
     "abmelden_knopf": "Oui, me désinscrire",
-    "abmelden_ungueltig": "Ce lien de désinscription n’est pas valable – ou tu es déjà désinscrit·e.",
+    "abmelden_ungueltig": "Ce lien de désinscription n’est pas valable, ou tu es déjà désinscrit·e.",
     "abgemeldet_titel": "Tu es désinscrit·e.",
     "abgemeldet_text": "Nous avons supprimé ton adresse et ne t’écrirons plus."
   },
@@ -283,7 +284,7 @@
     "hinzugefuegt": "Dans ton panier.",
     "zum_warenkorb": "Voir le panier",
     "nicht_lieferbar": "Indisponible",
-    "preis_fehlt": "Le prix dans cette devise manque — écris-nous à info@onefam.ch.",
+    "preis_fehlt": "Le prix dans cette devise manque. Écris-nous à info@onefam.ch.",
     "warenkorb": "Panier",
     "leer": "Ton panier est vide.",
     "weiter": "Continuer",
@@ -308,13 +309,13 @@
     "zzgl_versand": "hors livraison",
     "groessentabelle": "Guide des tailles",
     "vb_knopf": "Précommander",
-    "vb_hinweis": "Précommande – seule la quantité commandée est fabriquée",
-    "vb_titel": "Précommande – au plus tard jusqu’au {ende}",
+    "vb_hinweis": "Précommande : seule la quantité commandée est fabriquée",
+    "vb_titel": "Précommande, au plus tard jusqu’au {ende}",
     "vb_ablauf": "La fabrication est lancée dès que {schwelle} pièces sont précommandées.",
     "vb_ablauf_hoodie": "Les hoodies sont fabriqués dès que {schwelle} pièces de cette collection sont précommandées.",
     "vb_ablauf_shirt_sweater": "Les shirts et les sweaters sont fabriqués dès que {schwelle} pièces de cette collection sont précommandées au total.",
     "vb_lieferung": "Livraison au plus tard le {liefertermin}.",
-    "vb_erstattung": "Si la quantité minimale n’est pas atteinte au {ende}, ces pièces ne sont pas fabriquées et nous te les remboursons – frais de livraison compris si plus rien de ta commande n’est livré.",
+    "vb_erstattung": "Si la quantité minimale n’est pas atteinte au {ende}, ces pièces ne sont pas fabriquées et nous te les remboursons, frais de livraison compris si plus rien de ta commande n’est livré.",
     "gesperrt_titel": "Pas disponible à la commande pour le moment",
     "gesperrt_ohne_runde": "Nous fabriquons par périodes de précommande, une collection après l’autre. Inscris-toi et tu sauras en premier quand les précommandes de cette collection ouvrent.",
     "gesperrt_geplant": "Les précommandes de cette collection ouvrent bientôt. Inscris-toi et nous t’écrivons dès l’ouverture.",
@@ -383,29 +384,29 @@
     "intro": "Sweat à capuche, pull et t-shirt avec le rire de ton pays. Trouve le pays qui te ressemble.",
     "suche": "Cherche ton pays…",
     "jetzt": "Les collections",
-    "signature_titel": "Signature — le signe lui-même",
-    "signature_text": "Un signe, pas un pays. Qui le porte sait pourquoi — qui le reconnaît en fait partie.",
+    "signature_titel": "Signature : le signe lui-même",
+    "signature_text": "Un signe, pas un pays. Qui le porte sait pourquoi. Qui le reconnaît en fait partie.",
     "ansehen": "Voir",
     "farben_bis": "jusqu’à {n} couleurs",
     "alle": "Tous les pays",
-    "alle_text": "Tu aides à choisir le prochain pays. Inscris-toi pour le tien — plus vous êtes nombreux, plus vite il arrive.",
+    "alle_text": "Tu aides à choisir le prochain pays. Inscris-toi pour le tien. Plus vous êtes nombreux, plus vite il arrive.",
     "mehr": "Afficher les {n} pays",
     "kein_treffer": "Aucun pays ne correspond encore à ta recherche.",
     "mitentscheiden": "Participe",
     "bald": "Bientôt disponible",
     "email": "E-mail",
-    "dialog_intro": "Inscris-toi et dis-nous que tu veux {land}. Plus vous êtes nombreux, plus vite ça arrive — et tu le sauras en premier.",
+    "dialog_intro": "Inscris-toi et dis-nous que tu veux {land}. Plus vous êtes nombreux, plus vite ça arrive, et tu le sauras en premier.",
     "ziel": "À partir de {ziel} inscriptions, nous planifions la production.",
-    "stand": "{n} sur {ziel} — à partir de {ziel}, nous planifions la production.",
+    "stand": "{n} sur {ziel}. À partir de {ziel}, nous planifions la production.",
     "knopf": "Je veux {land}",
-    "ok": "Presque — regarde ta boîte mail et confirme ton inscription en un clic.",
+    "ok": "On y est presque. Regarde ta boîte mail et confirme ton inscription en un clic.",
     "fehler": "Cela n’a pas fonctionné. Merci de réessayer plus tard.",
     "teilen_titel": "Aide OneFam pour {land} à voir le jour :",
     "whatsapp": "Partager sur WhatsApp",
     "kopieren": "Copier le lien",
     "kopiert": "Copié",
     "teilen": "Partager",
-    "teilen_text": "Je veux un t-shirt OneFam pour {land}. Inscris-toi aussi – plus on est nombreux, plus vite il arrive :",
+    "teilen_text": "Je veux un t-shirt OneFam pour {land}. Inscris-toi aussi. Plus on est nombreux, plus vite il arrive :",
     "schliessen": "Fermer",
     "bis_dahin": "En attendant : le signe OneFam existe pour tout le monde",
     "wunsch_stand": "Pas encore disponible à la commande",
@@ -476,8 +477,8 @@
     "bestaetigen": "Confirmer la rétractation",
     "pflicht": "Veuillez remplir les champs signalés.",
     "email_ungueltig": "Veuillez vérifier l’adresse e-mail.",
-    "bremse": "Le formulaire n’accepte plus d’envoi pour le moment. Écrivez-nous à info@onefam.ch – une rétractation par e-mail est tout aussi valable.",
-    "fehler": "Cela n’a pas fonctionné. Réessayez ou écrivez-nous à info@onefam.ch – une rétractation par e-mail est tout aussi valable.",
+    "bremse": "Le formulaire n’accepte plus d’envoi pour le moment. Écrivez-nous à info@onefam.ch. Une rétractation par e-mail est tout aussi valable.",
+    "fehler": "Cela n’a pas fonctionné. Réessayez ou écrivez-nous à info@onefam.ch. Une rétractation par e-mail est tout aussi valable.",
     "eingegangen_titel": "Nous avons bien reçu votre rétractation.",
     "eingegangen_text": "Reçue le {zeit}. L’accusé de réception est en route vers {email}.",
     "eingegangen_ohne_mail": "Reçue le {zeit}. L’e-mail d’accusé de réception n’a pas pu être envoyé. Conservez cet affichage (capture d’écran) et, par sécurité, écrivez-nous à info@onefam.ch.",
@@ -490,13 +491,13 @@
     "kategorie_titel": "{name} : sweat à capuche, pull et t-shirt",
     "kategorie_beschreibung": "Sweat à capuche, pull et t-shirt {name} en coton biologique, unisexes. {motiv} {fuer}",
     "kategorie_beschreibung_kurz": "Sweat à capuche, pull, t-shirt {name} en coton bio.",
-    "produkt_titel_hoodie": "{name} – sweat à capuche unisexe",
-    "produkt_titel_sweater": "{name} – sweat col rond unisexe",
-    "produkt_titel_shirt": "{name} – t-shirt unisexe",
+    "produkt_titel_hoodie": "{name} : sweat à capuche unisexe",
+    "produkt_titel_sweater": "{name} : sweat col rond unisexe",
+    "produkt_titel_shirt": "{name} : t-shirt unisexe",
     "produkt_beschreibung": "{name} en coton biologique, unisexe, tailles {von} à {bis}, {n} coloris. {motiv} {fuer}",
     "produkt_beschreibung_kurz": "{name}, coton bio, {von}–{bis}, {n} coloris.",
     "bild_alt": "{name}, coloris {farbe}",
-    "wunsch_titel": "{name} : sweat à capuche, pull et t-shirt – liste d’attente",
+    "wunsch_titel": "{name} : sweat à capuche, pull et t-shirt (liste d’attente)",
     "wunsch_beschreibung": "{name} en sweat à capuche, pull et t-shirt : pas encore disponible. Inscris-toi pour le savoir en premier.",
     "wunsch_beschreibung_kurz": "{name} en sweat à capuche, pull et t-shirt : pas encore disponible, liste d’attente ouverte."
   }
