@@ -8,7 +8,6 @@ import HeroVideo from './HeroVideo';
 // ShopBild statt eines gewöhnlichen Bildes (25.12.2026): Scheitert der Abruf, steht dort nichts statt eines Fehlbilds,
 // auch ohne JavaScript, und der Abruf wird wiederholt (components/shop/ShopBild.tsx).
 import { ShopBildSchlicht } from './shop/ShopBild';
-import { BRAND_GRADIENT_CTA } from '@/lib/brand';
 
 const Hero = () => {
   const t = useTranslations('hero');
@@ -55,17 +54,24 @@ const Hero = () => {
           </p>
         </Reveal>
 
+        {/* DER ERSTE KNOPF FÜHRT ZUM SHOP (seit 31.12.2026, Labi vor dem Start der Werbung).
+            Vorher stand hier zuerst „Join the Fam“ im Markenverlauf und daneben, mit Rahmen, der Shop.
+            Am Computer stand „Join the Fam“ damit zweimal im selben Bild (hier und oben rechts in der
+            Kopfzeile), und der Weg zu den Stücken war der unauffällige zweite Knopf. Wer über eine
+            Werbung kommt, soll zuerst die Stücke sehen.
+            Gold wie „Stücke ansehen“ weiter unten: Gold heisst auf dieser Seite „zu den Stücken“.
+            „Join the Fam“ trägt hier nur noch den Rahmen. Das ist die EINE Ausnahme von der Regel,
+            dass jeder „Join the Fam“-Knopf den Markenverlauf trägt (CLAUDE.md, „Design und Marke“): Zwei gefüllte
+            Knöpfe nebeneinander stritten um den ersten Blick. Der Verlauf bleibt am Knopf der
+            Kopfzeile und am Abschluss der Seite (FinalCta).
+            Die Schlüssel der Texte heissen noch nach der alten Reihenfolge (cta_secondary ist der
+            Shop, cta_primary die Warteliste); die Wörter selbst sind unverändert. */}
         <Reveal delay={0.18} className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <Button as="a" href={joinPath(locale)} variant="primary" className="w-full sm:w-auto" style={{ background: BRAND_GRADIENT_CTA }}>
-            {t('cta_primary')}
-          </Button>
-          <Button
-            as="a"
-            href={shopEinstieg(locale).href}
-            variant="secondary"
-            className="w-full sm:w-auto"
-          >
+          <Button as="a" href={shopEinstieg(locale).href} variant="primary" className="w-full sm:w-auto">
             {t('cta_secondary')}
+          </Button>
+          <Button as="a" href={joinPath(locale)} variant="secondary" className="w-full sm:w-auto">
+            {t('cta_primary')}
           </Button>
         </Reveal>
       </MaxWidth>
