@@ -286,6 +286,18 @@ for (const datei of readdirSync(new URL('../../components/shop/', import.meta.ur
   }
 }
 
+// Die Galerie der Produktseite am Computer (31.12.2026): Das grosse Bild ist nie höher als das Fenster, die kleinen
+// Bilder stehen senkrecht links daneben. Vorher ragte das Bild auf einem Laptop 216 px unter den Fensterrand, und die
+// kleinen Bilder standen dort, wo sie niemand sah (Kommentar in ProduktAnsicht.tsx).
+{
+  const ansicht = lies('../../components/shop/ProduktAnsicht.tsx');
+  const gross = /<div className="([^"]*\baspect-\[4\/5\][^"]*)">\s*\{bild && \(/.exec(ansicht)?.[1] ?? '';
+  pruefe(/lg:w-\[min\(100%,max\(20rem,calc\(\(100vh_-_9rem\)_\*_0\.8\)\)\)\]/.test(gross), true, 'ProduktAnsicht.tsx: das grosse Bild ist am Computer höchstens so breit, dass seine Höhe ins Fenster passt');
+  pruefe(/\bmax-h-|\bh-\[/.test(gross), false, 'ProduktAnsicht.tsx: das grosse Bild hat keine feste oder Höchst-Höhe (es verlöre das Format 4:5)');
+  const zeile = /<div className="([^"]*\boverflow-x-auto\b[^"]*)">\s*\{bilder\.map/.exec(ansicht)?.[1] ?? '';
+  pruefe(/\blg:flex-col\b/.test(zeile) && /\blg:col-start-1\b/.test(zeile), true, 'ProduktAnsicht.tsx: die kleinen Bilder stehen am Computer senkrecht in der ersten Spalte');
+}
+
 if (fehler) {
   console.log(`\n${fehler} Prüfung(en) fehlgeschlagen.`);
   process.exit(1);

@@ -282,12 +282,29 @@ export default function ProduktAnsicht({
           {preisFehlt && <p className="mt-2 font-body text-sm text-secondary">{t('preis_fehlt')}</p>}
         </div>
 
-        {/* Galerie */}
-        <div className="mt-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start lg:sticky lg:top-24">
+        {/* Galerie.
+            AM COMPUTER (ab 1024 px) seit 31.12.2026: die kleinen Bilder stehen senkrecht LINKS neben dem
+            grossen Bild, und das grosse Bild ist nie höher als das Fenster. Vorher füllte das Bild die
+            ganze Spalte, im Format 4:5 war es damit höher als das Fenster: auf Labis Laptop
+            (1512 × 827) 732 × 915, davon 216 px unter dem Fensterrand, die kleinen Bilder 308 px
+            darunter. Weil die Spalte beim Rollen haftet (lg:sticky), blieb das so, bis die Seite fast
+            zu Ende war: Man sah das Modell nur bis zur Hüfte und die kleinen Bilder erst auf den
+            letzten rund 570 px Rollweg. Jetzt 546 × 683, alles im Fenster, am Seitenanfang und beim
+            Rollen (gemessen bei sechs Fenstergrössen, docs/stand.md). Labi hat den Vorschlag als
+            Bilderpaar gesehen und freigegeben.
+            Unter 1024 px bleibt alles, wie es war: Bild in voller Breite, kleine Bilder darunter.
+            Die Reihenfolge im HTML bleibt Bild, dann Bildchen; nur das Raster stellt sie um. */}
+        <div className="mt-5 lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:grid lg:grid-cols-[4rem_minmax(0,1fr)] lg:items-start lg:gap-x-3 lg:self-start">
           {/* Fläche in Seitenfarbe (bis 22.11.2026 hellgrau #F1F1F1): Freistehende Bilder haben
               einen durchsichtigen Hintergrund (lib/shop/schwebebilder.ts) und sollen ohne Kasten
               auf der Seite stehen. Shop-Bilder mit eigenem hellem Grund füllen die Fläche ohnehin. */}
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg">
+          {/* Die Breite am Computer: so breit wie die Spalte, aber höchstens so, dass die Höhe (Breite ÷ 0,8)
+              ins Fenster passt. 9rem = 128 px, bei denen das Bild am Seitenanfang beginnt, plus 16 px Luft
+              darunter. Die Breite und nicht eine Höchst-HÖHE: Mit max-height bliebe das Feld breit und
+              verlöre das Format 4:5, das Bild würde beschnitten. Mindestens 20rem, damit das Bild in einem
+              sehr niedrigen Fenster nicht winzig wird (dann ragt es wieder über den Rand, das ist das
+              kleinere Übel). */}
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-bg lg:col-start-2 lg:row-start-1 lg:w-[min(100%,max(20rem,calc((100vh_-_9rem)_*_0.8)))]">
             {bild && (
               <ShopBild
                 key={bild.src}
@@ -310,8 +327,12 @@ export default function ProduktAnsicht({
               Pixel dort, wo sie standen, der Rahmen hat Platz. 4 px und nicht 1 px, damit auch der
               Rahmen, den der Browser beim Bedienen mit der Tastatur zeichnet, ganz zu sehen ist.
               Wer den Innenrand wegnimmt oder den Rahmen dicker macht, schneidet ihn wieder ab;
-              bildwache.test.ts wacht darüber. */}
-          <div className="-mx-1 mt-2 flex gap-2 overflow-x-auto p-1">
+              bildwache.test.ts wacht darüber.
+              Am Computer steht die Zeile senkrecht in der ersten Spalte des Rasters (siehe oben). Der
+              Innenrand bleibt, die Aussenränder ziehen ihn auch oben und unten zurück (lg:-my-1). Sind
+              es einmal mehr Bildchen, als neben das grosse Bild passen, rollt die Spalte senkrecht
+              (höchstens so hoch wie das grosse Bild im Fenster sein kann, plus die 8 px Innenrand). */}
+          <div className="-mx-1 mt-2 flex gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:-my-1 lg:max-h-[calc(100vh_-_9rem_+_0.5rem)] lg:flex-col lg:overflow-y-auto">
             {bilder.map((b, i) => (
               <button
                 key={b.src}
