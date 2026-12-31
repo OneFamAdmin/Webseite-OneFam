@@ -45,7 +45,7 @@ export default function JoinForm() {
       },
     });
     if (otpError) {
-      setError('Hoppla – das hat nicht geklappt. Versuch es gleich nochmal.');
+      setError('Hoppla, das hat nicht geklappt. Versuch es gleich nochmal.');
       setState('idle');
       return;
     }

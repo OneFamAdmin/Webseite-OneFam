@@ -53,7 +53,7 @@ export default function ReisezielVoting({
         kind: 'error',
         msg:
           res.error === 'not-allowed'
-            ? 'Abstimmen ist gerade nicht möglich — die Phase ist beendet oder dein Käufer-Zugang fehlt.'
+            ? 'Abstimmen ist gerade nicht möglich: Die Phase ist beendet oder dein Käufer-Zugang fehlt.'
             : res.error === 'not-logged-in'
               ? 'Bitte melde dich an, um abzustimmen.'
               : 'Konnte nicht gespeichert werden. Bitte versuch es noch einmal.',
@@ -80,7 +80,7 @@ export default function ReisezielVoting({
       <div className="mx-auto mt-10 max-w-[640px] text-center" aria-live="polite">
         {status.kind === 'ok' ? (
           <p className="font-body text-base" style={{ color: '#E2BF6A' }}>
-            ✓ Gespeichert: <span className="font-medium">{status.msg}</span> — du kannst deine Stimme bis zum Phasenende
+            ✓ Gespeichert: <span className="font-medium">{status.msg}</span>. Du kannst deine Stimme bis zum Phasenende
             jederzeit ändern.
           </p>
         ) : status.kind === 'error' ? (
@@ -92,7 +92,7 @@ export default function ReisezielVoting({
           </p>
         ) : (
           <p className="font-body text-base text-secondary">
-            Du bist Käufer — tippe dein Reiseziel direkt auf der Karte an. Du kannst deine Stimme bis zum Phasenende
+            Du bist Käufer. Tippe dein Reiseziel direkt auf der Karte an. Du kannst deine Stimme bis zum Phasenende
             jederzeit ändern.
           </p>
         )}
