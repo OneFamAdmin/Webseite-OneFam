@@ -1,6 +1,6 @@
 # Stand — 31.12.2026
 
-## 🔎 31.12.2026 (Tag): Gesamtprüfung vor dem Start der Werbung — Texte ohne Gedankenstriche, Seiten vorgebaut; lokal, NICHT gepusht
+## 🔎 31.12.2026 (Tag): Gesamtprüfung vor dem Start der Werbung — Texte ohne Gedankenstriche, Seiten vorgebaut; gepusht 14:30, Nachträge vom Nachmittag lokal
 
 **Auftrag (Labi, 31.12.2026):** vor dem Start der Werbung die ganze Website prüfen: Texte „menschlicher“ („diese langen Bindestriche, das ist
 typisch KI-like“), Gestaltung, Technik im Hintergrund, Grösse und Ladezeit. Alles lokal am Produktionsbau gemessen (Port 3111), live nur ein
@@ -54,8 +54,65 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
   `/es/produkt/logo-pink-shirt`, `/de/produkt/onefam-logo-hoodie`, `/fr/produkt/logo-white-sweater`: **überall 0 lange Striche**, neue Sätze vorhanden.
 - **Falle:** Englische Adressen ohne Präfix antworten einem Abruf aus der Schweiz mit 307 (Spracherkennung). Zum Messen das Cookie `NEXT_LOCALE=en`
   mitgeben. Und der Katalog antwortet mit 409, wenn `?lang=` und das Cookie `ofl` nicht dieselbe Sprache nennen: Absicht des Endpunkts, kein Fehler.
-- **Nicht angefasst:** die Erzähltexte der Länder in Snippet 68 (104 Striche, elf Länder) und der Kollektionstext Afghanistan in Snippet 70 (4). Besucher
-  sehen sie nicht. Wer sie angleicht, nimmt die Sätze aus `content/laendertexte/`.
+- **Zunächst nicht angefasst, seit 15:33 erledigt (viertes Paket, nächster Abschnitt):** die Erzähltexte der Länder in Snippet 68 (104 Striche, elf Länder)
+  und der Kollektionstext Afghanistan in Snippet 70 (4).
+
+### Im Shop eingespielt: Rechtstexte, Warteliste, Titel und Länder-Rückfalltexte ohne Gedankenstrich (31.12.2026, 15:20 bis 15:35)
+
+- **Auftrag (Labi):** „durchsuche überall wo es diese KI gedankenstriche hat und korrigiere das alles“. Vorher frischer Abzug aller 70 Snippets
+  (`alle-31122026/`, Snippet 11 unverändert seit 06.12.: `674650269381`). Ersetzt wird nur das Satzzeichen; jedes Paket prüft, dass die Wortfolge gleich bleibt.
+- **Drittes Paket** (`paket_bauen_3.py`, `einspielen-3.json`), sechs Snippets, eingespielt in der Reihenfolge 116, 38, 18, 117, 42, dann 11:
+
+  | Snippet | Inhalt | Stellen | SHA-256 vorher → nachher | Zeichen |
+  |---|---|---|---|---|
+  | 11 | Rechtstexte, englische Quelle (AGB, Rückgabe, Versand) | 8 | `674650269381` → `6595861b7a68` | 2 561 846 → 2 561 834 |
+  | 42 | Wörterbuch `recht`: Schlüssel und de, fr, es | 39 | `2f431446b51f` → `df828248cf52` | 239 075 → 239 026 |
+  | 117 | Widerrufsbelehrung in der Bestellmail (praktischer Hinweis) | 1 | `fbc2eb1116bd` → `3cad9429c7d2` | 10 468 → 10 467 |
+  | 18 | Warteliste: Bestätigungsmail, zwei Meldungen, Teilen-Text, Titel | 16 | `c2cd44fa4f59` → `f418bc54830e` | 29 929 → 29 910 |
+  | 38 | Seitentitel und Beschreibung der Rechtsseiten | 13 | `3bbce54a2e0f` → `ccbea9b7a3ec` | 12 724 → 12 720 |
+  | 116 | Betreff der Widerrufsbestätigung | 1 | `c3a6edc5a83b` → `8a75342d76e8` | 10 286 → 10 286 |
+
+  Alle sechs danach: Prüfsumme gleich Paket, aktiv, Bereich und Priorität unverändert, `code_error` leer. **Snippet 11 antwortete beim Schreiben mit 200 und
+  leerem Rumpf** (0 Zeichen, 4,0 s); nach dem Neuladen der Bearbeitungsseite 2 561 834 Codepunkte (2 562 334 UTF-16), Prüfsumme gleich Paket, aktiv, Priorität 1.
+- **Wortlaut Rechtstexte** (je vier Sprachen, wo die Sprache einen Strich hatte): AGB 4 „… einer Kollektion, zum Beispiel für Hoodies …“ · Haftung „… ist die
+  Haftung, soweit gesetzlich zulässig, auf den …“ · „Gerichtsstand ist, soweit zulässig, Basel“ · Rückgabe „… die Adresse in Deutschland. Das Paket bleibt …“
+  (wortgleich in 11, 42 und 117) · „… an info@onefam.ch, mit Bestellnummer …“ · „… erhältst du, je nach Fall und nach unserer Wahl, kostenlosen …“ ·
+  „… nicht zugestellt werden (etwa wegen … Einfuhrabgaben) und geht …“ · Versand „… Google Pay und (für die Schweiz) TWINT“.
+- **Wortlaut Warteliste (Snippet 18):** Mail „Ohne diese Bestätigung tragen wir dich nicht ein und schreiben dir auch nicht.“ · „Danke. Du stehst jetzt auf der
+  Liste …“ · „Erledigt. Du stehst nicht mehr …“ · „Trag dich auch ein. Je mehr wir sind …“ · Titel „… | OneFam“. **Snippet 38:** Titel „… | OneFam“ statt
+  „… – OneFam“, Beschreibung „Versand. OneFam, der Shop für alle, die zu mehr als einem Ort gehören.“ Die Regel in Zeile 138, die den Namen aus dem Titel
+  von Snippet 11 liest, bleibt (sie liest weiter „… – OneFam“).
+- **Viertes Paket** (`paket_bauen_4.py`, `einspielen-4.json`, `laender-hand.json`): die Rückfalltexte der Länder. Das Satzzeichen kommt aus dem Text desselben
+  Landes und derselben Sprache in `content/laendertexte/` (103 Stellen), fünf Stellen von Hand (Mexiko en und es, Kollektionstext Afghanistan en, fr, es),
+  weil der Repo-Text dort anders lautet. **Snippet 68:** 104 Stellen, `1bcdb0f5dd3e` → `586228fe4636`, 81 228 → 81 133 Zeichen, lange Striche 104 → 0.
+  **Snippet 70:** 4 Stellen, `b557c5f9b85c` → `b1e267a3c74f`, 24 426 → 24 422 Zeichen, lange Striche 4 → 0. Gesetzt: Komma 31, Doppelpunkt 41 (davon 9
+  französisch mit Leerzeichen davor), Punkt 36. Beide aktiv, Bereich („global“, „front-end“) und Priorität 10 unverändert, `code_error` leer.
+- **Gemessen, 16 Rechtsseiten des Shops, ausgeloggt** (`scratchpad/recht/messen.py`, vier Seiten × vier Sprachen, alle 200): lange Striche 68 → 28, halblange
+  8 → 0. Die 28 sind die sieben Zeilen des Musterformulars × vier Sprachen. Titel 16 von 16 mit „ | OneFam“, Beschreibung 16 von 16 ohne Strich.
+- **Im Browser ausgeloggt geprüft** (die Übersetzung geschieht im Browser; `uebersetzt.mjs`, zwölf Seiten): AGB, Rückgabe, Versand je en, de, fr, es: alle
+  neuen Sätze vorhanden (31 von 31 über alle Seiten), englischer Rest der geänderten Absätze 0, sichtbare Striche: AGB 0, Versand 0, Rückgabe 7 (Musterformular).
+- **Bestellmail-Vorschau** (`/wp-json/onefam/v1/widerruf-mailvorschau`, eingeloggt, vier Sprachen): 200, lange Striche 0, halblange 0, neuer Satz in de, en, fr
+  (Spanisch hatte dort schon ein Semikolon). **WooCommerce:** 255 Einstellungsfelder in 28 Gruppen ohne Strich; zehn Kundenmails in der Vorschau
+  (Bestellung in Bearbeitung, wartend, fertig, erstattet, Rechnung, Notiz, storniert, fehlgeschlagen, Passwort, Konto): 0 lange, 0 halblange.
+- **Katalog des Shops** (15:38 und 15:45, nach Ablauf des Zwischenspeichers): 108 Produkttexte: lange Striche 120 → 0. 40 Kategorietexte: 44 → 0
+  (Afghanistan 4 → 0, Albanien 3 → 0, Andorra 2 → 0, Argentinien 2 → 0 je Sprache). Halblange unverändert 2624 und 108: die Bildbeschreibungen der Mediathek.
+- **onefam.ch live** (15:52, `/de/produkt/albania-hoodie`, zwei Abrufe): erster `STALE`, zweiter `HIT`. Sichtbarer Text 0 lange, 0 halblange; lange Striche im
+  ganzen Quelltext 3 → 0 (es waren die Rückfalltexte im mitgelieferten Datenblock). Eine Bildbeschreibung von 17 trägt noch „ – Frau“, bis der Commit unten live ist.
+- **Im Repo, lokal, nicht gepusht:** `9fed734` Bildbeschreibungen (`lib/shop/katalog.ts`: beim Lesen des Katalogs Komma statt Strich; kein anderer Code wertet
+  `alt` aus, die Kacheln der Länderseiten nehmen die Beschreibung des Shops nicht) und `6f65b4f` Willkommensmail und geparkte Bausteine (`lib/email/send.ts`
+  4 Stellen, `JoinForm.tsx` 1, `ReisezielVoting.tsx` 3; nur Satzzeichen). Alle neun Testdateien Exit 0, `tsc` sauber, Lint 3 bekannte Warnungen, Bau Exit 0.
+  Lokal am Bau: `/de/produkt/albania-hoodie` 17 Bildbeschreibungen, 0 mit Strich („Albanien Hoodie Aloe, Frau“).
+- **Mit Absicht nicht angefasst:**
+  - **Muster-Widerrufsformular** (Snippet 11, 42, 117; sieben Zeilen je Sprache, die mit „— “ beginnen): Der Strich ist dort das Aufzählungszeichen des
+    gesetzlichen Musters, kein Gedankenstrich im Satz. Rechtlich heikel, Entscheid bei Labi. In der Bestellmail-Vorschau erscheinen die Zeilen ohne Strich.
+  - **Abgeschaltete Seiten des alten Shops** in Snippet 11 (rund 1690 Striche, Besucher werden von Snippet 118 nach onefam.ch geleitet), dazu im Wörterbuch
+    von Snippet 42 zwei Einträge in `kern` und neun in `recht` (alte Datenschutzseite), Snippet 44 (altes Kontaktformular), Snippet 101 (Auswertung für Labi),
+    Zeile 417 in Snippet 18 (Testausgabe für Admins).
+  - **Im Repo:** Adminbereich (`app/admin/**`, `lib/pool/service.ts`), Konsolenmeldung im Webhook, Lizenz der Schrift, Kommentare.
+  - **Mediathek:** rund 650 Bildbeschreibungen mit „ – Frau“ / „ – Mann“; onefam.ch ersetzt beim Lesen.
+  - **Nicht geprüft:** die Vorlage der Anmeldemail bei Supabase (Anmeldelink für `/login`); sie liegt im Supabase-Konto, nicht im Repo.
+- **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
+  und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
 ### Der Hauptbefund: keine Seite war vorgebaut
 

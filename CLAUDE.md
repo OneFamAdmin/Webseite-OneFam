@@ -174,11 +174,17 @@ sondern nachfragen.
 typisch KI-like“). Weder der lange Strich noch der halblange mit Leerzeichen davor und danach; die Schrift Satoshi
 zeichnet beide gleich breit. Stattdessen Punkt, Komma, Doppelpunkt oder Klammer; in Seitentiteln ` | `. Bereiche
 wie „85–99a“ bleiben. Seit 31.12.2026 sind `messages/`, `messages/legal/`, `content/laendertexte/` und die fest
-eingebauten Texte frei davon (je Sprache nachgezählt: 0). Im Shop sind seit 31.12.2026 frei davon: die Versandklappe (Snippet 69),
-die Stoffangabe und die Erzähltexte der Logo-Linien (Snippet 68) und der Kollektionstext von Logo Black (Snippet 70).
-**Wer im Shop einen Text für eine neue Linie schreibt, schreibt ihn ohne Gedankenstrich.** Offen im Shop: die
-Erzähltexte der Länder in Snippet 68 und der Kollektionstext Afghanistan in Snippet 70 (nur Rückfall, die Seite zeigt
-die Texte aus dem Repo), die Alt-Texte der Bilder („… – Frau“), die Rechtstexte (11, 42) und die Bestätigung (119).
+eingebauten Texte frei davon (je Sprache nachgezählt: 0). Im Shop ist seit 31.12.2026 alles frei davon, was Besucher sehen
+oder als Mail bekommen: Versandklappe (Snippet 69), Stoffangabe und alle Erzähltexte (68), Kollektionstexte (70), die
+Rechtstexte (11, 42, 117), die Warteliste (18), Seitentitel und Beschreibung der Rechtsseiten (38, mit ` | `), der
+Betreff der Widerrufsbestätigung (116); die Bestätigung (119) und die Kundenmails von WooCommerce hatten keinen.
+**Wer im Shop einen Text schreibt, schreibt ihn ohne Gedankenstrich. Wer in Snippet 11 einen englischen Satz der
+Rechtstexte ändert, ändert im Wörterbuch `recht` von Snippet 42 den Schlüssel und alle vier Sprachen mit** (und in
+117, wenn der Satz zur Widerrufsbelehrung gehört), sonst bleibt der Satz für Besucher englisch.
+**Mit Absicht geblieben:** die sieben Zeilen des Muster-Widerrufsformulars (11, 42, 117; dort ist der Strich das
+Aufzählungszeichen des gesetzlichen Musters, Entscheid bei Labi), die abgeschalteten alten Seiten in Snippet 11 und
+ihre Wörterbuch-Einträge, Snippet 44 und 101, der Adminbereich. Die Bildbeschreibungen der Mediathek tragen den Strich
+weiter („… – Frau“); `lib/shop/katalog.ts` macht beim Lesen ein Komma daraus.
 
 ---
 
