@@ -398,6 +398,7 @@
     "dialog_intro": "Sign up and tell us you want {land}. The more of you, the sooner it comes, and you will hear it first.",
     "ziel": "From {ziel} sign-ups, we plan the print run.",
     "stand": "{n} of {ziel}. From {ziel}, we plan the print run.",
+    "stand_erreicht": "{n} sign-ups. From {ziel}, we plan the print run.",
     "knopf": "I want {land}",
     "ok": "Almost there. Check your inbox and confirm your sign-up with one click.",
     "fehler": "That did not work. Please try again later.",
