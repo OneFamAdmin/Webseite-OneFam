@@ -114,6 +114,36 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
+### Nur lokal: goldener Rahmen der kleinen Produktbilder war abgeschnitten (31.12.2026, spät)
+
+**Labi (31.12.2026):** Auf der Produktseite ergebe der goldene Rahmen um die kleinen Bilder „beim Durchklicken nie einen ganzen goldenen
+Rahmen“ (oben offen, beim ersten links weg); bei den Farben sei er ganz. „ist das gewollt so?“ Nein, ein Fehler.
+
+- **Ursache:** Der Rahmen (`ring-1`) liegt 1 px ausserhalb des Bildchens. Die Zeile der Bildchen ist rollbar (`overflow-x-auto`), und der
+  Browser schneidet dann auch nach oben ab. Die Zeile hatte oben und links keinen Innenrand. Die Farbwahl ist nicht rollbar, dort war
+  der Rahmen immer ganz.
+- **Behoben in `components/shop/ProduktAnsicht.tsx`:** Zeile `-mx-1 mt-2 … overflow-x-auto p-1` statt `mt-3 … overflow-x-auto pb-1`
+  (4 px Innenrand ringsum, Aussenränder ziehen ihn zurück). Wächter in `lib/shop/bildwache.test.ts`: jede rollbare Zeile der
+  Shop-Bausteine, in der ein Rahmen steht, braucht genug Innenrand (Gegenprobe ohne Innenrand: 1 Prüfung scheitert).
+- **Gemessen, vorher = live, nachher = lokaler Bau** (Albanien Hoodie; Anteil jeder Rahmenseite, der golden ist, aus dem Foto gezählt):
+
+  | | Bildchen 1 | Bildchen 2 bis 4 | Farbe 1, 2, 9 |
+  |---|---|---|---|
+  | WebKit als iPhone 14, vorher | oben 0 %, links 0 %, unten und rechts 100 % | oben 0 %, sonst 100 % | alle vier Seiten 100 % |
+  | WebKit als iPhone 14, nachher | alle vier Seiten 100 % | alle vier Seiten 100 % | alle vier Seiten 100 % |
+  | Chrome 1512 × 827, vorher | nicht im Fenster (siehe unten) | oben 0 %, sonst 100 % | alle vier Seiten 100 % |
+  | Chrome 1512 × 827, nachher | nicht im Fenster | alle vier Seiten 100 % | alle vier Seiten 100 % |
+
+  **Die Bildchen stehen auf den Pixel, wo sie standen:** links zum grossen Bild 0 px, Abstand darunter 12 px, Grösse 64 × 80, Abstand
+  zur Unterkante der Zeile 4 px (vorher und nachher gleich, beide Browser). Zeile 88 statt 84 px hoch, Seite nicht breiter als das
+  Fenster, keine Seitenfehler. Elf Testdateien Exit 0, `tsc` sauber, Lint 3 bekannte Warnungen, Bau Exit 0.
+- **Dabei gesehen, nicht angefasst (Gestaltung, erst Vorschlag):** Am Computer ist das grosse Produktbild höher als das Fenster, und die
+  kleinen Bilder stehen unter dem Fensterrand, solange die Bildspalte beim Rollen haftet (`lg:sticky lg:top-24`). Gemessen am lokalen
+  Bau: 1920 × 1080 Bild 822 × 1027, Bildchen 139 px unter dem Rand; 1512 × 827 Bild 732 × 915, 280 px darunter; 1440 × 900 Bild
+  693 × 867, 159 px; 1366 × 768 Bild 654 × 817, 241 px; 1280 × 720 Bild 608 × 760, 232 px; 1024 × 768 Bild 488 × 610, 34 px. Ganz zu
+  sehen sind die Bildchen erst auf den letzten rund 570 px der Seite (bei 1512 × 827 ab 800 px Rollweg von 1376).
+- Belege und Skripte nur lokal: `docs/privat/rahmen-31122026/`. **Offen:** Push (Labis Ja).
+
 ### Live seit 31.12.2026, spät: `/join/bestaetigen` leitet auf die Warteliste um
 
 **Labi (31.12.2026), nachdem ich erklärt hatte, was die Adresse tut:** „ja mach das“ (bis zur rechtlichen Freigabe auf die Warteliste umleiten).
