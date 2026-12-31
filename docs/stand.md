@@ -114,6 +114,25 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
+### Vier Vorschläge zur Gestaltung liegen bei Labi, NICHT eingebaut (31.12.2026, 16:30)
+
+- **Labi (31.12.2026):** vor dem nächsten Push erst die vier Gestaltungspunkte ansehen, „dann müssen wir später wirklich alles nur einmal pushen“; und:
+  nichts umbauen, nur die Vorschläge geben. **Der Code ist unverändert.** Die Bilder (heute und Vorschlag, 1440 und 390 px) sind im Mess-Browser
+  entstanden: Das Skript setzt die Änderung nur in die geladene Seite des lokalen Baus. Blatt, Bilder und Skript nur lokal:
+  `docs/privat/vorschlaege-gestaltung-31122026/` (`index.html`, `entwurf.mjs`).
+- **01 Abschnitte am Computer:** bei „Was ist OneFam?“, „Die Stücke“, „Family Code“, „Häufige Fragen“ ab Computerbreite zwei gleiche Spalten mit 40 px
+  Abstand (dieselbe Mitte wie die zwei Fotos der Stücke): links Etikett und Überschrift, rechts der Text. Handy unverändert, kein Wort ändert sich.
+- **02 Philosophie:** Zitat links, Büste rechts (sie schaut zum Zitat), der dunkle Schleier entfällt; am Handy Büste oben (250 px), Zitat darunter
+  (Abschnitt 547 → 809 px hoch).
+- **03 Länderübersicht:** Albanien an erster Stelle, über jedem Namen ein Wort („Vorbestellung“ Gold, „Warteliste“ Grau), ein Satz unter „Die
+  Kollektionen“. Satz und Wort müssen die Runde aus dem Shop lesen und im Browser entscheiden (gespeicherte Seite, `kaufstandMitWechseln`); neue Texte
+  in vier Sprachen.
+- **04 Hero:** „Zum Shop“ zuerst und in Gold, „Join the Fam“ daneben mit Rahmen; oben rechts bleibt „Join the Fam“ im Verlauf. Kein neuer Text.
+  Berührt die Regel „jeder Join-the-Fam-Knopf trägt den Verlauf“ (`lib/brand.ts`), Labi ist darauf hingewiesen.
+- **Offen:** Labis Ja oder Nein je Punkt. Danach einbauen, an 1440 und 390 px prüfen, und alles in EINEM Push (sechs Commits liegen schon lokal).
+- **Falle beim Fotografieren:** Ein Foto der ganzen Seite mit Ausschnitt erwischt die Einblendung (`Reveal`) mitten im Lauf, die Überschrift steht
+  dann doppelt und halb durchsichtig da. An den Anfang des Abschnitts rollen, warten, das Fenster fotografieren.
+
 ### Der Hauptbefund: keine Seite war vorgebaut
 
 - **Vorher (gemessen am Bau von `4a7f8ec`):** Die Bauausgabe zeigte die Seiten als „●“, aber `.next/prerender-manifest.json` enthielt nur 8 Dateien
