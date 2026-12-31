@@ -5,6 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import MaxWidth from './MaxWidth';
 import Reveal from './Reveal';
+import Zweispalter from './Zweispalter';
 
 const Faq = () => {
   const t = useTranslations('faq');
@@ -14,14 +15,21 @@ const Faq = () => {
   return (
     <section id="faq" className="bg-bg py-24 md:py-32">
       <MaxWidth>
-        <Reveal>
-          <p className="font-body text-sm font-medium uppercase tracking-[0.22em] text-gold">{t('label')}</p>
-          <h2 className="mt-4 max-w-[22ch] text-balance font-serif text-[clamp(2.08rem,4.16vw,3.12rem)] font-normal leading-[1.1] text-primary">
-            {t('title')}
-          </h2>
-        </Reveal>
-
-        <div className="mt-12 max-w-[760px] border-t border-line">
+        {/* Ab 1024 px Überschrift links, Fragen rechts (31.12.2026, components/Zweispalter.tsx). Der
+            Kopf bleibt stehen, wenn eine geöffnete Antwort die rechte Spalte lang macht. lg:mt-1.5:
+            Die erste Linie steht so auf der Höhe des Etiketts. */}
+        <Zweispalter
+          haftet
+          kopf={
+            <Reveal>
+              <p className="font-body text-sm font-medium uppercase tracking-[0.22em] text-gold">{t('label')}</p>
+              <h2 className="mt-4 max-w-[22ch] text-balance font-serif text-[clamp(2.08rem,4.16vw,3.12rem)] font-normal leading-[1.1] text-primary">
+                {t('title')}
+              </h2>
+            </Reveal>
+          }
+        >
+        <div className="mt-12 max-w-[760px] border-t border-line lg:mt-1.5 lg:max-w-none">
           {items.map((it, i) => {
             const isOpen = open === i;
             return (
@@ -63,6 +71,7 @@ const Faq = () => {
             );
           })}
         </div>
+        </Zweispalter>
       </MaxWidth>
     </section>
   );

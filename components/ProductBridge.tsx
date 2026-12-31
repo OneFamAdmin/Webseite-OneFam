@@ -7,6 +7,7 @@ import { shopEinstieg, type Locale } from '@/i18n/routing';
 import MaxWidth from './MaxWidth';
 import Reveal from './Reveal';
 import Button from './Button';
+import Zweispalter from './Zweispalter';
 
 // Shop-Adresse pro Sprache — siehe i18n/routing.ts. Stand vorher fest auf /de/.
 
@@ -61,20 +62,29 @@ const ProductBridge = () => {
   return (
     <section id="stuecke" className="bg-bg py-24 md:py-32">
       <MaxWidth>
-        <Reveal>
-          <p className="font-body text-sm font-medium uppercase tracking-[0.22em] text-gold">{t('label')}</p>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h2 className="mt-4 max-w-[18ch] font-serif text-[clamp(2.08rem,4.16vw,3.12rem)] font-normal leading-[1.1] text-primary">
-            {t('title')}
-          </h2>
-        </Reveal>
-        <Reveal delay={0.12}>
-          <p className="mt-6 max-w-[31rem] font-body text-lg leading-[1.75] tracking-[0.012em] text-secondary">{t('intro')}</p>
-          {/* Seit 18.10.2026 hier statt als Kachel unter „Was ist OneFam?“ — der Satz
-              erklärt, warum das Zeichen still ist. */}
-          <p className="mt-4 max-w-[31rem] font-body text-lg leading-[1.75] tracking-[0.012em] text-secondary">{t('haltung')}</p>
-        </Reveal>
+        {/* Ab 1024 px Überschrift links, Text rechts (31.12.2026, components/Zweispalter.tsx): Der
+            Text beginnt auf derselben Linie wie das zweite Foto darunter. */}
+        <Zweispalter
+          kopf={
+            <>
+              <Reveal>
+                <p className="font-body text-sm font-medium uppercase tracking-[0.22em] text-gold">{t('label')}</p>
+              </Reveal>
+              <Reveal delay={0.06}>
+                <h2 className="mt-4 max-w-[18ch] font-serif text-[clamp(2.08rem,4.16vw,3.12rem)] font-normal leading-[1.1] text-primary">
+                  {t('title')}
+                </h2>
+              </Reveal>
+            </>
+          }
+        >
+          <Reveal delay={0.12}>
+            <p className="mt-6 max-w-[31rem] font-body text-lg leading-[1.75] tracking-[0.012em] text-secondary lg:mt-11">{t('intro')}</p>
+            {/* Seit 18.10.2026 hier statt als Kachel unter „Was ist OneFam?“ — der Satz
+                erklärt, warum das Zeichen still ist. */}
+            <p className="mt-4 max-w-[31rem] font-body text-lg leading-[1.75] tracking-[0.012em] text-secondary">{t('haltung')}</p>
+          </Reveal>
+        </Zweispalter>
 
         <div className="mt-16 grid gap-14 md:grid-cols-2 md:gap-10">
           {lines.map((l, i) => (
