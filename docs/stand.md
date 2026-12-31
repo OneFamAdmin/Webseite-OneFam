@@ -114,11 +114,11 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
-### Eingebaut, nur lokal: Abschnitte zweispaltig, Hero-Knopf zum Shop, Warteliste ab 25, 404-Seite ohne Textsatz (31.12.2026, abends)
+### Live seit 31.12.2026 abends: Abschnitte zweispaltig, Hero-Knopf zum Shop, Warteliste ab 25, 404-Seite ohne Textsatz
 
 **Labi (31.12.2026) zu den vier Vorschlägen:** „alles umsetzen bis auf Philosophie und Kollektion. Das bleibt so, wie es heute ist.“ Also
 eingebaut: 01 (Abschnitte am Computer) und 04 (Knopf oben). **Nicht eingebaut und nicht wieder vorschlagen: 02 (Philosophie) und 03
-(Länderübersicht).** Dazu Labi: bei der Warteliste „immer schreiben ab 25“ statt 100. **Nichts gepusht** (Labi will einen einzigen Push).
+(Länderübersicht).** Dazu Labi: bei der Warteliste „immer schreiben ab 25“ statt 100.
 
 - **Abschnitte zweispaltig ab 1024 px** (`components/Zweispalter.tsx`; `WhatIsOneFam`, `ProductBridge`, `Values`, `Faq`): links Etikett und
   Überschrift, rechts der Text; zwei gleiche Spalten, 40 px Abstand. Bei Family Code und Fragen bleibt der Kopf beim Rollen stehen. Kein Wort
@@ -170,7 +170,14 @@ eingebaut: 01 (Abschnitte am Computer) und 04 (Knopf oben). **Nicht eingebaut un
   lokal 16,1 bis 16,3 s; der alte Live-Stand ebenso 16,2 bis 16,6 s). Wer in dieser Zeit an einem Abschnitt vorbeirollt, misst ihn als
   „unsichtbar“, weil seine Einblendung (`Reveal`) nie ausgelöst wurde. Im echten Chrome stand „Was ist OneFam?“ 973 ms nach dem Hinrollen.
   Vor dem Rollen warten, bis die Seite bedienbar ist, und vor dem Messen jeden Abschnitt ins Fenster holen.
-- **Offen:** Labis Ja zum einen Push (dann gehen alle lokalen Commits mit); danach Deploy prüfen und live nachmessen.
+- **Gepusht mit Labis Ja (ein Push, 16 Commits, `6a15a7a..9754b3e`).** Bau bei Vercel `dpl_CzUQmawtsACe6ejLZckjVdAcWsD2`: 72 Sekunden, READY,
+  in der Stunde danach kein Laufzeitfehler. **Live nachgemessen (10 Abrufe):**
+  Startseite roh / gepackt: `/de` 121 136 / 26 249, `/` 119 170 / 25 424, `/fr` 124 118 / 26 760, `/es` 120 446 / 26 080, alle `PRERENDER`,
+  in jeder Sprache zuerst der Shop-Knopf, dann „Join the Fam“, kein Verlauf im Hero, 0 Gedankenstriche, kein deutscher Textsatz auf en/fr/es.
+  Länderseite Kosovo: de 71 670 / 18 706, en 70 267 / 18 043, fr 73 406 / 19 194, überall „Ab 25 …“, 0-mal „100“. `/de/irgendwas` → 404.
+  Echter Chrome (1512 × 827, `/de`): erste Antwort 141 ms, geladen nach 2152 ms, alle vier Abschnitte zweispaltig (rechte Spalte ab 769 px),
+  Kopf des Family Code haftet bei y = 144, 0 Fehlbilder.
+- **Dieser Nachtrag liegt nur lokal** und geht beim nächsten Push mit (kein eigener Push für eine Zeile im Stand).
 
 ### Vier Vorschläge zur Gestaltung liegen bei Labi, NICHT eingebaut (31.12.2026, 16:30)
 
