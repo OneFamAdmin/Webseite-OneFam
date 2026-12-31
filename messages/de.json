@@ -398,6 +398,7 @@
     "dialog_intro": "Trag dich ein und sag uns, dass du {land} willst. Je mehr ihr seid, desto eher kommt es, und du erfährst es zuerst.",
     "ziel": "Ab {ziel} Einträgen planen wir die Auflage.",
     "stand": "{n} von {ziel}. Ab {ziel} planen wir die Auflage.",
+    "stand_erreicht": "{n} Einträge. Ab {ziel} planen wir die Auflage.",
     "knopf": "Ich will {land}",
     "ok": "Fast geschafft. Schau in dein Postfach und bestätige die Anmeldung mit einem Klick.",
     "fehler": "Das hat nicht geklappt. Bitte später noch einmal versuchen.",
