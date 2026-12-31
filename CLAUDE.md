@@ -213,6 +213,7 @@ export PATH="$HOME/.local/node/bin:$PATH"
 | Datenbank sichern (läuft täglich von selbst über launchd; Protokoll `docs/privat/sicherungen/protokoll.log`) | `node tools/datenbank-sichern.mjs`; prüfen mit `--pruefen <datei>` |
 | Währungs- und Lieferland-Tests | `node --experimental-strip-types lib/shop/waehrung.test.ts` |
 | Vorbestell-Tests (Runde, Kaufsperre) | `node --experimental-strip-types lib/shop/vorbestellung.test.ts` |
+| Auswahl-Test (geparkte Auswahl trägt niemanden ein: `/join/bestaetigen` leitet als Erstes auf die Warteliste um) | `node --experimental-strip-types lib/auswahl.test.ts` |
 | Wartelisten-Test (Ziel 25 Einträge seit 31.12.2026, dieselbe Zahl wie die Mindestmenge einer Runde; welcher Satz bei welchem Stand) | `node --experimental-strip-types lib/shop/warteliste.test.ts` |
 | Bild-Tests (freistehende Bilder: Namen des Shops, Liste gegen Dateien; Galerie je Farbe) | `node --experimental-strip-types lib/shop/schwebebilder.test.ts` · `… lib/shop/farbbilder.test.ts` |
 | Grössentabellen-Test (Tabelle des Shops wird hochkant gedreht) | `node --experimental-strip-types lib/shop/masstabelle.test.ts` |
@@ -498,6 +499,9 @@ Aufräumen). Diese Regeln gelten immer und werden nicht neu verhandelt:
 Die Seite steht **trust-first**: die kostenlose Auswahl und das Käufer-Voting sind
 gebaut und getestet, aber **bis zur rechtlichen Freigabe geparkt**. `/join` ist eine
 schlichte Warteliste (`app/actions/join.ts` → `waitlist`, Migration `0008`),
+**`/join/bestaetigen` leitet seit 31.12.2026 auf die Warteliste um** (Labi; Schalter `AUSWAHL_FREIGEGEBEN` in
+`lib/auswahl.ts`; vorher trug die Adresse jeden Angemeldeten für das Jahr ein und verschickte „deine Teilnahme ist
+bestätigt“; die Seite bleibt als Weg zurück stehen, `lib/auswahl.test.ts` wacht darüber),
 `/reiseziel` ist **gelöscht**, während mehrere Verweise noch dorthin zeigen.
 `HowItWorks`, `DestinationVote`, `JoinForm`, `CountUp`, `ReisezielVoting` liegen
 absichtlich unbenutzt in `components/`. **Nicht als toten Code aufräumen** — das ist

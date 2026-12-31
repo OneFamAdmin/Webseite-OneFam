@@ -114,6 +114,26 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
+### Nur lokal: `/join/bestaetigen` leitet auf die Warteliste um (31.12.2026, spät)
+
+**Labi (31.12.2026), nachdem ich erklärt hatte, was die Adresse tut:** „ja mach das“ (bis zur rechtlichen Freigabe auf die Warteliste umleiten).
+
+- **Was vorher war:** Die Adresse ist der letzte Schritt der geparkten Auswahl. Wer angemeldet war und sie aufrief, bekam einen Eintrag in
+  `entries` für das Jahr, las „Du bist dabei! Deine Teilnahme für … ist bestätigt … Die Ziehung läuft fair und öffentlich nachprüfbar“ und
+  bekam die Willkommensmail. Kein Link der Seite führt dorthin; die Adresse steht in alten Bestätigungsmails und ist eintippbar.
+- **Jetzt:** Schalter `AUSWAHL_FREIGEGEBEN = false` in `lib/auswahl.ts`. `app/join/bestaetigen/page.tsx` leitet als Erstes nach `/join` um,
+  vor Anmeldung, Eintrag und Mail. Die Seite bleibt sonst unverändert (Weg zurück). Wächter: `lib/auswahl.test.ts` (Schalter aus, Umleitung
+  steht vor `createClient()`, `entries` und `sendWelcomeEmail`, Ziel ist die Warteliste).
+- **Gemessen am lokalen Bau:** `/join/bestaetigen` → 307 `location: /join`, mit `?g=3&n=Test` ebenso (nichts wird mitgegeben). Deutscher
+  Browser: 200 nach 2 Umleitungen auf `/de/join`, im Text 0-mal „Teilnahme“, „Ziehung“, „Du bist dabei“. Englischer Browser: 200 nach 1
+  Umleitung auf `/join`. `/login`, `/mein-bereich`, `/de/join`, `/de` → 200. Die Seite ist jetzt vorgebaut (51 statt 50 Routen im
+  `prerender-manifest.json`), sie kostet also auch keine Rechenzeit mehr.
+- **Nicht angefasst:** `app/auth/callback/route.ts` schickt bei einem Anmeldelink mit `g` weiter nach `/join/bestaetigen` (und von dort
+  jetzt auf die Warteliste). Solche Links erzeugt nur das geparkte `JoinForm`. Die Käufer-Erkennung (`promotePendingBuyer`) läuft im
+  Callback und geht nicht verloren.
+- **Prüfungen:** elf Testdateien Exit 0 (neu `lib/auswahl.test.ts`), `tsc` sauber, Lint 3 bekannte Warnungen, Bau Exit 0.
+- **Offen:** Push (Labis Ja), danach live nachmessen: `curl -sI https://onefam.ch/join/bestaetigen` muss 307 nach `/join` zeigen.
+
 ### Im Shop eingespielt: Muster-Widerrufsformular mit Punkten statt Strichen (31.12.2026, spät)
 
 **Labi (31.12.2026):** „wiederrufsreformular punkte statt striche“; dazu: Film der Startseite lassen, Vercel-Tarif vorerst lassen.
