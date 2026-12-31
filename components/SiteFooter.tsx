@@ -6,6 +6,7 @@ import React from 'react';
 import ShopBild from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import { useJahr } from './Jahr';
 import { SHOP_AUF_ONEFAM, homePath, legalPath, shopEinstieg, widerrufPfad, type Locale } from '@/i18n/routing';
 import { WIDERRUF_EU_AKTIV, rechtsAdresse } from '@/lib/shop/kasse';
 import MaxWidth from './MaxWidth';
@@ -30,6 +31,7 @@ const FUSSLINK =
 
 const SiteFooter = () => {
   const t = useTranslations('footer');
+  const jahr = useJahr();
   const tNav = useTranslations('nav');
   const tWiderruf = useTranslations('shop_widerruf');
   const tKasse = useTranslations('shop_kasse');
@@ -192,7 +194,8 @@ const SiteFooter = () => {
 
           {/* Bottom row */}
           <div className="mt-14 flex flex-col gap-1 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-body text-xs text-faint">{t('copyright')}</p>
+            <p className="font-body text-xs text-faint">{/* Als Text, nicht als Zahl: Sonst schreibt die Übersetzung Englisch „2,027“ und Französisch „2 027“. */}
+            {t('copyright', { jahr: String(jahr) })}</p>
             {/* Solange der Shop auf shop.onefam.ch liegt, steht hier dessen Adresse;
                 danach das Wort "Shop" in der Sprache der Seite (Schalter in i18n/routing.ts). */}
             <a

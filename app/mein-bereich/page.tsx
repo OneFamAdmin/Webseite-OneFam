@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 // noindex: persönlicher Bereich. Der Inhalt hängt am eingeloggten Konto,
 // ein Suchtreffer darauf wäre für jeden anderen leer.
 export const metadata = pageMetadata({
-  title: 'Mein Bereich — OneFam',
+  title: 'Mein Bereich | OneFam',
   description: 'Dein OneFam-Bereich.',
   path: '/mein-bereich',
   noindex: true,
@@ -62,7 +62,7 @@ export default async function MeinBereichPage({
         {state === 'guest' && (
           <>
             <p className="mt-3 max-w-[640px] font-body text-lg leading-[1.7] text-secondary">
-              Melde dich an, um deinen Bereich zu sehen — als Käufer wartet dort später die Reiseziel-Wahl auf dich.
+              Melde dich an, um deinen Bereich zu sehen. Als Käufer wartet dort später die Reiseziel-Wahl auf dich.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button as="a" href="/login" variant="primary">
@@ -86,13 +86,13 @@ export default async function MeinBereichPage({
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <Card
                 icon={<Sparkles size={20} strokeWidth={1.5} className="text-faint" />}
-                title="Travel Pool — in Vorbereitung"
+                title="Travel Pool: in Vorbereitung"
                 body="Die gemeinsame Reise ist unser Ziel, noch nicht unser Angebot. Du hörst von uns, sobald es so weit ist."
                 tone="soon"
               />
               <Card
                 icon={<Sparkles size={20} strokeWidth={1.5} className="text-faint" />}
-                title="Reiseziel-Wahl — in Vorbereitung"
+                title="Reiseziel-Wahl: in Vorbereitung"
                 body="Das Mitbestimmen über das nächste Reiseziel ist als Käufer-Extra geplant."
                 tone="soon"
                 cta={
@@ -110,7 +110,7 @@ export default async function MeinBereichPage({
         {state === 'buyer' && (
           <>
             <p className="mt-3 max-w-[660px] font-body text-lg leading-[1.7] text-secondary">
-              Willkommen zurück. Hier ist dein Überblick — und alles, was als Käufer dazukommt.
+              Willkommen zurück. Hier ist dein Überblick und alles, was als Käufer dazukommt.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -132,14 +132,14 @@ export default async function MeinBereichPage({
                   und app/actions/reiseziel.ts — siehe docs/handover-shop-pool.md. */}
               <Card
                 icon={<Sparkles size={20} strokeWidth={1.5} className="text-faint" />}
-                title="Reiseziel-Voting — in Vorbereitung"
-                body="Als Käufer bestimmst du später mit, wohin die OneFam-Reise geht — erst der Kontinent, dann das Land, dann der Ort. Wir sagen dir Bescheid, sobald die Runde offen ist."
+                title="Reiseziel-Voting: in Vorbereitung"
+                body="Als Käufer bestimmst du später mit, wohin die OneFam-Reise geht: erst der Kontinent, dann das Land, dann der Ort. Wir sagen dir Bescheid, sobald die Runde offen ist."
                 tone="soon"
               />
 
               <Card
                 icon={<Sparkles size={20} strokeWidth={1.5} className="text-faint" />}
-                title="Travel Pool — in Vorbereitung"
+                title="Travel Pool: in Vorbereitung"
                 body="Die gemeinsame Reise ist unser Ziel, noch nicht unser Angebot. Du hörst von uns, sobald es so weit ist."
                 tone="soon"
               />

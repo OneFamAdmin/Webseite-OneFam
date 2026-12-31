@@ -11,7 +11,7 @@ import Lockup from '@/components/Lockup';
 // noindex: Diese Seite wird nur über den Bestätigungslink aus der E-Mail erreicht
 // und hat für Suchende keinen Wert.
 export const metadata = pageMetadata({
-  title: 'Du bist dabei — OneFam',
+  title: 'Du bist dabei | OneFam',
   description: 'Deine Eintragung in die OneFam-Warteliste ist bestätigt.',
   path: '/join/bestaetigen',
   noindex: true,
@@ -95,7 +95,7 @@ export default async function BestaetigenPage({
     <div className="flex min-h-screen flex-col bg-bg">
       <header className="border-b border-line">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
-          <Link href="/" aria-label="OneFam — Home" className="flex items-center">
+          <Link href="/" aria-label="OneFam Home" className="flex items-center">
             <Lockup />
           </Link>
         </div>

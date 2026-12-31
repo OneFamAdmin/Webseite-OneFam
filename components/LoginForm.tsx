@@ -32,7 +32,7 @@ export default function LoginForm() {
       options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
     });
     if (otpError) {
-      setError('Hoppla – das hat nicht geklappt. Versuch es gleich nochmal.');
+      setError('Hoppla, das hat nicht geklappt. Versuch es gleich nochmal.');
       setState('idle');
       return;
     }
@@ -47,7 +47,7 @@ export default function LoginForm() {
         </div>
         <p className="mt-4 font-serif text-2xl font-normal text-primary">Link unterwegs.</p>
         <p className="mt-2 font-body text-sm leading-relaxed text-secondary">
-          Wir haben dir einen Anmelde-Link an <span className="text-primary">{email}</span> geschickt. Öffne ihn – und du
+          Wir haben dir einen Anmelde-Link an <span className="text-primary">{email}</span> geschickt. Öffne ihn, und du
           bist drin.
         </p>
         <button

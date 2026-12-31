@@ -73,7 +73,7 @@ const Hero = () => {
       {/* scroll indicator */}
       <a
         href="#about"
-        aria-label="Nach unten scrollen"
+        aria-label={t('scroll')}
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-faint transition-colors duration-[180ms] hover:text-gold"
       >
         <ChevronDown size={28} strokeWidth={1.5} className="animate-bounce motion-reduce:animate-none" />

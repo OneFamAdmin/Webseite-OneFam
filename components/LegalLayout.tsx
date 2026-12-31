@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import Jahr from './Jahr';
 import { homePath, legalPath, type Locale } from '@/i18n/routing';
 import Lockup from './Lockup';
 
@@ -30,7 +31,7 @@ export default function LegalLayout({ eyebrow = 'Rechtliches', title, updated, l
       {/* top bar */}
       <header className="border-b border-line">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
-          <Link href={home} aria-label="OneFam — Home" className="flex items-center">
+          <Link href={home} aria-label="OneFam Home" className="flex items-center">
             <Lockup />
           </Link>
           <Link
@@ -74,7 +75,7 @@ export default function LegalLayout({ eyebrow = 'Rechtliches', title, updated, l
               {t('zur_startseite')}
             </Link>
           </nav>
-          <p className="font-body text-xs text-faint">© 2026 OneFam — Einzelfirma, Schweiz</p>
+          <p className="font-body text-xs text-faint">© <Jahr /> OneFam (Einzelfirma, Schweiz)</p>
         </div>
       </footer>
     </div>
@@ -110,7 +111,7 @@ export function Bullets({ items }: { items: React.ReactNode[] }) {
 export function ContactCard() {
   return (
     <div className="rounded-[8px] border border-line bg-surface p-5">
-      <p className="font-body text-primary">OneFam — Einzelfirma</p>
+      <p className="font-body text-primary">OneFam (Einzelfirma)</p>
       <p className="font-body">Inhaber: Labinot Bajrami</p>
       <p className="font-body">Riehenstrasse 236, 4058 Basel, Schweiz</p>
       <p className="mt-2 font-body">

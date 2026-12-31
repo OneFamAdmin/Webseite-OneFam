@@ -5,8 +5,8 @@ import Nav from '@/components/Nav';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Anmelden — OneFam',
-  description: 'Anmeldung für OneFam-Mitglieder – per Link, ohne Passwort.',
+  title: 'Anmelden | OneFam',
+  description: 'Anmeldung für OneFam-Mitglieder: per Link, ohne Passwort.',
   path: '/login',
   noindex: true,
 });

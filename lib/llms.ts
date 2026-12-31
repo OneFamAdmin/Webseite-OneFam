@@ -152,7 +152,7 @@ function abschnitte(t: Texte): string[] {
 /** Langfassung: der sichtbare Text der Startseite, in allen vier Sprachen. */
 export function llmsFullTxt(): string {
   const zeilen: string[] = [
-    `# ${SITE_NAME} — full text`,
+    `# ${SITE_NAME}: full text`,
     '',
     `> ${TEXTE[DEFAULT_LOCALE].seo.description}`,
     '',
@@ -165,7 +165,7 @@ export function llmsFullTxt(): string {
 
   for (const l of LOCALES) {
     const t = TEXTE[l];
-    zeilen.push(`## ${SPRACHNAME[l]} — ${adresse(homePath(l))}`, '', `**${t.seo.title}**`, '');
+    zeilen.push(`## ${SPRACHNAME[l]}: ${adresse(homePath(l))}`, '', `**${t.seo.title}**`, '');
     zeilen.push(...abschnitte(t));
     zeilen.push(
       `Links: [${t.final_cta.cta_primary}](${adresse(joinPath(l))}) · [Shop](${shopLink(l)}) · ` +

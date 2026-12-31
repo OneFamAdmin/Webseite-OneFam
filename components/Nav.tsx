@@ -213,7 +213,7 @@ const Nav = ({ ueberHero = false, shop = false }: { ueberHero?: boolean; shop?: 
           {/* Logo */}
           <Link
             href={`${homePath(locale)}#hero`}
-            aria-label="OneFam — Home"
+            aria-label="OneFam Home"
             className="col-start-1 flex h-11 items-center justify-self-start"
           >
             {/* wordmark only — the gradient face mark now lives big in the hero centre.
