@@ -7,7 +7,7 @@
     "fuss_agb": "Terms"
   },
   "agb": {
-    "meta_titel": "Terms of Use — OneFam",
+    "meta_titel": "Terms of Use | OneFam",
     "meta_beschreibung": "Terms of use for the OneFam website, the waiting list and the member account.",
     "eyebrow": "Legal",
     "titel": "Terms of Use",
@@ -25,7 +25,7 @@
       },
       {
         "nr": "2",
-        "titel": "What OneFam is – and what it currently is not",
+        "titel": "What OneFam is and what it currently is not",
         "bloecke": [
           { "art": "absatz", "text": "OneFam is a clothing brand with its own online shop and a community for people who belong to more than one place. What matters to us is holding together and sharing values (see «The Family Code»)." },
           { "art": "absatz", "text": "Our long-term goal is to make shared travel possible one day. That is a <b>statement of intent, not an offer</b>: there is currently no travel pool programme, no allocation of travel places and no entitlement whatsoever to a trip or any other benefit. Statements about this goal on our website are non-binding and do not constitute any assurance." }
@@ -41,7 +41,7 @@
               "Joining is free and does not require a purchase.",
               "We collect your email address; giving a name is optional.",
               "By joining you consent to receiving emails from us about OneFam.",
-              "You can withdraw that consent at any time and without giving reasons – via the unsubscribe link in every email or informally to info@onefam.ch.",
+              "You can withdraw that consent at any time and without giving reasons, via the unsubscribe link in every email or informally to info@onefam.ch.",
               "Joining does not create membership, participation in any selection, or an entitlement to any benefit."
             ]
           },
@@ -59,7 +59,7 @@
         "nr": "5",
         "titel": "Possible future extra features for buyers",
         "bloecke": [
-          { "art": "absatz", "text": "In future we intend to offer people who have ordered from our shop additional features – such as a non-binding vote on a possible future destination and a world map. These features are not available at present. Should we offer them, they are a voluntary thank you with no monetary value. They create no entitlement to a trip, to the implementation of a voting result or to any other benefit, and we may change or discontinue them at any time." }
+          { "art": "absatz", "text": "In future we intend to offer people who have ordered from our shop additional features, such as a non-binding vote on a possible future destination and a world map. These features are not available at present. Should we offer them, they are a voluntary thank you with no monetary value. They create no entitlement to a trip, to the implementation of a voting result or to any other benefit, and we may change or discontinue them at any time." }
         ]
       },
       {
@@ -81,7 +81,7 @@
         "nr": "8",
         "titel": "Your obligations",
         "bloecke": [
-          { "art": "absatz", "text": "You undertake to respect the values of the community («The Family Code»), to give accurate information and not to manipulate our services – in particular not through multiple or third-party sign-ups, entering other people's email addresses or automated access. In case of breaches we may remove entries and accounts." }
+          { "art": "absatz", "text": "You undertake to respect the values of the community («The Family Code»), to give accurate information and not to manipulate our services, in particular not through multiple or third-party sign-ups, entering other people's email addresses or automated access. In case of breaches we may remove entries and accounts." }
         ]
       },
       {
@@ -95,7 +95,7 @@
         "nr": "10",
         "titel": "Rights in the content",
         "bloecke": [
-          { "art": "absatz", "text": "All content on this website – in particular texts, images, graphics, logo and designs – is protected and may not be used outside ordinary private use without our prior written consent." }
+          { "art": "absatz", "text": "All content on this website, in particular texts, images, graphics, logo and designs, is protected and may not be used outside ordinary private use without our prior written consent." }
         ]
       },
       {
@@ -109,7 +109,7 @@
         "nr": "12",
         "titel": "Data protection",
         "bloecke": [
-          { "art": "absatz", "text": "Information on how we handle your data – including the waiting list data – can be found in our <ds>privacy policy</ds>." }
+          { "art": "absatz", "text": "Information on how we handle your data, including the waiting list data, can be found in our <ds>privacy policy</ds>." }
         ]
       },
       {
@@ -123,14 +123,14 @@
         "nr": "14",
         "titel": "Governing law and place of jurisdiction",
         "bloecke": [
-          { "art": "absatz", "text": "Swiss law applies exclusively. The exclusive place of jurisdiction is – to the extent permitted by law – the provider's registered office in Basel." }
+          { "art": "absatz", "text": "Swiss law applies exclusively. The exclusive place of jurisdiction is, to the extent permitted by law, the provider's registered office in Basel." }
         ]
       }
     ]
   },
   "datenschutz": {
-    "meta_titel": "Privacy policy — OneFam",
-    "meta_beschreibung": "How OneFam handles your data – privacy policy for website and online shop under the Swiss FADP and the GDPR.",
+    "meta_titel": "Privacy policy | OneFam",
+    "meta_beschreibung": "How OneFam handles your data: privacy policy for website and online shop under the Swiss FADP and the GDPR.",
     "eyebrow": "Legal",
     "titel": "Privacy policy",
     "stand": "December 2026",
@@ -152,14 +152,14 @@
         "nr": "2",
         "titel": "Scope",
         "bloecke": [
-          { "art": "absatz", "text": "This policy applies to this website (onefam.ch) – including the online shop you see here: product pages, cart, checkout and the «Withdraw from contract» function. Orders are managed in the background by our shop system at shop.onefam.ch; this policy applies to it as well. What happens to your data in the shop is described in section 6." }
+          { "art": "absatz", "text": "This policy applies to this website (onefam.ch), including the online shop you see here: product pages, cart, checkout and the «Withdraw from contract» function. Orders are managed in the background by our shop system at shop.onefam.ch; this policy applies to it as well. What happens to your data in the shop is described in section 6." }
         ]
       },
       {
         "nr": "3",
         "titel": "Principles",
         "bloecke": [
-          { "art": "absatz", "text": "Personal data is any information relating to an identified or identifiable person. We process data in accordance with the principles of good faith, proportionality and purpose limitation – and only as far as it is necessary to operate this website and our shop." }
+          { "art": "absatz", "text": "Personal data is any information relating to an identified or identifiable person. We process data in accordance with the principles of good faith, proportionality and purpose limitation, and only as far as it is necessary to operate this website and our shop." }
         ]
       },
       {
@@ -187,20 +187,20 @@
         "titel": "Cookies and tracking",
         "bloecke": [
           { "art": "absatz", "text": "This website uses <b>no advertising or tracking tools</b> (e.g. Google Analytics, Meta Pixel or similar). No usage profiles are created and no data is passed on to third parties for advertising purposes." },
-          { "art": "absatz", "text": "<b>Audience measurement:</b> To see how often onefam.ch is visited, which pages are read and which countries visits come from, we use Vercel Web Analytics, a service of our hosting provider (section 4). For each page view the following is recorded: the page without URL parameters, the previously visited page, the approximate location (country, region, city) that Vercel derives from the IP address, device type, operating system and browser including version, and the time. <b>No cookies</b> are set for this and nothing is stored on your device; the measuring script only checks whether your browser's local storage contains an entry named __va_attribution – we never create it. To count the page views of one visit together, Vercel forms a hash value from the request, which is discarded after 24 hours. We only see aggregated figures and cannot tell from them who you are. We do not measure sign-in, the member area or administration. If your browser sends the «Global Privacy Control» or «Do Not Track» signal, no measurement takes place." },
+          { "art": "absatz", "text": "<b>Audience measurement:</b> To see how often onefam.ch is visited, which pages are read and which countries visits come from, we use Vercel Web Analytics, a service of our hosting provider (section 4). For each page view the following is recorded: the page without URL parameters, the previously visited page, the approximate location (country, region, city) that Vercel derives from the IP address, device type, operating system and browser including version, and the time. <b>No cookies</b> are set for this and nothing is stored on your device; the measuring script only checks whether your browser's local storage contains an entry named __va_attribution. We never create it. To count the page views of one visit together, Vercel forms a hash value from the request, which is discarded after 24 hours. We only see aggregated figures and cannot tell from them who you are. We do not measure sign-in, the member area or administration. If your browser sends the «Global Privacy Control» or «Do Not Track» signal, no measurement takes place." },
           { "art": "absatz", "text": "Beyond that, onefam.ch uses only <b>strictly necessary cookies</b> and entries in your browser's local storage. They are not used to analyse your behaviour or for advertising. On onefam.ch these are:" },
           {
             "art": "liste",
             "punkte": [
-              "<b>NEXT_LOCALE</b> – the language in which you see the site. If you choose the language yourself, your choice is kept for one year; otherwise the cookie only lasts for the current session.",
-              "<b>of_ip</b> and <b>of_geo</b> – whether your device is assigned to Switzerland or Liechtenstein (value «ch») or not (value «x»). This decides whether you see prices in CHF or in EUR – the same on the product page, in the cart and at checkout. Lifetime: one year.",
-              "<b>of_warenkorb</b> – a key that lets the shop system find your cart again. Set as soon as you open the cart or add something to it. Lifetime: 48 hours.",
-              "<b>of_bestellt</b> – remembers for no more than two hours that you have just placed an order, so that the cart is emptied after payment.",
-              "<b>Session cookies for signing in</b> – only if you sign in to the member area. Without them signing in does not work.",
-              "<b>of_korb_anzahl</b> (local storage, not a cookie) – the number of items in your cart, for the display in the header."
+              "<b>NEXT_LOCALE</b>: the language in which you see the site. If you choose the language yourself, your choice is kept for one year; otherwise the cookie only lasts for the current session.",
+              "<b>of_ip</b> and <b>of_geo</b>: whether your device is assigned to Switzerland or Liechtenstein (value «ch») or not (value «x»). This decides whether you see prices in CHF or in EUR, the same on the product page, in the cart and at checkout. Lifetime: one year.",
+              "<b>of_warenkorb</b>: a key that lets the shop system find your cart again. Set as soon as you open the cart or add something to it. Lifetime: 48 hours.",
+              "<b>of_bestellt</b>: remembers for no more than two hours that you have just placed an order, so that the cart is emptied after payment.",
+              "<b>Session cookies for signing in</b>: only if you sign in to the member area. Without them signing in does not work.",
+              "<b>of_korb_anzahl</b> (local storage, not a cookie): the number of items in your cart, for the display in the header."
             ]
           },
-          { "art": "absatz", "text": "If you open a page at shop.onefam.ch – for example the terms of sale or the confirmation link of the country waiting list – the shop system sets three cookies of its own there, which are also strictly necessary: <b>ofl</b> (language, six months), <b>of_geo</b> (CHF or EUR, one year) and <b>wmc_current_currency</b> (currency, 30 days)." },
+          { "art": "absatz", "text": "If you open a page at shop.onefam.ch, for example the terms of sale or the confirmation link of the country waiting list, the shop system sets three cookies of its own there, which are also strictly necessary: <b>ofl</b> (language, six months), <b>of_geo</b> (CHF or EUR, one year) and <b>wmc_current_currency</b> (currency, 30 days)." },
           { "art": "absatz", "text": "On the payment page of our payment service provider (section 6), that provider's own cookies and privacy terms apply. Should we use cookies in future that are not strictly necessary, we will adjust this policy and obtain your consent beforehand." }
         ]
       },
@@ -208,7 +208,7 @@
         "nr": "6",
         "titel": "Online shop: cart, order and payment",
         "bloecke": [
-          { "art": "absatz", "text": "You see the shop on onefam.ch. Cart and orders are managed in the background by our shop system (WooCommerce) at shop.onefam.ch. It runs on servers of Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Les Acacias (Geneva), in Switzerland. Your browser loads some of the product images directly from there – as with any request on the internet, your IP address is transmitted in the process." },
+          { "art": "absatz", "text": "You see the shop on onefam.ch. Cart and orders are managed in the background by our shop system (WooCommerce) at shop.onefam.ch. It runs on servers of Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Les Acacias (Geneva), in Switzerland. Your browser loads some of the product images directly from there. As with any request on the internet, your IP address is transmitted in the process." },
           { "art": "absatz", "text": "<b>Currency and delivery country.</b> To show you prices in the right currency we look at three things: your device's time zone, the country of your IP address and your browser language. If one of them points to Switzerland or Liechtenstein you see CHF, otherwise EUR. The country and the browser language also determine the delivery country preselected in the cart; you can change it at any time. Only the result is stored (section 5)." },
           { "art": "absatz", "text": "<b>Cart.</b> When you add something to the cart, the shop system stores its contents. For this we pass your IP address, your browser language and the currency to the shop system with every cart request. If you do not order, the cart expires after 48 hours and is deleted." },
           { "art": "absatz", "text": "<b>Order.</b> For an order we process:" },
@@ -217,9 +217,9 @@
             "punkte": [
               "first and last name",
               "delivery and billing address",
-              "email address and – optionally – phone number",
+              "email address and (optionally) phone number",
               "the items ordered, amount, currency and time of the order",
-              "the means of payment chosen (e.g. TWINT or the card brand) and the transaction number – but no card or account numbers",
+              "the means of payment chosen (e.g. TWINT or the card brand) and the transaction number, but no card or account numbers",
               "the IP address from which the order was submitted"
             ]
           },
@@ -230,7 +230,7 @@
             "punkte": [
               "<b>Payment:</b> To pay, we forward you to the payment page of zahls.ch, a service of siebenberge gmbh, Toggenburgerstrasse 29, 9652 Neu St. Johann, Switzerland. We send your name, billing address, email address and phone number (if given), the order number, the items ordered and the amount there. You enter your payment details there; we neither see nor store them. Depending on the means of payment, further parties are involved, such as TWINT, your bank or your card issuer.",
               "<b>Production and shipping:</b> Our goods are made by Druckstoff Textildruck GmbH, Borsteler Chaussee 85–99a, 22453 Hamburg, Germany. If Druckstoff ships your order directly to you, it receives your name, the delivery address and the items ordered for that purpose; if we ship ourselves, it receives no information about you. The carrier (for example DHL) receives your name and the delivery address so that it can deliver the parcel.",
-              "<b>Returns:</b> If you send goods back from an EU country, the parcel goes to our return address in Germany – this is the address of our representative (section 1). Whoever accepts the parcel there on our behalf sees what is written on it: your name and address as the sender. Returns from Liechtenstein go to our address in Basel.",
+              "<b>Returns:</b> If you send goods back from an EU country, the parcel goes to our return address in Germany. This is the address of our representative (section 1). Whoever accepts the parcel there on our behalf sees what is written on it: your name and address as the sender. Returns from Liechtenstein go to our address in Basel.",
               "<b>Emails about your order:</b> Order confirmation and shipping notice are sent by the shop system via the mail server of Infomaniak in Switzerland. A copy of every email sent stays stored in the shop system for 14 days so that we can resolve delivery problems."
             ]
           },
@@ -243,9 +243,9 @@
         "titel": "Waiting list (newsletter)",
         "bloecke": [
           { "art": "absatz", "text": "If you join our waiting list, we process your email address, a name if you choose to give one, and the time you signed up. The sole purpose is to keep you informed about OneFam. The basis is your consent." },
-          { "art": "absatz", "text": "After you sign up, we send you an email with a confirmation link. Only once you click it are you on the list (double opt-in) – so nobody can sign up someone else’s address. For this we also store the language of the page and the times the email was sent and confirmed. The link is valid for 30 days; unconfirmed sign-ups are deleted after that. Confirmed sign-ups are kept until you unsubscribe." },
-          { "art": "absatz", "text": "You can unsubscribe at any time – via the unsubscribe link in every email or informally to info@onefam.ch. We then delete your entry. We do not pass this data on to third parties and do not use it to advertise other companies." },
-          { "art": "absatz", "text": "<b>Country waiting list in the shop.</b> On the shop's country overview you can sign up for a country that is not available yet. For this we process your email address, the country you chose, the language of the page and the times of sign-up and confirmation. The sole purpose is to keep you informed about this country – whether and when a collection for it arrives – and to see which country is asked for how often. The basis is your consent." },
+          { "art": "absatz", "text": "After you sign up, we send you an email with a confirmation link. Only once you click it are you on the list (double opt-in), so nobody can sign up someone else’s address. For this we also store the language of the page and the times the email was sent and confirmed. The link is valid for 30 days; unconfirmed sign-ups are deleted after that. Confirmed sign-ups are kept until you unsubscribe." },
+          { "art": "absatz", "text": "You can unsubscribe at any time, via the unsubscribe link in every email or informally to info@onefam.ch. We then delete your entry. We do not pass this data on to third parties and do not use it to advertise other companies." },
+          { "art": "absatz", "text": "<b>Country waiting list in the shop.</b> On the shop's country overview you can sign up for a country that is not available yet. For this we process your email address, the country you chose, the language of the page and the times of sign-up and confirmation. The sole purpose is to keep you informed about this country, whether and when a collection for it arrives, and to see which country is asked for how often. The basis is your consent." },
           { "art": "absatz", "text": "Here too you are only on the list once you confirm the link in our email. The link is valid for 30 days; we delete unconfirmed sign-ups after that. Confirmed sign-ups stay stored until you unsubscribe. To prevent mass sign-ups we store your IP address for one hour as a hash value. This list is kept in the database of the shop system, which also sends its emails (section 6); you can unsubscribe through the link in every email or informally at info@onefam.ch." }
         ]
       },
@@ -254,7 +254,7 @@
         "titel": "Member account and database",
         "bloecke": [
           { "art": "absatz", "text": "For signing in we process your email address as well as technical details about the session. Signing in works through a login link sent by email; we do not store a password. If you have ordered from our shop, we additionally store the information that an order exists, in order to unlock extra features for you." },
-          { "art": "absatz", "text": "Waiting list and account data are stored with Supabase (Zurich region, Switzerland). Emails from onefam.ch – such as the confirmation link of the waiting list and the login link – are sent through Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) and through Supabase. Both process the addresses exclusively on our behalf; Resend keeps sent emails for 30 days (see section 12)." }
+          { "art": "absatz", "text": "Waiting list and account data are stored with Supabase (Zurich region, Switzerland). Emails from onefam.ch, such as the confirmation link of the waiting list and the login link, are sent through Resend (Plus Five Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) and through Supabase. Both process the addresses exclusively on our behalf; Resend keeps sent emails for 30 days (see section 12)." }
         ]
       },
       {
@@ -268,7 +268,7 @@
         "nr": "10",
         "titel": "Messengers and social media",
         "bloecke": [
-          { "art": "absatz", "text": "On this website we link to external platforms and messenger services (including Instagram, Facebook, WhatsApp, Telegram, Threema). These links are plain references – simply opening our website transmits no data to those providers. Only when you click a link do you reach the respective platform, where their own data protection provisions apply and over whose data processing we have no influence. If you contact us through a messenger, your data is additionally processed via that provider's servers." }
+          { "art": "absatz", "text": "On this website we link to external platforms and messenger services (including Instagram, Facebook, WhatsApp, Telegram, Threema). These links are plain references. Simply opening our website transmits no data to those providers. Only when you click a link do you reach the respective platform, where their own data protection provisions apply and over whose data processing we have no influence. If you contact us through a messenger, your data is additionally processed via that provider's servers." }
         ]
       },
       {
@@ -299,10 +299,10 @@
               "<b>Germany:</b> production and shipping of your order, and returns from the EU (section 6).",
               "<b>Payment</b> (section 6): zahls.ch processes your data in Switzerland and in the EU; some of its service providers have servers in the USA and in other countries. zahls.ch secures such transfers by contract, with the standard contractual clauses of the European Commission or equivalent safeguards.",
               "<b>USA:</b> hosting of this website and audience measurement by Vercel Inc. (sections 4 and 5), whose server network also delivers requests via locations in other countries, and sending of the emails from onefam.ch by Resend (section 8).",
-              "<b>Messengers and social media</b> (section 10): depending on the provider, the USA and other countries – only if you use these services."
+              "<b>Messengers and social media</b> (section 10): depending on the provider, the USA and other countries, only if you use these services."
             ]
           },
-          { "art": "absatz", "text": "Switzerland and the states of the EU and the EEA mutually recognise an adequate level of data protection. For the USA this only applies to companies certified under the Data Privacy Framework; Vercel is certified under the Swiss-U.S. and the EU-U.S. Data Privacy Framework. Otherwise – in particular for Resend – the transfer is based on the standard contractual clauses of the European Commission, with the adjustments required for Switzerland. You can ask us for a copy of these safeguards." }
+          { "art": "absatz", "text": "Switzerland and the states of the EU and the EEA mutually recognise an adequate level of data protection. For the USA this only applies to companies certified under the Data Privacy Framework; Vercel is certified under the Swiss-U.S. and the EU-U.S. Data Privacy Framework. Otherwise, in particular for Resend, the transfer is based on the standard contractual clauses of the European Commission, with the adjustments required for Switzerland. You can ask us for a copy of these safeguards." }
         ]
       },
       {
@@ -358,7 +358,7 @@
         "nr": "16",
         "titel": "Right to complain",
         "bloecke": [
-          { "art": "absatz", "text": "You have the right to complain to the competent supervisory authority. In Switzerland this is the Federal Data Protection and Information Commissioner (FDPIC), Feldeggweg 1, 3003 Bern (www.edoeb.admin.ch). If the GDPR applies to you, you can also turn to a data protection supervisory authority in the EU or the EEA – in particular in the state where you live or work." }
+          { "art": "absatz", "text": "You have the right to complain to the competent supervisory authority. In Switzerland this is the Federal Data Protection and Information Commissioner (FDPIC), Feldeggweg 1, 3003 Bern (www.edoeb.admin.ch). If the GDPR applies to you, you can also turn to a data protection supervisory authority in the EU or the EEA, in particular in the state where you live or work." }
         ]
       },
       {
@@ -371,7 +371,7 @@
     ]
   },
   "impressum": {
-    "meta_titel": "Legal notice — OneFam",
+    "meta_titel": "Legal notice | OneFam",
     "meta_beschreibung": "Provider details for OneFam: company, owner, address and contact.",
     "titel": "Legal notice",
     "einleitung": "Details of the provider of this website and of the online shop on onefam.ch (shop system: shop.onefam.ch).",

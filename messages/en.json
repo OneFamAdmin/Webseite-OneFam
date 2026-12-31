@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "OneFam — For souls who belong to more than one place",
-    "description": "Clothing and a community for everyone whose answer to «Where are you from?» has a comma in it. Not for everyone – and that is exactly the point."
+    "title": "OneFam | For souls who belong to more than one place",
+    "description": "Clothing and a community for everyone whose answer to «Where are you from?» has a comma in it. Not for everyone, and that is exactly the point."
   },
   "nav": {
     "about": "About",
@@ -18,27 +18,28 @@
     "claim": "For souls who belong to more than one place",
     "subline": "Clothing and a community for people whose answer has a comma in it.",
     "cta_primary": "Join the Fam",
-    "cta_secondary": "To the shop"
+    "cta_secondary": "To the shop",
+    "scroll": "Scroll down"
   },
   "what_is_onefam": {
     "label": "What is OneFam?",
     "title": "A space where you don't have to explain yourself.",
-    "intro": "OneFam is a space for people who take each other seriously – including the dreams you don't tell anyone else. Nobody here talks about the weather – we talk about what really moves you."
+    "intro": "OneFam is a space for people who take each other seriously, including the dreams you don't tell anyone else. Nobody here talks about the weather. We talk about what really moves you."
   },
   "how_it_works": {
     "title": "How OneFam works",
     "steps": [
       {
         "number": "01",
-        "text": "OneFam is a brand with a shop – we design and sell clothing for people who belong to more than one place."
+        "text": "OneFam is a brand with a shop. We design and sell clothing for people who belong to more than one place."
       },
       {
         "number": "02",
-        "text": "A fixed share of our profit stays set aside – for what we have planned with the community. That is a promise we make to ourselves, not something you get in return for buying."
+        "text": "A fixed share of our profit stays set aside for what we have planned with the community. That is a promise we make to ourselves, not something you get in return for buying."
       },
       {
         "number": "03",
-        "text": "Our goal: one day we travel together. We are building this carefully and properly – and we'll say so when the time comes."
+        "text": "Our goal: one day we travel together. We are building this carefully and properly, and we'll say so when the time comes."
       },
       {
         "number": "04",
@@ -54,9 +55,9 @@
   "travel_pool": {
     "label": "Our vision",
     "title": "One day we travel together.",
-    "description": "Part of our profit stays reserved for the Fam – for the day we meet somewhere other than online. This is not an offer yet. It is the direction we are heading in.",
+    "description": "Part of our profit stays reserved for the Fam, for the day we meet somewhere other than online. This is not an offer yet. It is the direction we are heading in.",
     "points": [
-      "We start at zero – and take you along from the very beginning.",
+      "We start at zero and take you along from the very beginning.",
       "None of it is sold, promised or raffled off.",
       "When the time comes, you'll hear it first."
     ],
@@ -65,16 +66,16 @@
   "product_bridge": {
     "label": "The pieces",
     "title": "A quiet sign of recognition.",
-    "intro": "No catalogue item, no logo to show off. A sign the right people notice – and everyone else walks past. Exactly as it should be.",
+    "intro": "No catalogue item, no logo to show off. A sign the right people notice and everyone else walks past. Exactly as it should be.",
     "haltung": "Your clothes show what you stand for. The most important thing isn't something you wear.",
     "lines": [
       {
         "name": "The logo line",
-        "text": "The quiet basic mark. For everyone who belongs – without anyone having to say it out loud. Restrained enough for every day, clear enough for those who know."
+        "text": "The quiet basic mark. For everyone who belongs, without anyone having to say it out loud. Restrained enough for every day, clear enough for those who know."
       },
       {
         "name": "The country lines",
-        "text": "Albania. Afghanistan. Andorra. Argentina. For the home you can only feel – whether you come from there or it simply never let go of you."
+        "text": "Albania. Afghanistan. Andorra. Argentina. For the home you can only feel, whether you come from there or it simply never let go of you."
       }
     ],
     "cta": "See the pieces"
@@ -82,11 +83,11 @@
   "values": {
     "label": "Code of Conduct",
     "title": "The Family Code",
-    "intro": "Not a rulebook. A door. Four things — if you nod at all four, you already belong. If one of them bothers you, this isn't your room. Both are fine.",
+    "intro": "Not a rulebook. A door. Four things. If you nod at all four, you already belong. If one of them bothers you, this isn't your room. Both are fine.",
     "items": [
       {
         "title": "We take each other seriously",
-        "text": "Not the small-talk version. We ask what you're working on — and we wait for the answer. Anyone who only wants to be seen is in the wrong room."
+        "text": "Not the small-talk version. We ask what you're working on, and we wait for the answer. Anyone who only wants to be seen is in the wrong room."
       },
       {
         "title": "We say it to your face",
@@ -98,17 +99,17 @@
       },
       {
         "title": "We protect the room",
-        "text": "No drama, no audience, no screenshots. What is said here stays here — that's why people actually talk."
+        "text": "No drama, no audience, no screenshots. What is said here stays here. That's why people actually talk."
       }
     ],
     "long_label": "The long version",
     "long": [
       "The four sentences above are the result, not the beginning. Here is where they come from.",
-      "We take each other seriously — OneFam did not start as a clothing brand. It started with a feeling: being in the right room, with the right people, where you did not have to explain yourself. Anyone whose answer has a comma in it knows the other version well enough — the follow-up question, the short pause, the explaining. Here that falls away. What is left is the only question that counts: what are you working on. And we wait for the answer.",
-      "We say it to your face — In a room where nobody has to explain themselves, you can also say the uncomfortable thing. It does not land on who you are, only on what you are doing right now. That is what makes honesty possible here at all. And it is why talking about someone instead of to them is the one thing that does not fit: it takes away their chance to answer.",
-      "We make ourselves useful — This is not a statement of intent, it is already running. Which country gets made next is decided by the fam — we build what enough people put their name down for. In small ways it is the same: you see the mark on someone, and a conversation starts that otherwise would not have. We keep no ledger on this. Anyone who only takes will notice that less comes back.",
-      "We protect the room — This is the most uncomfortable of the four, and the one the other three depend on. “You do not have to explain yourself” only holds as long as nothing is carried outside. A room things get carried out of becomes, quite quickly, a room where nobody says anything. No drama, no audience, no screenshots — not out of secrecy, but so that anything real can be said here at all.",
-      "There is nothing more here. Not a place you go to — a feeling you carry."
+      "We take each other seriously. OneFam did not start as a clothing brand. It started with a feeling: being in the right room, with the right people, where you did not have to explain yourself. Anyone whose answer has a comma in it knows the other version well enough: the follow-up question, the short pause, the explaining. Here that falls away. What is left is the only question that counts: what are you working on. And we wait for the answer.",
+      "We say it to your face. In a room where nobody has to explain themselves, you can also say the uncomfortable thing. It does not land on who you are, only on what you are doing right now. That is what makes honesty possible here at all. And it is why talking about someone instead of to them is the one thing that does not fit: it takes away their chance to answer.",
+      "We make ourselves useful. This is not a statement of intent, it is already running. Which country gets made next is decided by the fam: we build what enough people put their name down for. In small ways it is the same: you see the mark on someone, and a conversation starts that otherwise would not have. We keep no ledger on this. Anyone who only takes will notice that less comes back.",
+      "We protect the room. This is the most uncomfortable of the four, and the one the other three depend on. “You do not have to explain yourself” only holds as long as nothing is carried outside. A room things get carried out of becomes, quite quickly, a room where nobody says anything. No drama, no audience, no screenshots. Not out of secrecy, but so that anything real can be said here at all.",
+      "There is nothing more here. Not a place you go to. A feeling you carry."
     ]
   },
   "philosophy": {
@@ -119,9 +120,9 @@
     "label": "Why we do this",
     "title": "A feeling that goes everywhere with you.",
     "paragraphs": [
-      "OneFam was born in a quiet time – when closeness only took place through screens for a while.",
-      "It started softly: small, hand-picked gatherings for people who wanted to meet for real again. The right place, the right people – and conversations you left with more courage than you brought.",
-      "At some point the question came up: what if that feeling could travel with you – no matter how many places you call home? OneFam grew out of that.",
+      "OneFam was born in a quiet time, when closeness only took place through screens for a while.",
+      "It started softly: small, hand-picked gatherings for people who wanted to meet for real again. The right place, the right people, and conversations you left with more courage than you brought.",
+      "At some point the question came up: what if that feeling could travel with you, no matter how many places you call home? OneFam grew out of that.",
       "Not louder. Truer."
     ]
   },
@@ -131,7 +132,7 @@
     "items": [
       {
         "question": "Does the shared trip already exist?",
-        "answer": "No. The shared trip is our goal, not our current offer. We are building it carefully and properly – including the legal side – and we'll say so openly when the time comes. Until then we promise no one a trip."
+        "answer": "No. The shared trip is our goal, not our current offer. We are building it carefully and properly, including the legal side, and we'll say so openly when the time comes. Until then we promise no one a trip."
       },
       {
         "question": "Is this a prize draw or a lottery?",
@@ -143,11 +144,11 @@
       },
       {
         "question": "Does buying something give me an advantage?",
-        "answer": "No – at least not one you can win. When the time comes, buyers should help decide the destination."
+        "answer": "No, at least not one you can win. When the time comes, buyers should help decide the destination."
       },
       {
         "question": "What happens to the share of profit that is set aside?",
-        "answer": "It stays put aside inside the company – for what we have planned with the community. Nobody pays into it, and nobody has a claim on it. As soon as it turns into a concrete offer, we'll set out openly how it works."
+        "answer": "It stays put aside inside the company, for what we have planned with the community. Nobody pays into it, and nobody has a claim on it. As soon as it turns into a concrete offer, we'll set out openly how it works."
       },
       {
         "question": "Who is behind OneFam?",
@@ -157,7 +158,7 @@
   },
   "final_cta": {
     "title": "Join the Fam",
-    "text": "If this feels like you, you're already part of it. Sign up – no purchase needed.",
+    "text": "If this feels like you, you're already part of it. Sign up. No purchase needed.",
     "cta_primary": "Join the Fam"
   },
   "footer": {
@@ -195,19 +196,15 @@
       {
         "label": "Privacy",
         "href": "/datenschutz"
-      },
-      {
-        "label": "Archive / Transparency",
-        "href": "/archiv"
       }
     ],
     "imprint": "Imprint",
-    "imprint_company": "OneFam — sole proprietorship, Switzerland",
+    "imprint_company": "OneFam (sole proprietorship, Switzerland)",
     "imprint_owner": "Labinot Bajrami",
     "imprint_address": "Riehenstrasse 236, 4058 Basel",
     "imprint_email": "info@onefam.ch",
     "imprint_phone": "+41 76 225 80 58",
-    "copyright": "© 2026 OneFam"
+    "copyright": "© {jahr} OneFam"
   },
   "alt": {
     "why": "Instant photo from one of the evenings: two friends, arm in arm",
@@ -215,11 +212,11 @@
     "traeger_albanien": "Man in a white OneFam shirt, the embroidered mark in red and black on the chest, looking calmly into the camera"
   },
   "join": {
-    "meta_titel": "Join the Fam — OneFam",
+    "meta_titel": "Join the Fam | OneFam",
     "meta_beschreibung": "Sign up and be there from the start. Free, no obligation to buy, unsubscribe any time.",
     "kicker": "Join the Fam",
     "titel": "Be there from the start.",
-    "text": "This is where it starts. Sign up and you will be the first to know when we take the next step — new pieces, news from the fam, and one day the journey we take together.",
+    "text": "This is where it starts. Sign up and you will be the first to know when we take the next step: new pieces, news from the fam, and one day the journey we take together.",
     "punkte": [
       "Free and no obligation to buy",
       "Only your email is required",
@@ -243,7 +240,7 @@
     "ok_nach": ". Click the link inside and you are in. Nothing arrived? Check your spam folder.",
     "fehler_adresse": "Please enter a valid email address.",
     "fehler_versand": "We couldn't send you an email just now. Please try again in a few minutes.",
-    "fehler_allgemein": "Oops – that didn't work. Please try again."
+    "fehler_allgemein": "Oops, that didn't work. Please try again."
   },
   "waitlist_mail": {
     "betreff": "Confirm your OneFam sign-up",
@@ -258,14 +255,14 @@
     "fuss": "You are receiving this email because this address was entered on onefam.ch."
   },
   "waitlist_seiten": {
-    "bestaetigt_meta": "Sign-up confirmed — OneFam",
-    "abmelden_meta": "Unsubscribe — OneFam",
+    "bestaetigt_meta": "Sign-up confirmed | OneFam",
+    "abmelden_meta": "Unsubscribe | OneFam",
     "ok_titel": "Welcome to the Fam.",
     "ok_text": "You're on the list now. When we take the next step, you'll be the first to know.",
     "schon_titel": "You're already in.",
     "schon_text": "This address is already confirmed. There is nothing else to do.",
     "ungueltig_titel": "This link doesn't work.",
-    "ungueltig_text": "Maybe you signed up again in the meantime – then only the link in the newest email works. Or simply sign up again.",
+    "ungueltig_text": "Maybe you signed up again in the meantime. Then only the link in the newest email works. Or simply sign up again.",
     "abgelaufen_titel": "This link has expired.",
     "abgelaufen_text": "Confirmation links are valid for {tage} days. Just sign up again and we'll send you a new one.",
     "zur_startseite": "Back to the homepage",
@@ -273,7 +270,7 @@
     "abmelden_titel": "Unsubscribe",
     "abmelden_frage": "Do you want to leave the OneFam waitlist? We will then delete your address completely.",
     "abmelden_knopf": "Yes, unsubscribe",
-    "abmelden_ungueltig": "This unsubscribe link is invalid – or you've already unsubscribed.",
+    "abmelden_ungueltig": "This unsubscribe link is invalid, or you've already unsubscribed.",
     "abgemeldet_titel": "You're unsubscribed.",
     "abgemeldet_text": "We've deleted your address and won't write to you again."
   },
@@ -287,7 +284,7 @@
     "hinzugefuegt": "In your cart.",
     "zum_warenkorb": "View cart",
     "nicht_lieferbar": "Not available",
-    "preis_fehlt": "Price in this currency is missing — please contact info@onefam.ch.",
+    "preis_fehlt": "Price in this currency is missing. Please contact info@onefam.ch.",
     "warenkorb": "Cart",
     "leer": "Your cart is empty.",
     "weiter": "Keep browsing",
@@ -312,13 +309,13 @@
     "zzgl_versand": "plus shipping",
     "groessentabelle": "Size chart",
     "vb_knopf": "Pre-order now",
-    "vb_hinweis": "Pre-order – only the ordered quantity is produced",
-    "vb_titel": "Pre-order – until {ende} at the latest",
+    "vb_hinweis": "Pre-order: only the ordered quantity is produced",
+    "vb_titel": "Pre-order, until {ende} at the latest",
     "vb_ablauf": "Production starts as soon as {schwelle} pieces have been pre-ordered.",
     "vb_ablauf_hoodie": "Hoodies are produced as soon as {schwelle} pieces of this collection have been pre-ordered.",
     "vb_ablauf_shirt_sweater": "Shirts and sweaters are produced as soon as {schwelle} pieces of this collection have been pre-ordered in total.",
     "vb_lieferung": "Delivery on {liefertermin} at the latest.",
-    "vb_erstattung": "If the minimum quantity is not reached by {ende}, these pieces are not produced and you get your money for them back – including shipping costs if nothing from your order is delivered as a result.",
+    "vb_erstattung": "If the minimum quantity is not reached by {ende}, these pieces are not produced and you get your money for them back, including shipping costs if nothing from your order is delivered as a result.",
     "gesperrt_titel": "Not available to order right now",
     "gesperrt_ohne_runde": "We produce in rounds, one collection at a time. Sign up and you will be the first to know when pre-orders for this collection open.",
     "gesperrt_geplant": "Pre-orders for this collection open soon. Sign up and we will write to you as soon as they do.",
@@ -327,7 +324,7 @@
     "gesperrt_beendet": "This pre-order round has ended. Sign up to hear when the next one opens.",
     "bescheid_knopf": "Notify me",
     "nicht_bestellbar": "This piece cannot be ordered right now.",
-    "korb_gesperrt": "Your cart contains a piece that cannot be ordered right now. Please remove it – only pieces currently open for pre-order can be ordered.",
+    "korb_gesperrt": "Your cart contains a piece that cannot be ordered right now. Please remove it. Only pieces currently open for pre-order can be ordered.",
     "reiter_geschichte": "Story",
     "reiter_groessen": "Sizes",
     "reiter_material": "Material",
@@ -387,29 +384,29 @@
     "intro": "Hoodies, sweatshirts and T-shirts with your country’s laugh on the chest. Find the country that feels like home.",
     "suche": "Search for your country…",
     "jetzt": "The collections",
-    "signature_titel": "Signature — the mark itself",
-    "signature_text": "A mark, not a country. Those who wear it know why — those who recognise it belong.",
+    "signature_titel": "Signature: the mark itself",
+    "signature_text": "A mark, not a country. Those who wear it know why. Those who recognise it belong.",
     "ansehen": "View",
     "farben_bis": "up to {n} colours",
     "alle": "All countries",
-    "alle_text": "You help decide which country comes next. Sign up for yours — the more of you, the sooner it comes.",
+    "alle_text": "You help decide which country comes next. Sign up for yours. The more of you, the sooner it comes.",
     "mehr": "Show all {n} countries",
     "kein_treffer": "No country matches your search yet.",
     "mitentscheiden": "Have a say",
     "bald": "Coming soon",
     "email": "Email",
-    "dialog_intro": "Sign up and tell us you want {land}. The more of you, the sooner it comes — and you will hear it first.",
+    "dialog_intro": "Sign up and tell us you want {land}. The more of you, the sooner it comes, and you will hear it first.",
     "ziel": "From {ziel} sign-ups, we plan the print run.",
-    "stand": "{n} of {ziel} — from {ziel}, we plan the print run.",
+    "stand": "{n} of {ziel}. From {ziel}, we plan the print run.",
     "knopf": "I want {land}",
-    "ok": "Almost there — check your inbox and confirm your sign-up with one click.",
+    "ok": "Almost there. Check your inbox and confirm your sign-up with one click.",
     "fehler": "That did not work. Please try again later.",
     "teilen_titel": "Help make OneFam for {land} happen:",
     "whatsapp": "Share on WhatsApp",
     "kopieren": "Copy link",
     "kopiert": "Copied",
     "teilen": "Share",
-    "teilen_text": "I want a OneFam shirt for {land}. Sign up too – the more of us, the sooner it comes:",
+    "teilen_text": "I want a OneFam shirt for {land}. Sign up too. The more of us, the sooner it comes:",
     "schliessen": "Close",
     "bis_dahin": "In the meantime: the OneFam mark is there for everyone",
     "wunsch_stand": "Not available to order yet",
@@ -480,8 +477,8 @@
     "bestaetigen": "Confirm withdrawal",
     "pflicht": "Please fill in the marked fields.",
     "email_ungueltig": "Please check the email address.",
-    "bremse": "The form cannot accept anything right now. Please write to info@onefam.ch – a withdrawal by email is just as valid.",
-    "fehler": "That did not work. Please try again or write to info@onefam.ch – a withdrawal by email is just as valid.",
+    "bremse": "The form cannot accept anything right now. Please write to info@onefam.ch. A withdrawal by email is just as valid.",
+    "fehler": "That did not work. Please try again or write to info@onefam.ch. A withdrawal by email is just as valid.",
     "eingegangen_titel": "We have received your withdrawal.",
     "eingegangen_text": "Received on {zeit}. The acknowledgement is on its way to {email}.",
     "eingegangen_ohne_mail": "Received on {zeit}. The acknowledgement email could not be sent just now. Please keep this notice (screenshot) and, to be safe, write to info@onefam.ch.",
@@ -494,13 +491,13 @@
     "kategorie_titel": "{name} Hoodie, Sweatshirt & T-Shirt",
     "kategorie_beschreibung": "{name} hoodie, sweatshirt and T-shirt in organic cotton, unisex. {motiv} {fuer}",
     "kategorie_beschreibung_kurz": "{name} hoodie, sweatshirt, T-shirt in organic cotton.",
-    "produkt_titel_hoodie": "{name} – Unisex Hooded Sweatshirt",
-    "produkt_titel_sweater": "{name} – Unisex Crew-Neck Sweatshirt",
-    "produkt_titel_shirt": "{name} – Unisex T-Shirt",
+    "produkt_titel_hoodie": "{name}: Unisex Hooded Sweatshirt",
+    "produkt_titel_sweater": "{name}: Unisex Crew-Neck Sweatshirt",
+    "produkt_titel_shirt": "{name}: Unisex T-Shirt",
     "produkt_beschreibung": "{name} in organic cotton, unisex, sizes {von} to {bis}, {n} colours. {motiv} {fuer}",
     "produkt_beschreibung_kurz": "{name}, organic cotton, {von}–{bis}, {n} colours.",
     "bild_alt": "{name} in {farbe}",
-    "wunsch_titel": "{name} Hoodie, Sweatshirt & T-Shirt – Waitlist",
+    "wunsch_titel": "{name} Hoodie, Sweatshirt & T-Shirt: Waitlist",
     "wunsch_beschreibung": "{name} as a hoodie, sweatshirt and T-shirt: not available to order yet. Sign up and be the first to know.",
     "wunsch_beschreibung_kurz": "{name} as a hoodie, sweatshirt and T-shirt: not available yet, waitlist open."
   }
