@@ -38,7 +38,24 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
   Kollektionstext (Snippet 70): Afghanistan 1, Logo Black 1 je Sprache. Kasse: 0.
 - **onefam.ch live** (14:55, nach Ablauf der fünf Minuten): `/de/produkt/albania-hoodie` lange Striche 2 → 0, `/de/albania` 1 → 0, neue Sätze vorhanden.
   `/fr/produkt/logo-gold-hoodie`: 1 übrig („… bouche ouverte — pas un sourire, un rire“, Erzähltext der Logo-Linie).
-- **Offen, Entscheid bei Labi:** die Erzähltexte der Logo-Linien (Snippet 68) und die zwei Kollektionstexte (Snippet 70).
+- **Zweites Paket (14:58, Labis Ja): Erzähltexte der Logo-Linien und Kollektionstext Logo Black.** `paket_bauen_2.py`, `einspielen-2.json`.
+  **Snippet 68:** 36 Stellen (9 je Sprache: OneFam Logo 3, Logo Pink 2, Logo White, Logo Gold, Logo Black und der alte Schlüssel `logo_weiss` je 1),
+  `b9e0316ad265` → `1bcdb0f5dd3e`, 81 266 → 81 228 Zeichen, lange Striche 140 → 104. **Snippet 70:** 4 Stellen, `bdc982f82f1d` → `b557c5f9b85c`,
+  24 430 → 24 426 Zeichen, lange Striche 8 → 4. Das Skript prüft, dass die Wortfolge gleich bleibt. Beide aktiv, Bereich und Priorität unverändert,
+  `code_error` leer. Wortlaut: „Mund offen. Kein Lächeln, ein Lachen.“ · „Hier steht sie allein: dasselbe lachende Gesicht …“ · „keine Farbe, kein Land,
+  nur die Linien.“ · „… aber die richtigen: Menschen aus ganz verschiedenen Herkünften …“ · „… wie auf allen Länderteilen, nur dahinter keine Flagge …“ ·
+  „… gesessen haben oder ihn noch suchen.“ Französisch mit Leerzeichen vor dem Doppelpunkt, wie im übrigen Text.
+- **Gemessen nach dem zweiten Paket** (15:09, nach Ablauf des Zwischenspeichers): Katalog, 108 Produkttexte: Striche im Text 216 → 120; je Linie über alle
+  Sprachen und Teile: Logo Black 12 → 0, Logo Gold 12 → 0, Logo Pink 24 → 0, Logo White 12 → 0, OneFam Logo 36 → 0. Übrig: Afghanistan 36, Albanien 36,
+  Andorra 24, Argentinien 24 (Erzähltexte der Länder, nur Rückfall). Kategorien: Logo-Linien 0 in Erzähltext und Kollektionstext; übrig Afghanistan 12 + 4,
+  Albanien 12, Andorra 8, Argentinien 8. Alt-Texte der Bilder unverändert 2624.
+- **onefam.ch live, elf Logo-Seiten** (15:13, je zweimal abgerufen, zweiter Abruf aus dem Speicher): `/de/logo-black`, `/logo-gold`, `/fr/logo-pink`,
+  `/es/logo-white`, `/de/onefam-logo`, `/de/produkt/logo-black-hoodie`, `/produkt/logo-gold-sweater`, `/fr/produkt/logo-gold-hoodie`,
+  `/es/produkt/logo-pink-shirt`, `/de/produkt/onefam-logo-hoodie`, `/fr/produkt/logo-white-sweater`: **überall 0 lange Striche**, neue Sätze vorhanden.
+- **Falle:** Englische Adressen ohne Präfix antworten einem Abruf aus der Schweiz mit 307 (Spracherkennung). Zum Messen das Cookie `NEXT_LOCALE=en`
+  mitgeben. Und der Katalog antwortet mit 409, wenn `?lang=` und das Cookie `ofl` nicht dieselbe Sprache nennen: Absicht des Endpunkts, kein Fehler.
+- **Nicht angefasst:** die Erzähltexte der Länder in Snippet 68 (104 Striche, elf Länder) und der Kollektionstext Afghanistan in Snippet 70 (4). Besucher
+  sehen sie nicht. Wer sie angleicht, nimmt die Sätze aus `content/laendertexte/`.
 
 ### Der Hauptbefund: keine Seite war vorgebaut
 
