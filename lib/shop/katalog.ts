@@ -132,10 +132,16 @@ export async function holeProdukt(slug: string, locale: Locale): Promise<Produkt
   // Musterbild ist: lib/shop/farbbilder.ts (dort steht auch, warum).
   const jeFarbe = bilderJeFarbe(p.farben, p.bilder, p.varianten);
   // Freistehende Fassung, wo es sie gibt (lib/shop/schwebebilder.ts) — sonst das Shop-Bild.
+  // Die Bildbeschreibungen der Mediathek tragen einen Gedankenstrich („Albanien Hoodie Aloe – Frau“).
+  // Seit 31.12.2026 steht in sichtbaren Texten keiner mehr (Labi: „typisch KI-like“), also auch hier
+  // nicht: Vorleseprogramme und Suchmaschinen lesen die Beschreibung. Ersetzt wird hier beim Lesen
+  // und nicht in der Mediathek, weil dort rund 650 Bilder zu ändern wären und jedes neue Bild
+  // den Strich wieder mitbrächte.
+  const ohneStrich = (text: string) => text.replace(/\s+[–—]\s+/g, ', ');
   const alsBild = (b: KatalogBild, name: string) => ({
     src: schwebeBild(b.gross),
     klein: schwebeBild(b.klein, true),
-    alt: b.alt || `${p.name}, ${name}`,
+    alt: ohneStrich(b.alt || '') || `${p.name}, ${name}`,
   });
 
   const farben: Farbe[] = p.farben.map((name) => {
