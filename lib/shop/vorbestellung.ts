@@ -131,7 +131,11 @@ export function alsRunde(roh: unknown): Runde | null {
  */
 export async function holeRunde(): Promise<Runde | null> {
   try {
-    const antwort = await fetch(`${SHOP}/wp-json/onefam/v1/vorbestellung`, { next: { revalidate: 300 } });
+    // Erst hier geladen, nicht oben in der Datei: Diese Datei kommt ohne feste Importe aus,
+    // damit ihr Test unter blossem node läuft (vorbestellung.test.ts). Was der Abruf tut
+    // (Bremse, Zeitgrenze, Wiederholung), steht in lib/shop/abruf.ts.
+    const { holeVomShop } = await import('./abruf');
+    const antwort = await holeVomShop(`${SHOP}/wp-json/onefam/v1/vorbestellung`, { next: { revalidate: 300 } });
     if (!antwort.ok) return null;
     return alsRunde(await antwort.json());
   } catch {
@@ -180,6 +184,74 @@ export function kaufstand(slug: string, runde: Runde | null, heute: string): Kau
   // Ein Starttag wird nur genannt, wenn er noch bevorsteht.
   const start = runde.start && heute < runde.start ? runde.start : null;
   return { art: 'gesperrt', grund: 'geplant', start };
+}
+
+/** Der Tag nach `tag` (beide JJJJ-MM-TT). */
+export function tagDanach(tag: string): string {
+  const d = new Date(`${tag}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Die Runde, wie der Shop sie an `tag` melden wird, wenn dort bis dahin niemand etwas ändert.
+ *
+ * Der Shop leitet den Status einer Gruppe aus dem Kalender ab (Snippet 119,
+ * docs/shop-snippets/onefam-vorbestellung.php): ohne vollständige Tage „geplant“; mit
+ * erteiltem Auftrag „herstellung“; sonst vor dem Start „geplant“, nach dem Ende „beendet“,
+ * dazwischen „offen“. Am 31.12.2026 nachgesehen: Der Shop meldete beide Gruppen als
+ * „geplant“, mit Start 04.01.2027. Dieselbe Regel steht hier, damit eine gespeicherte Seite
+ * weiss, was am Starttag gilt. Wer die Regel im Snippet ändert, ändert sie hier.
+ */
+function rundeAm(runde: Runde, tag: string): Runde {
+  const { start, ende } = runde;
+  return {
+    ...runde,
+    gruppen: runde.gruppen.map((g) => {
+      let status: RundenStatus;
+      if (g.status === 'herstellung') status = 'herstellung';
+      else if (!start || !ende || !g.liefertermin || tag < start) status = 'geplant';
+      else if (tag > ende) status = 'beendet';
+      else status = 'offen';
+      return { ...g, status };
+    }),
+  };
+}
+
+/** Ab diesem Tag (JJJJ-MM-TT, Zeit des Shops) gilt ein anderer Kaufstand. */
+export type KaufWechsel = { ab: string; kauf: Kaufstand };
+
+/**
+ * Der Kaufstand von heute UND die Stände, die der Kalender noch bringt: am ersten Tag der
+ * Runde und am Tag nach ihrem letzten.
+ *
+ * Wozu (31.12.2026): Die Produktseite wird seither gespeichert ausgeliefert und nur neu
+ * gerechnet, wenn jemand sie aufruft. Ruft eine Nacht lang niemand auf, bekäme der erste
+ * Besucher am Starttag die Seite von gestern: „Zurzeit nicht bestellbar, startet am
+ * 4. Januar“, am 4. Januar. Darum reist mit der Seite mit, was ab wann gilt, und der Browser
+ * wählt nach dem heutigen Tag (kaufstandAm, benutzt in components/shop/ProduktAnsicht.tsx).
+ * Was jemand im SHOP ändert (Start geleert, Auftrag erteilt, neue Tage), kommt weiter mit der
+ * nächsten Erneuerung der Seite; der Server prüft beim Hineinlegen und an der Kasse ohnehin selbst.
+ */
+export function kaufstandMitWechseln(
+  slug: string,
+  runde: Runde | null,
+  heute: string,
+): { kauf: Kaufstand; wechsel: KaufWechsel[] } {
+  const tage = [runde?.start ?? null, runde?.ende ? tagDanach(runde.ende) : null]
+    .filter((t): t is string => t !== null && t > heute)
+    .sort();
+  return {
+    kauf: kaufstand(slug, runde, heute),
+    wechsel: tage.map((ab) => ({ ab, kauf: kaufstand(slug, runde && rundeAm(runde, ab), ab) })),
+  };
+}
+
+/** Der Stand, der an `heute` gilt: der letzte Wechsel, dessen Tag erreicht ist, sonst `kauf`. */
+export function kaufstandAm(kauf: Kaufstand, wechsel: KaufWechsel[], heute: string): Kaufstand {
+  let stand = kauf;
+  for (const w of wechsel) if (heute >= w.ab) stand = w.kauf;
+  return stand;
 }
 
 /**

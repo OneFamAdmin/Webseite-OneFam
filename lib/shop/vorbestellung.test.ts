@@ -7,7 +7,17 @@
 // und kann für sich in Auftrag gehen. Die Fälle stehen als das, was ein Besucher an
 // einem bestimmten Tag sieht — nicht als Prüfung der Funktion gegen ihre eigene
 // Beschreibung.
-import { alsRunde, datumText, heuteImShop, kaufstand, korbStand, type Runde } from './vorbestellung.ts';
+import {
+  alsRunde,
+  datumText,
+  heuteImShop,
+  kaufstand,
+  kaufstandAm,
+  kaufstandMitWechseln,
+  korbStand,
+  tagDanach,
+  type Runde,
+} from './vorbestellung.ts';
 
 let fehler = 0;
 function pruefe(ist: unknown, soll: unknown, text: string) {
@@ -115,6 +125,42 @@ pruefe(datumText('2027-02-28', 'es'), '28 de febrero de 2027', 'Datum spanisch')
 pruefe(datumText('2027-04-01', 'de'), '1. April 2027', 'Datum ohne führende Null');
 pruefe(datumText('2027-03-01', 'fr'), '1er mars 2027', 'Französisch: der Monatserste heisst 1er');
 pruefe(datumText('2027-03-11', 'fr'), '11 mars 2027', 'Französisch: der 11. bleibt 11');
+
+// ── Die gespeicherte Seite: was der Besucher sieht, wenn sie älter ist als der Tag (31.12.2026) ──
+// Die Produktseite wird gespeichert ausgeliefert. Sie trägt mit, was ab wann gilt; der Browser wählt.
+pruefe(tagDanach('2027-02-28'), '2027-03-01', 'Tag nach dem 28. Februar');
+pruefe(tagDanach('2027-12-31'), '2028-01-01', 'Tag nach Silvester');
+{
+  // Am 31.12.2026 meldete der Shop beide Gruppen als „geplant“, mit Start 04.01.2027 (nachgesehen).
+  const am3112 = alle({ status: 'geplant' });
+  // Seite am 31.12.2026 gerechnet, danach ruft niemand mehr auf.
+  const alt = kaufstandMitWechseln('albania-hoodie', am3112, '2026-12-31');
+  pruefe(alt.kauf, zu('geplant', '2027-01-04'), 'Seite vom 31.12.: gesperrt, Start am 4. Januar');
+  pruefe(alt.wechsel.map((w) => w.ab), ['2027-01-04', '2027-03-01'], 'Seite vom 31.12.: kennt Starttag und Tag nach dem Ende');
+  pruefe(kaufstandAm(alt.kauf, alt.wechsel, '2027-01-03'), zu('geplant', '2027-01-04'), 'Seite vom 31.12., gelesen am 3. Januar: noch gesperrt');
+  pruefe(kaufstandAm(alt.kauf, alt.wechsel, '2027-01-04'), offen('hoodie'), 'Seite vom 31.12., gelesen am 4. Januar: bestellbar');
+  pruefe(kaufstandAm(alt.kauf, alt.wechsel, '2027-02-28'), offen('hoodie'), 'Seite vom 31.12., gelesen am letzten Tag: bestellbar');
+  pruefe(kaufstandAm(alt.kauf, alt.wechsel, '2027-03-01'), zu('beendet'), 'Seite vom 31.12., gelesen am Tag nach dem Ende: gesperrt');
+  // Seite während der Runde gerechnet (der Shop meldet dann „offen“).
+  const mitten = kaufstandMitWechseln('albania-shirt', runde, '2027-02-27');
+  pruefe(mitten.kauf, offen('shirt_sweater'), 'Seite vom 27.2.: bestellbar');
+  pruefe(mitten.wechsel.map((w) => w.ab), ['2027-03-01'], 'Seite vom 27.2.: nur noch das Ende steht bevor');
+  pruefe(kaufstandAm(mitten.kauf, mitten.wechsel, '2027-03-02'), zu('beendet'), 'Seite vom 27.2., gelesen am 2. März: gesperrt');
+  // Was nicht zur Runde gehört, bleibt an jedem Tag gesperrt.
+  const fremd = kaufstandMitWechseln('argentina-hoodie', am3112, '2026-12-31');
+  pruefe(kaufstandAm(fremd.kauf, fremd.wechsel, '2027-01-10'), zu('ohne_runde'), 'Argentinien, Seite vom 31.12., gelesen in der Runde: gesperrt');
+  // Kein Start festgelegt (so hält Labi die Runde an): nichts öffnet von selbst.
+  const angehalten = kaufstandMitWechseln('albania-hoodie', { ...am3112, start: null, ende: null }, '2026-12-31');
+  pruefe([angehalten.kauf, angehalten.wechsel], [zu('geplant'), []], 'Start geleert: gesperrt, kein Wechsel steht bevor');
+  // Eine Gruppe ohne Liefertermin öffnet auch am Starttag nicht.
+  const ohneTermin = kaufstandMitWechseln('albania-hoodie', mit('hoodie', { status: 'geplant', liefertermin: null }), '2026-12-31');
+  pruefe(kaufstandAm(ohneTermin.kauf, ohneTermin.wechsel, '2027-01-10'), zu('geplant'), 'Kein Liefertermin: auch in der Runde gesperrt');
+  // Der Hoodie ist beim Hersteller: Er bleibt zu, Shirt und Sweater laufen weiter bis zum Ende.
+  const auftrag = kaufstandMitWechseln('albania-hoodie', hoodieImAuftrag, '2027-01-26');
+  pruefe(kaufstandAm(auftrag.kauf, auftrag.wechsel, '2027-03-05'), zu('herstellung'), 'Hoodie beim Hersteller, Seite vom 26.1., gelesen im März: weiter „in Herstellung“');
+  const ohne = kaufstandMitWechseln('albania-hoodie', null, '2026-12-31');
+  pruefe([ohne.kauf, ohne.wechsel], [zu('ohne_runde'), []], 'Shop antwortet nicht: gesperrt, kein Wechsel');
+}
 
 console.log(fehler === 0 ? '\nAlles in Ordnung.' : `\n${fehler} Fehler.`);
 process.exit(fehler === 0 ? 0 : 1);

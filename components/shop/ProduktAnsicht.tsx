@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import ShopBild, { ShopBildSchlicht } from '@/components/shop/ShopBild';
 import Link from 'next/link';
 import clsx from 'clsx';
@@ -10,7 +10,7 @@ import { BRAND_GRADIENT_CTA } from '@/lib/brand';
 import { ZAHLARTEN_BILDER } from '@/lib/shop/kasse';
 import { merkeKorbAnzahl } from '@/lib/shop/korbZaehler';
 import type { Produkt, Warenkorb } from '@/lib/shop/typen';
-import { type Kaufstand, datumText } from '@/lib/shop/vorbestellung';
+import { type KaufWechsel, type Kaufstand, datumText, heuteImShop, kaufstandAm } from '@/lib/shop/vorbestellung';
 import { preisText } from '@/lib/shop/waehrung';
 import { useWaehrung } from './useWaehrung';
 import VorbestellHinweis from './VorbestellHinweis';
@@ -88,12 +88,16 @@ const FLIESSTEXT = clsx(
   '[&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1 [&_strong]:font-medium [&_strong]:text-primary',
 );
 
+// Für useSyncExternalStore: Der heutige Tag meldet sich nicht von selbst.
+const ohneAbo = () => () => {};
+
 export default function ProduktAnsicht({
   produkt,
   warenkorbPfad,
   kategoriePfad,
   kategorieName,
-  kauf,
+  kauf: kaufVomServer,
+  kaufWechsel,
   warteliste,
 }: {
   produkt: Produkt;
@@ -102,6 +106,8 @@ export default function ProduktAnsicht({
   kategorieName: string | null;
   /** Vorbestellbar oder gesperrt — auf dem Server aus der Runde des Shops bestimmt (lib/shop/vorbestellung.ts). */
   kauf: Kaufstand;
+  /** Was der Kalender noch ändert: ab welchem Tag ein anderer Stand gilt (kaufstandMitWechseln). */
+  kaufWechsel: KaufWechsel[];
   /** Schlüssel der Länder-Warteliste für diese Kollektion; null, wenn es keinen gibt. */
   warteliste: string | null;
 }) {
@@ -114,6 +120,12 @@ export default function ProduktAnsicht({
   const [bildNr, setBildNr] = useState(0);
   const [zustand, setZustand] = useState<Zustand>('frei');
 
+  // Der Stand vom Server gilt für den Tag, an dem die Seite gerechnet wurde. Sie wird gespeichert
+  // ausgeliefert und kann älter sein (31.12.2026, Begründung bei kaufstandMitWechseln). Der
+  // Browser kennt den heutigen Tag und wählt danach. Auf dem Server und beim ersten Zeichnen
+  // gilt der Stand vom Server, damit beide dasselbe zeichnen.
+  const heute = useSyncExternalStore(ohneAbo, heuteImShop, () => null);
+  const kauf = heute ? kaufstandAm(kaufVomServer, kaufWechsel, heute) : kaufVomServer;
   const vb = kauf.art === 'vorbestellung' ? kauf : null;
   // Warum das Teil nicht bestellbar ist. Der Satz nennt die Kollektion nicht beim
   // Namen: "für Albanien" bräuchte je Sprache und Land eine eigene Form
@@ -371,7 +383,7 @@ export default function ProduktAnsicht({
                           setZustand('frei');
                         }}
                         aria-pressed={g === groesse}
-                        title={geht ? g : `${g} – ${t('nicht_lieferbar')}`}
+                        title={geht ? g : `${g}: ${t('nicht_lieferbar')}`}
                         className={clsx(
                           'rounded-[3px] border py-3 font-body text-sm transition-colors',
                           g === groesse ? 'border-gold text-primary' : 'border-white/20 text-secondary hover:border-white/40',

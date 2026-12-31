@@ -5,13 +5,13 @@ import Nav from '@/components/Nav';
 import MaxWidth from '@/components/MaxWidth';
 import SiteFooter from '@/components/SiteFooter';
 import ProduktAnsicht from '@/components/shop/ProduktAnsicht';
-import { holeLieferlaender, holeProdukt, holeProduktSlugs, vorschauBildVorhanden } from '@/lib/shop/katalog';
+import { holeLieferlaender, holeProdukt, vorschauBildVorhanden } from '@/lib/shop/katalog';
 import { wartelistenSchluessel } from '@/lib/shop/laender';
 import { alsGeschichteHtml, laendertext } from '@/lib/shop/laendertexte';
 import { produktMetadata } from '@/lib/shop/seoTexte';
-import { heuteImShop, holeRunde, kaufstand } from '@/lib/shop/vorbestellung';
+import { heuteImShop, holeRunde, kaufstandMitWechseln } from '@/lib/shop/vorbestellung';
 import { brotkrumenSchema, jsonLd, lieferdatumFuerGoogle, produktSchema } from '@/lib/schema';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, ohneInhaltMetadata } from '@/lib/seo';
 import {
   SHOP_AUF_ONEFAM,
   LOCALES,
@@ -42,31 +42,40 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 // ohne dass jeder Aufruf WordPress lädt.
 export const revalidate = 300;
 
-// Welche Produktseiten beim Bauen vorbereitet werden: alle öffentlichen Produkte
-// aus dem Katalog-Endpunkt, je Sprache. Ohne diese Liste markierte der Bau die
-// Seite als dynamisch (gemessen 20.11.2026) — dann rechnet Vercel sie bei jedem
-// Aufruf neu, statt sie aus dem Zwischenspeicher zu liefern.
-// Ein Produkt, das später dazukommt, wird beim ersten Aufruf gebaut und danach
-// ebenfalls gespeichert.
-export async function generateStaticParams() {
+// Ohne generateStaticParams markierte der Bau die Seite als dynamisch (gemessen
+// 20.11.2026) — dann rechnet Vercel sie bei jedem Aufruf neu, statt sie aus dem
+// Zwischenspeicher zu liefern. Welche Liste zurückkommt und warum, steht in der Funktion.
+export function generateStaticParams(): { locale: string; slug: string }[] {
   // Ohne den Schalter gibt es diese Seiten nicht — dann auch nichts beim Shop holen.
   // Zurück kommt trotzdem EIN Platzhalter je Sprache statt einer leeren Liste. Am
   // 21.11.2026 gemessen (Next.js 15.3.6): Bei leerer Liste antwortete JEDE Adresse
   // dieser Route mit 500 statt 404 (DYNAMIC_SERVER_USAGE; app/layout.tsx liest die
   // Kopfzeilen der Anfrage, und ohne eine einzige beim Bauen erzeugte Seite gilt die
   // Route als rein statisch). Mit einem Platzhalter: 404, kein Fehler im Protokoll.
+  // Seit 31.12.2026 liest app/layout.tsx keine Kopfzeilen mehr; der Platzhalter bleibt
+  // trotzdem, als Sicherung, falls das je wieder jemand einbaut.
   // Dasselbe gilt für jede Adresse unter /produkt/.
   // Der Platzhalter selbst antwortet mit 404 (Sperre in der Seite). Nicht entfernen.
   if (!SHOP_AUF_ONEFAM) return LOCALES.map((locale) => ({ locale, slug: 'gesperrt' }));
-  const slugs = await holeProduktSlugs();
-  return LOCALES.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
+  // MIT dem Schalter: eine leere Liste (seit 31.12.2026). Jede Seite wird beim ERSTEN Aufruf
+  // gebaut, gespeichert und danach alle fünf Minuten im Hintergrund erneuert (revalidate oben).
+  // Vorgebaut wird beim Bauen keine. Zwei Gründe, beide am 31.12.2026 gemessen:
+  //   - Der erste Bau, der wirklich alle Seiten vorbaute (rund 580 in vier Sprachen), schickte
+  //     mehrere hundert Abrufe auf einmal an den Shop. Der antwortete mit 503, der Bau brach ab.
+  //   - Ein Bau soll nicht davon abhängen, dass der Shop gerade antwortet.
+  // Bis dahin stand hier die Liste aller Produkte aus dem Katalog. Gewirkt hat sie nie: Das
+  // Wurzel-Layout las die Kopfzeilen der Anfrage, und damit wurde jede Seite bei jedem
+  // Aufruf neu gerechnet (app/layout.tsx).
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const produkt = await holeProdukt(slug, locale).catch(() => null);
-  if (!produkt) return {};
+  // Kein `{}`: Das erbte Titel und kanonische Adresse der Startseite (lib/seo.ts, ohneInhaltMetadata).
+  const produkt = await holeProdukt(slug, locale).catch(() => 'stoerung' as const);
+  if (produkt === 'stoerung') return ohneInhaltMetadata(locale, 'stoerung');
+  if (!produkt) return ohneInhaltMetadata(locale, 'fehlt');
   const { fuer, motiv } = await einstieg(locale, produkt.kategorie?.slug);
   const jpg = produkt.vorschauJpg;
   return produktMetadata({
@@ -128,10 +137,12 @@ export default async function ProduktSeite({ params }: Props) {
   // Vorbestellbar oder gesperrt (06.12.2026): Bestellt werden kann nur, was zu einer
   // offenen Vorbestellrunde gehört; die Runde hält der Shop (lib/shop/vorbestellung.ts).
   // Antwortet er nicht, ist das Teil gesperrt — die Seite steht trotzdem.
-  // Die Seite wird alle fünf Minuten neu gerechnet (revalidate oben); so alt kann die
-  // Auskunft höchstens sein. Der Server prüft beim Hineinlegen und an der Kasse noch einmal.
+  // Die Seite wird gespeichert ausgeliefert und alle fünf Minuten erneuert, WENN jemand sie
+  // aufruft (revalidate oben). Ohne Aufruf kann sie älter sein. Damit sie am ersten Tag der
+  // Runde trotzdem stimmt, reist mit, was ab wann gilt (`wechsel`); der Browser wählt nach dem
+  // heutigen Tag. Der Server prüft beim Hineinlegen und an der Kasse noch einmal.
   const heute = heuteImShop();
-  const kauf = kaufstand(produkt.slug, await holeRunde(), heute);
+  const { kauf, wechsel } = kaufstandMitWechseln(produkt.slug, await holeRunde(), heute);
 
   // Die Zeile über dem Produktnamen führt zur Länderseite und heisst wie sie
   // ("Albanien", nicht der englische WooCommerce-Name "Albania"). Die Linie "Logo Black"
@@ -191,6 +202,7 @@ export default async function ProduktSeite({ params }: Props) {
             kategoriePfad={katSlug ? kategoriePfad(locale, katSlug) : null}
             kategorieName={kategorieName}
             kauf={kauf}
+            kaufWechsel={wechsel}
             warteliste={wartelistenSchluessel(katSlug)}
           />
         </MaxWidth>
