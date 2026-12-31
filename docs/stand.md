@@ -114,7 +114,7 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
 - **Falle:** Die Erweiterung in Chrome sperrt jede Ausgabe, die nach Adresse mit Abfrage-Teil aussieht („BLOCKED: Cookie/query string data“). Nur Zahlen
   und kurze Wörter ausgeben. Die Vorschau der WooCommerce-Mails braucht den Nonce aus der Seite `wc-settings&tab=email` (im Seitenquelltext beim Vorschau-Link).
 
-### Nur lokal: `/join/bestaetigen` leitet auf die Warteliste um (31.12.2026, spät)
+### Live seit 31.12.2026, spät: `/join/bestaetigen` leitet auf die Warteliste um
 
 **Labi (31.12.2026), nachdem ich erklärt hatte, was die Adresse tut:** „ja mach das“ (bis zur rechtlichen Freigabe auf die Warteliste umleiten).
 
@@ -132,7 +132,11 @@ einziger Abruf (404-Probe). **Seit 31.12.2026, 14:30 gepusht und live** (elf Com
   jetzt auf die Warteliste). Solche Links erzeugt nur das geparkte `JoinForm`. Die Käufer-Erkennung (`promotePendingBuyer`) läuft im
   Callback und geht nicht verloren.
 - **Prüfungen:** elf Testdateien Exit 0 (neu `lib/auswahl.test.ts`), `tsc` sauber, Lint 3 bekannte Warnungen, Bau Exit 0.
-- **Offen:** Push (Labis Ja), danach live nachmessen: `curl -sI https://onefam.ch/join/bestaetigen` muss 307 nach `/join` zeigen.
+- **Gepusht mit Labis Ja (vier Commits, `9754b3e..49a52e1`).** Bau bei Vercel `dpl_8pxHJsqBZcd8enDwgBT2r1Stax5o`: READY, in der Stunde
+  danach kein Laufzeitfehler. **Live nachgemessen (8 Abrufe):** `/join/bestaetigen` → 307 `location: /join`, mit `?g=3&n=Test` ebenso;
+  deutscher Browser 200 nach 2 Umleitungen auf `/de/join`, im Text 0-mal „Teilnahme“, „Ziehung“, „Du bist dabei“; englischer Browser aus
+  der Schweiz ebenfalls `/de/join` (das Land entscheidet, wie überall auf der Seite); `/de`, `/de/join`, `/login` → 200.
+- **Dieser Nachtrag liegt nur lokal** und geht beim nächsten Push mit.
 
 ### Im Shop eingespielt: Muster-Widerrufsformular mit Punkten statt Strichen (31.12.2026, spät)
 
